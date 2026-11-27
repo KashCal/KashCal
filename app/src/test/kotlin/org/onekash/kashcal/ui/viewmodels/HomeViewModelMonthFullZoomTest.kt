@@ -3,8 +3,10 @@ package org.onekash.kashcal.ui.viewmodels
 import io.mockk.coEvery
 import io.mockk.coJustRun
 import io.mockk.coVerify
+import io.mockk.every
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.test.StandardTestDispatcher
 import kotlinx.coroutines.test.advanceTimeBy
 import kotlinx.coroutines.test.advanceUntilIdle
@@ -13,6 +15,8 @@ import kotlinx.coroutines.test.runTest
 import kotlinx.coroutines.test.setMain
 import org.junit.After
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -23,9 +27,10 @@ import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
 
 /**
- * Tests the full-height month view's saved pinch zoom in [HomeViewModel]: restored and clamped
- * at startup, applied at once, saved once after the pinch settles, and kept apart from the
- * Planner's zoom. Collaborators are the strict mocks of [DeviceHomeViewModelTestFactory].
+ * Tests the full-height month view's saved settings in [HomeViewModel]: the pinch zoom (restored
+ * and clamped at startup, applied at once, saved once after the pinch settles, and kept apart from
+ * the Planner's zoom) and the grid lines switch. Collaborators are the strict mocks of
+ * [DeviceHomeViewModelTestFactory].
  */
 @OptIn(ExperimentalCoroutinesApi::class)
 @RunWith(RobolectricTestRunner::class)
@@ -93,5 +98,18 @@ class HomeViewModelMonthFullZoomTest {
         advanceUntilIdle()
         coVerify(exactly = 1) { factory.dataStore.setMonthFullZoom(1.5f) }
         coVerify(exactly = 1) { factory.dataStore.setPlannerZoom(1.1f) }
+    }
+
+    @Test
+    fun `the grid lines setting reaches the month view's state and follows changes`() = runTest {
+        val stored = MutableStateFlow(false)
+        every { factory.dataStore.showMonthFullGridLines } returns stored
+        val vm = createViewModel()
+        advanceUntilIdle()
+        assertFalse(vm.uiState.value.showMonthFullGridLines)
+
+        stored.value = true
+        advanceUntilIdle()
+        assertTrue(vm.uiState.value.showMonthFullGridLines)
     }
 }

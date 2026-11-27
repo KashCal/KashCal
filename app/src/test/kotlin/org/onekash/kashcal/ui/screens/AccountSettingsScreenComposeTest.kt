@@ -822,6 +822,13 @@ class AccountSettingsScreenComposeTest {
         composeTestRule.onNodeWithText("Export debug report", substring = true).assertIsDisplayed()
     }
 
+    @Test
+    fun `settings search for grid finds the full month grid lines row`() {
+        render(searchQuery = "grid")
+        composeTestRule.onNodeWithText("Full month grid lines", substring = true).assertIsDisplayed()
+        composeTestRule.onNodeWithText("Show week numbers").assertDoesNotExist()
+    }
+
     // With no long-press handler, a long press on the footer acts as a tap.
     @Test
     fun `long press on the version footer acts as a tap`() {

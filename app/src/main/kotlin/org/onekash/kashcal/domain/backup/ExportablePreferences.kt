@@ -21,6 +21,7 @@ object ExportablePreferences {
     private val KIND_BY_KEY: Map<String, PrefKind> = mapOf(
         PreferencesKeys.FIRST_DAY_OF_WEEK.name to PrefKind.INT,
         PreferencesKeys.SHOW_WEEK_NUMBERS.name to PrefKind.BOOL,
+        PreferencesKeys.SHOW_MONTH_FULL_GRID_LINES.name to PrefKind.BOOL,
         PreferencesKeys.AGENDA_WEEK_BAR_EXPANDED.name to PrefKind.BOOL,
         PreferencesKeys.DAY_WEEK_BAR_EXPANDED.name to PrefKind.BOOL,
         PreferencesKeys.ALL_DAY_ROWS_EXPANDED.name to PrefKind.BOOL,
@@ -69,6 +70,7 @@ object ExportablePreferences {
         // Calendar view
         PreferencesKeys.FIRST_DAY_OF_WEEK,
         PreferencesKeys.SHOW_WEEK_NUMBERS,
+        PreferencesKeys.SHOW_MONTH_FULL_GRID_LINES,
         // Agenda week bar expanded/collapsed: a persistent display choice, so it's exported.
         PreferencesKeys.AGENDA_WEEK_BAR_EXPANDED,
         // Day view week-strip date picker expanded/collapsed: a persistent display choice.
@@ -128,8 +130,8 @@ object ExportablePreferences {
     ).also {
         // Bump this and the matching ExportablePreferencesTest assertion together
         // whenever a key is added to or removed from KEYS above.
-        require(it.size == 44) {
-            "KEYS size drifted; expected 44 allowed keys but got ${it.size}. Update ExportablePreferencesTest expectations too."
+        require(it.size == 45) {
+            "KEYS size drifted; expected 45 allowed keys but got ${it.size}. Update ExportablePreferencesTest expectations too."
         }
     }
 

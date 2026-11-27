@@ -19,6 +19,7 @@ import androidx.compose.material.icons.filled.EventBusy
 import androidx.compose.material.icons.filled.FileDownload
 import androidx.compose.material.icons.filled.CloudSync
 import androidx.compose.material.icons.filled.FileUpload
+import androidx.compose.material.icons.filled.GridOn
 import androidx.compose.material.icons.filled.History
 import androidx.compose.material.icons.filled.Link
 import androidx.compose.material.icons.filled.Notifications
@@ -286,6 +287,8 @@ fun AccountSettingsScreen(
     onFirstDayOfWeekChange: (Int) -> Unit = {},
     showWeekNumbers: Boolean = false,
     onShowWeekNumbersChange: (Boolean) -> Unit = {},
+    showMonthFullGridLines: Boolean = false,
+    onShowMonthFullGridLinesChange: (Boolean) -> Unit = {},
     showMultiDayTimedInAllDayStrip: Boolean = PreferencesKeys.DEFAULT_SHOW_MULTIDAY_TIMED_IN_ALLDAY_STRIP,
     onShowMultiDayTimedInAllDayStripChange: (Boolean) -> Unit = {},
     widgetMaxEventsPerDay: Int = 5,
@@ -618,6 +621,17 @@ fun AccountSettingsScreen(
                                 label = stringResource(R.string.settings_week_numbers),
                                 checked = showWeekNumbers,
                                 onCheckedChange = onShowWeekNumbersChange,
+                                showDivider = false,
+                                searchQuery = searchQuery
+                            )
+                        }
+
+                        row(label = stringResource(R.string.settings_month_full_grid_lines), id = "month-full-grid-lines") {
+                            SettingsToggleRow(
+                                icon = Icons.Default.GridOn,
+                                label = stringResource(R.string.settings_month_full_grid_lines),
+                                checked = showMonthFullGridLines,
+                                onCheckedChange = onShowMonthFullGridLinesChange,
                                 showDivider = false,
                                 searchQuery = searchQuery
                             )

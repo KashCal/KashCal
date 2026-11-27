@@ -2002,6 +2002,30 @@ class AccountSettingsViewModelTest {
     }
 
     @Test
+    fun `setShowMonthFullGridLines saves the preference`() = runTest {
+        val viewModel = createViewModel()
+        advanceUntilIdle()
+
+        viewModel.setShowMonthFullGridLines(true)
+        advanceUntilIdle()
+
+        coVerify { dataStore.setShowMonthFullGridLines(true) }
+    }
+
+    @Test
+    fun `showMonthFullGridLines follows the stored preference`() = runTest {
+        val stored = MutableStateFlow(false)
+        every { dataStore.showMonthFullGridLines } returns stored
+        val viewModel = createViewModel()
+        advanceUntilIdle()
+        assertFalse(viewModel.showMonthFullGridLines.value)
+
+        stored.value = true
+        advanceUntilIdle()
+        assertTrue(viewModel.showMonthFullGridLines.value)
+    }
+
+    @Test
     fun `onDefaultEventDurationChange calls userPreferences`() = runTest {
         val viewModel = createViewModel()
         advanceUntilIdle()

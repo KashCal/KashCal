@@ -193,7 +193,12 @@ android {
                 // Disable the C2 JIT compiler: it crashes on Robolectric's SQLite shadow bytecode
                 // See: https://github.com/corretto/corretto-17/issues
                 it.jvmArgs("-XX:TieredStopAtLevel=1", "-XX:ReservedCodeCacheSize=512m")
-                it.maxHeapSize = "1g"
+                // CI runs two forks on a 16 GB runner beside the Gradle daemon; 1g runs out there.
+                it.maxHeapSize = "2g"
+                // A fork that runs out of heap writes its dump here, and CI uploads it.
+                val heapDumps = layout.buildDirectory.dir("heapdumps").get().asFile
+                it.jvmArgs("-XX:+HeapDumpOnOutOfMemoryError", "-XX:HeapDumpPath=$heapDumps")
+                it.doFirst { heapDumps.mkdirs() }
 
                 // Exclude integration tests (real servers) by default.
                 // Run with: ./gradlew testDebugUnitTest -Pintegration

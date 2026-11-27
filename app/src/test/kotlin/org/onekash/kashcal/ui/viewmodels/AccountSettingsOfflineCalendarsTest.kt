@@ -3,6 +3,7 @@ package org.onekash.kashcal.ui.viewmodels
 import android.app.AlarmManager
 import android.content.Context
 import androidx.datastore.preferences.core.PreferenceDataStoreFactory
+import androidx.lifecycle.viewModelScope
 import androidx.test.core.app.ApplicationProvider
 import io.mockk.coEvery
 import io.mockk.every
@@ -188,6 +189,9 @@ class AccountSettingsOfflineCalendarsTest {
 
     @After
     fun tearDown() {
+        // Stop the view model's collectors first: a Room query that runs after the close throws
+        // on the main dispatcher, and the next runTest in this JVM reports it as its own failure.
+        vm.viewModelScope.cancel()
         db.close()
         dataStoreScope.cancel()
         dataStoreFile.delete()

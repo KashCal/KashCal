@@ -12,14 +12,20 @@ import org.onekash.kashcal.data.preferences.PreferencesKeys
 class ExportablePreferencesTest {
 
     @Test
-    fun `allow list contains exactly 44 keys`() {
-        assertEquals(44, ExportablePreferences.KEYS.size)
+    fun `allow list contains exactly 45 keys`() {
+        assertEquals(45, ExportablePreferences.KEYS.size)
     }
 
     @Test
     fun `recent time zones are backed up`() {
         assertTrue(ExportablePreferences.KEYS.any { it.name == PreferencesKeys.RECENT_TIME_ZONES.name })
         assertFalse(ExportablePreferences.EXCLUDED_KEY_NAMES.contains(PreferencesKeys.RECENT_TIME_ZONES.name))
+    }
+
+    @Test
+    fun `the full month grid lines switch is backed up`() {
+        assertTrue(ExportablePreferences.KEYS.any { it.name == PreferencesKeys.SHOW_MONTH_FULL_GRID_LINES.name })
+        assertFalse(ExportablePreferences.EXCLUDED_KEY_NAMES.contains(PreferencesKeys.SHOW_MONTH_FULL_GRID_LINES.name))
     }
 
     @Test

@@ -3,6 +3,7 @@ package org.onekash.kashcal.ui.viewmodels
 import android.content.Context
 import org.onekash.kashcal.data.db.EventIcsStore
 import androidx.datastore.preferences.core.PreferenceDataStoreFactory
+import androidx.lifecycle.viewModelScope
 import androidx.test.core.app.ApplicationProvider
 import io.mockk.coEvery
 import io.mockk.coVerify
@@ -205,6 +206,9 @@ class AccountSettingsLookbackNarrowTest {
 
     @After
     fun tearDown() {
+        // Stop the view model's collectors first: a Room query that runs after the close throws
+        // on the main dispatcher, and the next runTest in this JVM reports it as its own failure.
+        vm.viewModelScope.cancel()
         db.close()
         server.shutdown()
         dataStoreScope.cancel()

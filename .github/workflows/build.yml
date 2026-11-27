@@ -14,6 +14,7 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
+    timeout-minutes: 60
 
     steps:
     - name: Checkout
@@ -34,7 +35,9 @@ jobs:
     - name: Build debug APK
       run: ./gradlew assembleDebug --no-daemon
 
+    # A fork stuck near its heap limit can run for hours; the step timeout fails it instead.
     - name: Run unit tests
+      timeout-minutes: 40
       run: ./gradlew testDebugUnitTest :icaldav-core:test :vcard-core:test --continue --no-daemon
 
     # Compares rendered UI against the committed goldens. Non-blocking: the goldens are
@@ -63,6 +66,15 @@ jobs:
           app/build/reports/tests/
           icaldav-core/build/reports/tests/
           vcard-core/build/reports/tests/
+
+    - name: Upload heap dumps
+      if: failure()
+      uses: actions/upload-artifact@v4
+      with:
+        name: heap-dumps
+        path: app/build/heapdumps/
+        if-no-files-found: ignore
+        retention-days: 7
 
   android-lint:
     name: Android Lint
