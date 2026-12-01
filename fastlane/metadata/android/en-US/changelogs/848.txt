@@ -1,0 +1,2 @@
+• Meeting links show by name, with a Join button
+• iCloud accounts added through Add CalDAV now sync contacts

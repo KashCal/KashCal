@@ -43,10 +43,12 @@ import androidx.compose.ui.unit.dp
 import org.onekash.kashcal.R
 import org.onekash.kashcal.data.db.entity.Event
 import org.onekash.kashcal.domain.model.DisplayEvent
+import org.onekash.kashcal.ui.components.weekview.rememberGridMinuteClock
 import org.onekash.kashcal.ui.shared.stepSwipe
 import org.onekash.kashcal.ui.viewmodels.DayDetailState
 import org.onekash.kashcal.util.DateTimeUtils
 import java.text.SimpleDateFormat
+import java.time.Clock
 import java.util.Date
 import java.util.TimeZone
 
@@ -74,9 +76,12 @@ internal fun DayEventsSheet(
     onCreateEvent: (Long) -> Unit,
     onDismiss: () -> Unit,
     onStepDay: (Int) -> Unit,
-    attendeesByEventId: Map<Long, List<org.onekash.kashcal.ui.components.attendees.AttendeeUiModel>> = emptyMap()
+    attendeesByEventId: Map<Long, List<org.onekash.kashcal.ui.components.attendees.AttendeeUiModel>> = emptyMap(),
+    clock: Clock = Clock.systemDefaultZone()
 ) {
     val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
+    // One minute clock for the sheet: a meeting's Join chip appears at its ten-minute mark.
+    val sheetNow = rememberGridMinuteClock(clock)
 
     val locale = LocalLocale.current.platformLocale
     val dateFormat = remember(locale) { SimpleDateFormat(DateTimeUtils.localizedPattern("yEEEEMMMMd"), locale) }
@@ -154,6 +159,7 @@ internal fun DayEventsSheet(
                             attendeesByEventId = attendeesByEventId,
                             onEventClick = onEventClick,
                             onDeviceEventClick = onDeviceEventClick,
+                            now = { sheetNow.value },
                         )
                     }
 
@@ -206,6 +212,7 @@ private fun DayEventsList(
     attendeesByEventId: Map<Long, List<org.onekash.kashcal.ui.components.attendees.AttendeeUiModel>>,
     onEventClick: (Event, Long?) -> Unit,
     onDeviceEventClick: (DisplayEvent.Device) -> Unit,
+    now: () -> Long,
 ) {
     if (shown.events.isEmpty()) {
         Box(
@@ -242,6 +249,7 @@ private fun DayEventsList(
                     showEventEmojis = showEventEmojis,
                     timePattern = timePattern,
                     attendees = rowAttendees,
+                    now = now,
                     onClick = {
                         when (displayEvent) {
                             is DisplayEvent.Room -> onEventClick(

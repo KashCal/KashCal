@@ -111,6 +111,11 @@
     <string name="label_event_title">Tajuk acara</string>
     <string name="label_location">Lokasi</string>
     <string name="label_location_hint">Alamat atau pautan</string>
+    <string name="location_shows_as_meeting">Dipaparkan sebagai %1$s, dengan butang Sertai</string>
+    <string name="action_join">Sertai</string>
+    <string name="cd_join_meeting">Sertai %1$s</string>
+    <string name="cd_copy_link">Salin pautan</string>
+    <string name="link_copied">Pautan disalin</string>
     <string name="label_notes">Nota</string>
     <string name="label_categories">Tag</string>
     <string name="tags_new">Tag baharu</string>

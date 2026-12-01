@@ -111,6 +111,11 @@
     <string name="label_event_title">Tên sự kiện</string>
     <string name="label_location">Địa điểm</string>
     <string name="label_location_hint">Địa chỉ hoặc liên kết</string>
+    <string name="location_shows_as_meeting">Hiển thị là %1$s, kèm nút Tham gia</string>
+    <string name="action_join">Tham gia</string>
+    <string name="cd_join_meeting">Tham gia %1$s</string>
+    <string name="cd_copy_link">Sao chép liên kết</string>
+    <string name="link_copied">Đã sao chép liên kết</string>
     <string name="label_notes">Ghi chú</string>
     <string name="label_categories">Thẻ</string>
     <string name="tags_new">Thẻ mới</string>

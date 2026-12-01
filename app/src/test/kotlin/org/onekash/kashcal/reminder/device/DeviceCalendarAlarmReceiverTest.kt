@@ -14,6 +14,7 @@ import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
+import org.onekash.kashcal.data.calendar_provider.UpcomingDeviceReminder
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
 
@@ -141,6 +142,36 @@ class DeviceCalendarAlarmReceiverTest {
                 triggerTime = 1709250300000L,
             )
         }
+    }
+
+    @Test
+    fun `the alarm's join url and the due reminders' links reach their notifications`() = runTest {
+        val scheduler = mockk<DeviceCalendarReminderScheduler>()
+        val notificationManager = mockk<DeviceCalendarReminderNotificationManager>()
+        val due = UpcomingDeviceReminder(
+            eventId = 124L, occurrenceStartTs = 1709251200000L, title = "Second", location = "https://meet.google.com/abc-defg-hij",
+            isAllDay = false, reminderMinutes = 15, triggerTime = 1709250300000L, calendarColor = 0, calendarId = 1L,
+        )
+        coEvery { scheduler.shouldFireReminder(any(), any()) } returns true
+        coEvery { scheduler.takeDueAndArmNext(any(), any()) } returns listOf(due)
+        coEvery { notificationManager.showNotification(any(), any(), any(), any(), any(), any(), any(), any(), any()) } returns 20001
+
+        receiver.handleAlarm(
+            scheduler = scheduler,
+            notificationManager = notificationManager,
+            eventId = 123L,
+            occurrenceTs = 1709251200000L,
+            title = "First",
+            location = "Room 1",
+            isAllDay = false,
+            calendarColor = 0,
+            calendarId = 1L,
+            triggerTime = 1709250300000L,
+            joinUrl = "https://zoom.us/j/123456789",
+        )
+
+        coVerify { notificationManager.showNotification(123L, any(), any(), any(), any(), any(), any(), any(), "https://zoom.us/j/123456789") }
+        coVerify { notificationManager.showNotification(124L, any(), any(), any(), any(), any(), any(), any(), "https://meet.google.com/abc-defg-hij") }
     }
 
     @Test

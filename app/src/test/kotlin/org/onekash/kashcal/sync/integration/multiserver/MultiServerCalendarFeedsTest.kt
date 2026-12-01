@@ -32,7 +32,7 @@ import java.util.UUID
  * own MKCOL created (a UUID in its name), at the URL that MKCOL used, and only when it returned
  * 201. On iCloud (a dedicated test Apple ID) that URL is on the host the server reports for the
  * calendar home, because a redirect from the canonical host would turn MKCOL and DELETE into GET.
- * Zoho, Mailbox and Fastmail are not in the list: they are the owner's accounts.
+ * Zoho and Mailbox are not in the list: they are the owner's accounts.
  *
  * Skips (never fails) servers without credentials or that are unreachable.
  *

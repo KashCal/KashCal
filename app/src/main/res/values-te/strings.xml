@@ -111,6 +111,11 @@
     <string name="label_event_title">ఈవెంట్ శీర్షిక</string>
     <string name="label_location">ప్రదేశం</string>
     <string name="label_location_hint">చిరునామా లేదా లింక్</string>
+    <string name="location_shows_as_meeting">%1$s గా చూపబడుతుంది, చేరండి బటన్‌తో</string>
+    <string name="action_join">చేరండి</string>
+    <string name="cd_join_meeting">%1$s లో చేరండి</string>
+    <string name="cd_copy_link">లింక్ కాపీ చేయండి</string>
+    <string name="link_copied">లింక్ కాపీ అయింది</string>
     <string name="label_notes">నోట్స్</string>
     <string name="label_categories">ట్యాగ్‌లు</string>
     <string name="tags_new">కొత్త ట్యాగ్</string>

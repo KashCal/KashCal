@@ -111,6 +111,11 @@
     <string name="label_event_title">Τίτλος συμβάντος</string>
     <string name="label_location">Τοποθεσία</string>
     <string name="label_location_hint">Διεύθυνση ή σύνδεσμος</string>
+    <string name="location_shows_as_meeting">Εμφανίζεται ως %1$s, με κουμπί Συμμετοχή</string>
+    <string name="action_join">Συμμετοχή</string>
+    <string name="cd_join_meeting">Συμμετοχή στο %1$s</string>
+    <string name="cd_copy_link">Αντιγραφή συνδέσμου</string>
+    <string name="link_copied">Ο σύνδεσμος αντιγράφηκε</string>
     <string name="label_notes">Σημειώσεις</string>
     <string name="label_categories">Ετικέτες</string>
     <string name="tags_new">Νέα ετικέτα</string>

@@ -2247,6 +2247,7 @@ class AndroidCalendarProviderRepository @Inject constructor(
                 val isAllDay = cursor.getInt(COL_ALL_DAY) == 1
                 val title = cursor.getString(COL_TITLE).orEmpty()
                 val location = cursor.getString(COL_LOCATION)
+                val description = cursor.getString(COL_DESCRIPTION)
                 val calendarColorValue = cursor.getInt(colCalendarColor)
                 val eventColorValue = cursor.getInt(colEventColor).takeIf { it != 0 }
 
@@ -2256,6 +2257,7 @@ class AndroidCalendarProviderRepository @Inject constructor(
                         occurrenceStartTs = beginMs,
                         title = title,
                         location = location,
+                        description = description,
                         isAllDay = isAllDay,
                         // The event color if set, else the calendar's.
                         calendarColor = eventColorValue ?: calendarColorValue,
@@ -2273,6 +2275,7 @@ class AndroidCalendarProviderRepository @Inject constructor(
                     occurrenceStartTs = instance.occurrenceStartTs,
                     title = instance.title,
                     location = instance.location,
+                    description = instance.description,
                     isAllDay = instance.isAllDay,
                     reminderMinutes = reminderMinutes,
                     triggerTime = calculateReminderTriggerTime(
@@ -2315,6 +2318,7 @@ class AndroidCalendarProviderRepository @Inject constructor(
         val occurrenceStartTs: Long,
         val title: String,
         val location: String?,
+        val description: String?,
         val isAllDay: Boolean,
         val calendarColor: Int,
         val calendarId: Long

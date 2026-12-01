@@ -142,12 +142,15 @@ import kotlinx.coroutines.launch
 import org.onekash.kashcal.R
 import org.onekash.kashcal.data.db.entity.Event
 import org.onekash.kashcal.data.db.entity.Occurrence
+import org.onekash.kashcal.domain.meeting.meetingDisplay
 import org.onekash.kashcal.domain.model.DisplayEvent
 import org.onekash.kashcal.ui.components.CalendarDrawer
 import org.onekash.kashcal.ui.components.DayEventsSheet
 import org.onekash.kashcal.ui.components.EventCard
 import org.onekash.kashcal.ui.components.HomeStopEffect
 import org.onekash.kashcal.ui.components.InvitationInboxSheet
+import org.onekash.kashcal.ui.components.MeetingJoinChip
+import org.onekash.kashcal.ui.components.MeetingLocationLines
 import org.onekash.kashcal.ui.components.PendingSnackbarEffect
 import org.onekash.kashcal.ui.components.hub.AccountAvatar
 import org.onekash.kashcal.ui.components.hub.AccountHubScreen
@@ -178,6 +181,7 @@ import org.onekash.kashcal.ui.components.formatDisplayEventTitle
 import org.onekash.kashcal.ui.components.pickers.InlineDatePickerContent
 import org.onekash.kashcal.ui.components.weekview.WeekViewContent
 import org.onekash.kashcal.ui.components.weekview.WeekViewUtils
+import org.onekash.kashcal.ui.components.weekview.rememberGridMinuteClock
 import org.onekash.kashcal.ui.permission.AppPermissionKind
 import org.onekash.kashcal.ui.permission.AppPermissionsScreen
 import org.onekash.kashcal.ui.model.MonthGrid
@@ -202,6 +206,7 @@ import org.onekash.kashcal.ui.viewmodels.WeekEventsUiState
 import org.onekash.kashcal.ui.viewmodels.toScopeContext
 import org.onekash.kashcal.util.DateTimeUtils
 import java.text.SimpleDateFormat
+import java.time.Clock
 import java.time.Instant
 import java.time.LocalDate
 import java.time.ZoneId
@@ -2008,6 +2013,8 @@ private fun DayEventsPage(
     onDeviceEventClick: (DisplayEvent.Device) -> Unit = {},
     attendeesByEventId: Map<Long, List<org.onekash.kashcal.ui.components.attendees.AttendeeUiModel>> = emptyMap()
 ) {
+    // One minute clock for the page: a meeting's Join chip appears at its ten-minute mark.
+    val pageNow = rememberGridMinuteClock(remember { Clock.systemDefaultZone() })
     when {
         isLoading -> {
             Box(
@@ -2059,7 +2066,8 @@ private fun DayEventsPage(
                                 is DisplayEvent.Room -> onEventClick(displayEvent.event, displayEvent.occurrence.startTs)
                                 is DisplayEvent.Device -> onDeviceEventClick(displayEvent)
                             }
-                        }
+                        },
+                        now = { pageNow.value }
                     )
                 }
             }
@@ -2092,6 +2100,8 @@ private fun AgendaContent(
     timePattern: String = "h:mm a",
     onEventClick: (DisplayEvent) -> Unit
 ) {
+    // One minute clock for the list: a meeting's Join chip appears at its ten-minute mark.
+    val agendaNow = rememberGridMinuteClock(remember { Clock.systemDefaultZone() })
     val todayLabel = stringResource(R.string.label_today)
     val tomorrowLabel = stringResource(R.string.label_tomorrow)
     val relativeWithDateTemplate = stringResource(R.string.agenda_header_relative_with_date)
@@ -2163,7 +2173,8 @@ private fun AgendaContent(
                             isPast = isPast,
                             showEventEmojis = showEventEmojis,
                             timePattern = timePattern,
-                            onClick = { onEventClick(item.displayEvent) }
+                            onClick = { onEventClick(item.displayEvent) },
+                            now = { agendaNow.value }
                         )
                     }
                 }
@@ -2182,9 +2193,11 @@ private fun AgendaCard(
     isPast: Boolean,
     showEventEmojis: Boolean = true,
     timePattern: String = "h:mm a",
-    onClick: () -> Unit
+    onClick: () -> Unit,
+    now: (() -> Long)? = null
 ) {
     val displayEvent = item.displayEvent
+    val meeting = remember(displayEvent) { displayEvent.meetingDisplay() }
     val stripeColor = Color(displayEvent.calendarColor)
     val fillColor = Color(displayEvent.eventColor ?: displayEvent.calendarColor)
     val fillAlpha = displayEvent.cardFillAlpha()
@@ -2226,14 +2239,20 @@ private fun AgendaCard(
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
-                if (!displayEvent.location.isNullOrEmpty()) {
-                    Text(
-                        displayEvent.location!!,
-                        style = MaterialTheme.typography.bodySmall,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant
-                    )
-                }
+                MeetingLocationLines(
+                    display = meeting,
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                )
             }
+            MeetingJoinChip(
+                displayEvent = displayEvent,
+                meeting = meeting,
+                now = now,
+                modifier = Modifier
+                    .align(Alignment.CenterVertically)
+                    .padding(end = 12.dp)
+            )
         }
     }
 }

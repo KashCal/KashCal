@@ -111,6 +111,11 @@
     <string name="label_event_title">ഇവന്റ് ശീർഷകം</string>
     <string name="label_location">സ്ഥലം</string>
     <string name="label_location_hint">വിലാസം അല്ലെങ്കിൽ ലിങ്ക്</string>
+    <string name="location_shows_as_meeting">%1$s ആയി കാണിക്കും, ചേരുക ബട്ടണോടെ</string>
+    <string name="action_join">ചേരുക</string>
+    <string name="cd_join_meeting">%1$s-ൽ ചേരുക</string>
+    <string name="cd_copy_link">ലിങ്ക് പകർത്തുക</string>
+    <string name="link_copied">ലിങ്ക് പകർത്തി</string>
     <string name="label_notes">കുറിപ്പുകൾ</string>
     <string name="label_categories">ടാഗുകൾ</string>
     <string name="tags_new">പുതിയ ടാഗ്</string>

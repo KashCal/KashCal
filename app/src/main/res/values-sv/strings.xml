@@ -111,6 +111,11 @@
     <string name="label_event_title">Händelsetitel</string>
     <string name="label_location">Plats</string>
     <string name="label_location_hint">Adress eller länk</string>
+    <string name="location_shows_as_meeting">Visas som %1$s, med en Gå med-knapp</string>
+    <string name="action_join">Gå med</string>
+    <string name="cd_join_meeting">Gå med i %1$s</string>
+    <string name="cd_copy_link">Kopiera länk</string>
+    <string name="link_copied">Länken har kopierats</string>
     <string name="label_notes">Anteckningar</string>
     <string name="label_categories">Taggar</string>
     <string name="tags_new">Ny tagg</string>

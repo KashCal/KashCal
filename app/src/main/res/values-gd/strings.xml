@@ -111,6 +111,11 @@
     <string name="label_event_title">Tiotal an tachartais</string>
     <string name="label_location">Àite</string>
     <string name="label_location_hint">Seòladh no ceangal</string>
+    <string name="location_shows_as_meeting">Nochdaidh e mar %1$s, le putan Gabh pàirt</string>
+    <string name="action_join">Gabh pàirt</string>
+    <string name="cd_join_meeting">Gabh pàirt ann an %1$s</string>
+    <string name="cd_copy_link">Dèan lethbhreac dhen cheangal</string>
+    <string name="link_copied">Chaidh lethbhreac a dhèanamh dhen cheangal</string>
     <string name="label_notes">Notaichean</string>
     <string name="label_categories">Tagaichean</string>
     <string name="tags_new">Taga ùr</string>

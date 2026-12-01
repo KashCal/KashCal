@@ -111,6 +111,11 @@
     <string name="label_event_title">Назва події</string>
     <string name="label_location">Місце</string>
     <string name="label_location_hint">Адреса або посилання</string>
+    <string name="location_shows_as_meeting">Показується як %1$s, з кнопкою «Приєднатися»</string>
+    <string name="action_join">Приєднатися</string>
+    <string name="cd_join_meeting">Приєднатися до %1$s</string>
+    <string name="cd_copy_link">Копіювати посилання</string>
+    <string name="link_copied">Посилання скопійовано</string>
     <string name="label_notes">Нотатки</string>
     <string name="label_categories">Мітки</string>
     <string name="tags_new">Нова мітка</string>

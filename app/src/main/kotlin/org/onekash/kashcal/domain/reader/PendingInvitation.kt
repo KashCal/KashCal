@@ -9,7 +9,8 @@ package org.onekash.kashcal.domain.reader
  * [eventId] is what an RSVP sends. [occurrenceStartTs] and [occurrenceEndTs] are the next
  * occurrence's times. [accountId] is the owning account; no screen reads it yet.
  * [organizerLabel] is the organizer's CN, else their address, else the owning account's own
- * attendee address.
+ * attendee address. [url] and [description] (the start of the notes) are what the card's meeting
+ * link is resolved from, as [EventReader.getPendingInvitations] fills them.
  */
 data class PendingInvitation(
     val eventId: Long,
@@ -20,5 +21,7 @@ data class PendingInvitation(
     val occurrenceEndTs: Long,
     val accountId: Long,
     val calendarColor: Int,
-    val organizerLabel: String
+    val organizerLabel: String,
+    val url: String? = null,
+    val description: String? = null
 )

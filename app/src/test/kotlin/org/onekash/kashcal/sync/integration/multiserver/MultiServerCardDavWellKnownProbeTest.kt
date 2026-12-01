@@ -36,7 +36,7 @@ import org.robolectric.annotation.Config
  * stays green, and the printed matrix carries the design signal. Promote a result into a hard
  * per-server assertion only once the durable path is built around it.
  *
- * Runs over [CardDavServerConfig.allDiscoveryProbeServers], which adds Zoho and Fastmail to
+ * Runs over [CardDavServerConfig.allDiscoveryProbeServers], which adds Zoho to
  * [CardDavServerConfig.allServers], because characterizing Zoho's split-host discovery is the
  * point.
  *

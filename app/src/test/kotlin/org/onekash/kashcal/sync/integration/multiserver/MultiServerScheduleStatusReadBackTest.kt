@@ -73,9 +73,6 @@ class MultiServerScheduleStatusReadBackTest(
             "iCloud" to DeliveryState.ServerOwnsDelivery,
             "Baikal" to DeliveryState.ServerOwnsDelivery,
             "BaikalDigest" to DeliveryState.ServerOwnsDelivery,
-            // Fastmail (Cyrus): an implicit PUT stamps SCHEDULE-STATUS=1.1 (sent, store-and-forward
-            // iMIP); verified live 2026-06-10.
-            "Fastmail" to DeliveryState.ServerOwnsDelivery,
             "Zoho" to DeliveryState.ClientMustDeliver,
             "Stalwart" to DeliveryState.NoReceipt,
             "SOGo" to DeliveryState.NoReceipt,
@@ -86,8 +83,7 @@ class MultiServerScheduleStatusReadBackTest(
         /**
          * [DeliveryAction] each server's live [DeliveryState] must map to through [routeDelivery],
          * given whether the account advertises an outbox URL. Catches a change in the routing rule:
-         *  - ServerOwnsDelivery gives ServerHandles (iCloud, Baikal, BaikalDigest, Fastmail,
-         *    DAViCal).
+         *  - ServerOwnsDelivery gives ServerHandles (iCloud, Baikal, BaikalDigest, DAViCal).
          *  - ClientMustDeliver with an advertised outbox gives ClientOutboxPost (Zoho).
          *  - NoReceipt gives NoRemedy with or without an outbox (Stalwart, SOGo, Mailbox). SOGo
          *    advertises an outbox yet a plain PUT delivered nothing: routing follows the NoReceipt
@@ -97,7 +93,6 @@ class MultiServerScheduleStatusReadBackTest(
             "iCloud" to DeliveryAction.ServerHandles,
             "Baikal" to DeliveryAction.ServerHandles,
             "BaikalDigest" to DeliveryAction.ServerHandles,
-            "Fastmail" to DeliveryAction.ServerHandles,
             "Zoho" to DeliveryAction.ClientOutboxPost,
             "Stalwart" to DeliveryAction.NoRemedy,
             "SOGo" to DeliveryAction.NoRemedy,

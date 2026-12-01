@@ -11,7 +11,6 @@ import kotlinx.coroutines.runBlocking
 import org.junit.After
 import org.junit.Assert.assertTrue
 import org.junit.Assume.assumeTrue
-import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.onekash.icaldav.parser.ICalParser
@@ -119,11 +118,6 @@ class MultiServerRecurringInviteReplyTest(private val config: CalDavServerConfig
 
     private val cleanup = mutableListOf<Pair<CalDavClient, String>>()
     private val databases = mutableListOf<KashCalDatabase>()
-
-    @Before
-    fun notFastmail() {
-        assumeTrue("Fastmail is not covered by this suite", config.name != CalDavServerConfig.FASTMAIL.name)
-    }
 
     @After
     fun tearDown() = runBlocking {

@@ -72,7 +72,7 @@ import java.util.UUID
  * run's operations are queued, and the only resource updated or deleted is the URL this run's own
  * create returned, which carries its full UID. Skips a server without credentials, a calendar-user
  * address or an accepted calendar (Zoho reports no sharing properties, so only the reschedule tests
- * reach it); Fastmail isn't covered.
+ * reach it).
  *
  * A create the server refuses because it already holds the UID runs on the local servers only.
  * The UID cases use plain files (no METHOD, organizer or guests), so they run on every server:
@@ -112,7 +112,6 @@ class MultiServerIcsInvitationImportTest(private val config: CalDavServerConfig)
 
     @Before
     fun setUp() {
-        assumeTrue("Fastmail is not covered by this suite", config.name != CalDavServerConfig.FASTMAIL.name)
         val pair = CalDavTestServerLoader.createClient(config)
         assumeTrue("${config.name} credentials not available", pair != null)
         client = pair!!.first

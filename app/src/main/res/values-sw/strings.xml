@@ -111,6 +111,11 @@
     <string name="label_event_title">Kichwa cha tukio</string>
     <string name="label_location">Mahali</string>
     <string name="label_location_hint">Anwani au kiungo</string>
+    <string name="location_shows_as_meeting">Huonyeshwa kama %1$s, pamoja na kitufe cha Jiunge</string>
+    <string name="action_join">Jiunge</string>
+    <string name="cd_join_meeting">Jiunge na %1$s</string>
+    <string name="cd_copy_link">Nakili kiungo</string>
+    <string name="link_copied">Kiungo kimenakiliwa</string>
     <string name="label_notes">Maelezo</string>
     <string name="label_categories">Lebo</string>
     <string name="tags_new">Lebo mpya</string>

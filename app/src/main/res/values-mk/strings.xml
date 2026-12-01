@@ -111,6 +111,11 @@
     <string name="label_event_title">Наслов на настан</string>
     <string name="label_location">Локација</string>
     <string name="label_location_hint">Адреса или врска</string>
+    <string name="location_shows_as_meeting">Се прикажува како %1$s, со копче Приклучете се</string>
+    <string name="action_join">Приклучете се</string>
+    <string name="cd_join_meeting">Приклучете се на %1$s</string>
+    <string name="cd_copy_link">Копирајте ја врската</string>
+    <string name="link_copied">Врската е копирана</string>
     <string name="label_notes">Белешки</string>
     <string name="label_categories">Ознаки</string>
     <string name="tags_new">Нова ознака</string>

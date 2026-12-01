@@ -111,6 +111,11 @@
     <string name="label_event_title">कार्यक्रम शीर्षक</string>
     <string name="label_location">स्थान</string>
     <string name="label_location_hint">ठेगाना वा लिङ्क</string>
+    <string name="location_shows_as_meeting">%1$s को रूपमा देखिन्छ, सामेल हुनुहोस् बटनसहित</string>
+    <string name="action_join">सामेल हुनुहोस्</string>
+    <string name="cd_join_meeting">%1$s मा सामेल हुनुहोस्</string>
+    <string name="cd_copy_link">लिङ्क कपी गर्नुहोस्</string>
+    <string name="link_copied">लिङ्क कपी भयो</string>
     <string name="label_notes">टिप्पणीहरू</string>
     <string name="label_categories">ट्यागहरू</string>
     <string name="tags_new">नयाँ ट्याग</string>

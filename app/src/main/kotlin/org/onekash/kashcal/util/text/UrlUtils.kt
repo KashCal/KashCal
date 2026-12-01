@@ -3,9 +3,9 @@ package org.onekash.kashcal.util.text
 import java.net.URI
 
 /**
- * Link detection for event text in the quick view sheets: web, meeting, tel:, mailto: and US
- * phone number links ([extractUrls]), HTML detection ([looksLikeHtml]) and entity decoding
- * ([cleanHtmlEntities]).
+ * Link detection for event text: web, meeting, tel:, mailto: and US phone number links
+ * ([extractUrls]), the meeting platform names ([getUrlDisplayText]), HTML detection
+ * ([looksLikeHtml]) and entity decoding ([cleanHtmlEntities]).
  *
  * Uses java.net.URI, not android.net.Uri, so the functions run in plain JVM tests without
  * Robolectric.
@@ -26,8 +26,8 @@ enum class UrlType {
 /**
  * A link found in text.
  *
- * @param url the link to open: an http or https URL after [normalizeUrl], a schemeless meeting link
- *   with https:// prefixed, a tel: URI, or the mailto: URI as found
+ * @param url the link to open: an http or https URL after [normalizeUrl] (which prefixes https://
+ *   to a schemeless meeting link), a tel: URI, or the mailto: URI as found
  * @param endIndex exclusive
  * @param displayText the name the accessibility label uses: the platform name ("Zoom"), the
  *   host, or the email address. The label for [UrlType.PHONE] ignores it.
@@ -39,6 +39,12 @@ data class DetectedUrl(
     val type: UrlType,
     val displayText: String
 )
+
+/**
+ * Zoho Meeting's hosts: the US, India and EU data centers in its docs and its join host. Other
+ * regions and custom branded domains aren't confirmed.
+ */
+internal val ZOHO_MEETING_HOSTS = listOf("meeting.zoho.com", "meeting.zoho.in", "meeting.zoho.eu", "meet.zoho.com")
 
 /**
  * Meeting platform domains; a URL on one of them or a subdomain is a meeting link.
@@ -54,8 +60,9 @@ val MEETING_DOMAINS = setOf(
     "gotomeeting.com",
     "whereby.com",
     "teams.live.com",
-    "meet.jit.si"
-)
+    "meet.jit.si",
+    "facetime.apple.com"
+) + ZOHO_MEETING_HOSTS
 
 // http and https URLs, any case.
 private val URL_PATTERN = Regex(
@@ -63,9 +70,14 @@ private val URL_PATTERN = Regex(
     RegexOption.IGNORE_CASE
 )
 
-// A meeting domain with a path but no scheme, such as zoom.us/j/123, not preceded by / or @.
+// A meeting domain or a subdomain of one with a path but no scheme, such as zoom.us/j/123 or
+// acme.zoom.us/j/123. The host doesn't start after a letter, combining mark or digit in any
+// script, _, ., -, / or @, so notzoom.us and bücher.zoom.us are no match; the class is explicit
+// because \w means ASCII on the JVM but Unicode on Android. At most 10 subdomain labels, so a
+// long dotted run can't overflow the JVM regex stack. The path stops where an http(s):// link
+// starts, so "zoom.us/j/1,https://..." is two links.
 private val URL_NO_PROTOCOL_PATTERN = Regex(
-    """(?<![/@])(?:${MEETING_DOMAINS.joinToString("|") { Regex.escape(it) }})/[^\s<>"{}|\\^`\[\]]+""",
+    """(?<![\p{L}\p{M}\p{N}_./@-])(?:[a-z0-9-]{1,63}\.){0,10}(?:${MEETING_DOMAINS.joinToString("|") { Regex.escape(it) }})/(?:(?!https?://)[^\s<>"{}|\\^`\[\]])+""",
     RegexOption.IGNORE_CASE
 )
 
@@ -128,7 +140,7 @@ fun extractUrls(text: String, limit: Int = 50): List<DetectedUrl> {
         if (results.any { it.startIndex <= match.range.first && it.endIndex >= match.range.last + 1 }) {
             return@forEach
         }
-        val normalized = "https://${match.value}"
+        val normalized = normalizeUrl(match.value)
         if (isValidUrl(normalized)) {
             results.add(
                 DetectedUrl(
@@ -211,7 +223,20 @@ fun isMeetingUrl(url: String): Boolean {
     } catch (_: Exception) {
         return false
     }
-    return MEETING_DOMAINS.any { host == it || host.endsWith(".$it") }
+    return MEETING_DOMAINS.any { hostIsOrUnder(host, it) }
+}
+
+/** Returns whether [host] is [domain] or a subdomain of it. */
+internal fun hostIsOrUnder(host: String, domain: String): Boolean = host == domain || host.endsWith(".$domain")
+
+/**
+ * Returns [url]'s host without www., or [url] itself when it has no host or doesn't parse: how a
+ * link that isn't a meeting is named, so a lookalike host shows as itself.
+ */
+internal fun displayHost(url: String): String = try {
+    URI(url).host?.lowercase()?.removePrefix("www.") ?: url
+} catch (_: Exception) {
+    url
 }
 
 /**
@@ -289,8 +314,14 @@ fun formatPhoneUri(phone: String): String {
 }
 
 /**
- * Returns a platform name when [url]'s host contains a known meeting domain, else the host
- * without www., or [url] itself when it has no host or doesn't parse.
+ * Returns a platform name when [url]'s host contains a known meeting domain (FaceTime and Zoho
+ * Meeting: is or ends in it), else the host without www., or [url] itself when it has no host or
+ * doesn't parse.
+ *
+ * The contains match also names a lookalike host such as `teams.microsoft.com.evil.example`, so a
+ * name shown as a meeting's comes from here only after [isMeetingUrl] passed
+ * ([org.onekash.kashcal.domain.meeting.resolveMeetingDisplay]); any other link shows
+ * [displayHost].
  */
 internal fun getUrlDisplayText(url: String): String {
     return try {
@@ -303,6 +334,8 @@ internal fun getUrlDisplayText(url: String): String {
             "gotomeeting.com" in host -> "GoToMeeting"
             "whereby.com" in host -> "Whereby"
             "meet.jit.si" in host -> "Jitsi Meet"
+            hostIsOrUnder(host, "facetime.apple.com") -> "FaceTime"
+            ZOHO_MEETING_HOSTS.any { hostIsOrUnder(host, it) } -> "Zoho Meeting"
             else -> host.removePrefix("www.")
         }
     } catch (_: Exception) {

@@ -2,6 +2,7 @@ package org.onekash.kashcal.sync.provider
 
 import io.mockk.mockk
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
@@ -9,6 +10,7 @@ import org.junit.Before
 import org.junit.Test
 import org.onekash.kashcal.data.db.entity.Account
 import org.onekash.kashcal.domain.model.AccountProvider
+import org.onekash.kashcal.sync.carddav.CardDavQuirks
 import org.onekash.kashcal.sync.carddav.DefaultCardDavQuirks
 import org.onekash.kashcal.sync.carddav.ICloudCardDavQuirks
 import org.onekash.kashcal.sync.carddav.ZohoCardDavQuirks
@@ -21,7 +23,7 @@ import org.onekash.kashcal.sync.quirks.DefaultQuirks
  * Tests [ProviderRegistry]:
  * - getQuirks per provider, null for CALDAV
  * - getQuirksForAccount, including [DefaultQuirks] from a CALDAV account's homeSetUrl
- * - getCardDavQuirksForAccount, including the pinned Zoho contacts host
+ * - getCardDavQuirksForAccount, including the pinned Zoho and iCloud contacts hosts
  * - getCredentialProvider per provider
  */
 class ProviderRegistryTest {
@@ -192,7 +194,105 @@ class ProviderRegistryTest {
     }
 
     @Test
-    fun `getCardDavQuirksForAccount returns generic quirks for a non-Zoho CALDAV account`() {
+    fun `getCardDavQuirksForAccount pins the iCloud contacts host for a CALDAV account on an iCloud partition host`() {
+        // An iCloud account added through the CalDAV form stores the home iCloud reports, which
+        // is on a numbered partition host. iCloud's contacts are found only from
+        // contacts.icloud.com, and the Apple ID's email domain can be any domain, so DNS can't
+        // find that host.
+        val account = createAccount(
+            provider = AccountProvider.CALDAV,
+            email = "someone@example.test",
+            homeSetUrl = "https://p54-caldav.icloud.com/123456789/calendars/",
+        )
+
+        assertPinnedToICloudContacts(registry.getCardDavQuirksForAccount(account))
+    }
+
+    @Test
+    fun `getCardDavQuirksForAccount pins the iCloud contacts host for a CALDAV account on the canonical iCloud host`() {
+        val account = createAccount(
+            provider = AccountProvider.CALDAV,
+            homeSetUrl = "https://caldav.icloud.com/123456789/calendars/",
+        )
+
+        assertPinnedToICloudContacts(registry.getCardDavQuirksForAccount(account))
+    }
+
+    @Test
+    fun `getCardDavQuirksForAccount pins an upper-case iCloud host`() {
+        val account = createAccount(
+            provider = AccountProvider.CALDAV,
+            homeSetUrl = "https://P54-CALDAV.ICLOUD.COM/123456789/calendars/",
+        )
+
+        assertPinnedToICloudContacts(registry.getCardDavQuirksForAccount(account))
+    }
+
+    @Test
+    fun `getCardDavQuirksForAccount pins an iCloud host that carries an explicit port`() {
+        val account = createAccount(
+            provider = AccountProvider.CALDAV,
+            homeSetUrl = "https://p54-caldav.icloud.com:443/123456789/calendars/",
+        )
+
+        assertPinnedToICloudContacts(registry.getCardDavQuirksForAccount(account))
+    }
+
+    @Test
+    fun `getCardDavQuirksForAccount keeps look-alike iCloud hosts generic`() {
+        val lookAlikes = mapOf(
+            "https://p180-caldav.notcloud.com/123456789/calendars/" to "https://p180-caldav.notcloud.com",
+            "https://caldav.icloud.com.evil.test/123456789/calendars/" to "https://caldav.icloud.com.evil.test",
+            "https://dav.example.test/caldav.icloud.com/calendars/" to "https://dav.example.test",
+        )
+        for ((home, base) in lookAlikes) {
+            val quirks = registry.getCardDavQuirksForAccount(
+                createAccount(provider = AccountProvider.CALDAV, homeSetUrl = home)
+            )
+            assertGeneric(home, quirks)
+            assertEquals(home, base, quirks?.baseUrl)
+        }
+    }
+
+    @Test
+    fun `getCardDavQuirksForAccount keeps an iCloud name in the userinfo generic`() {
+        // The URI host is evil.test; the iCloud name sits in the userinfo, so it must not pin.
+        val home = "https://caldav.icloud.com@evil.test/calendars/"
+
+        assertGeneric(home, registry.getCardDavQuirksForAccount(
+            createAccount(provider = AccountProvider.CALDAV, homeSetUrl = home)
+        ))
+    }
+
+    @Test
+    fun `getCardDavQuirksForAccount keeps a home on the iCloud contacts host generic`() {
+        // contacts.icloud.com is not an iCloud CalDAV host. The generic quirks it gets share
+        // the pinned quirks' base URL, so the type and the DNS flag tell them apart.
+        val home = "https://contacts.icloud.com/123456789/calendars/"
+        val quirks = registry.getCardDavQuirksForAccount(
+            createAccount(provider = AccountProvider.CALDAV, homeSetUrl = home)
+        )
+
+        assertGeneric(home, quirks)
+        assertEquals("https://contacts.icloud.com", quirks?.baseUrl)
+    }
+
+    @Test
+    fun `getQuirksForAccount keeps generic calendar quirks for a CALDAV account on an iCloud host`() {
+        // Only the contacts host is pinned; calendar sync for these accounts stays generic.
+        val account = createAccount(
+            provider = AccountProvider.CALDAV,
+            homeSetUrl = "https://p54-caldav.icloud.com/123456789/calendars/",
+        )
+
+        val quirks = registry.getQuirksForAccount(account)
+
+        assertTrue(quirks is DefaultQuirks)
+        assertEquals("https://p54-caldav.icloud.com/123456789/calendars/", quirks?.baseUrl)
+    }
+
+    @Test
+    fun `getCardDavQuirksForAccount returns generic quirks for a CALDAV account on an unpinned host`() {
         val account = createAccount(
             provider = AccountProvider.CALDAV,
             homeSetUrl = "https://nextcloud.example.com/remote.php/dav/",
@@ -202,7 +302,20 @@ class ProviderRegistryTest {
 
         assertTrue(quirks is DefaultCardDavQuirks)
         assertTrue(quirks !is ZohoCardDavQuirks)
+        assertTrue(quirks !is ICloudCardDavQuirks)
         assertEquals("https://nextcloud.example.com", quirks?.baseUrl)
+    }
+
+    private fun assertPinnedToICloudContacts(quirks: CardDavQuirks?) {
+        assertTrue("iCloud CalDAV home must pin the iCloud contacts host", quirks is ICloudCardDavQuirks)
+        assertEquals("https://contacts.icloud.com", quirks?.baseUrl)
+        assertFalse("The pinned host must not be looked up in DNS", quirks!!.discoverHostViaDns)
+    }
+
+    private fun assertGeneric(home: String, quirks: CardDavQuirks?) {
+        assertTrue(home, quirks is DefaultCardDavQuirks)
+        assertTrue(home, quirks !is ICloudCardDavQuirks)
+        assertTrue(home, quirks!!.discoverHostViaDns)
     }
 
     @Test

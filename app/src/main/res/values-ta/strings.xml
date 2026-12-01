@@ -111,6 +111,11 @@
     <string name="label_event_title">நிகழ்வுத் தலைப்பு</string>
     <string name="label_location">இடம்</string>
     <string name="label_location_hint">முகவரி அல்லது இணைப்பு</string>
+    <string name="location_shows_as_meeting">%1$s ஆகக் காட்டப்படும், சேர் பொத்தானுடன்</string>
+    <string name="action_join">சேர்</string>
+    <string name="cd_join_meeting">%1$s இல் சேர்</string>
+    <string name="cd_copy_link">இணைப்பை நகலெடு</string>
+    <string name="link_copied">இணைப்பு நகலெடுக்கப்பட்டது</string>
     <string name="label_notes">குறிப்புகள்</string>
     <string name="label_categories">டேக்குகள்</string>
     <string name="tags_new">புதிய டேக்</string>

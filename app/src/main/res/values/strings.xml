@@ -164,6 +164,16 @@
     <string name="label_location">Location</string>
     <!-- Hint text inside empty location field -->
     <string name="label_location_hint">Address or link</string>
+    <!-- Under the event form's Location field when it holds a video meeting link. %1$s is a platform name such as "Microsoft Teams" or "Zoom". -->
+    <string name="location_shows_as_meeting">Shows as %1$s, with a Join button</string>
+    <!-- Button (verb): opens the event's video meeting. -->
+    <string name="action_join">Join</string>
+    <!-- Screen reader label of the Join button. %1$s is a platform name such as "Microsoft Teams". -->
+    <string name="cd_join_meeting">Join %1$s</string>
+    <!-- Screen reader label of the button that copies the meeting link. -->
+    <string name="cd_copy_link">Copy link</string>
+    <!-- Short confirmation after the meeting link is copied. -->
+    <string name="link_copied">Link copied</string>
     <!-- Form field: event description/notes (noun, not verb) -->
     <string name="label_notes">Notes</string>
     <!-- Form field: event tags/categories (UI says "Tags"; RFC 5545 CATEGORIES under the hood) -->

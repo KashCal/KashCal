@@ -111,6 +111,11 @@
     <string name="label_event_title">Názov udalosti</string>
     <string name="label_location">Miesto</string>
     <string name="label_location_hint">Adresa alebo odkaz</string>
+    <string name="location_shows_as_meeting">Zobrazí sa ako %1$s s tlačidlom Pripojiť sa</string>
+    <string name="action_join">Pripojiť sa</string>
+    <string name="cd_join_meeting">Pripojiť sa k %1$s</string>
+    <string name="cd_copy_link">Kopírovať odkaz</string>
+    <string name="link_copied">Odkaz skopírovaný</string>
     <string name="label_notes">Poznámky</string>
     <string name="label_categories">Štítky</string>
     <string name="tags_new">Nový štítok</string>

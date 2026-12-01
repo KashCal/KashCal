@@ -111,6 +111,11 @@
     <string name="label_event_title">Teitl y digwyddiad</string>
     <string name="label_location">Lleoliad</string>
     <string name="label_location_hint">Cyfeiriad neu ddolen</string>
+    <string name="location_shows_as_meeting">Yn dangos fel %1$s, gyda botwm Ymuno</string>
+    <string name="action_join">Ymuno</string>
+    <string name="cd_join_meeting">Ymuno â %1$s</string>
+    <string name="cd_copy_link">Copïo’r ddolen</string>
+    <string name="link_copied">Dolen wedi’i chopïo</string>
     <string name="label_notes">Nodiadau</string>
     <string name="label_categories">Tagiau</string>
     <string name="tags_new">Tag newydd</string>

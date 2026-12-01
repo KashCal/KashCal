@@ -644,4 +644,47 @@ class UrlUtilsTest {
         assertEquals(50, urls.size)
         assertTrue("Should complete in < 100ms, took ${duration}ms", duration < 100)
     }
+
+    @Test
+    fun `facetime join link is a meeting link named FaceTime`() {
+        val url = "https://facetime.apple.com/join#v=1&p=abc&k=def"
+
+        assertTrue(isMeetingUrl(url))
+        assertEquals("FaceTime", getUrlDisplayText(url))
+    }
+
+    @Test
+    fun `zoho meeting link is a meeting link named Zoho Meeting`() {
+        for (url in listOf(
+            "https://meeting.zoho.com/join?key=123456789",
+            "https://meeting.zoho.in/join?key=123456789",
+            "https://meeting.zoho.eu/join?key=123456789",
+            "https://meet.zoho.com/join?key=123456789",
+        )) {
+            assertTrue(url, isMeetingUrl(url))
+            assertEquals(url, "Zoho Meeting", getUrlDisplayText(url))
+        }
+    }
+
+    @Test
+    fun `extractUrls - long dotted text without a meeting link finds nothing and does not overflow`() {
+        // A subdomain run in front of a meeting domain is bounded, so a long run of dotted words
+        // can't recurse once per label.
+        assertTrue(extractUrls("a.".repeat(20_000)).isEmpty())
+        assertEquals("https://zoom.us/j/1", extractUrls("a.".repeat(20_000) + " zoom.us/j/1").single().url)
+    }
+
+    @Test
+    fun `extractUrls - a schemeless meeting link glued to a letter is not split off`() {
+        // Any letter right before the host, ASCII or not, means the host doesn't start there,
+        // so no partial host such as cher.zoom.us is taken from bücher.zoom.us.
+        assertTrue(extractUrls("bücher.zoom.us/j/1").none { it.type == UrlType.MEETING })
+        // The same word with ü written as u plus a combining mark.
+        assertTrue(extractUrls("bu\u0308cher.zoom.us/j/1").none { it.type == UrlType.MEETING })
+        assertTrue(extractUrls("notzoom.us/j/1").none { it.type == UrlType.MEETING })
+        assertEquals(
+            "https://acme.zoom.us/j/1",
+            extractUrls("Join: acme.zoom.us/j/1).").single().url,
+        )
+    }
 }

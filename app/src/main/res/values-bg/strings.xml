@@ -111,6 +111,11 @@
     <string name="label_event_title">Заглавие на събитие</string>
     <string name="label_location">Местоположение</string>
     <string name="label_location_hint">Адрес или връзка</string>
+    <string name="location_shows_as_meeting">Показва се като %1$s с бутон „Присъединяване“</string>
+    <string name="action_join">Присъединяване</string>
+    <string name="cd_join_meeting">Присъединяване към %1$s</string>
+    <string name="cd_copy_link">Копиране на връзката</string>
+    <string name="link_copied">Връзката е копирана</string>
     <string name="label_notes">Бележки</string>
     <string name="label_categories">Етикети</string>
     <string name="tags_new">Нов етикет</string>

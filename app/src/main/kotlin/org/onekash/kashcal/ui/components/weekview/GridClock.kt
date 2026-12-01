@@ -13,7 +13,9 @@ import java.time.Clock
 
 /**
  * Returns [clock]'s time in epoch ms, updated just after each minute starts: the one "now" the
- * time grid's now line, today, past fade and screen-reader Create event time read.
+ * time grid's now line, today, past fade and screen-reader Create event time read, and the
+ * meeting Join in the event sheets and on the agenda, month-list and day-sheet cards
+ * ([org.onekash.kashcal.domain.meeting.JoinWindow]).
  *
  * Each update is at least 1 ms past the minute it waited for, so an event ending on that minute
  * has ended at the update ([DateTimeUtils.isEventPast] counts an end before now as past). Against

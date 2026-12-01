@@ -111,6 +111,11 @@
     <string name="label_event_title">Titill viðburðar</string>
     <string name="label_location">Staðsetning</string>
     <string name="label_location_hint">Heimilisfang eða hlekkur</string>
+    <string name="location_shows_as_meeting">Birtist sem %1$s, með hnappnum Taka þátt</string>
+    <string name="action_join">Taka þátt</string>
+    <string name="cd_join_meeting">Taka þátt í %1$s</string>
+    <string name="cd_copy_link">Afrita tengil</string>
+    <string name="link_copied">Tengill afritaður</string>
     <string name="label_notes">Athugasemdir</string>
     <string name="label_categories">Merki</string>
     <string name="tags_new">Nýtt merki</string>

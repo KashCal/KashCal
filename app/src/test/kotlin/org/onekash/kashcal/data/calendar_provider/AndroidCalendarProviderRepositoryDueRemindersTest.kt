@@ -89,6 +89,20 @@ class AndroidCalendarProviderRepositoryDueRemindersTest {
     }
 
     @Test
+    fun `a due reminder carries the event's notes for its meeting link`() = runTest {
+        val start = base + HOUR
+        val id = event(CAL_A, start, 60)
+        provider.db.execSQL(
+            "UPDATE Events SET description = ? WHERE _id = ?",
+            arrayOf("Join with Google Meet: https://meet.google.com/abc-defg-hij", id)
+        )
+
+        val due = batch(DeviceReminderCursor(base - MINUTE, 0, 0), nowMs = base).due.single()
+
+        assertEquals("Join with Google Meet: https://meet.google.com/abc-defg-hij", due.description)
+    }
+
+    @Test
     fun `a reminder at now is due and one a millisecond later is next`() = runTest {
         val atNow = event(CAL_A, base + HOUR, 60)
         val later = event(CAL_A, base + HOUR + 1, 60)

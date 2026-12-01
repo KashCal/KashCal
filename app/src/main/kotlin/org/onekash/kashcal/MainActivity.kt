@@ -47,6 +47,7 @@ import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.withContext
+import org.onekash.kashcal.domain.meeting.meetingDisplay
 import org.onekash.kashcal.domain.reader.DeviceEventReader
 import org.onekash.kashcal.domain.share.singleOccurrenceForShare
 import org.onekash.kashcal.data.db.entity.Event
@@ -1169,7 +1170,10 @@ class MainActivity : FragmentActivity() {
 
                     org.onekash.kashcal.ui.components.share.ShareCardSheet(
                         title = event.title,
-                        location = event.location,
+                        // The card is a picture, so it names the meeting instead of its URL.
+                        location = remember(event) {
+                            event.meetingDisplay().compactText()
+                        },
                         timeRangeText = timeRangeText,
                         dateChip = dateChip,
                         stripe = stripe,

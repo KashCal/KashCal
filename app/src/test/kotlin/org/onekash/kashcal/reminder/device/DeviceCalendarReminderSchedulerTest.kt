@@ -262,6 +262,30 @@ class DeviceCalendarReminderSchedulerTest {
         assertEquals("Team Meeting", intent.getStringExtra(DeviceCalendarReminderScheduler.EXTRA_TITLE))
     }
 
+    @Test
+    fun `the reminder alarm carries the meeting link, not the location's url text alone`() = runTest {
+        dataStore.setDeviceCalendarRemindersEnabled(true)
+        dataStore.setDeviceCalendarsEnabled(true)
+        dataStore.setEnabledDeviceCalendarIds(setOf(1L))
+        fakeRepository.nextUpcomingReminder = createTestReminder(location = "Room 4B, https://zoom.us/j/123456789")
+
+        scheduler.scheduleNextReminder()
+
+        val intent = shadowOf(shadowAlarmManager.nextScheduledAlarm!!.operation).savedIntent
+        assertEquals("https://zoom.us/j/123456789", intent.getStringExtra(DeviceCalendarReminderScheduler.EXTRA_JOIN_URL))
+    }
+
+    @Test
+    fun `a snooze alarm carries the join url it was given`() = runTest {
+        scheduler.scheduleSnooze(
+            2L, System.currentTimeMillis(), "Snoozed", "Room 4B", false, 0, 1L,
+            joinUrl = "https://meet.google.com/abc-defg-hij",
+        )
+
+        val intent = shadowOf(shadowAlarmManager.nextScheduledAlarm!!.operation).savedIntent
+        assertEquals("https://meet.google.com/abc-defg-hij", intent.getStringExtra(DeviceCalendarReminderScheduler.EXTRA_JOIN_URL))
+    }
+
     // ========== Cancel ==========
 
     @Test

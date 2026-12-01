@@ -30,7 +30,6 @@ import androidx.compose.material.icons.filled.FileDownload
 import androidx.compose.material.icons.filled.Link
 import androidx.compose.material.icons.filled.MoreVert
 import androidx.compose.material.icons.filled.LocalOffer
-import androidx.compose.material.icons.filled.Place
 import androidx.compose.material.icons.filled.Share
 import androidx.compose.material3.BottomSheetDefaults
 import androidx.compose.material3.ButtonDefaults
@@ -65,6 +64,9 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import org.onekash.kashcal.domain.meeting.JoinWindow
+import org.onekash.kashcal.domain.meeting.meetingDisplay
+import org.onekash.kashcal.domain.meeting.meetingLinkFor
 import org.onekash.kashcal.domain.scheduling.classifyReplyReceipt
 import org.onekash.kashcal.R
 import org.onekash.kashcal.data.contacts.ContactEventType
@@ -73,12 +75,12 @@ import org.onekash.kashcal.data.db.entity.Event
 import org.onekash.kashcal.domain.rrule.RruleBuilder
 import org.onekash.kashcal.domain.rrule.RruleDisplayStrings
 import org.onekash.kashcal.ui.components.pickers.rememberRruleDisplayStrings
+import org.onekash.kashcal.ui.components.weekview.rememberGridMinuteClock
 import org.onekash.kashcal.util.DateTimeUtils
-import org.onekash.kashcal.util.location.openInMaps
-import org.onekash.kashcal.util.text.containsUrl
-import org.onekash.kashcal.util.text.extractUrls
+import org.onekash.kashcal.util.text.displayHost
 import org.onekash.kashcal.util.text.isValidUrl
 import org.onekash.kashcal.util.text.shouldOpenExternally
+import java.time.Clock
 import java.time.LocalDate
 import java.time.ZoneId
 
@@ -122,7 +124,8 @@ fun EventQuickViewSheet(
     onShareCardTooltipDismissed: () -> Unit = {},
     onTagClick: ((String) -> Unit)? = null,
     onRsvp: (org.onekash.kashcal.ui.components.attendees.AttendeeStatus) -> Unit = {},
-    timeFormat: String = "system"
+    timeFormat: String = "system",
+    clock: Clock = Clock.systemDefaultZone()
 ) {
     val you = attendees.firstOrNull { it.isYou }
     val currentUserPartstat = you?.status
@@ -147,7 +150,13 @@ fun EventQuickViewSheet(
     }
     // Decides whether the link and notes section shows: notes or a link open it. Guests have
     // their own block above it, and alerts are seen and set in the event form.
-    val hasExpandableContent = !event.description.isNullOrBlank() || !event.url.isNullOrBlank()
+    val meeting = remember(event) { event.meetingDisplay() }
+    // The URL property's row is left out when it is the join row's link, so it isn't shown twice.
+    val validEventUrl = remember(event.url, meeting) {
+        event.url?.takeIf { isValidUrl(it) }
+            ?.takeUnless { meeting.link != null && meetingLinkFor(it)?.url == meeting.link.url }
+    }
+    val hasExpandableContent = !event.description.isNullOrBlank() || validEventUrl != null
 
     // A master (RRULE) and an exception (originalEventId) both get the repeat line.
     val isRecurring = event.isRecurring || event.isException
@@ -160,9 +169,11 @@ fun EventQuickViewSheet(
         formatEventTitle(event, occurrenceTs, showEventEmojis, resources)
     }
 
-    val validEventUrl = remember(event.url) {
-        event.url?.takeIf { isValidUrl(it) }
-    }
+    // Join is filled from ten minutes before the tapped occurrence to its end; the minute clock
+    // turns it on while the sheet stays open.
+    val nowState = rememberGridMinuteClock(clock)
+    val joinStartTs = occurrenceTs ?: event.startTs
+    val joinEndTs = joinStartTs + (event.endTs - event.startTs)
     ModalBottomSheet(
         onDismissRequest = onDismiss,
         sheetState = sheetState,
@@ -243,49 +254,10 @@ fun EventQuickViewSheet(
                                 color = MaterialTheme.colorScheme.onSurfaceVariant
                             )
 
-                            if (!event.location.isNullOrEmpty()) {
-                                val locationContext = LocalContext.current
-                                val uriHandler = LocalUriHandler.current
-                                val hasUrl = remember(event.location) { containsUrl(event.location) }
-
-                                Row(
-                                    verticalAlignment = Alignment.CenterVertically,
-                                    modifier = if (hasUrl) {
-                                        Modifier.clickable {
-                                            val urls = extractUrls(event.location, limit = 1)
-                                            urls.firstOrNull()?.let { detected ->
-                                                if (shouldOpenExternally(detected.url)) {
-                                                    try { uriHandler.openUri(detected.url) } catch (_: Exception) {}
-                                                }
-                                            }
-                                        }
-                                    } else {
-                                        Modifier.clickable { openInMaps(locationContext, event.location) }
-                                    }
-                                ) {
-                                    Icon(
-                                        imageVector = if (hasUrl) Icons.Default.Link else Icons.Default.Place,
-                                        contentDescription = null,
-                                        modifier = Modifier.size(16.dp),
-                                        tint = MaterialTheme.colorScheme.primary
-                                    )
-                                    Spacer(modifier = Modifier.width(4.dp))
-                                    Text(
-                                        text = event.location,
-                                        style = MaterialTheme.typography.bodyMedium,
-                                        color = MaterialTheme.colorScheme.primary,
-                                        textDecoration = TextDecoration.Underline,
-                                        maxLines = 2,
-                                        overflow = TextOverflow.Ellipsis
-                                    )
-                                    Spacer(modifier = Modifier.width(4.dp))
-                                    Icon(
-                                        Icons.AutoMirrored.Filled.Launch,
-                                        contentDescription = if (hasUrl) stringResource(R.string.cd_open_link) else stringResource(R.string.cd_open_maps),
-                                        modifier = Modifier.size(14.dp),
-                                        tint = MaterialTheme.colorScheme.primary
-                                    )
-                                }
+                            // The place left once links are out of the location; a meeting link
+                            // gets the join row below instead.
+                            meeting.place?.let { place ->
+                                EventLocationRow(place = place, rawLocation = event.location.orEmpty())
                             }
 
                             // Tags (read-only chips)
@@ -328,6 +300,24 @@ fun EventQuickViewSheet(
                             }
                         }
                     }
+                }
+
+                meeting.link?.let { link ->
+                    Spacer(modifier = Modifier.height(12.dp))
+                    MeetingJoinRow(
+                        link = link,
+                        isJoinNow = {
+                            JoinWindow.isOpen(
+                                startTs = joinStartTs,
+                                endTs = joinEndTs,
+                                nowMs = nowState.value,
+                                isAllDay = event.isAllDay,
+                                isDeclinedByMe = currentUserPartstat == org.onekash.kashcal.ui.components.attendees.AttendeeStatus.Declined,
+                                isCancelled = event.status == "CANCELLED",
+                            )
+                        },
+                        modifier = Modifier.padding(horizontal = 16.dp)
+                    )
                 }
 
                 if (attendees.isNotEmpty()) {
@@ -672,7 +662,10 @@ internal fun ExpandedContentSection(
                     )
                     Spacer(modifier = Modifier.width(8.dp))
                     Text(
-                        text = validEventUrl,
+                        // A platform name only on a meeting host; any other link shows its host.
+                        text = remember(validEventUrl) {
+                            meetingLinkFor(validEventUrl)?.platformName ?: displayHost(validEventUrl)
+                        },
                         style = MaterialTheme.typography.bodyMedium,
                         color = MaterialTheme.colorScheme.primary,
                         textDecoration = TextDecoration.Underline,

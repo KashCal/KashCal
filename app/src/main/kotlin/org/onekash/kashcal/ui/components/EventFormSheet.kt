@@ -16,6 +16,7 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.safeDrawingPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -34,6 +35,7 @@ import androidx.compose.material.icons.filled.Palette
 import androidx.compose.material.icons.filled.Place
 import androidx.compose.material.icons.filled.Public
 import androidx.compose.material.icons.filled.Search
+import androidx.compose.material.icons.filled.Videocam
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
@@ -111,6 +113,7 @@ import org.onekash.kashcal.data.db.entity.Event
 import org.onekash.kashcal.domain.identity.matchesAttendee
 import org.onekash.kashcal.data.preferences.DefaultCalendar
 import org.onekash.kashcal.domain.mapper.toFormState
+import org.onekash.kashcal.domain.meeting.resolveMeetingDisplay
 import org.onekash.kashcal.domain.model.toEventForDuplicate
 import org.onekash.kashcal.ui.components.pickers.ActiveDateTimeSheet
 import org.onekash.kashcal.ui.components.pickers.CalendarPickerRow
@@ -2138,6 +2141,9 @@ fun EventFormContent(
                 var locationSuggestions by remember { mutableStateOf<List<AddressSuggestion>>(emptyList()) }
                 var isLoadingLocationSuggestions by remember { mutableStateOf(false) }
                 var locationSearchJob by remember { mutableStateOf<Job?>(null) }
+                val meetingPlatformName = remember(state.location) {
+                    resolveMeetingDisplay(state.location, url = null, description = null).link?.platformName
+                }
 
                 if (shouldShowReadOnlyOptionalField(state.location, isReadOnly)) {
                 EventFormRow(
@@ -2181,6 +2187,20 @@ fun EventFormContent(
                                 }
                             },
                             placeholder = { Text(stringResource(R.string.label_location_hint)) },
+                            // Says before saving how a meeting link will show everywhere else.
+                            supportingText = meetingPlatformName?.let { name ->
+                                {
+                                    Row(verticalAlignment = Alignment.CenterVertically) {
+                                        Icon(
+                                            Icons.Filled.Videocam,
+                                            contentDescription = null,
+                                            modifier = Modifier.size(14.dp)
+                                        )
+                                        Spacer(modifier = Modifier.width(6.dp))
+                                        Text(stringResource(R.string.location_shows_as_meeting, name))
+                                    }
+                                }
+                            },
                             modifier = fieldGestureMarker
                                 .fillMaxWidth()
                                 .menuAnchor(ExposedDropdownMenuAnchorType.PrimaryEditable),

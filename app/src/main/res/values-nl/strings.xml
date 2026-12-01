@@ -111,6 +111,11 @@
     <string name="label_event_title">Titel van afspraak</string>
     <string name="label_location">Locatie</string>
     <string name="label_location_hint">Adres of link</string>
+    <string name="location_shows_as_meeting">Wordt getoond als %1$s, met een knop Deelnemen</string>
+    <string name="action_join">Deelnemen</string>
+    <string name="cd_join_meeting">Deelnemen aan %1$s</string>
+    <string name="cd_copy_link">Link kopiëren</string>
+    <string name="link_copied">Link gekopieerd</string>
     <string name="label_notes">Notities</string>
     <string name="label_categories">Labels</string>
     <string name="tags_new">Nieuw label</string>

@@ -111,6 +111,11 @@
     <string name="label_event_title">Eventa titolo</string>
     <string name="label_location">Loko</string>
     <string name="label_location_hint">Adreso aŭ ligilo</string>
+    <string name="location_shows_as_meeting">Montriĝas kiel %1$s, kun butono Aliĝi</string>
+    <string name="action_join">Aliĝi</string>
+    <string name="cd_join_meeting">Aliĝi al %1$s</string>
+    <string name="cd_copy_link">Kopii ligilon</string>
+    <string name="link_copied">Ligilo kopiita</string>
     <string name="label_notes">Notoj</string>
     <string name="label_categories">Etikedoj</string>
     <string name="tags_new">Nova etikedo</string>

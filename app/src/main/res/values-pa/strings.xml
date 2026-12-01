@@ -111,6 +111,11 @@
     <string name="label_event_title">ਘਟਨਾ ਦਾ ਸਿਰਲੇਖ</string>
     <string name="label_location">ਟਿਕਾਣਾ</string>
     <string name="label_location_hint">ਪਤਾ ਜਾਂ ਲਿੰਕ</string>
+    <string name="location_shows_as_meeting">%1$s ਵਜੋਂ ਦਿਖਦਾ ਹੈ, ਸ਼ਾਮਲ ਹੋਵੋ ਬਟਨ ਨਾਲ</string>
+    <string name="action_join">ਸ਼ਾਮਲ ਹੋਵੋ</string>
+    <string name="cd_join_meeting">%1$s ਵਿੱਚ ਸ਼ਾਮਲ ਹੋਵੋ</string>
+    <string name="cd_copy_link">ਲਿੰਕ ਕਾਪੀ ਕਰੋ</string>
+    <string name="link_copied">ਲਿੰਕ ਕਾਪੀ ਹੋ ਗਿਆ</string>
     <string name="label_notes">ਨੋਟਸ</string>
     <string name="label_categories">ਟੈਗ</string>
     <string name="tags_new">ਨਵਾਂ ਟੈਗ</string>

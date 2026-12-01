@@ -111,6 +111,11 @@
     <string name="label_event_title">Teideal an imeachta</string>
     <string name="label_location">Suímh</string>
     <string name="label_location_hint">Seoladh nó nasc</string>
+    <string name="location_shows_as_meeting">Taispeántar mar %1$s é, le cnaipe Glac páirt</string>
+    <string name="action_join">Glac páirt</string>
+    <string name="cd_join_meeting">Glac páirt i %1$s</string>
+    <string name="cd_copy_link">Cóipeáil an nasc</string>
+    <string name="link_copied">Nasc cóipeáilte</string>
     <string name="label_notes">Nótaí</string>
     <string name="label_categories">Clibeanna</string>
     <string name="tags_new">Clib nua</string>

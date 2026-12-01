@@ -111,6 +111,11 @@
     <string name="label_event_title">ပွဲခေါင်းစဉ်</string>
     <string name="label_location">တည်နေရာ</string>
     <string name="label_location_hint">လိပ်စာ သို့မဟုတ် လင့်ခ်</string>
+    <string name="location_shows_as_meeting">%1$s အဖြစ် ပြသပြီး ပါဝင်ရန် ခလုတ် ပါရှိသည်</string>
+    <string name="action_join">ပါဝင်ရန်</string>
+    <string name="cd_join_meeting">%1$s တွင် ပါဝင်ရန်</string>
+    <string name="cd_copy_link">လင့်ခ် ကူးယူရန်</string>
+    <string name="link_copied">လင့်ခ် ကူးယူပြီး</string>
     <string name="label_notes">မှတ်စုများ</string>
     <string name="label_categories">အမှတ်အသားများ</string>
     <string name="tags_new">အမှတ်အသားအသစ်</string>

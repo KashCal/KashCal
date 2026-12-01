@@ -13,6 +13,7 @@ import org.onekash.kashcal.data.calendar_provider.CalendarProviderRepository
 import org.onekash.kashcal.data.calendar_provider.DeviceReminderCursor
 import org.onekash.kashcal.data.calendar_provider.UpcomingDeviceReminder
 import org.onekash.kashcal.data.preferences.KashCalDataStore
+import org.onekash.kashcal.domain.meeting.resolveMeetingDisplay
 import org.onekash.kashcal.util.AlarmArming
 import org.onekash.kashcal.util.maskEventId
 import javax.inject.Inject
@@ -62,6 +63,7 @@ class DeviceCalendarReminderScheduler @Inject constructor(
         const val EXTRA_OCCURRENCE_TS = "device_occurrence_ts"
         const val EXTRA_TITLE = "device_title"
         const val EXTRA_LOCATION = "device_location"
+        const val EXTRA_JOIN_URL = "device_join_url"
         const val EXTRA_IS_ALL_DAY = "device_is_all_day"
         const val EXTRA_CALENDAR_COLOR = "device_calendar_color"
         const val EXTRA_CALENDAR_ID = "device_calendar_id"
@@ -220,7 +222,8 @@ class DeviceCalendarReminderScheduler @Inject constructor(
         isAllDay: Boolean,
         calendarColor: Int,
         calendarId: Long,
-        snoozeDurationMinutes: Int = 15
+        snoozeDurationMinutes: Int = 15,
+        joinUrl: String? = null
     ) {
         val triggerTime = System.currentTimeMillis() + (snoozeDurationMinutes * 60 * 1000L)
 
@@ -237,7 +240,7 @@ class DeviceCalendarReminderScheduler @Inject constructor(
         )
 
         // A request code of its own, so the snooze doesn't replace the reminder alarm.
-        val pendingIntent = createSnoozePendingIntent(snoozedReminder)
+        val pendingIntent = createSnoozePendingIntent(snoozedReminder, joinUrl)
 
         // A SecurityException on the exact set is logged, not retried as an inexact alarm.
         AlarmArming.setAllowWhileIdle(
@@ -282,6 +285,8 @@ class DeviceCalendarReminderScheduler @Inject constructor(
                 putExtra(EXTRA_OCCURRENCE_TS, reminder.occurrenceStartTs)
                 putExtra(EXTRA_TITLE, reminder.title)
                 putExtra(EXTRA_LOCATION, reminder.location)
+                // The link alone, not the notes: notes can be many KB of HTML.
+                putExtra(EXTRA_JOIN_URL, reminder.joinUrl())
                 putExtra(EXTRA_IS_ALL_DAY, reminder.isAllDay)
                 putExtra(EXTRA_CALENDAR_COLOR, reminder.calendarColor)
                 putExtra(EXTRA_CALENDAR_ID, reminder.calendarId)
@@ -298,13 +303,14 @@ class DeviceCalendarReminderScheduler @Inject constructor(
     }
 
     /** Creates a snooze alarm's PendingIntent, with a request code per occurrence. */
-    private fun createSnoozePendingIntent(reminder: UpcomingDeviceReminder): PendingIntent {
+    private fun createSnoozePendingIntent(reminder: UpcomingDeviceReminder, joinUrl: String?): PendingIntent {
         val intent = Intent(context, DeviceCalendarAlarmReceiver::class.java).apply {
             action = ACTION_DEVICE_REMINDER_ALARM
             putExtra(EXTRA_EVENT_ID, reminder.eventId)
             putExtra(EXTRA_OCCURRENCE_TS, reminder.occurrenceStartTs)
             putExtra(EXTRA_TITLE, reminder.title)
             putExtra(EXTRA_LOCATION, reminder.location)
+            putExtra(EXTRA_JOIN_URL, joinUrl)
             putExtra(EXTRA_IS_ALL_DAY, reminder.isAllDay)
             putExtra(EXTRA_CALENDAR_COLOR, reminder.calendarColor)
             putExtra(EXTRA_CALENDAR_ID, reminder.calendarId)
@@ -329,3 +335,7 @@ class DeviceCalendarReminderScheduler @Inject constructor(
         ) == PackageManager.PERMISSION_GRANTED
     }
 }
+
+/** Returns the meeting link this reminder's notification offers as Join, or null. */
+internal fun UpcomingDeviceReminder.joinUrl(): String? =
+    resolveMeetingDisplay(location, url = null, description = description).link?.url

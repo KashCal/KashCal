@@ -111,6 +111,11 @@
     <string name="label_event_title">Naziv događaja</string>
     <string name="label_location">Lokacija</string>
     <string name="label_location_hint">Adresa ili link</string>
+    <string name="location_shows_as_meeting">Prikazuje se kao %1$s, s dugmetom Pridruži se</string>
+    <string name="action_join">Pridruži se</string>
+    <string name="cd_join_meeting">Pridruži se: %1$s</string>
+    <string name="cd_copy_link">Kopiraj link</string>
+    <string name="link_copied">Link je kopiran</string>
     <string name="label_notes">Bilješke</string>
     <string name="label_categories">Oznake</string>
     <string name="tags_new">Nova oznaka</string>

@@ -111,6 +111,11 @@
     <string name="label_event_title">ଇଭେଣ୍ଟ ଶୀର୍ଷକ</string>
     <string name="label_location">ସ୍ଥାନ</string>
     <string name="label_location_hint">ଠିକଣା କିମ୍ବା ଲିଙ୍କ</string>
+    <string name="location_shows_as_meeting">%1$s ଭାବେ ଦେଖାଯାଏ, ଯୋଗ ଦିଅନ୍ତୁ ବଟନ୍ ସହିତ</string>
+    <string name="action_join">ଯୋଗ ଦିଅନ୍ତୁ</string>
+    <string name="cd_join_meeting">%1$s ରେ ଯୋଗ ଦିଅନ୍ତୁ</string>
+    <string name="cd_copy_link">ଲିଙ୍କ କପି କରନ୍ତୁ</string>
+    <string name="link_copied">ଲିଙ୍କ କପି ହେଲା</string>
     <string name="label_notes">ନୋଟସ</string>
     <string name="label_categories">ଟ୍ୟାଗ</string>
     <string name="tags_new">ନୂଆ ଟ୍ୟାଗ</string>

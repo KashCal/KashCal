@@ -111,6 +111,11 @@
     <string name="label_event_title">Títol de l\'esdeveniment</string>
     <string name="label_location">Ubicació</string>
     <string name="label_location_hint">Adreça o enllaç</string>
+    <string name="location_shows_as_meeting">Es mostra com a %1$s, amb un botó Uneix-t\'hi</string>
+    <string name="action_join">Uneix-t\'hi</string>
+    <string name="cd_join_meeting">Uneix-te a %1$s</string>
+    <string name="cd_copy_link">Copia l\'enllaç</string>
+    <string name="link_copied">Enllaç copiat</string>
     <string name="label_notes">Notes</string>
     <string name="label_categories">Etiquetes</string>
     <string name="tags_new">Etiqueta nova</string>

@@ -111,6 +111,11 @@
     <string name="label_event_title">Isihloko somcimbi</string>
     <string name="label_location">Indawo</string>
     <string name="label_location_hint">Ikheli noma isixhumanisi</string>
+    <string name="location_shows_as_meeting">Kuboniswa njenge-%1$s, nenkinobho ethi Joyina</string>
+    <string name="action_join">Joyina</string>
+    <string name="cd_join_meeting">Joyina i-%1$s</string>
+    <string name="cd_copy_link">Kopisha ilinki</string>
+    <string name="link_copied">Ilinki ikopishiwe</string>
     <string name="label_notes">Amanothi</string>
     <string name="label_categories">Amathegi</string>
     <string name="tags_new">Ithegi elisha</string>

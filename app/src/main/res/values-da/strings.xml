@@ -111,6 +111,11 @@
     <string name="label_event_title">Begivenhedstitel</string>
     <string name="label_location">Placering</string>
     <string name="label_location_hint">Adresse eller link</string>
+    <string name="location_shows_as_meeting">Vises som %1$s med en Deltag-knap</string>
+    <string name="action_join">Deltag</string>
+    <string name="cd_join_meeting">Deltag i %1$s</string>
+    <string name="cd_copy_link">Kopiér link</string>
+    <string name="link_copied">Link kopieret</string>
     <string name="label_notes">Noter</string>
     <string name="label_categories">Tags</string>
     <string name="tags_new">Nyt tag</string>

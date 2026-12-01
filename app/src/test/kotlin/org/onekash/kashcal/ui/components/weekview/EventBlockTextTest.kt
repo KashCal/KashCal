@@ -130,6 +130,14 @@ class EventBlockTextTest {
     }
 
     @Test
+    fun `a meeting link location shows the platform name, not the url`() {
+        val teams = "https://teams.microsoft.com/l/meetup-join/19%3ameeting_x%40thread.v2/0"
+        show(event("Video interview", location = "Room 4B, $teams"), width = 200.dp, height = 60.dp)
+        assertTrue(texts().any { textOf(it) == "Room 4B · Microsoft Teams" })
+        assertTrue(texts().none { textOf(it).contains("https://") })
+    }
+
+    @Test
     fun `a narrow block leaves the time out instead of cutting it`() {
         show(event("Design review", location = "Room 4B"), width = 45.dp, height = 100.dp, compact = true)
         assertTrue(texts().none { textOf(it).contains("am") })

@@ -13,15 +13,16 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withTimeoutOrNull
 import org.onekash.kashcal.data.db.entity.ReminderStatus
 import org.onekash.kashcal.data.db.entity.ScheduledReminder
+import org.onekash.kashcal.domain.meeting.MeetingDisplay
 import org.onekash.kashcal.reminder.notification.ReminderNotificationManager
 import org.onekash.kashcal.reminder.scheduler.ReminderScheduler
 import org.onekash.kashcal.util.maskEventId
 import javax.inject.Inject
 
 /**
- * Posts a reminder's notification, with Snooze and Dismiss actions, when its alarm fires; the
- * guards in [handleAlarm] skip a missing or dismissed row, a gone event, a cancelled occurrence
- * and a muted calendar.
+ * Posts a reminder's notification, with Snooze and Dismiss actions and Join for a meeting, when
+ * its alarm fires; the guards in [handleAlarm] skip a missing or dismissed row, a gone event, a
+ * cancelled occurrence and a muted calendar.
  *
  * It then arms the reminders now due within [ReminderScheduler.SCHEDULE_WINDOW_DAYS]. The work
  * runs under goAsync() and a 9-second timeout; [handleAlarm] holds the steps.
@@ -39,6 +40,8 @@ class ReminderAlarmReceiver : BroadcastReceiver() {
          * notification itself plenty of the enclosing timeout.
          */
         private const val SIBLING_LOOKUP_TIMEOUT_MS = 500L
+        // The meeting link is as optional as the sibling clear-up: same budget, same reasoning.
+        private const val MEETING_LOOKUP_TIMEOUT_MS = 500L
 
         /**
          * Budget for refilling the window after the notification is posted. It
@@ -151,7 +154,8 @@ class ReminderAlarmReceiver : BroadcastReceiver() {
         // - Build before clearing. Building the notification reads preferences and can
         //   suspend, so a timeout there costs the new notification, not the one already on
         //   screen.
-        val notification = notificationManager.buildNotification(reminder)
+        val meeting = findMeeting(reminderScheduler, reminder)
+        val notification = notificationManager.buildNotification(reminder, meeting)
         val siblingIds = findSiblingIds(reminderScheduler, reminder)
 
         for (siblingId in siblingIds) {
@@ -219,6 +223,30 @@ class ReminderAlarmReceiver : BroadcastReceiver() {
         } catch (e: Exception) {
             Log.w(TAG, "Could not look up sibling reminders for ${reminder.id}", e)
             emptyList()
+        }
+    }
+
+    /**
+     * Returns the meeting of [reminder]'s event, or null if it can't be read in time.
+     *
+     * Join is optional like the sibling clear-up ([findSiblingIds]): after a failed or slow read
+     * the notification still posts, built from the row's own location
+     * ([ReminderNotificationManager.buildNotification]), so a link there still gets Join.
+     * Cancellation is rethrown. The meeting URL is never logged: it can carry the passcode.
+     */
+    private suspend fun findMeeting(
+        reminderScheduler: ReminderScheduler,
+        reminder: ScheduledReminder,
+    ): MeetingDisplay? {
+        return try {
+            withTimeoutOrNull(MEETING_LOOKUP_TIMEOUT_MS) {
+                reminderScheduler.meetingDisplayFor(reminder)
+            }
+        } catch (e: CancellationException) {
+            throw e
+        } catch (e: Exception) {
+            Log.w(TAG, "Could not read the meeting link for event ${reminder.eventId.maskEventId()}", e)
+            null
         }
     }
 }

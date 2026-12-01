@@ -29,6 +29,13 @@ data class SearchMatchRow(
     @ColumnInfo(name = "has_occurrences") val hasOccurrences: Boolean,
 )
 
+/** Holds one [EventsDao.getInvitationLinkFields] row: an event's URL and the start of its notes. */
+data class InvitationLinkRow(
+    val id: Long,
+    val url: String?,
+    val description: String?
+)
+
 /**
  * Holds one [EventsDao.getMasterEventsWithFutureOccurrenceFlow] row: the event columns the inbox
  * reads and the start of its next occurrence.
@@ -738,6 +745,18 @@ interface EventsDao {
         ORDER BY next_occurrence_ts ASC
     """)
     fun getMasterEventsWithFutureOccurrenceFlow(now: Long): kotlinx.coroutines.flow.Flow<List<PendingInvitationRow>>
+
+    /**
+     * Returns the URL property and the first [notesChars] characters of the notes of [ids], for
+     * the meeting link of the invitations the inbox picked. Both are cut in SQL, so a large row
+     * reads back within the cursor window (`PendingInvitationsOversizedRowTest`); pass at most
+     * 500 ids.
+     */
+    @Query("""
+        SELECT id, substr(url, 1, 2048) AS url, substr(description, 1, :notesChars) AS description
+        FROM events WHERE id IN (:ids)
+    """)
+    suspend fun getInvitationLinkFields(ids: List<Long>, notesChars: Int): List<InvitationLinkRow>
 
     // ========== Reminder Queries ==========
 

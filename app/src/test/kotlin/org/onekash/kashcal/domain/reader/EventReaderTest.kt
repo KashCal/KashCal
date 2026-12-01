@@ -19,7 +19,9 @@ import org.onekash.kashcal.data.db.entity.Calendar
 import org.onekash.kashcal.data.db.entity.Event
 import org.onekash.kashcal.data.db.entity.SyncStatus
 import org.onekash.kashcal.domain.generator.OccurrenceGenerator
+import org.onekash.kashcal.domain.meeting.meetingDisplay
 import org.onekash.kashcal.domain.model.AccountProvider
+import org.onekash.kashcal.domain.model.DisplayEvent
 import org.onekash.kashcal.testutil.TestDataStoreFactory
 import org.onekash.kashcal.testutil.TestDatabases
 import org.robolectric.RobolectricTestRunner
@@ -467,4 +469,45 @@ class EventReaderTest {
         assertEquals(1, localCount)
     }
 
+    // ==================== Meeting links ====================
+
+    @Test
+    fun `an exception occurrence resolves its own meeting link, not the series'`() = runTest {
+        val start = System.currentTimeMillis()
+        val master = Event(
+            id = 0,
+            uid = "meeting-series",
+            calendarId = iCloudCalendarId,
+            title = "Standup",
+            location = "https://teams.microsoft.com/l/meetup-join/19%3ameeting_x%40thread.v2/0",
+            startTs = start,
+            endTs = start + 1800000,
+            dtstamp = start,
+            rrule = "FREQ=DAILY;COUNT=3",
+        )
+        val masterId = database.eventsDao().insert(master)
+        occurrenceGenerator.generateOccurrences(master.copy(id = masterId), start - 86400000L, start + 86400000L * 5)
+
+        val movedTs = start + 86400000L
+        val exception = Event(
+            id = 0,
+            uid = master.uid,
+            calendarId = iCloudCalendarId,
+            title = "Standup",
+            location = "https://zoom.us/j/123456789",
+            startTs = movedTs,
+            endTs = movedTs + 1800000,
+            dtstamp = start,
+            originalEventId = masterId,
+            originalInstanceTime = movedTs,
+        )
+        val exceptionId = database.eventsDao().insert(exception)
+        occurrenceGenerator.linkException(masterId, movedTs, exceptionId)
+
+        val names = eventReader.getOccurrencesWithEventsInRange(start - 1, start + 86400000L * 3)
+            .sortedBy { it.occurrence.startTs }
+            .map { DisplayEvent.Room(it.event, it.occurrence, it.calendar).meetingDisplay().link?.platformName }
+
+        assertEquals(listOf("Microsoft Teams", "Zoom", "Microsoft Teams"), names)
+    }
 }

@@ -10,6 +10,8 @@ import dagger.hilt.android.qualifiers.ApplicationContext
 import org.onekash.kashcal.R
 import org.onekash.kashcal.data.db.entity.ScheduledReminder
 import org.onekash.kashcal.data.preferences.KashCalDataStore
+import org.onekash.kashcal.domain.meeting.MeetingDisplay
+import org.onekash.kashcal.domain.meeting.resolveMeetingDisplay
 import org.onekash.kashcal.reminder.receiver.ReminderActionReceiver
 import org.onekash.kashcal.util.DateTimeUtils
 import java.time.Instant
@@ -21,7 +23,8 @@ import javax.inject.Inject
 import javax.inject.Singleton
 
 /**
- * Builds, shows and cancels Room event reminder notifications, with Snooze and Dismiss actions.
+ * Builds, shows and cancels Room event reminder notifications, with Snooze and Dismiss actions
+ * and, for an event with a meeting link, Join first ([JoinMeetingActivity]).
  *
  * Notifications are CATEGORY_REMINDER, PRIORITY_HIGH for heads-up, and clear on tap. Every
  * PendingIntent names its target class (CWE-927).
@@ -82,8 +85,14 @@ class ReminderNotificationManager @Inject constructor(
         return notificationId
     }
 
-    /** Builds the notification for [reminder]; it can suspend to read the time format. */
-    suspend fun buildNotification(reminder: ScheduledReminder): Notification {
+    /**
+     * Builds the notification for [reminder]; it can suspend to read the time format.
+     *
+     * [meeting] is the event's meeting as the alarm resolved it from the event row; without it
+     * the row's own location is read. The header names the place and the meeting's platform,
+     * never a URL, and a meeting link adds Join before Snooze and Dismiss.
+     */
+    suspend fun buildNotification(reminder: ScheduledReminder, meeting: MeetingDisplay? = null): Notification {
         val contentText = formatNotificationContent(reminder)
 
         val builder = NotificationCompat.Builder(context, ReminderNotificationChannels.CHANNEL_REMINDERS)
@@ -108,10 +117,20 @@ class ReminderNotificationManager @Inject constructor(
             builder.setShowWhen(false)
         }
 
-        reminder.eventLocation?.let { location ->
-            if (location.isNotBlank()) {
-                builder.setSubText(location)
-            }
+        val display = meeting ?: resolveMeetingDisplay(reminder.eventLocation, url = null, description = null)
+        display.compactText()?.let { builder.setSubText(it) }
+
+        display.link?.let { link ->
+            // Join's own component and action keep it apart from the open intent that shares
+            // this request code.
+            JoinMeetingActivity.addJoinAction(
+                builder = builder,
+                context = context,
+                action = JoinMeetingActivity.ACTION_JOIN_MEETING,
+                url = link.url,
+                notificationId = channels.getNotificationId(reminder.id),
+                requestCode = openRequestCode(reminder),
+            )
         }
 
         builder.addAction(
@@ -194,11 +213,14 @@ class ReminderNotificationManager @Inject constructor(
 
         return PendingIntent.getActivity(
             context,
-            REQUEST_CODE_OPEN + (reminder.id % 700_000_000).toInt(),
+            openRequestCode(reminder),
             intent,
             PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
         )
     }
+
+    private fun openRequestCode(reminder: ScheduledReminder): Int =
+        REQUEST_CODE_OPEN + (reminder.id % 700_000_000).toInt()
 
     private fun createSnoozeIntent(reminder: ScheduledReminder): PendingIntent {
         val intent = Intent(context, ReminderActionReceiver::class.java).apply {

@@ -51,6 +51,7 @@ class DeviceCalendarReminderActionReceiver : BroadcastReceiver() {
         val title = intent.getStringExtra(DeviceCalendarReminderNotificationManager.EXTRA_TITLE)
             ?: context.getString(org.onekash.kashcal.R.string.event_title_fallback)
         val location = intent.getStringExtra(DeviceCalendarReminderNotificationManager.EXTRA_LOCATION)
+        val joinUrl = intent.getStringExtra(DeviceCalendarReminderNotificationManager.EXTRA_JOIN_URL)
         val isAllDay = intent.getBooleanExtra(DeviceCalendarReminderNotificationManager.EXTRA_IS_ALL_DAY, false)
         val calendarColor = intent.getIntExtra(DeviceCalendarReminderNotificationManager.EXTRA_CALENDAR_COLOR, 0)
         val calendarId = intent.getLongExtra(DeviceCalendarReminderNotificationManager.EXTRA_CALENDAR_ID, -1L)
@@ -80,7 +81,8 @@ class DeviceCalendarReminderActionReceiver : BroadcastReceiver() {
             isAllDay = isAllDay,
             calendarColor = calendarColor,
             calendarId = calendarId,
-            snoozeDurationMinutes = DeviceCalendarReminderNotificationManager.DEFAULT_SNOOZE_MINUTES
+            snoozeDurationMinutes = DeviceCalendarReminderNotificationManager.DEFAULT_SNOOZE_MINUTES,
+            joinUrl = joinUrl
         )
 
         Log.d(TAG, "Snooze scheduled for ${DeviceCalendarReminderNotificationManager.DEFAULT_SNOOZE_MINUTES} minutes")

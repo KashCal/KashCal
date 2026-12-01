@@ -45,7 +45,7 @@ class MultiServerSchedulingDiscoveryTest(
         /**
          * Whether each server advertises a schedule-outbox-URL on its principal, verified live
          * 2026-06-09 through the app's discovery: the Sabre-based servers, Stalwart, Zoho, Mailbox,
-         * SOGo, Fastmail and DAViCal (2026-11-09) do; bare Radicale doesn't. The
+         * SOGo and DAViCal (2026-11-09) do; bare Radicale doesn't. The
          * per-user-partitioned iCloud principal doesn't either, but iCloud has no entry and skips.
          *
          * SOGo's schedule-outbox-URL points at the calendar collection itself (e.g.
@@ -62,7 +62,6 @@ class MultiServerSchedulingDiscoveryTest(
             "Zoho" to true,
             "Mailbox" to true,
             "SOGo" to true,
-            "Fastmail" to true,
             "Radicale" to false,
             "DAViCal" to true,
         )
@@ -70,7 +69,7 @@ class MultiServerSchedulingDiscoveryTest(
         /**
          * Whether the calendar collection advertises calendar-auto-schedule via OPTIONS, verified
          * live 2026-06-09 through the app's discovery: Baikal, BaikalDigest, Nextcloud, Stalwart,
-         * SOGo, Fastmail and DAViCal (2026-11-09) do; bare Radicale doesn't. iCloud and Zoho are
+         * SOGo and DAViCal (2026-11-09) do; bare Radicale doesn't. iCloud and Zoho are
          * left out on purpose: their delivery is classified from the read-back, not this flag.
          * Servers without an entry skip.
          *
@@ -84,7 +83,6 @@ class MultiServerSchedulingDiscoveryTest(
             "BaikalDigest" to true,
             "Nextcloud" to true,
             "SOGo" to true,
-            "Fastmail" to true,
             "Radicale" to false,
             "DAViCal" to true,
         )

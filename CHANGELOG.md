@@ -1,3 +1,9 @@
+## [2026.12.01]
+
+- Added meeting links shown by name: Teams, Zoom, Google Meet, Webex and others show the platform instead of the long link
+- Added a `Join` button on the event, its card and its reminder, from 10 minutes before the start until the end
+- Fixed contacts not syncing for iCloud accounts added through `Add CalDAV`, unless the Apple ID ended in `@icloud.com`
+
 ## [2026.11.22]
 
 - Added typing the `Repeat every` number in a custom repeat: tap it, type on the number keyboard, and go up to 999 for any unit, such as every 354 days (#440)

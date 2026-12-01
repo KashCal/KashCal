@@ -111,6 +111,11 @@
     <string name="label_event_title">Event title</string>
     <string name="label_location">Location</string>
     <string name="label_location_hint">Address or link</string>
+    <string name="location_shows_as_meeting">Shows as %1$s, with a Join button</string>
+    <string name="action_join">Join</string>
+    <string name="cd_join_meeting">Join %1$s</string>
+    <string name="cd_copy_link">Copy link</string>
+    <string name="link_copied">Link copied</string>
     <string name="label_notes">Notes</string>
     <string name="label_categories">Tags</string>
     <string name="tags_new">New tag</string>

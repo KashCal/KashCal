@@ -111,6 +111,11 @@
     <string name="label_event_title">Sündmuse pealkiri</string>
     <string name="label_location">Asukoht</string>
     <string name="label_location_hint">Aadress või link</string>
+    <string name="location_shows_as_meeting">Kuvatakse kui %1$s, nupuga Liitu</string>
+    <string name="action_join">Liitu</string>
+    <string name="cd_join_meeting">Liitu: %1$s</string>
+    <string name="cd_copy_link">Kopeeri link</string>
+    <string name="link_copied">Link kopeeritud</string>
     <string name="label_notes">Märkmed</string>
     <string name="label_categories">Sildid</string>
     <string name="tags_new">Uus silt</string>

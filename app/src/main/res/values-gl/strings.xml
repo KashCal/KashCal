@@ -111,6 +111,11 @@
     <string name="label_event_title">Título do evento</string>
     <string name="label_location">Localización</string>
     <string name="label_location_hint">Enderezo ou ligazón</string>
+    <string name="location_shows_as_meeting">Móstrase como %1$s, cun botón Unirse</string>
+    <string name="action_join">Unirse</string>
+    <string name="cd_join_meeting">Unirse a %1$s</string>
+    <string name="cd_copy_link">Copiar ligazón</string>
+    <string name="link_copied">Ligazón copiada</string>
     <string name="label_notes">Notas</string>
     <string name="label_categories">Etiquetas</string>
     <string name="tags_new">Nova etiqueta</string>

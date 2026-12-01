@@ -51,7 +51,7 @@ class ReminderAlarmRefillTest {
         fixture.seedCalendar()
 
         notificationManager = mockk()
-        coEvery { notificationManager.buildNotification(any()) } returns mockk()
+        coEvery { notificationManager.buildNotification(any(), any()) } returns mockk()
         every { notificationManager.postNotification(any(), any()) } returns 1
         every { notificationManager.cancelNotification(any()) } just runs
     }

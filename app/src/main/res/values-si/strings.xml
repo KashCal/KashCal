@@ -111,6 +111,11 @@
     <string name="label_event_title">සිදුවීමේ මාතෘකාව</string>
     <string name="label_location">ස්ථානය</string>
     <string name="label_location_hint">ලිපිනය හෝ සබැඳිය</string>
+    <string name="location_shows_as_meeting">%1$s ලෙස පෙන්වයි, එක්වන්න බොත්තම සමඟ</string>
+    <string name="action_join">එක්වන්න</string>
+    <string name="cd_join_meeting">%1$s වෙත එක්වන්න</string>
+    <string name="cd_copy_link">සබැඳිය පිටපත් කරන්න</string>
+    <string name="link_copied">සබැඳිය පිටපත් කළා</string>
     <string name="label_notes">සටහන්</string>
     <string name="label_categories">ටැග්</string>
     <string name="tags_new">නව ටැගය</string>

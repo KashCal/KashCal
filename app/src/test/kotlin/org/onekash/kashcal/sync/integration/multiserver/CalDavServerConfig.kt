@@ -148,25 +148,6 @@ data class CalDavServerConfig(
             stripsAttendeesOnSyntheticOrganizer = true
         )
 
-        // Fastmail (Cyrus-based CalDAV, hosted). Cyrus runs an RFC 6638 scheduling pipeline, so
-        // implicit-PUT delivery that stamps SCHEDULE-STATUS is expected, as on iCloud; the
-        // probes measure it rather than assume it.
-        val FASTMAIL = CalDavServerConfig(
-            name = "Fastmail",
-            serverKey = "FASTMAIL_SERVER",
-            usernameKey = "FASTMAIL_USERNAME",
-            passwordKey = "FASTMAIL_PASSWORD",
-            defaultServerUrl = "https://caldav.fastmail.com",
-            // Fastmail serves CalDAV under /dav/ (the root 404s). A PROPFIND there resolves the
-            // principal (/dav/principals/user/<addr>/), so target /dav/ and skip well-known
-            // discovery. It needs an app-specific password; the primary one is rejected for
-            // CalDAV.
-            davEndpointSuffix = "/dav/",
-            quirksFactory = { url -> DefaultQuirks(url) },
-            usesWellKnownDiscovery = false,
-            supportsCtag = true
-        )
-
         // Cyrus (the CalDAV engine Fastmail runs), a local container from the Cyrus project's own
         // test-server image, so it tracks real Cyrus behavior. Runs an RFC 6638 scheduling
         // pipeline like Fastmail and iCloud. Accepts any password (fakesaslauthd) for the seeded
@@ -239,7 +220,7 @@ data class CalDavServerConfig(
 
         fun allServers(): List<CalDavServerConfig> = listOf(
             ICLOUD, STALWART, BAIKAL, BAIKAL_DIGEST, RADICALE, NEXTCLOUD,
-            ZOHO, SOGO, MAILBOX, FASTMAIL, CYRUS, XANDIKOS
+            ZOHO, SOGO, MAILBOX, CYRUS, XANDIKOS
         ) + PROXIES
     }
 }

@@ -111,6 +111,11 @@
     <string name="label_event_title">Gebeurtenistitel</string>
     <string name="label_location">Ligging</string>
     <string name="label_location_hint">Adres of skakel</string>
+    <string name="location_shows_as_meeting">Wys as %1$s, met ’n Sluit aan-knoppie</string>
+    <string name="action_join">Sluit aan</string>
+    <string name="cd_join_meeting">Sluit aan by %1$s</string>
+    <string name="cd_copy_link">Kopieer skakel</string>
+    <string name="link_copied">Skakel gekopieer</string>
     <string name="label_notes">Notas</string>
     <string name="label_categories">Etikette</string>
     <string name="tags_new">Nuwe etiket</string>

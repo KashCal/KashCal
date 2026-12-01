@@ -89,6 +89,7 @@ import kotlinx.coroutines.launch
 import org.onekash.kashcal.R
 import org.onekash.kashcal.data.db.entity.Event
 import org.onekash.kashcal.domain.EmojiMatcher
+import org.onekash.kashcal.domain.meeting.meetingDisplay
 import org.onekash.kashcal.domain.model.DisplayEvent
 import org.onekash.kashcal.domain.search.MatchField
 import org.onekash.kashcal.domain.search.SearchFold
@@ -96,6 +97,7 @@ import org.onekash.kashcal.domain.search.SearchHit
 import org.onekash.kashcal.domain.search.SearchOutcome
 import org.onekash.kashcal.domain.search.SearchQuery
 import org.onekash.kashcal.domain.search.SearchSplitter
+import org.onekash.kashcal.ui.components.MeetingLocationLines
 import org.onekash.kashcal.ui.components.cardFillAlpha
 import org.onekash.kashcal.ui.components.category.CategoryPillRow
 import org.onekash.kashcal.ui.components.declinedCardAlpha
@@ -187,6 +189,8 @@ internal fun SearchResultCard(
         )
     }
 
+    val meeting = remember(displayEvent) { displayEvent.meetingDisplay() }
+
     val searchStateLabel = eventStateDescription(isPast, displayEvent.isDeclinedByMe, displayEvent.isCancelled)
     Card(
         modifier = modifier
@@ -230,7 +234,13 @@ internal fun SearchResultCard(
                         buildAnnotatedString {
                             append(reasonLabel)
                             append(' ')
-                            append(highlighted(reason.text, words, highlight))
+                            // A location match shows the place and platform name, not the raw URL.
+                            val reasonText = if (reason.field == MatchField.LOCATION) {
+                                meeting.compactText() ?: reason.text
+                            } else {
+                                reason.text
+                            }
+                            append(highlighted(reasonText, words, highlight))
                         },
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -239,9 +249,9 @@ internal fun SearchResultCard(
                         modifier = Modifier.testTag("search_card_reason")
                     )
                 }
-                if (!displayEvent.location.isNullOrEmpty() && reason?.field != MatchField.LOCATION) {
-                    Text(
-                        displayEvent.location!!,
+                if (reason?.field != MatchField.LOCATION) {
+                    MeetingLocationLines(
+                        display = meeting,
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )

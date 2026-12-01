@@ -26,6 +26,7 @@ import org.onekash.kashcal.data.db.entity.Event
 import org.onekash.kashcal.data.db.entity.Occurrence
 import org.onekash.kashcal.domain.changes.RecentChangeItem
 import org.onekash.kashcal.domain.changes.RecentChangesRecorder
+import org.onekash.kashcal.domain.meeting.MEETING_NOTES_SCAN_CHARS
 import org.onekash.kashcal.domain.model.AccountProvider
 import org.onekash.kashcal.domain.model.LocalCalendarSummary
 import org.onekash.kashcal.domain.search.RoomSearchMatch
@@ -214,6 +215,11 @@ class EventReader @Inject constructor(
      * The NEEDS-ACTION attendee Flow re-emits when a row's partstat changes, so a card leaves the
      * inbox as soon as the user's RSVP is stored. [now] is fixed at subscription: a card whose
      * last occurrence ends while the inbox is open stays until the next subscription.
+     *
+     * Each invitation also carries its URL property and the start of its notes for the card's
+     * meeting link ([withInvitationLinkFields]). Vendor properties (Outlook's Teams URL) aren't
+     * read: the inbox reads no large column, so an invitation whose link is only there shows its
+     * location without a link.
      */
     @OptIn(ExperimentalCoroutinesApi::class)
     fun getPendingInvitations(now: Long = System.currentTimeMillis()): Flow<List<PendingInvitation>> {
@@ -231,14 +237,33 @@ class EventReader @Inject constructor(
                 attendeesDao.getNeedsActionAttendeesForEventsFlow(eventIds)
             }
             attendeesFlow.map { needsActionRows ->
-                buildPendingInvitations(
-                    invitationRows = invitationRows,
-                    needsActionAttendees = needsActionRows,
-                    accountsById = accounts.associateBy { it.id },
-                    calendarsById = calendars.associateBy { it.id }
+                withInvitationLinkFields(
+                    buildPendingInvitations(
+                        invitationRows = invitationRows,
+                        needsActionAttendees = needsActionRows,
+                        accountsById = accounts.associateBy { it.id },
+                        calendarsById = calendars.associateBy { it.id }
+                    )
                 )
             }
         }.distinctUntilChanged()
+    }
+
+    /**
+     * Adds each invitation's URL property and the first [MEETING_NOTES_SCAN_CHARS] characters
+     * of its notes, read in a second, bounded query: the inbox query itself never reads the
+     * notes ([EventsDao.getMasterEventsWithFutureOccurrenceFlow]). Queries in chunks of
+     * [OCCURRENCE_ID_BATCH] ids.
+     */
+    private suspend fun withInvitationLinkFields(invitations: List<PendingInvitation>): List<PendingInvitation> {
+        if (invitations.isEmpty()) return invitations
+        val fields = invitations.map { it.eventId }.chunked(OCCURRENCE_ID_BATCH)
+            .flatMap { ids -> eventsDao.getInvitationLinkFields(ids, MEETING_NOTES_SCAN_CHARS) }
+            .associateBy { it.id }
+        return invitations.map { invitation ->
+            val row = fields[invitation.eventId] ?: return@map invitation
+            invitation.copy(url = row.url, description = row.description)
+        }
     }
 
     suspend fun getExceptionsForMaster(masterEventId: Long): List<Event> {

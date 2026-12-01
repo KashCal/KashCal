@@ -847,6 +847,16 @@
             android:parentActivityName=".MainActivity"
             android:windowSoftInputMode="adjustResize" />
 
+        <!-- Opens a meeting from a reminder's Join action and finishes without a window. Its own
+             empty task affinity and noHistory keep it out of KashCal's task and Recents. -->
+        <activity
+            android:name=".reminder.notification.JoinMeetingActivity"
+            android:exported="false"
+            android:taskAffinity=""
+            android:excludeFromRecents="true"
+            android:noHistory="true"
+            android:theme="@android:style/Theme.NoDisplay" />
+
         <!--
             Disable default WorkManager initialization.
             We provide custom configuration via KashCalApplication.workManagerConfiguration

@@ -111,6 +111,11 @@
     <string name="label_event_title">Pamagat ng event</string>
     <string name="label_location">Lokasyon</string>
     <string name="label_location_hint">Address o link</string>
+    <string name="location_shows_as_meeting">Ipinapakita bilang %1$s, may button na Sumali</string>
+    <string name="action_join">Sumali</string>
+    <string name="cd_join_meeting">Sumali sa %1$s</string>
+    <string name="cd_copy_link">Kopyahin ang link</string>
+    <string name="link_copied">Nakopya ang link</string>
     <string name="label_notes">Mga Tala</string>
     <string name="label_categories">Mga Tag</string>
     <string name="tags_new">Bagong tag</string>

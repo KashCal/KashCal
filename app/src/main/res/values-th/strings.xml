@@ -111,6 +111,11 @@
     <string name="label_event_title">ชื่อกิจกรรม</string>
     <string name="label_location">สถานที่</string>
     <string name="label_location_hint">ที่อยู่หรือลิงก์</string>
+    <string name="location_shows_as_meeting">แสดงเป็น %1$s พร้อมปุ่มเข้าร่วม</string>
+    <string name="action_join">เข้าร่วม</string>
+    <string name="cd_join_meeting">เข้าร่วม %1$s</string>
+    <string name="cd_copy_link">คัดลอกลิงก์</string>
+    <string name="link_copied">คัดลอกลิงก์แล้ว</string>
     <string name="label_notes">บันทึก</string>
     <string name="label_categories">แท็ก</string>
     <string name="tags_new">แท็กใหม่</string>

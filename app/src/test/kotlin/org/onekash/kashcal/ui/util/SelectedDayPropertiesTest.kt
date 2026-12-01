@@ -304,7 +304,8 @@ class SelectedDayPropertiesTest {
             // Gaps that end at midnight (Greenland) and gaps that start at it (Chile, Cuba).
             "America/Nuuk", "America/Scoresbysund", "America/Santiago", "America/Havana",
         )
-        // Zones that change their clocks every year of 2020-2026.
+        // Zones that change their clocks twice in every year of 2020-2025. Cuba's last change is
+        // March 2026 in tzdb 2026f, so the count stops at 2025.
         val dstZones = setOf(
             "Europe/Berlin", "America/New_York", "Australia/Sydney", "Europe/London", "America/Los_Angeles",
             "Australia/Lord_Howe", "America/Santiago", "America/Havana",
@@ -326,7 +327,9 @@ class SelectedDayPropertiesTest {
                 val changeDays = clockChanges(zoneId, 2020, 2026)
                     .flatMap { listOf(it.dateTimeBefore.toLocalDate(), it.dateTimeAfter.toLocalDate()) }
                     .distinct()
-                assertTrue("clock changes found in $zone", zone !in dstZones || changeDays.size >= 14)
+                // Two changes a year give at least one change day each.
+                val countedDays = changeDays.count { it.year <= 2025 }
+                assertTrue("clock changes found in $zone", zone !in dstZones || countedDays >= 12)
                 for (day in changeDays) {
                     val neighbour = if (day.dayOfMonth == 1) day.plusDays(1) else day.minusDays(1)
                     for (minuteOfDay in 0 until 24 * 60 step 30) {

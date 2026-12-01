@@ -12,6 +12,8 @@ import dagger.hilt.android.qualifiers.ApplicationContext
 import org.onekash.kashcal.MainActivity
 import org.onekash.kashcal.R
 import org.onekash.kashcal.data.preferences.KashCalDataStore
+import org.onekash.kashcal.domain.meeting.resolveMeetingDisplay
+import org.onekash.kashcal.reminder.notification.JoinMeetingActivity
 import org.onekash.kashcal.reminder.notification.ReminderNotificationChannels
 import org.onekash.kashcal.util.DateTimeUtils
 import java.time.Instant
@@ -51,6 +53,7 @@ class DeviceCalendarReminderNotificationManager @Inject constructor(
         const val EXTRA_NOTIFICATION_ID = "device_notification_id"
         const val EXTRA_TITLE = "device_title"
         const val EXTRA_LOCATION = "device_location"
+        const val EXTRA_JOIN_URL = "device_join_url"
         const val EXTRA_IS_ALL_DAY = "device_is_all_day"
         const val EXTRA_CALENDAR_COLOR = "device_calendar_color"
 
@@ -93,7 +96,8 @@ class DeviceCalendarReminderNotificationManager @Inject constructor(
         isAllDay: Boolean,
         calendarColor: Int,
         calendarId: Long,
-        triggerTime: Long
+        triggerTime: Long,
+        joinUrl: String? = null
     ): Int {
         val notificationId = getNotificationId(eventId, occurrenceTs)
         val notification = buildNotification(
@@ -105,7 +109,8 @@ class DeviceCalendarReminderNotificationManager @Inject constructor(
             calendarColor = calendarColor,
             calendarId = calendarId,
             triggerTime = triggerTime,
-            notificationId = notificationId
+            notificationId = notificationId,
+            joinUrl = joinUrl
         )
 
         val notificationManager = context.getSystemService(Context.NOTIFICATION_SERVICE)
@@ -115,7 +120,11 @@ class DeviceCalendarReminderNotificationManager @Inject constructor(
         return notificationId
     }
 
-    /** Builds the reminder notification with Snooze and Dismiss actions. */
+    /**
+     * Builds the reminder notification with Snooze and Dismiss actions, and Join first when
+     * [joinUrl] is set ([JoinMeetingActivity]). The header names the place and the meeting's
+     * platform, never a URL.
+     */
     @VisibleForTesting
     internal suspend fun buildNotification(
         eventId: Long,
@@ -126,7 +135,8 @@ class DeviceCalendarReminderNotificationManager @Inject constructor(
         calendarColor: Int,
         calendarId: Long,
         triggerTime: Long,
-        notificationId: Int
+        notificationId: Int,
+        joinUrl: String? = null
     ): Notification {
         val contentText = formatNotificationContent(occurrenceTs, triggerTime, isAllDay)
 
@@ -152,8 +162,20 @@ class DeviceCalendarReminderNotificationManager @Inject constructor(
             builder.setShowWhen(false)
         }
 
-        if (!location.isNullOrBlank()) {
-            builder.setSubText(location)
+        val display = resolveMeetingDisplay(location, url = joinUrl, description = null)
+        display.compactText()?.let { builder.setSubText(it) }
+
+        display.link?.let { link ->
+            // Join's own component and action keep it apart from the open intent that shares
+            // this request code.
+            JoinMeetingActivity.addJoinAction(
+                builder = builder,
+                context = context,
+                action = JoinMeetingActivity.ACTION_DEVICE_JOIN_MEETING,
+                url = link.url,
+                notificationId = notificationId,
+                requestCode = computeOpenRequestCode(eventId, occurrenceTs),
+            )
         }
 
         builder.addAction(
@@ -167,7 +189,8 @@ class DeviceCalendarReminderNotificationManager @Inject constructor(
                 isAllDay = isAllDay,
                 calendarColor = calendarColor,
                 calendarId = calendarId,
-                notificationId = notificationId
+                notificationId = notificationId,
+                joinUrl = display.link?.url
             )
         )
 
@@ -254,7 +277,10 @@ class DeviceCalendarReminderNotificationManager @Inject constructor(
         )
     }
 
-    /** Creates the Snooze intent; it carries the whole event, which the snooze alarm needs. */
+    /**
+     * Creates the Snooze intent; it carries the whole event, which the snooze alarm needs,
+     * including the join URL so the snoozed notification keeps Join.
+     */
     private fun createSnoozeIntent(
         eventId: Long,
         occurrenceTs: Long,
@@ -263,10 +289,12 @@ class DeviceCalendarReminderNotificationManager @Inject constructor(
         isAllDay: Boolean,
         calendarColor: Int,
         calendarId: Long,
-        notificationId: Int
+        notificationId: Int,
+        joinUrl: String?
     ): PendingIntent {
         val intent = Intent(context, DeviceCalendarReminderActionReceiver::class.java).apply {
             action = ACTION_DEVICE_SNOOZE
+            putExtra(EXTRA_JOIN_URL, joinUrl)
             putExtra(EXTRA_EVENT_ID, eventId)
             putExtra(EXTRA_OCCURRENCE_TS, occurrenceTs)
             putExtra(EXTRA_TITLE, title)

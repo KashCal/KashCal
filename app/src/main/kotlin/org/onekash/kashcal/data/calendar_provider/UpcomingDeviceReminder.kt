@@ -37,7 +37,13 @@ data class UpcomingDeviceReminder(
     /** The event's color override if set, else the calendar's color. */
     val calendarColor: Int,
 
-    val calendarId: Long
+    val calendarId: Long,
+
+    /**
+     * The event's notes, read only for the reminder's meeting link; null for a snooze rebuilt
+     * from its alarm, whose alarm carries the link itself.
+     */
+    val description: String? = null
 )
 
 /** Where this reminder sits in the [DeviceReminderCursor] order. */

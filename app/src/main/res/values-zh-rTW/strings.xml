@@ -111,6 +111,11 @@
     <string name="label_event_title">事件標題</string>
     <string name="label_location">地點</string>
     <string name="label_location_hint">地址或連結</string>
+    <string name="location_shows_as_meeting">顯示為 %1$s，並附有「加入」按鈕</string>
+    <string name="action_join">加入</string>
+    <string name="cd_join_meeting">加入 %1$s</string>
+    <string name="cd_copy_link">複製連結</string>
+    <string name="link_copied">已複製連結</string>
     <string name="label_notes">備註</string>
     <string name="label_categories">標籤</string>
     <string name="tags_new">新增標籤</string>

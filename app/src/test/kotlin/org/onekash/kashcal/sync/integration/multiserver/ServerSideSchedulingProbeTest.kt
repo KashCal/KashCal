@@ -106,10 +106,10 @@ class ServerSideSchedulingProbeTest(
         /**
          * Observed disposition per server, probed live 2026-06-07 under the "positive delivery
          * signal required" rule (keeping the ATTENDEE line isn't proof of delivery). Nextcloud,
-         * Fastmail, Cyrus and DAViCal were probed later; see their entries.
+         * Cyrus and DAViCal were probed later; see their entries.
          *
          * SERVER_SCHEDULES: stamped a SCHEDULE-STATUS receipt: iCloud (5.1), Baikal (1.1),
-         *   BaikalDigest (1.1) on 2026-06-07; Nextcloud, Fastmail, Cyrus and DAViCal (3.7) since.
+         *   BaikalDigest (1.1) on 2026-06-07; Nextcloud, Cyrus and DAViCal (3.7) since.
          * NEEDS_CLIENT_ITIP: stored the attendee verbatim with no receipt, so a plain PUT sends
          *   nothing; delivery needs a client-side iTIP outbox POST: Stalwart, SOGo, Mailbox/OX
          *   (the last advertises a schedule-outbox-URL but does nothing implicitly).
@@ -134,12 +134,9 @@ class ServerSideSchedulingProbeTest(
             "Xandikos" to Disposition.NO_ORGANIZER,
             "SOGo" to Disposition.NEEDS_CLIENT_ITIP,
             "Mailbox" to Disposition.NEEDS_CLIENT_ITIP,
-            // Fastmail (Cyrus): a plain PUT stamps SCHEDULE-STATUS=1.1 on the invitee, so it
-            // schedules server-side; verified live 2026-06-10.
-            "Fastmail" to Disposition.SERVER_SCHEDULES,
             // Local Cyrus test container (the engine Fastmail runs): a plain PUT stamps
-            // SCHEDULE-STATUS=1.1 on the invitee, the same server-side scheduling as hosted
-            // Fastmail; verified live against the kashcal-cyrus container.
+            // SCHEDULE-STATUS=1.1 on the invitee, the same server-side scheduling hosted Fastmail
+            // showed live on 2026-06-10; verified live against the kashcal-cyrus container.
             "Cyrus" to Disposition.SERVER_SCHEDULES,
             // DAViCal schedules on a plain PUT, live 2026-11-09: an invitee on the same server
             // gets SCHEDULE-STATUS=1.2 and the invite in its .in/ inbox; an address outside it

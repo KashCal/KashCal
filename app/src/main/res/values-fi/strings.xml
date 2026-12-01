@@ -111,6 +111,11 @@
     <string name="label_event_title">Tapahtuman otsikko</string>
     <string name="label_location">Paikka</string>
     <string name="label_location_hint">Osoite tai linkki</string>
+    <string name="location_shows_as_meeting">Näkyy muodossa %1$s, ja siinä on Liity-painike</string>
+    <string name="action_join">Liity</string>
+    <string name="cd_join_meeting">Liity: %1$s</string>
+    <string name="cd_copy_link">Kopioi linkki</string>
+    <string name="link_copied">Linkki kopioitu</string>
     <string name="label_notes">Muistiinpanot</string>
     <string name="label_categories">Tunnisteet</string>
     <string name="tags_new">Uusi tunniste</string>

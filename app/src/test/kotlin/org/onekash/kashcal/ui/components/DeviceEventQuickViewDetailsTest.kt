@@ -1,11 +1,17 @@
 package org.onekash.kashcal.ui.components
 
+import android.provider.CalendarContract
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.test.SemanticsMatcher
+import androidx.compose.ui.test.hasTestTag
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.createComposeRule
+import java.time.Clock
+import java.time.Instant
+import java.time.ZoneOffset
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -13,6 +19,7 @@ import org.onekash.kashcal.data.calendar_provider.DeviceCalendarInstance
 import org.onekash.kashcal.domain.model.DisplayEvent
 import org.onekash.kashcal.ui.components.attendees.AttendeeStatus
 import org.onekash.kashcal.ui.components.attendees.AttendeeUiModel
+import org.onekash.kashcal.ui.components.weekview.MutableTestClock
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
 
@@ -224,5 +231,92 @@ class DeviceEventQuickViewDetailsTest {
         render(invited = true)
         assertEquals(1, count("Going?"))
         assertEquals(0, count(seriesNote))
+    }
+
+    // ==================== Meeting join row ====================
+
+    private val teams = "https://teams.microsoft.com/l/meetup-join/19%3ameeting_x%40thread.v2/0"
+    private val meetingStart = Instant.parse("2035-06-01T10:00:00Z")
+
+    private fun renderMeeting(
+        location: String = "",
+        description: String = "",
+        selfAttendeeStatus: Int = CalendarContract.Attendees.ATTENDEE_STATUS_NONE,
+        status: Int = CalendarContract.Events.STATUS_CONFIRMED,
+        clock: Clock = Clock.systemDefaultZone(),
+    ) {
+        val start = meetingStart.toEpochMilli()
+        val instance = deviceEvent(emptyList(), false, description, "Sync", null, null, null, start).instance.copy(
+            location = location,
+            startTs = start,
+            endTs = start + 1_800_000,
+            selfAttendeeStatus = selfAttendeeStatus,
+            status = status,
+        )
+        composeTestRule.setContent {
+            MaterialTheme {
+                DeviceEventQuickViewSheet(
+                    displayEvent = DisplayEvent.Device(instance),
+                    onDismiss = {},
+                    timeFormat = "12h",
+                    hasWritePermission = false,
+                    isWritableCalendar = false,
+                    clock = clock,
+                )
+            }
+        }
+        composeTestRule.waitForIdle()
+    }
+
+    private fun tagCount(tag: String) = composeTestRule.onAllNodes(hasTestTag(tag)).fetchSemanticsNodes().size
+
+    @Test
+    fun `a teams location shows the join row, not the url`() {
+        renderMeeting(location = teams)
+
+        assertEquals(1, tagCount(MEETING_JOIN_ROW_TAG))
+        assertTrue(count("Microsoft Teams") > 0)
+        assertEquals(0, count("https://"))
+    }
+
+    @Test
+    fun `join turns filled at ten minutes before the start without reopening`() {
+        val clock = MutableTestClock(meetingStart.minusSeconds(10 * 60 + 30), ZoneOffset.UTC)
+        renderMeeting(location = teams, clock = clock)
+        assertEquals(1, tagCount(MEETING_JOIN_TONAL_TAG))
+
+        clock.instant = meetingStart.minusSeconds(10 * 60)
+        composeTestRule.mainClock.advanceTimeBy(31_000)
+        composeTestRule.waitForIdle()
+
+        assertEquals(1, tagCount(MEETING_JOIN_FILLED_TAG))
+    }
+
+    @Test
+    fun `a declined device meeting keeps a tonal join inside the window`() {
+        renderMeeting(
+            location = teams,
+            selfAttendeeStatus = CalendarContract.Attendees.ATTENDEE_STATUS_DECLINED,
+            clock = MutableTestClock(meetingStart, ZoneOffset.UTC),
+        )
+        assertEquals(1, tagCount(MEETING_JOIN_TONAL_TAG))
+    }
+
+    @Test
+    fun `a cancelled device meeting keeps a tonal join inside the window`() {
+        renderMeeting(
+            location = teams,
+            status = CalendarContract.Events.STATUS_CANCELED,
+            clock = MutableTestClock(meetingStart, ZoneOffset.UTC),
+        )
+        assertEquals(1, tagCount(MEETING_JOIN_TONAL_TAG))
+    }
+
+    @Test
+    fun `a room beside the meeting shows as its own place row`() {
+        renderMeeting(location = "Conference Room 4B, $teams")
+
+        assertEquals(1, count("Conference Room 4B"))
+        assertEquals(1, tagCount(MEETING_JOIN_ROW_TAG))
     }
 }

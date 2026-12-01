@@ -414,6 +414,15 @@ class PrintWeekModelTest {
     }
 
     @Test
+    fun `a meeting link location prints the platform name, not the url`() {
+        val event = timed(1, sunday.plusDays(1), 9, 30, sunday.plusDays(1), 10, 30)
+            .let { it.copy(event = it.event.copy(location = "Room 4B, https://zoom.us/j/123456789")) }
+        val week = build(listOf(event))
+
+        assertEquals("Room 4B · Zoom", week.days[1].details.single().location)
+    }
+
+    @Test
     fun `the event description is never in the model`() {
         val event = timed(1, sunday.plusDays(1), 9, 30, sunday.plusDays(1), 10, 30)
             .let { it.copy(event = it.event.copy(description = "SECRET-NOTE")) }

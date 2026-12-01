@@ -44,6 +44,7 @@ import androidx.compose.ui.unit.dp
 import org.onekash.kashcal.R
 import kotlin.math.ceil
 import org.onekash.kashcal.domain.EmojiMatcher
+import org.onekash.kashcal.domain.meeting.meetingDisplay
 import org.onekash.kashcal.domain.model.DisplayEvent
 import org.onekash.kashcal.ui.components.declinedCardAlpha
 import org.onekash.kashcal.ui.components.declinedTitleDecoration
@@ -101,7 +102,9 @@ fun EventBlock(
     val formattedTitle = remember(displayEvent.title, showEventEmojis) {
         EmojiMatcher.formatWithEmoji(displayEvent.title, showEventEmojis, separator = NO_BREAK_SPACE)
     }
-    val location = displayEvent.location?.takeIf { it.isNotBlank() }
+    // The detail line, and the string the line count below measures: the place and the meeting's
+    // platform name, never a URL.
+    val location = remember(displayEvent) { displayEvent.meetingDisplay().compactText() }
     val timeText = eventTimeLabel(displayEvent, timePattern)
     val titleStyle = eventBlockTitleStyle(compact)
     val detailStyle = MaterialTheme.typography.labelSmall.copy(lineBreak = LineBreak.Simple, hyphens = Hyphens.None)

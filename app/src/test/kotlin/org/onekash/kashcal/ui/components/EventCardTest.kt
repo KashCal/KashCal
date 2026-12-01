@@ -1,8 +1,12 @@
 package org.onekash.kashcal.ui.components
 
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.ui.test.hasTestTag
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.hasText
+import androidx.compose.ui.test.onNodeWithTag
+import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.performClick
 import org.junit.Assert.assertEquals
 import org.junit.Rule
 import org.junit.Test
@@ -28,7 +32,7 @@ class EventCardTest {
     @get:Rule
     val composeTestRule = createComposeRule()
 
-    private fun roomEvent(categories: List<String>?): DisplayEvent.Room {
+    private fun roomEvent(categories: List<String>?, location: String? = null): DisplayEvent.Room {
         val event = Event(
             uid = "u1",
             calendarId = 1,
@@ -37,6 +41,7 @@ class EventCardTest {
             endTs = 4_600_000,
             timezone = "UTC",
             categories = categories,
+            location = location,
             dtstamp = 1_000,
         )
         val occ = Occurrence(
@@ -196,5 +201,95 @@ class EventCardTest {
             }
         }
         assertEquals(0, countWithText("more"))
+    }
+
+    @Test
+    fun `meeting link location shows the platform name, not the url`() {
+        composeTestRule.setContent {
+            MaterialTheme {
+                EventCard(
+                    displayEvent = roomEvent(
+                        categories = null,
+                        location = "https://teams.microsoft.com/l/meetup-join/19%3ameeting_x%40thread.v2/0",
+                    ),
+                    isPast = false,
+                    selectedDate = 1_000,
+                    onClick = {},
+                )
+            }
+        }
+        assertEquals(1, countWithText("Microsoft Teams"))
+        assertEquals(0, composeTestRule.onAllNodes(hasText("https://", substring = true)).fetchSemanticsNodes().size)
+    }
+
+    @Test
+    fun `location without a link shows as before`() {
+        composeTestRule.setContent {
+            MaterialTheme {
+                EventCard(
+                    displayEvent = roomEvent(categories = null, location = "123 Main St"),
+                    isPast = false,
+                    selectedDate = 1_000,
+                    onClick = {},
+                )
+            }
+        }
+        assertEquals(1, countWithText("123 Main St"))
+    }
+
+    // ==================== Join chip ====================
+
+    // roomEvent runs 1_000..4_600_000; ten minutes before the start is negative, so "now" values
+    // are picked relative to it.
+    private val zoom = "https://zoom.us/j/123456789"
+
+    private fun chipCount() = composeTestRule.onAllNodes(hasTestTag(MEETING_JOIN_CHIP_TAG)).fetchSemanticsNodes().size
+
+    private fun showCard(event: DisplayEvent, now: Long, onClick: () -> Unit = {}) {
+        composeTestRule.setContent {
+            MaterialTheme {
+                EventCard(displayEvent = event, isPast = false, selectedDate = 1_000, onClick = onClick, now = { now })
+            }
+        }
+    }
+
+    @Test
+    fun `a meeting card shows the join chip inside the window`() {
+        showCard(roomEvent(categories = null, location = zoom), now = 2_000)
+        assertEquals(1, chipCount())
+    }
+
+    @Test
+    fun `a meeting card has no join chip after the end`() {
+        showCard(roomEvent(categories = null, location = zoom), now = 4_600_001)
+        assertEquals(0, chipCount())
+    }
+
+    @Test
+    fun `a declined meeting card has no join chip`() {
+        showCard(roomEvent(categories = null, location = zoom).copy(isDeclinedByMe = true), now = 2_000)
+        assertEquals(0, chipCount())
+    }
+
+    @Test
+    fun `a card without now shows no chip`() {
+        composeTestRule.setContent {
+            MaterialTheme {
+                EventCard(displayEvent = roomEvent(categories = null, location = zoom), isPast = false, selectedDate = 1_000, onClick = {})
+            }
+        }
+        assertEquals(0, chipCount())
+    }
+
+    @Test
+    fun `tapping the chip does not open the card`() {
+        var cardClicks = 0
+        showCard(roomEvent(categories = null, location = zoom), now = 2_000, onClick = { cardClicks++ })
+
+        composeTestRule.onNodeWithTag(MEETING_JOIN_CHIP_TAG).performClick()
+        assertEquals(0, cardClicks)
+
+        composeTestRule.onNodeWithText("Standup").performClick()
+        assertEquals(1, cardClicks)
     }
 }

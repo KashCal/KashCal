@@ -56,7 +56,7 @@ data class CardDavServerConfig(
     /**
      * The host a real account of this provider stores from CalDAV setup, when it differs from
      * the CardDAV [defaultServerUrl]. Only split-host providers set it (Zoho: contacts on
-     * `contacts.zoho.com`, calendars on `calendar.zoho.com`; Fastmail likewise).
+     * `contacts.zoho.com`, calendars on `calendar.zoho.com`).
      * `MultiServerCardDavWellKnownProbeTest` uses it to check whether contacts are reachable
      * from the CalDAV host alone, or only through a bootstrap constant or another lookup.
      */
@@ -200,22 +200,6 @@ data class CardDavServerConfig(
             dropsAppleAnniversary = true,
         )
 
-        // Fastmail serves CardDAV from carddav.fastmail.com, a different host from its
-        // caldav.fastmail.com CalDAV host. It publishes a _carddavs._tcp SRV record, so an SRV
-        // lookup ([org.onekash.kashcal.sync.carddav.CardDavHostResolver]) reaches it from the
-        // bare domain; the well-known probe measures whether well-known alone also gets there.
-        // It needs an app-specific password, as on its CalDAV side.
-        val FASTMAIL = CardDavServerConfig(
-            name = "Fastmail",
-            serverKey = null,
-            usernameKey = "FASTMAIL_USERNAME",
-            passwordKey = "FASTMAIL_PASSWORD",
-            defaultServerUrl = "https://carddav.fastmail.com",
-            caldavHostUrl = "https://caldav.fastmail.com",
-            quirksFactory = { url -> DefaultCardDavQuirks(url) },
-            usesWellKnownDiscovery = true,
-        )
-
         // mailbox.org (Open-Xchange) serves both CalDAV and CardDAV from dav.mailbox.org: a
         // same-host provider, though it publishes SRV records. It covers a same-host well-known
         // path beside the split-host ones and reuses the MAILBOX_* CalDAV credentials.
@@ -246,11 +230,11 @@ data class CardDavServerConfig(
         ) + PROXIES
 
         /**
-         * Returns [allServers] plus Zoho and Fastmail, the hosted providers kept out of it, for
+         * Returns [allServers] plus Zoho, the hosted provider kept out of it, for
          * the probes that walk them too (`MultiServerCardDavWellKnownProbeTest`,
          * `MultiServerCardDavPhotoPushProbeTest`). mailbox.org is already in [allServers].
          */
         fun allDiscoveryProbeServers(): List<CardDavServerConfig> =
-            allServers() + listOf(ZOHO, FASTMAIL)
+            allServers() + listOf(ZOHO)
     }
 }

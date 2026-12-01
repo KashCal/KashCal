@@ -1,12 +1,15 @@
 package org.onekash.kashcal.reminder.receiver
 
 import android.content.Intent
+import androidx.test.core.app.ApplicationProvider
 import io.mockk.coEvery
 import io.mockk.coJustRun
 import io.mockk.coVerify
 import io.mockk.coVerifyOrder
 import io.mockk.every
+import io.mockk.just
 import io.mockk.mockk
+import io.mockk.runs
 import io.mockk.verify
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.ExperimentalCoroutinesApi
@@ -19,6 +22,7 @@ import org.junit.Test
 import org.junit.runner.RunWith
 import org.onekash.kashcal.data.db.entity.ReminderStatus
 import org.onekash.kashcal.data.db.entity.ScheduledReminder
+import org.onekash.kashcal.domain.meeting.resolveMeetingDisplay
 import org.onekash.kashcal.reminder.notification.ReminderNotificationManager
 import org.onekash.kashcal.reminder.scheduler.ReminderScheduler
 import org.robolectric.RobolectricTestRunner
@@ -108,7 +112,7 @@ class ReminderAlarmReceiverTest {
         coEvery { scheduler.shouldFireReminder(EVENT_ID) } returns true
         coEvery { scheduler.hasLiveOccurrenceForReminder(reminder) } returns true
         coEvery { scheduler.isCalendarMutedForReminder(reminder) } returns false
-        stubPost(notificationManager, reminder)
+        stubPost(scheduler, notificationManager, reminder)
         coEvery { scheduler.getSiblingReminderIds(reminder) } returns emptyList()
         coJustRun { scheduler.markAsFired(REMINDER_ID) }
         coEvery { scheduler.scheduleUpcomingReminders() } returns 0
@@ -200,7 +204,7 @@ class ReminderAlarmReceiverTest {
         coEvery { scheduler.shouldFireReminder(EVENT_ID) } returns true
         coEvery { scheduler.hasLiveOccurrenceForReminder(reminder) } returns true
         coEvery { scheduler.isCalendarMutedForReminder(reminder) } returns false
-        stubPost(notificationManager, reminder)
+        stubPost(scheduler, notificationManager, reminder)
         coEvery { scheduler.getSiblingReminderIds(reminder) } returns emptyList()
         coJustRun { scheduler.markAsFired(REMINDER_ID) }
         coEvery { scheduler.scheduleUpcomingReminders() } returns 0
@@ -220,7 +224,7 @@ class ReminderAlarmReceiverTest {
         coEvery { scheduler.shouldFireReminder(EVENT_ID) } returns true
         coEvery { scheduler.hasLiveOccurrenceForReminder(reminder) } returns true
         coEvery { scheduler.isCalendarMutedForReminder(reminder) } returns false
-        stubPost(notificationManager, reminder)
+        stubPost(scheduler, notificationManager, reminder)
         coEvery { scheduler.getSiblingReminderIds(reminder) } returns emptyList()
         coJustRun { scheduler.markAsFired(REMINDER_ID) }
         coEvery { scheduler.scheduleUpcomingReminders() } returns 0
@@ -266,7 +270,7 @@ class ReminderAlarmReceiverTest {
         coEvery { scheduler.isCalendarMutedForReminder(reminder) } returns false
         coEvery { scheduler.getSiblingReminderIds(reminder) } returns listOf(41L, 42L)
         every { notificationManager.cancelNotification(any()) } returns Unit
-        stubPost(notificationManager, reminder)
+        stubPost(scheduler, notificationManager, reminder)
         coJustRun { scheduler.markAsFired(REMINDER_ID) }
         coEvery { scheduler.scheduleUpcomingReminders() } returns 0
 
@@ -295,7 +299,7 @@ class ReminderAlarmReceiverTest {
         coEvery { scheduler.isCalendarMutedForReminder(reminder) } returns false
         coEvery { scheduler.getSiblingReminderIds(reminder) } returns listOf(41L)
         every { notificationManager.cancelNotification(any()) } returns Unit
-        stubPost(notificationManager, reminder)
+        stubPost(scheduler, notificationManager, reminder)
         coJustRun { scheduler.markAsFired(REMINDER_ID) }
         coEvery { scheduler.scheduleUpcomingReminders() } returns 0
 
@@ -314,7 +318,7 @@ class ReminderAlarmReceiverTest {
         coEvery { scheduler.hasLiveOccurrenceForReminder(reminder) } returns true
         coEvery { scheduler.isCalendarMutedForReminder(reminder) } returns false
         coEvery { scheduler.getSiblingReminderIds(reminder) } returns emptyList()
-        stubPost(notificationManager, reminder)
+        stubPost(scheduler, notificationManager, reminder)
         coJustRun { scheduler.markAsFired(REMINDER_ID) }
         coEvery { scheduler.scheduleUpcomingReminders() } returns 0
 
@@ -336,7 +340,7 @@ class ReminderAlarmReceiverTest {
         coEvery { scheduler.hasLiveOccurrenceForReminder(reminder) } returns true
         coEvery { scheduler.isCalendarMutedForReminder(reminder) } returns false
         coEvery { scheduler.getSiblingReminderIds(reminder) } throws RuntimeException("database closed")
-        stubPost(notificationManager, reminder)
+        stubPost(scheduler, notificationManager, reminder)
         coJustRun { scheduler.markAsFired(REMINDER_ID) }
         coEvery { scheduler.scheduleUpcomingReminders() } returns 0
 
@@ -390,7 +394,7 @@ class ReminderAlarmReceiverTest {
         coEvery { scheduler.isCalendarMutedForReminder(reminder) } returns false
         coEvery { scheduler.getSiblingReminderIds(reminder) } returns listOf(41L)
         every { notificationManager.cancelNotification(any()) } returns Unit
-        stubPost(notificationManager, reminder)
+        stubPost(scheduler, notificationManager, reminder)
         coJustRun { scheduler.markAsFired(REMINDER_ID) }
         coEvery { scheduler.scheduleUpcomingReminders() } returns 0
 
@@ -438,7 +442,7 @@ class ReminderAlarmReceiverTest {
         coEvery { scheduler.shouldFireReminder(EVENT_ID) } returns true
         coEvery { scheduler.hasLiveOccurrenceForReminder(reminder) } returns true
         coEvery { scheduler.isCalendarMutedForReminder(reminder) } returns false
-        stubPost(notificationManager, reminder)
+        stubPost(scheduler, notificationManager, reminder)
         coEvery { scheduler.getSiblingReminderIds(reminder) } returns emptyList()
         coJustRun { scheduler.markAsFired(REMINDER_ID) }
         coEvery { scheduler.scheduleUpcomingReminders() } returns 3
@@ -461,7 +465,7 @@ class ReminderAlarmReceiverTest {
         coEvery { scheduler.shouldFireReminder(EVENT_ID) } returns true
         coEvery { scheduler.hasLiveOccurrenceForReminder(reminder) } returns true
         coEvery { scheduler.isCalendarMutedForReminder(reminder) } returns false
-        stubPost(notificationManager, reminder)
+        stubPost(scheduler, notificationManager, reminder)
         coEvery { scheduler.getSiblingReminderIds(reminder) } returns emptyList()
         coJustRun { scheduler.markAsFired(REMINDER_ID) }
         coEvery { scheduler.scheduleUpcomingReminders() } throws IllegalStateException("database closed")
@@ -481,7 +485,7 @@ class ReminderAlarmReceiverTest {
         coEvery { scheduler.shouldFireReminder(EVENT_ID) } returns true
         coEvery { scheduler.hasLiveOccurrenceForReminder(reminder) } returns true
         coEvery { scheduler.isCalendarMutedForReminder(reminder) } returns false
-        stubPost(notificationManager, reminder)
+        stubPost(scheduler, notificationManager, reminder)
         coEvery { scheduler.getSiblingReminderIds(reminder) } returns emptyList()
         coJustRun { scheduler.markAsFired(REMINDER_ID) }
         coEvery { scheduler.scheduleUpcomingReminders() } throws CancellationException("timed out")
@@ -533,7 +537,7 @@ class ReminderAlarmReceiverTest {
 
         receiver.handleAlarm(scheduler, notificationManager, REMINDER_ID)
 
-        coVerify(exactly = 0) { notificationManager.buildNotification(any()) }
+        coVerify(exactly = 0) { notificationManager.buildNotification(any(), any()) }
         verify(exactly = 0) { notificationManager.postNotification(any(), any()) }
         verify(exactly = 0) { notificationManager.cancelNotification(any()) }
         coVerify(exactly = 0) { scheduler.getSiblingReminderIds(any()) }
@@ -573,13 +577,90 @@ class ReminderAlarmReceiverTest {
         coVerify(exactly = 0) { scheduler.markAsFired(any()) }
     }
 
+    // ==================== Meeting link ====================
+
+    @Test
+    fun `the notification gets the meeting the event row holds`() = runTest {
+        val scheduler = mockk<ReminderScheduler>()
+        val notificationManager = mockk<ReminderNotificationManager>()
+        val reminder = reminder(status = ReminderStatus.PENDING)
+        val meeting = resolveMeetingDisplay("Room 4B", "https://meet.google.com/abc-defg-hij", null)
+        coEvery { scheduler.getReminder(REMINDER_ID) } returns reminder
+        coEvery { scheduler.shouldFireReminder(EVENT_ID) } returns true
+        coEvery { scheduler.hasLiveOccurrenceForReminder(reminder) } returns true
+        coEvery { scheduler.isCalendarMutedForReminder(reminder) } returns false
+        coEvery { scheduler.getSiblingReminderIds(reminder) } returns emptyList()
+        coJustRun { scheduler.markAsFired(REMINDER_ID) }
+        coEvery { scheduler.scheduleUpcomingReminders() } returns 0
+        coEvery { scheduler.meetingDisplayFor(reminder) } returns meeting
+        coEvery { notificationManager.buildNotification(reminder, meeting) } returns mockk()
+        every { notificationManager.postNotification(reminder, any()) } returns 1
+
+        receiver.handleAlarm(scheduler, notificationManager, REMINDER_ID)
+
+        coVerify(exactly = 1) { notificationManager.buildNotification(reminder, meeting) }
+        verify(exactly = 1) { notificationManager.postNotification(reminder, any()) }
+    }
+
+    @Test
+    fun `a failed meeting lookup still posts the notification without one`() = runTest {
+        val scheduler = mockk<ReminderScheduler>()
+        val notificationManager = mockk<ReminderNotificationManager>()
+        val reminder = reminder(status = ReminderStatus.PENDING)
+        coEvery { scheduler.getReminder(REMINDER_ID) } returns reminder
+        coEvery { scheduler.shouldFireReminder(EVENT_ID) } returns true
+        coEvery { scheduler.hasLiveOccurrenceForReminder(reminder) } returns true
+        coEvery { scheduler.isCalendarMutedForReminder(reminder) } returns false
+        coEvery { scheduler.getSiblingReminderIds(reminder) } returns emptyList()
+        coJustRun { scheduler.markAsFired(REMINDER_ID) }
+        coEvery { scheduler.scheduleUpcomingReminders() } returns 0
+        coEvery { notificationManager.buildNotification(reminder, null) } returns mockk()
+        every { notificationManager.postNotification(reminder, any()) } returns 1
+        coEvery { scheduler.meetingDisplayFor(reminder) } throws IllegalStateException("db closed")
+
+        receiver.handleAlarm(scheduler, notificationManager, REMINDER_ID)
+
+        coVerify(exactly = 1) { notificationManager.buildNotification(reminder, null) }
+        verify(exactly = 1) { notificationManager.postNotification(reminder, any()) }
+    }
+
+    @Test
+    fun `a reminder whose link is only in the event's vendor property gets join`() = runTest {
+        val fixture = org.onekash.kashcal.reminder.ReminderAlarmFixture(ApplicationProvider.getApplicationContext())
+        try {
+            fixture.seedCalendar()
+            val start = System.currentTimeMillis() + 10 * 60_000L
+            val event = fixture.insertEvent("Video interview", start, listOf("-PT15M"))
+            val teams = "https://teams.microsoft.com/l/meetup-join/19%3ameeting_x%40thread.v2/0"
+            fixture.database.eventsDao().update(
+                event.copy(location = "Microsoft Teams Meeting", extraProperties = mapOf("X-MICROSOFT-SKYPETEAMSMEETINGURL" to teams))
+            )
+            val reminderId = fixture.insertReminderRow(event, start, "-PT15M", System.currentTimeMillis() - 1_000)
+            val notificationManager = mockk<ReminderNotificationManager>()
+            val meetings = mutableListOf<org.onekash.kashcal.domain.meeting.MeetingDisplay?>()
+            coEvery { notificationManager.buildNotification(any(), captureNullable(meetings)) } returns mockk()
+            every { notificationManager.postNotification(any(), any()) } returns 1
+            every { notificationManager.cancelNotification(any()) } just runs
+
+            kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
+                receiver.handleAlarm(fixture.scheduler, notificationManager, reminderId)
+            }
+
+            assertEquals(teams, meetings.single()?.link?.url)
+        } finally {
+            fixture.close()
+        }
+    }
+
     // ==================== Helpers ====================
 
-    /** Stubs the build-then-post pair the fire path uses for [reminder]. */
+    /** Stubs the build-then-post pair the fire path uses for [reminder], with no meeting. */
     private fun stubPost(
+        scheduler: ReminderScheduler,
         notificationManager: ReminderNotificationManager,
         reminder: ScheduledReminder,
     ) {
+        coEvery { scheduler.meetingDisplayFor(reminder) } returns null
         coEvery { notificationManager.buildNotification(reminder) } returns mockk()
         every { notificationManager.postNotification(reminder, any()) } returns 1
     }

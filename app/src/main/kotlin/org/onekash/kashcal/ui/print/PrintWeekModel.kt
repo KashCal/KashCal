@@ -2,6 +2,7 @@ package org.onekash.kashcal.ui.print
 
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import org.onekash.kashcal.domain.meeting.meetingDisplay
 import org.onekash.kashcal.domain.model.DisplayEvent
 import org.onekash.kashcal.domain.model.isStripItem
 import org.onekash.kashcal.domain.model.overlapsWindow
@@ -300,7 +301,8 @@ fun buildPrintWeek(
                 title = titles.getValue(event.stableKey),
                 calendarName = calendar?.name ?: event.calendarName,
                 calendarColor = calendar?.color ?: event.calendarColor,
-                location = event.location?.takeIf { it.isNotBlank() },
+                // A paper copy can't open a link: the place and platform name, never a URL.
+                location = event.meetingDisplay().compactText(),
                 repeats = event.hasRrule || event.isChangedOccurrence(),
                 movedText = movedCue(event, roomSeriesAllDayById, dayCodes, zone)?.let { cue ->
                     formats.moved(movedCueLabel(cue, formats.timePattern, formats.locale, weekday, shortDate, zone))

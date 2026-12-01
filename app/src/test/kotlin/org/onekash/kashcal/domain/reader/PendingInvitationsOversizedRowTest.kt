@@ -160,4 +160,22 @@ class PendingInvitationsOversizedRowTest {
 
             assertInboxReads(bigId, goodId)
         }
+
+    @Test
+    fun `an oversized invitation with a teams link near its start still loads with the link`() =
+        runTest {
+            val teams = "https://teams.microsoft.com/l/meetup-join/19%3ameeting_x%40thread.v2/0"
+            val bigId = insertInvitation(
+                "big", "Big invite", BIG_START_MS,
+                description = "Join the meeting now $teams\n" + "D".repeat(OVERSIZED_ROW_CHARS)
+            )
+            val goodId = insertInvitation("good", "Good invite", GOOD_START_MS)
+
+            assertInboxReads(bigId, goodId)
+            val big = EventReader(database).getPendingInvitations(now = NOW_MS).first().single { it.eventId == bigId }
+            assertEquals(true, big.description?.startsWith("Join the meeting now https://teams.microsoft.com/") == true)
+            assertEquals(8192, big.description?.length)
+            val display = org.onekash.kashcal.domain.meeting.resolveMeetingDisplay(big.location, big.url, big.description)
+            assertEquals("Room big · Microsoft Teams", display.compactText())
+        }
 }

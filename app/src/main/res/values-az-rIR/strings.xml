@@ -111,6 +111,11 @@
     <string name="label_event_title">حادیثه باشلیغی</string>
     <string name="label_location">مکان</string>
     <string name="label_location_hint">آدرس یا لینک</string>
+    <string name="location_shows_as_meeting">%1$s کیمی گؤرونور، قوشول دویمه‌سی ایله</string>
+    <string name="action_join">قوشول</string>
+    <string name="cd_join_meeting">%1$s-ه قوشول</string>
+    <string name="cd_copy_link">لینکی کؤچور</string>
+    <string name="link_copied">لینک کؤچورولدو</string>
     <string name="label_notes">قئیدلر</string>
     <string name="label_categories">اِتیکتلر</string>
     <string name="tags_new">یئنی اِتیکت</string>

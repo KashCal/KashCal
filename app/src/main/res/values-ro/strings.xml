@@ -111,6 +111,11 @@
     <string name="label_event_title">Titlu eveniment</string>
     <string name="label_location">Locație</string>
     <string name="label_location_hint">Adresă sau link</string>
+    <string name="location_shows_as_meeting">Apare ca %1$s, cu un buton Alătură-te</string>
+    <string name="action_join">Alătură-te</string>
+    <string name="cd_join_meeting">Alătură-te la %1$s</string>
+    <string name="cd_copy_link">Copiază linkul</string>
+    <string name="link_copied">Link copiat</string>
     <string name="label_notes">Notițe</string>
     <string name="label_categories">Etichete</string>
     <string name="tags_new">Etichetă nouă</string>

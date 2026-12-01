@@ -62,7 +62,7 @@ import javax.imageio.ImageIO
  *
  * Skips (never fails) servers without credentials, unreachable ones, and ones with no writable
  * address book. Runs over [CardDavServerConfig.allDiscoveryProbeServers] so hosted providers
- * (iCloud, Zoho, Fastmail, mailbox.org) are covered alongside the local Docker servers when
+ * (iCloud, Zoho, mailbox.org) are covered alongside the local Docker servers when
  * their credentials are present.
  *
  * Run:

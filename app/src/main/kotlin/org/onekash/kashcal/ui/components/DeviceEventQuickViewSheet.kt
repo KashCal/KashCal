@@ -2,7 +2,6 @@ package org.onekash.kashcal.ui.components
 
 import android.text.format.DateFormat
 import androidx.compose.foundation.background
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -20,13 +19,10 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.selection.SelectionContainer
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.Launch
 import androidx.compose.material.icons.filled.ContentCopy
 import androidx.compose.material.icons.filled.FileDownload
-import androidx.compose.material.icons.filled.Link
 import androidx.compose.material.icons.filled.LocalOffer
 import androidx.compose.material.icons.filled.MoreVert
-import androidx.compose.material.icons.filled.Place
 import androidx.compose.material.icons.filled.Share
 import androidx.compose.material3.BottomSheetDefaults
 import androidx.compose.material3.ButtonDefaults
@@ -54,19 +50,17 @@ import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.paneTitle
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextDecoration
-import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import java.time.Clock
 import org.onekash.kashcal.R
 import org.onekash.kashcal.domain.EmojiMatcher
+import org.onekash.kashcal.domain.meeting.JoinWindow
+import org.onekash.kashcal.domain.meeting.meetingDisplay
 import org.onekash.kashcal.domain.model.DisplayEvent
 import org.onekash.kashcal.domain.rrule.RruleBuilder
 import org.onekash.kashcal.ui.components.pickers.rememberRruleDisplayStrings
+import org.onekash.kashcal.ui.components.weekview.rememberGridMinuteClock
 import org.onekash.kashcal.util.DateTimeUtils
-import org.onekash.kashcal.util.location.openInMaps
-import org.onekash.kashcal.util.text.containsUrl
-import org.onekash.kashcal.util.text.extractUrls
-import org.onekash.kashcal.util.text.shouldOpenExternally
 
 /**
  * Shows the quick view sheet for a device calendar event, in the layout of [EventQuickViewSheet].
@@ -115,9 +109,15 @@ fun DeviceEventQuickViewSheet(
     showShareCardTooltip: Boolean = false,
     onShareCardTooltipDismissed: () -> Unit = {},
     onTagClick: ((String) -> Unit)? = null,
-    timeFormat: String = "system"
+    timeFormat: String = "system",
+    clock: Clock = Clock.systemDefaultZone()
 ) {
     val canWrite = hasWritePermission && isWritableCalendar
+    // Device events have no URL property or vendor properties: location and notes only.
+    val meeting = remember(displayEvent) { displayEvent.meetingDisplay() }
+    // Join is filled from ten minutes before this occurrence to its end; the minute clock turns
+    // it on while the sheet stays open.
+    val nowState = rememberGridMinuteClock(clock)
     val isRecurring = displayEvent.isPartOfRecurringSeries
     val you = attendees.firstOrNull { it.isYou }
     val isCurrentUserOrganizer = you?.isOrganizer == true
@@ -219,50 +219,10 @@ fun DeviceEventQuickViewSheet(
                                 color = MaterialTheme.colorScheme.onSurfaceVariant
                             )
 
-                            val location = displayEvent.location
-                            if (location.isNotEmpty()) {
-                                val locationContext = LocalContext.current
-                                val uriHandler = androidx.compose.ui.platform.LocalUriHandler.current
-                                val hasUrl = remember(location) { containsUrl(location) }
-
-                                Row(
-                                    verticalAlignment = Alignment.CenterVertically,
-                                    modifier = if (hasUrl) {
-                                        Modifier.clickable {
-                                            val urls = extractUrls(location, limit = 1)
-                                            urls.firstOrNull()?.let { detected ->
-                                                if (shouldOpenExternally(detected.url)) {
-                                                    try { uriHandler.openUri(detected.url) } catch (_: Exception) {}
-                                                }
-                                            }
-                                        }
-                                    } else {
-                                        Modifier.clickable { openInMaps(locationContext, location) }
-                                    }
-                                ) {
-                                    Icon(
-                                        imageVector = if (hasUrl) Icons.Default.Link else Icons.Default.Place,
-                                        contentDescription = null,
-                                        modifier = Modifier.size(16.dp),
-                                        tint = MaterialTheme.colorScheme.primary
-                                    )
-                                    Spacer(modifier = Modifier.width(4.dp))
-                                    Text(
-                                        text = location,
-                                        style = MaterialTheme.typography.bodyMedium,
-                                        color = MaterialTheme.colorScheme.primary,
-                                        textDecoration = TextDecoration.Underline,
-                                        maxLines = 2,
-                                        overflow = TextOverflow.Ellipsis
-                                    )
-                                    Spacer(modifier = Modifier.width(4.dp))
-                                    Icon(
-                                        Icons.AutoMirrored.Filled.Launch,
-                                        contentDescription = if (hasUrl) stringResource(R.string.cd_open_link) else stringResource(R.string.cd_open_maps),
-                                        modifier = Modifier.size(14.dp),
-                                        tint = MaterialTheme.colorScheme.primary
-                                    )
-                                }
+                            // The place left once links are out of the location; a meeting link
+                            // gets the join row below instead.
+                            meeting.place?.let { place ->
+                                EventLocationRow(place = place, rawLocation = displayEvent.location)
                             }
 
                             if (displayEvent.categories.isNotEmpty()) {
@@ -314,6 +274,25 @@ fun DeviceEventQuickViewSheet(
                             }
                         }
                     }
+                }
+
+                meeting.link?.let { link ->
+                    Spacer(modifier = Modifier.height(12.dp))
+                    MeetingJoinRow(
+                        link = link,
+                        isJoinNow = {
+                            JoinWindow.isOpen(
+                                startTs = displayEvent.startTs,
+                                endTs = displayEvent.endTs,
+                                nowMs = nowState.value,
+                                isAllDay = displayEvent.isAllDay,
+                                isDeclinedByMe = displayEvent.isDeclinedByMe ||
+                                    you?.status == org.onekash.kashcal.ui.components.attendees.AttendeeStatus.Declined,
+                                isCancelled = displayEvent.isCancelled,
+                            )
+                        },
+                        modifier = Modifier.padding(horizontal = 16.dp)
+                    )
                 }
 
                 if (attendees.isNotEmpty()) {

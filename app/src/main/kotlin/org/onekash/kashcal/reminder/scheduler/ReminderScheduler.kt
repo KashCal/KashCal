@@ -19,6 +19,8 @@ import org.onekash.kashcal.data.db.entity.Event
 import org.onekash.kashcal.data.db.entity.Occurrence
 import org.onekash.kashcal.data.db.entity.ReminderStatus
 import org.onekash.kashcal.data.db.entity.ScheduledReminder
+import org.onekash.kashcal.domain.meeting.MeetingDisplay
+import org.onekash.kashcal.domain.meeting.meetingDisplay
 import org.onekash.kashcal.domain.reader.EventReader
 import org.onekash.kashcal.domain.reader.selfDeclinedEventIds
 import org.onekash.kashcal.reminder.notification.ReminderNotificationChannels
@@ -974,14 +976,21 @@ class ReminderScheduler @Inject constructor(
     }
 
     /**
+     * Returns the meeting of [reminder]'s event row (for an exception occurrence, the exception's
+     * own row), or null when the row is gone.
+     */
+    suspend fun meetingDisplayFor(reminder: ScheduledReminder): MeetingDisplay? =
+        eventReader.getEventById(reminder.eventId)?.meetingDisplay()
+
+    /**
      * Returns whether a reminder for [eventId] should still fire: false if the event no longer
      * exists, is awaiting deletion, or is CANCELLED and was created or cancelled by an ICS
      * import ([Event.importSource]); a cancelled event no import touched still fires.
      *
-     * Reminder rows carry their own copy of the event's display data, so the notification is
-     * built without reading the event. An armed alarm therefore fires even after its whole
-     * event is deleted (row gone) or soft-deleted (awaiting server deletion); this re-checks
-     * the event at fire time so a stale alarm is suppressed.
+     * Reminder rows carry their own copy of the event's display data, so an armed alarm fires
+     * even after its whole event is deleted (row gone) or soft-deleted (awaiting server
+     * deletion); this re-checks the event at fire time so a stale alarm is suppressed. The
+     * notification reads the event row only for its meeting link ([meetingDisplayFor]).
      *
      * Covers every Room-backed event (local, iCloud, CalDAV, ICS, contact birthdays,
      * anniversaries), since they all live in the events table.

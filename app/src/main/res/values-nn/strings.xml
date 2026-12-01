@@ -111,6 +111,11 @@
     <string name="label_event_title">Hendingstittel</string>
     <string name="label_location">Stad</string>
     <string name="label_location_hint">Adresse eller lenkje</string>
+    <string name="location_shows_as_meeting">Blir vist som %1$s, med ein Bli med-knapp</string>
+    <string name="action_join">Bli med</string>
+    <string name="cd_join_meeting">Bli med i %1$s</string>
+    <string name="cd_copy_link">Kopier lenkje</string>
+    <string name="link_copied">Lenkja er kopiert</string>
     <string name="label_notes">Notat</string>
     <string name="label_categories">Taggar</string>
     <string name="tags_new">Ny tagg</string>

@@ -62,10 +62,11 @@ class DeviceCalendarAlarmReceiver : BroadcastReceiver() {
         triggerTime: Long,
         isSnooze: Boolean = false,
         nowMs: Long = System.currentTimeMillis(),
+        joinUrl: String? = null,
     ) {
         showIfAllowed(
             scheduler, notificationManager, eventId, occurrenceTs, title, location,
-            isAllDay, calendarColor, calendarId, triggerTime,
+            isAllDay, calendarColor, calendarId, triggerTime, joinUrl,
         )
         if (isSnooze) {
             scheduler.rescheduleAfterFire()
@@ -84,7 +85,7 @@ class DeviceCalendarAlarmReceiver : BroadcastReceiver() {
             showIfAllowed(
                 scheduler, notificationManager, reminder.eventId, reminder.occurrenceStartTs,
                 reminder.title, reminder.location, reminder.isAllDay, reminder.calendarColor,
-                reminder.calendarId, reminder.triggerTime,
+                reminder.calendarId, reminder.triggerTime, reminder.joinUrl(),
             )
         }
     }
@@ -100,6 +101,7 @@ class DeviceCalendarAlarmReceiver : BroadcastReceiver() {
         calendarColor: Int,
         calendarId: Long,
         triggerTime: Long,
+        joinUrl: String?,
     ) {
         try {
             if (scheduler.shouldFireReminder(eventId, calendarId)) {
@@ -112,6 +114,7 @@ class DeviceCalendarAlarmReceiver : BroadcastReceiver() {
                     calendarColor = calendarColor,
                     calendarId = calendarId,
                     triggerTime = triggerTime,
+                    joinUrl = joinUrl,
                 )
             } else {
                 Log.d(TAG, "Suppressed stale reminder for event ${eventId.maskEventId()}")
@@ -137,6 +140,7 @@ class DeviceCalendarAlarmReceiver : BroadcastReceiver() {
         val calendarColor = intent.getIntExtra(DeviceCalendarReminderScheduler.EXTRA_CALENDAR_COLOR, 0)
         val calendarId = intent.getLongExtra(DeviceCalendarReminderScheduler.EXTRA_CALENDAR_ID, -1L)
         val isSnooze = intent.getBooleanExtra(DeviceCalendarReminderScheduler.EXTRA_IS_SNOOZE, false)
+        val joinUrl = intent.getStringExtra(DeviceCalendarReminderScheduler.EXTRA_JOIN_URL)
 
         if (eventId == -1L || occurrenceTs == -1L) {
             Log.w(TAG, "Missing required extras: eventId=$eventId, occurrenceTs=$occurrenceTs")
@@ -167,6 +171,7 @@ class DeviceCalendarAlarmReceiver : BroadcastReceiver() {
                         calendarId = calendarId,
                         triggerTime = triggerTime,
                         isSnooze = isSnooze,
+                        joinUrl = joinUrl,
                     )
                 }
                 if (completed == null) {

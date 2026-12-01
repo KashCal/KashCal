@@ -111,6 +111,11 @@
     <string name="label_event_title">Įvykio pavadinimas</string>
     <string name="label_location">Vieta</string>
     <string name="label_location_hint">Adresas arba nuoroda</string>
+    <string name="location_shows_as_meeting">Rodoma kaip %1$s su mygtuku Prisijungti</string>
+    <string name="action_join">Prisijungti</string>
+    <string name="cd_join_meeting">Prisijungti prie %1$s</string>
+    <string name="cd_copy_link">Kopijuoti nuorodą</string>
+    <string name="link_copied">Nuoroda nukopijuota</string>
     <string name="label_notes">Pastabos</string>
     <string name="label_categories">Žymos</string>
     <string name="tags_new">Nauja žyma</string>
