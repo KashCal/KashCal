@@ -88,7 +88,7 @@ class MonthWidget : GlanceAppWidget() {
                 value = dataStore.showWeekNumbers.first()
             }
 
-            val targetMonth = remember(monthOffset) {
+            val targetMonth = remember(monthOffset, refreshStamp) {
                 YearMonth.now().plusMonths(monthOffset.toLong())
             }
             val monthGrid = remember(targetMonth, firstDayOfWeek) {

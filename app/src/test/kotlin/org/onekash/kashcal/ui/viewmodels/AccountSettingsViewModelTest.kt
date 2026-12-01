@@ -352,6 +352,19 @@ class AccountSettingsViewModelTest {
         )
     }
 
+    @Test
+    fun `disabling device calendars refreshes widgets after stopping provider reads`() = runTest {
+        val vm = createViewModel()
+        advanceUntilIdle()
+        vm.onToggleDeviceCalendars(false)
+        advanceUntilIdle()
+        coVerifyOrder {
+            dataStore.setDeviceCalendarsEnabled(false)
+            calendarProviderManager.onDisabled()
+            widgetUpdateManager.updateAllWidgets("device_calendars_changed")
+        }
+    }
+
     // ==================== Initial State Tests ====================
 
     @Test
@@ -1912,6 +1925,7 @@ class AccountSettingsViewModelTest {
         advanceUntilIdle()
 
         coVerify { dataStore.setShowEventEmojis(true) }
+        coVerify { widgetUpdateManager.updateAllWidgets("event_emojis_changed") }
     }
 
     @Test
@@ -1923,6 +1937,7 @@ class AccountSettingsViewModelTest {
         advanceUntilIdle()
 
         coVerify { dataStore.setShowEventEmojis(false) }
+        coVerify { widgetUpdateManager.updateAllWidgets("event_emojis_changed") }
     }
 
     @Test
@@ -3746,6 +3761,7 @@ class AccountSettingsViewModelTest {
         advanceUntilIdle()
 
         coVerify(exactly = 1) { calendarProviderManager.onDeviceCalendarSettingsChanged() }
+        coVerify { widgetUpdateManager.updateAllWidgets("device_calendar_selection_changed") }
         verify(exactly = 0) { calendarProviderManager.onEnabled() }
         verify(exactly = 0) { calendarProviderManager.notifyDeviceCalendarChanged() }
     }
@@ -3759,6 +3775,7 @@ class AccountSettingsViewModelTest {
         advanceUntilIdle()
 
         coVerify(exactly = 1) { calendarProviderManager.onDeviceCalendarSettingsChanged() }
+        coVerify { widgetUpdateManager.updateAllWidgets("declined_events_changed") }
         verify(exactly = 0) { calendarProviderManager.onEnabled() }
         verify(exactly = 0) { calendarProviderManager.notifyDeviceCalendarChanged() }
     }
