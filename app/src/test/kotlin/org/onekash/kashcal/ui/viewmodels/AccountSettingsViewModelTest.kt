@@ -218,6 +218,7 @@ class AccountSettingsViewModelTest {
         calendarProviderManager = settingsManagerMock()
         calendarProviderRepository = FakeCalendarProviderRepository()
         dataStore = mockk(relaxed = true)
+        every { dataStore.monthWidgetWeeks } returns MutableStateFlow(0)
         widgetUpdateManager = mockk(relaxed = true)
         deviceCalendarReminderScheduler = mockk(relaxed = true)
         backupExporter = mockk(relaxed = true)
@@ -353,6 +354,18 @@ class AccountSettingsViewModelTest {
     }
 
     // ==================== Initial State Tests ====================
+
+    @Test
+    fun `changing visible weeks persists the count and refreshes widgets`() = runTest {
+        val vm = createViewModel()
+        advanceUntilIdle()
+        vm.setMonthWidgetWeeks(2)
+        advanceUntilIdle()
+        coVerifyOrder {
+            dataStore.setMonthWidgetWeeks(2)
+            widgetUpdateManager.updateAllWidgets("month_widget_weeks_changed")
+        }
+    }
 
     @Test
     fun `initial state is Loading`() = runTest {
