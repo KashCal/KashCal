@@ -113,13 +113,6 @@ class KashCalDataStore(
         setPreference(PreferencesKeys.FIRST_DAY_OF_WEEK, day)
     }
 
-    val monthWidgetWeeks: Flow<Int>
-        get() = getPreference(PreferencesKeys.MONTH_WIDGET_WEEKS, 0).map { it.takeIf { count -> count in 1..5 } ?: 0 }
-
-    suspend fun setMonthWidgetWeeks(weeks: Int) {
-        setPreference(PreferencesKeys.MONTH_WIDGET_WEEKS, weeks.takeIf { it in 1..5 } ?: 0)
-    }
-
     val showWeekNumbers: Flow<Boolean>
         get() = getPreference(PreferencesKeys.SHOW_WEEK_NUMBERS, false)
 

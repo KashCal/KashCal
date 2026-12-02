@@ -1,19 +1,10 @@
 package org.onekash.kashcal.widget
 
-import android.appwidget.AppWidgetManager
-import android.content.ComponentName
-import android.content.Context
-
-/** Change the host's resize floor as well as the rendered grid. No scrolling is needed. */
-internal fun updateMonthWidgetSizing(context: Context, weekCount: Int) {
-    val rows = weekCount.takeIf { it in 1..6 } ?: 6
-    val manager = AppWidgetManager.getInstance(context)
-    val provider = ComponentName(context, MonthWidgetReceiver::class.java)
-    val metadataKey = "org.onekash.kashcal.MONTH_WEEKS_$rows"
-    // Avoid a provider-change broadcast loop when a host starts a fresh Glance session.
-    val info = manager.installedProviders.firstOrNull { it.provider == provider }
-    val expectedHeight = (monthWidgetMinHeightDp(rows) * context.resources.displayMetrics.density + 0.5f).toInt()
-    if (info != null && info.minResizeHeight != expectedHeight) {
-        manager.updateAppWidgetProviderInfo(provider, metadataKey)
-    }
+/** Fit readable weeks to each widget instance, reserving one event-title row per week. */
+internal fun automaticMonthWidgetWeeks(widgetHeightDp: Float, fontScale: Float = 1f): Int {
+    val scale = fontScale.coerceAtLeast(1f)
+    val weekHeight = DAY_NUMBER_BLOCK_HEIGHT_DP * scale +
+        TIMED_TITLE_ROW_HEIGHT_DP * scale + EVENT_ROW_GAP_DP
+    return (monthWidgetGridHeightDp(widgetHeightDp, scale) / weekHeight)
+        .toInt().coerceIn(1, WORST_CASE_MONTH_WEEKS)
 }

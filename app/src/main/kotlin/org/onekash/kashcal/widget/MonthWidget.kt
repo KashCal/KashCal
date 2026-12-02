@@ -63,7 +63,6 @@ class MonthWidget : GlanceAppWidget() {
         // below re-read them on each refresh stamp.
         val dataStore = KashCalDataStore(context)
         val initialSettings = fetchMonthWidgetSettings(dataStore)
-        updateMonthWidgetSizing(context, initialSettings.weekCount)
         // Resolve the accent before provideContent so the first RemoteViews carry the picked seed.
         // Seeding produceState with null renders a frame on the platform dynamic palette, and a
         // host that snapshots it then leaves a seed user on wallpaper colors. Null colors mean the
@@ -115,7 +114,6 @@ class MonthWidget : GlanceAppWidget() {
                     targetMonth0 = targetMonth.monthValue - 1,
                     firstDayOfWeek = firstDayOfWeek,
                     showWeekNumbers = settings.showWeekNumbers,
-                    weekCount = settings.weekCount,
                     maxEventsPerDay = settings.maxEventsPerDay,
                     showEventEmojis = settings.showEventEmojis,
                     forcedDark = colorConfig.forcedDark

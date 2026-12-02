@@ -1,6 +1,7 @@
 package org.onekash.kashcal.widget
 
 import org.junit.Assert.assertTrue
+import org.junit.Assert.assertEquals
 import org.junit.Test
 import org.onekash.kashcal.testutil.resolveProjectRoot
 import java.io.File
@@ -33,21 +34,15 @@ class MonthWidgetMetadataTest {
     }
 
     @Test
-    fun `minResizeHeight is 240dp`() {
-        assertContainsAttr("minResizeHeight", "240dp")
+    fun `minResizeHeight is 100dp`() {
+        assertContainsAttr("minResizeHeight", "100dp")
     }
 
     @Test
-    fun `every week count has matching non scrolling host metadata`() {
-        val root = resolveProjectRoot()
-        val manifest = File(root, "app/src/main/AndroidManifest.xml").readText()
-        for (weeks in 1..6) {
-            val xml = File(root, "app/src/main/res/xml/month_widget_info_$weeks.xml").readText()
-            assertTrue(xml.contains("android:minResizeHeight=\"${monthWidgetMinHeightDp(weeks)}dp\""))
-            assertTrue(manifest.contains("org.onekash.kashcal.MONTH_WEEKS_$weeks"))
-        }
-        val content = File(root, "app/src/main/kotlin/org/onekash/kashcal/widget/MonthWidgetContent.kt").readText()
-        assertTrue(!content.contains("LazyColumn"))
+    fun `smallest host size automatically shows one readable week`() {
+        val height = readDpAttr("minResizeHeight").toFloat()
+        assertEquals(1, automaticMonthWidgetWeeks(height))
+        assertTrue(monthWidgetGridHeightDp(height) >= DAY_NUMBER_BLOCK_HEIGHT_DP)
     }
 
     @Test

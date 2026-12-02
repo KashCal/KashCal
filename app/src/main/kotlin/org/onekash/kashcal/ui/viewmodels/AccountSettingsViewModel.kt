@@ -514,17 +514,6 @@ class AccountSettingsViewModel @Inject constructor(
      */
     private var changeNotificationsPendingEnable = false
 
-    val monthWidgetWeeks = dataStore.monthWidgetWeeks.stateIn(
-        viewModelScope, SharingStarted.WhileSubscribed(5_000), 0
-    )
-
-    fun setMonthWidgetWeeks(weeks: Int) {
-        viewModelScope.launch {
-            dataStore.setMonthWidgetWeeks(weeks)
-            widgetUpdateManager.updateAllWidgets("month_widget_weeks_changed")
-        }
-    }
-
     private val _widgetMaxEventsPerDay = MutableStateFlow(5)
     val widgetMaxEventsPerDay: StateFlow<Int> = _widgetMaxEventsPerDay.asStateFlow()
 

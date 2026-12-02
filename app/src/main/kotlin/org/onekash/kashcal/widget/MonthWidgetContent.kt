@@ -97,9 +97,6 @@ internal const val WEEK_NUMBER_GUTTER_WIDTH_DP = 18
  */
 internal const val MONTH_HEADER_HEIGHT_DP = 48
 
-/** Readable day number, today marker and dots in the compact fixed layout. */
-internal const val MONTH_MIN_WEEK_HEIGHT_DP = 28
-
 /**
  * Vertical space the day-of-week letter row occupies, in dp: [WidgetTypography.monthDayNumber]
  * (14sp ≈ 17dp at font-scale 1.0) plus the row's 4dp vertical padding.
@@ -191,7 +188,7 @@ internal const val TITLE_CHAR_WIDTH_DP = 6
 /**
  * Returns the weeks the widget renders. [MonthGrid.compute] always returns 6 rows (fixed for the
  * full-size view's paging), but a month spans 4 to 6; trailing rows that are all next-month
- * padding are dropped in automatic mode (0). Fixed counts (1..6) select at most that many consecutive month rows,
+ * padding are dropped. A size-derived count (1..6) selects at most that many consecutive month rows,
  * keeping today visible for the current month and starting at row 0 for other months.
  */
 internal fun visibleWeeks(
@@ -240,7 +237,6 @@ internal fun formatMonthHeader(
  * @param monthOffset months from the current month (0 = current)
  * @param targetMonth0 0-indexed month of the displayed month
  * @param firstDayOfWeek java.util.Calendar constant for the first day of the week
- * @param weekCount 0 for the whole month, or 1..6 fixed rows
  * @param showWeekNumbers whether to render the leading week-of-year gutter
  * @param forcedDark the widget's light/dark pin (null = follow system), for the static
  *   adjacent-month text color, which lives outside the Glance scheme and can't see a pinned face
@@ -258,7 +254,6 @@ fun MonthWidgetContent(
     showWeekNumbers: Boolean = false,
     forcedDark: Boolean? = null,
     today: LocalDate = LocalDate.now(),
-    weekCount: Int = 0,
     maxEventsPerDay: Int = 5,
     showEventEmojis: Boolean = true,
 ) {
@@ -284,20 +279,17 @@ fun MonthWidgetContent(
 
         // Each week row takes equal vertical weight, so the rows fill the widget height evenly
         // however many weeks the month spans.
-        val weeks = visibleWeeks(monthGrid, weekCount, today)
-        val gutterLabels = if (showWeekNumbers) weeks.map { it.first().weekNumber.toString() } else emptyList()
-
-        // Titles vs. dots follows the widget size (SizeMode.Exact), not a setting: titles appear
-        // once a worst-case 6-week month fits TITLES_MIN_ROWS rows per cell at the current font
-        // scale ([minWidgetHeightForTitlesDp]). Keying it to widget height, not this month's cell
-        // height, keeps a widget in one mode as the month rolls from 5 to 6 weeks. Row count and
-        // character width track the actual cell, so a taller widget shows more rows.
         val widgetSize = LocalSize.current
         val fontScale = LocalContext.current.resources.configuration.fontScale
         val widgetHeightDp = widgetSize.height.value
+        val weekCount = automaticMonthWidgetWeeks(widgetHeightDp, fontScale)
+        val weeks = visibleWeeks(monthGrid, weekCount, today)
+        val gutterLabels = if (showWeekNumbers) weeks.map { it.first().weekNumber.toString() } else emptyList()
+
+        // Each visible week gets room for a day number and event title before another week is added.
         val cellHeightDp = monthWidgetGridHeightDp(widgetHeightDp, fontScale) / weeks.size
         val cellWidthDp = weekColumnWidthDp(widgetSize.width.value, showWeekNumbers)
-        val showTitles = widgetHeightDp >= minWidgetHeightForTitlesDp(TITLES_MIN_ROWS, fontScale, weekCount.takeIf { it in 1..6 } ?: WORST_CASE_MONTH_WEEKS)
+        val showTitles = widgetHeightDp >= minWidgetHeightForTitlesDp(TITLES_MIN_ROWS, fontScale, weeks.size)
         // Per-week day codes, computed once for both render branches.
         val weekDayCodesList = weeks.map { wk -> wk.map { MonthGrid.computeDayCodeForCell(it, targetYear, targetMonth0) } }
         // Rows that fit by height, sharing the total widget view budget across visible weeks. The floor of 1 guards the rounding
@@ -1125,10 +1117,6 @@ internal fun weekColumnWidthDp(widgetWidthDp: Float, showWeekNumbers: Boolean): 
 internal fun monthWidgetGridHeightDp(widgetHeightDp: Float, fontScale: Float = 1f): Float =
     (widgetHeightDp - MONTH_HEADER_HEIGHT_DP - MONTH_DOW_ROW_HEIGHT_DP * fontScale).coerceAtLeast(0f)
 
-/** Host minimum for the chosen row count; automatic mode reserves a six-week month. */
-internal fun monthWidgetMinHeightDp(weekCount: Int): Int =
-    100 + 28 * ((weekCount.takeIf { it in 1..6 } ?: 6) - 1)
-
 internal fun maxEventRows(cellHeightDp: Float, fontScale: Float = 1f, weekCount: Int = WORST_CASE_MONTH_WEEKS): Int {
     val perRow = TIMED_TITLE_ROW_HEIGHT_DP * fontScale + EVENT_ROW_GAP_DP
     val numberBlock = DAY_NUMBER_BLOCK_HEIGHT_DP * fontScale
@@ -1144,8 +1132,7 @@ internal fun maxEventRows(cellHeightDp: Float, fontScale: Float = 1f, weekCount:
  *
  * It adds [MONTH_HEADER_HEIGHT_DP] and [MONTH_DOW_ROW_HEIGHT_DP] to, per week, the day-number
  * block and [titleRows] rows with their gaps: the same per-row cost [maxEventRows] fits against,
- * so a widget at or above the threshold fits [titleRows] rows. The fixed week count keeps the
- * decision month-stable ([WORST_CASE_MONTH_WEEKS]).
+ * so a widget at or above the threshold fits [titleRows] rows for the visible week count.
  */
 internal fun minWidgetHeightForTitlesDp(titleRows: Int, fontScale: Float = 1f, weekCount: Int = WORST_CASE_MONTH_WEEKS): Float {
     val perRow = TIMED_TITLE_ROW_HEIGHT_DP * fontScale + EVENT_ROW_GAP_DP

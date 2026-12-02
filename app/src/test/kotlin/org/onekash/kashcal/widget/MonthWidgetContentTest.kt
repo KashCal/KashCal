@@ -451,40 +451,20 @@ class MonthWidgetContentTest {
     )
 
     @Test
-    fun `two-week widget renders six titles instead of hiding the last four behind a counter`() =
-        runGlanceAppWidgetUnitTest {
-            setContext(ApplicationProvider.getApplicationContext())
-            setAppWidgetSize(DpSize(400.dp, 600.dp))
-            val events = (1..6).map { i -> createWidgetEvent().copy(
-                eventId = i.toLong(), occurrenceStartTs = i.toLong(), title = "Task$i",
-                startDay = 20261016, endDay = 20261016
-            ) }
-            provideComposable {
-                MonthWidgetContent(
-                    monthGrid = MonthGrid.compute(2026, 9, Calendar.MONDAY),
-                    monthEvents = mapOf(20261016 to events), monthOffset = 0,
-                    targetYear = 2026, targetMonth0 = 9, firstDayOfWeek = Calendar.MONDAY,
-                    today = LocalDate.of(2026, 10, 16), weekCount = 2, maxEventsPerDay = 15
-                )
-            }
-            for (i in 1..6) onAllNodes(hasTextEqualTo("Task$i")).assertCountEquals(1)
-        }
-
-    @Test
     fun `large month widget applies the configured daily limit with a correct overflow count`() =
         runGlanceAppWidgetUnitTest {
             setContext(ApplicationProvider.getApplicationContext())
-            setAppWidgetSize(DpSize(400.dp, 600.dp))
+            setAppWidgetSize(DpSize(400.dp, 900.dp))
             val events = (1..10).map { i -> createWidgetEvent().copy(
                 eventId = i.toLong(), occurrenceStartTs = i.toLong(), title = "Task$i",
-                startDay = 20261016, endDay = 20261016
+                startDay = 20260215, endDay = 20260215
             ) }
             provideComposable {
                 MonthWidgetContent(
-                    monthGrid = MonthGrid.compute(2026, 9, Calendar.MONDAY),
-                    monthEvents = mapOf(20261016 to events), monthOffset = 0,
-                    targetYear = 2026, targetMonth0 = 9, firstDayOfWeek = Calendar.MONDAY,
-                    today = LocalDate.of(2026, 10, 16), weekCount = 2, maxEventsPerDay = 3
+                    monthGrid = MonthGrid.compute(2026, 1, Calendar.SUNDAY),
+                    monthEvents = mapOf(20260215 to events), monthOffset = 0,
+                    targetYear = 2026, targetMonth0 = 1, firstDayOfWeek = Calendar.SUNDAY,
+                    today = LocalDate.of(2026, 2, 15), maxEventsPerDay = 3
                 )
             }
             for (i in 1..3) onAllNodes(hasTextEqualTo("Task$i")).assertCountEquals(1)
@@ -493,20 +473,29 @@ class MonthWidgetContentTest {
         }
 
     @Test
-    fun `minimum height grows only with the configured week count`() {
-        assertEquals(240, monthWidgetMinHeightDp(0))
-        for (weeks in 1..6) {
-            val height = monthWidgetMinHeightDp(weeks)
-            assertTrue(monthWidgetGridHeightDp(height.toFloat()) / weeks >= MONTH_MIN_WEEK_HEIGHT_DP)
-            assertEquals(100 + (weeks - 1) * 28, height)
+    fun `short widget keeps current week and expanding reveals earlier weeks`() {
+        for ((height, earlierWeekCount) in listOf(100 to 0, 304 to 1)) {
+            runGlanceAppWidgetUnitTest {
+                setContext(ApplicationProvider.getApplicationContext())
+                setAppWidgetSize(DpSize(400.dp, height.dp))
+                provideComposable {
+                    MonthWidgetContent(
+                        monthGrid = MonthGrid.compute(2026, 4, Calendar.SUNDAY),
+                        monthEvents = emptyMap(), monthOffset = 0,
+                        targetYear = 2026, targetMonth0 = 4, firstDayOfWeek = Calendar.SUNDAY,
+                        today = LocalDate.of(2026, 5, 31)
+                    )
+                }
+                onAllNodes(hasTextEqualTo("31")).assertCountEquals(1)
+                onAllNodes(hasTextEqualTo("24")).assertCountEquals(earlierWeekCount)
+            }
         }
-        assertEquals(monthWidgetMinHeightDp(6), monthWidgetMinHeightDp(0))
     }
 
     private fun renderTapFixture(block: GlanceAppWidgetUnitTest.() -> Unit) =
         runGlanceAppWidgetUnitTest {
             setContext(ApplicationProvider.getApplicationContext())
-            setAppWidgetSize(DpSize(400.dp, 600.dp))
+            setAppWidgetSize(DpSize(400.dp, 900.dp))
             val grid = MonthGrid.compute(2026, 4, Calendar.SUNDAY)
             provideComposable {
                 MonthWidgetContent(
