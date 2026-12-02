@@ -12,7 +12,7 @@ class MonthWidgetSizingTest {
     fun `resizing adds weeks progressively and expanding restores the whole month`() {
         val grid = MonthGrid.compute(2026, 4, Calendar.SUNDAY)
         val today = LocalDate.of(2026, 5, 31)
-        for ((height, count) in listOf(100 to 1, 150 to 2, 190 to 3, 230 to 4, 270 to 5, 304 to 6)) {
+        for ((height, count) in listOf(80 to 1, 150 to 1, 180 to 1, 210 to 2, 240 to 3, 270 to 4, 300 to 5, 304 to 6)) {
             val weeks = visibleWeeks(grid, automaticMonthWidgetWeeks(height.toFloat()), today)
             assertEquals(count, weeks.size)
             assertTrue(weeks.flatten().any { it.position == MonthGrid.DayPosition.MonthDate && it.dayOfMonth == 31 })
@@ -26,7 +26,16 @@ class MonthWidgetSizingTest {
         for (rows in 4..6) {
             assertEquals(rows, automaticMonthWidgetWeeks(304f, monthWeekCount = rows))
             assertEquals(rows - 1, automaticMonthWidgetWeeks(300f, monthWeekCount = rows))
-            assertEquals(rows - 1, automaticMonthWidgetWeeks(270f, monthWeekCount = rows))
+            assertTrue(automaticMonthWidgetWeeks(270f, monthWeekCount = rows) < rows)
+        }
+    }
+
+    @Test
+    fun `small launcher allocations reach one week for every month length`() {
+        for (rows in 4..6) {
+            for (height in listOf(80f, 100f, 140f, 160f, 180f)) {
+                assertEquals(1, automaticMonthWidgetWeeks(height, monthWeekCount = rows))
+            }
         }
     }
 

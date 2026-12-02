@@ -3,7 +3,10 @@ package org.onekash.kashcal.widget
 /** The provider's default height, at which every week of the month is visible. */
 internal const val MONTH_WIDGET_FULL_MONTH_HEIGHT_DP = 304f
 
-/** Shrink from the actual month's row count as soon as the default height is reduced. */
+/** Small launcher allocations must reach one week before the host hits its resize floor. */
+internal const val MONTH_WIDGET_COMPACT_HEIGHT_DP = 180f
+
+/** Grow from a compact week to the actual month's row count at the default height. */
 internal fun automaticMonthWidgetWeeks(
     widgetHeightDp: Float,
     fontScale: Float = 1f,
@@ -15,7 +18,9 @@ internal fun automaticMonthWidgetWeeks(
         TIMED_TITLE_ROW_HEIGHT_DP * scale + EVENT_ROW_GAP_DP
     val availableHeight = monthWidgetGridHeightDp(widgetHeightDp, scale)
     val fullMonthHeight = monthWidgetGridHeightDp(MONTH_WIDGET_FULL_MONTH_HEIGHT_DP) * scale
-    val proportionalRows = (availableHeight / fullMonthHeight * monthRows).toInt()
+    val compactHeight = monthWidgetGridHeightDp(MONTH_WIDGET_COMPACT_HEIGHT_DP) * scale
+    val growth = (availableHeight - compactHeight) / (fullMonthHeight - compactHeight)
+    val proportionalRows = (1f + growth * (monthRows - 1)).toInt()
     val readableRows = (availableHeight / minimumWeekHeight).toInt()
     return minOf(proportionalRows, readableRows).coerceIn(1, monthRows)
 }

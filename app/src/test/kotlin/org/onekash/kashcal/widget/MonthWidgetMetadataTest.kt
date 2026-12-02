@@ -34,15 +34,15 @@ class MonthWidgetMetadataTest {
     }
 
     @Test
-    fun `minResizeHeight is 100dp`() {
-        assertContainsAttr("minResizeHeight", "100dp")
+    fun `minResizeHeight is 80dp`() {
+        assertContainsAttr("minResizeHeight", "80dp")
     }
 
     @Test
     fun `smallest host size automatically shows one readable week`() {
         val height = readDpAttr("minResizeHeight").toFloat()
         assertEquals(1, automaticMonthWidgetWeeks(height))
-        assertTrue(monthWidgetGridHeightDp(height) >= DAY_NUMBER_BLOCK_HEIGHT_DP)
+        assertTrue(monthWidgetGridHeightDp(height, showWeekdayHeaders = false) >= DAY_NUMBER_BLOCK_HEIGHT_DP)
     }
 
     @Test

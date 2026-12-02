@@ -474,7 +474,7 @@ class MonthWidgetContentTest {
 
     @Test
     fun `short widget keeps current week and expanding reveals earlier weeks`() {
-        for ((height, earlierWeekCount) in listOf(100 to 0, 304 to 1)) {
+        for ((height, earlierWeekCount) in listOf(80 to 0, 100 to 0, 180 to 0, 304 to 1)) {
             runGlanceAppWidgetUnitTest {
                 setContext(ApplicationProvider.getApplicationContext())
                 setAppWidgetSize(DpSize(400.dp, height.dp))
@@ -489,12 +489,12 @@ class MonthWidgetContentTest {
                     )
                 }
                 onAllNodes(hasTextEqualTo("31")).assertCountEquals(1)
-                onAllNodes(hasTextEqualTo("Compact")).assertCountEquals(1)
+                onAllNodes(hasTextEqualTo("Compact")).assertCountEquals(if (height >= 100) 1 else 0)
                 onAllNodes(hasTextEqualTo("24")).assertCountEquals(earlierWeekCount)
                 val headers = getDayOfWeekHeaders(Calendar.SUNDAY)
                 for (label in headers.distinct()) {
                     onAllNodes(hasTextEqualTo(label)).assertCountEquals(
-                        if (height == 100) 0 else headers.count { it == label }
+                        if (height <= 180) 0 else headers.count { it == label }
                     )
                 }
             }
