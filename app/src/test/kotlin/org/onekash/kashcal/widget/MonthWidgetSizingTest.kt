@@ -22,6 +22,15 @@ class MonthWidgetSizingTest {
     }
 
     @Test
+    fun `a small reduction from default height removes a week for every month length`() {
+        for (rows in 4..6) {
+            assertEquals(rows, automaticMonthWidgetWeeks(304f, monthWeekCount = rows))
+            assertEquals(rows - 1, automaticMonthWidgetWeeks(300f, monthWeekCount = rows))
+            assertTrue(automaticMonthWidgetWeeks(250f, monthWeekCount = rows) < rows)
+        }
+    }
+
+    @Test
     fun `font scaling reduces week count while preserving title space`() {
         for (scale in listOf(1f, 1.3f, 1.5f, 2f)) {
             for (height in 150..600) {

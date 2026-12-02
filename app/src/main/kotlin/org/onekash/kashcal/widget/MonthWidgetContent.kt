@@ -282,7 +282,8 @@ fun MonthWidgetContent(
         val widgetSize = LocalSize.current
         val fontScale = LocalContext.current.resources.configuration.fontScale
         val widgetHeightDp = widgetSize.height.value
-        val weekCount = automaticMonthWidgetWeeks(widgetHeightDp, fontScale)
+        val monthWeekCount = visibleWeeks(monthGrid).size
+        val weekCount = automaticMonthWidgetWeeks(widgetHeightDp, fontScale, monthWeekCount)
         val weeks = visibleWeeks(monthGrid, weekCount, today)
         val gutterLabels = if (showWeekNumbers) weeks.map { it.first().weekNumber.toString() } else emptyList()
 
