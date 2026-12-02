@@ -1684,4 +1684,110 @@
     <string name="print_doc_numbers_note">Οι αριθμοί αντιστοιχούν στις λεπτομέρειες, όπου κάθε συμβάν αναγράφεται πλήρως.</string>
     <string name="print_doc_times_in">Οι ώρες εμφανίζονται σε %1$s</string>
 
+    <!-- ==================== Year recap ("Your 2026"): share card ==================== -->
+    <string name="recap_card_eyebrow">ΤΟ %1$s ΜΟΥ</string>
+    <string name="recap_persona_early_bird">Πρωινός τύπος</string>
+    <string name="recap_persona_night_owl">Νυχτοπούλι</string>
+    <string name="recap_persona_weekend_warrior">Ήρωας του Σαββατοκύριακου</string>
+    <string name="recap_persona_creature_of_habit">Άνθρωπος της ρουτίνας</string>
+    <string name="recap_persona_juggler">Ζογκλέρ</string>
+    <string name="recap_persona_free_spirit">Ελεύθερο πνεύμα</string>
+    <string name="recap_persona_sprinter">Σπρίντερ</string>
+    <string name="recap_persona_steady">Σταθερός ρυθμός</string>
+    <plurals name="recap_persona_early_bird_line">
+        <item quantity="one">%1$d ημέρα ξεκίνησε πριν από τις %2$s</item>
+        <item quantity="other">%1$d ημέρες ξεκίνησαν πριν από τις %2$s</item>
+    </plurals>
+    <plurals name="recap_persona_night_owl_line">
+        <item quantity="one">%1$d ημέρα κράτησε μετά τις %2$s</item>
+        <item quantity="other">%1$d ημέρες κράτησαν μετά τις %2$s</item>
+    </plurals>
+    <string name="recap_persona_weekend_warrior_line">Το %1$d%% των ωρών σας ήταν Σαββατοκύριακα</string>
+    <string name="recap_persona_creature_of_habit_line">Το %1$d%% των συμβάντων σας ήταν επαναλαμβανόμενα</string>
+    <plurals name="recap_persona_juggler_line">
+        <item quantity="one">%1$d ημέρα με %2$d ή περισσότερα συμβάντα</item>
+        <item quantity="other">%1$d ημέρες με %2$d ή περισσότερα συμβάντα</item>
+    </plurals>
+    <string name="recap_persona_free_spirit_line">Το %1$d%% των ημερών σας ήταν ελεύθερες</string>
+    <string name="recap_persona_sprinter_line">%1$s: %2$s φορές ο συνηθισμένος μήνας σας</string>
+    <string name="recap_persona_steady_line">Κάθε μήνας κοντά στο συνηθισμένο</string>
+    <plurals name="recap_tile_hours">
+        <item quantity="one">ώρα</item>
+        <item quantity="other">ώρες</item>
+    </plurals>
+    <plurals name="recap_tile_events">
+        <item quantity="one">συμβάν</item>
+        <item quantity="other">συμβάντα</item>
+    </plurals>
+    <string name="recap_tile_top_calendar_share">κύριο ημερολόγιο, %1$d%%</string>
+    <string name="recap_percent">%1$d%%</string>
+    <string name="recap_tile_top_calendar">κύριο ημερολόγιο</string>
+    <string name="recap_tile_busiest_month">πιο φορτωμένος μήνας</string>
+    <plurals name="recap_tile_free_days">
+        <item quantity="one">ημέρα για εσάς</item>
+        <item quantity="other">ημέρες για εσάς</item>
+    </plurals>
+
+    <!-- ==================== Year recap ("Your 2026"): story pages ==================== -->
+    <string name="recap_cover_title">Το %1$s σας</string>
+    <string name="recap_cover_line">Μια ματιά πίσω στη χρονιά σας</string>
+    <string name="recap_page_label">ΤΟ %1$s ΣΑΣ</string>
+    <plurals name="recap_hours_unit">
+        <item quantity="one">ώρα στο ημερολόγιό σας</item>
+        <item quantity="other">ώρες στο ημερολόγιό σας</item>
+    </plurals>
+    <plurals name="recap_hours_since_unit">
+        <item quantity="one">ώρα από %1$s</item>
+        <item quantity="other">ώρες από %1$s</item>
+    </plurals>
+    <plurals name="recap_events_unit">
+        <item quantity="one">συμβάν στο ημερολόγιό σας</item>
+        <item quantity="other">συμβάντα στο ημερολόγιό σας</item>
+    </plurals>
+    <plurals name="recap_events_count">
+        <item quantity="one">%1$s συμβάν</item>
+        <item quantity="other">%1$s συμβάντα</item>
+    </plurals>
+    <plurals name="recap_hours_days">
+        <item quantity="one">Δηλαδή πάνω από %1$d ημέρα</item>
+        <item quantity="other">Δηλαδή πάνω από %1$d ημέρες</item>
+    </plurals>
+    <string name="recap_hours_december">Μαζί με τον υπόλοιπο Δεκέμβριο.</string>
+    <string name="recap_since_body">Το ιστορικό συγχρονισμού σας ξεκινά από %1$s.</string>
+    <string name="recap_keep_full_year">Κρατήστε ολόκληρη τη χρονιά</string>
+    <string name="recap_sync_settings">Ρυθμίσεις συγχρονισμού</string>
+    <string name="recap_top_calendar_title">Τον περισσότερο χρόνο σας τον αφιερώσατε στο %1$s</string>
+    <string name="recap_top_calendar_title_unnamed">Τον περισσότερο χρόνο σας τον αφιερώσατε σε ένα ημερολόγιο</string>
+    <string name="recap_top_calendar_next">Ακολούθησε το %1$s, με %2$d%%.</string>
+    <string name="recap_busiest_month_title">%1$s: ο πιο φορτωμένος μήνας σας</string>
+    <plurals name="recap_busiest_day">
+        <item quantity="one">Η πιο φορτωμένη ημέρα σας: %1$s, %2$d συμβάν.</item>
+        <item quantity="other">Η πιο φορτωμένη ημέρα σας: %1$s, %2$d συμβάντα.</item>
+    </plurals>
+    <plurals name="recap_repeats_title">
+        <item quantity="one">%1$s, %2$d φορά</item>
+        <item quantity="other">%1$s, %2$d φορές</item>
+    </plurals>
+    <plurals name="recap_repeats_next">
+        <item quantity="one">Μετά %1$s, %2$d φορά.</item>
+        <item quantity="other">Μετά %1$s, %2$d φορές.</item>
+    </plurals>
+    <plurals name="recap_free_days_big">
+        <item quantity="one">%1$d ημέρα</item>
+        <item quantity="other">%1$d ημέρες</item>
+    </plurals>
+    <string name="recap_free_days_unit">χωρίς τίποτα προγραμματισμένο</string>
+    <plurals name="recap_free_days_title">
+        <item quantity="one">%1$d ημέρα για εσάς</item>
+        <item quantity="other">%1$d ημέρες για εσάς</item>
+    </plurals>
+    <string name="recap_free_run">Το μεγαλύτερο διάστημα: %1$s – %2$s.</string>
+    <string name="recap_last_title">Με το καλό το %1$s</string>
+    <string name="recap_support_title">Φτιάχτηκε στο τηλέφωνό σας, όχι σε διακομιστή</string>
+    <string name="recap_support_detail">Χωρίς διαφημίσεις, χωρίς παρακολούθηση. Βοηθήστε το KashCal να μείνει έτσι.</string>
+    <string name="recap_cd_calendars">Ώρες ανά ημερολόγιο: %1$s</string>
+    <string name="recap_cd_months">Συμβάντα ανά μήνα: %1$s</string>
+    <string name="recap_cd_repeats">Πιο συχνά επαναλαμβανόμενα: %1$s</string>
+    <string name="recap_drawer_row_new_cd">%1$s, νέο</string>
+
 </resources>

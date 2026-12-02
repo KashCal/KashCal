@@ -1684,4 +1684,110 @@
     <string name="print_doc_numbers_note">Númerin samsvara upplýsingunum, þar sem hver viðburður er skráður í heild sinni.</string>
     <string name="print_doc_times_in">Tímar sýndir í %1$s</string>
 
+    <!-- ==================== Year recap ("Your 2026"): share card ==================== -->
+    <string name="recap_card_eyebrow">MITT %1$s</string>
+    <string name="recap_persona_early_bird">Morgunhani</string>
+    <string name="recap_persona_night_owl">Nátthrafn</string>
+    <string name="recap_persona_weekend_warrior">Helgarhetja</string>
+    <string name="recap_persona_creature_of_habit">Vanafastur</string>
+    <string name="recap_persona_juggler">Fjöllistamaður</string>
+    <string name="recap_persona_free_spirit">Frjáls andi</string>
+    <string name="recap_persona_sprinter">Sprettari</string>
+    <string name="recap_persona_steady">Jafn og stöðugur</string>
+    <plurals name="recap_persona_early_bird_line">
+        <item quantity="one">%1$d dagur hófst fyrir %2$s</item>
+        <item quantity="other">%1$d dagar hófust fyrir %2$s</item>
+    </plurals>
+    <plurals name="recap_persona_night_owl_line">
+        <item quantity="one">%1$d dagur stóð fram yfir %2$s</item>
+        <item quantity="other">%1$d dagar stóðu fram yfir %2$s</item>
+    </plurals>
+    <string name="recap_persona_weekend_warrior_line">%1$d%% af tímunum þínum voru um helgar</string>
+    <string name="recap_persona_creature_of_habit_line">%1$d%% af viðburðunum þínum voru endurtekningar</string>
+    <plurals name="recap_persona_juggler_line">
+        <item quantity="one">%1$d dagur með %2$d eða fleiri viðburðum</item>
+        <item quantity="other">%1$d dagar með %2$d eða fleiri viðburðum</item>
+    </plurals>
+    <string name="recap_persona_free_spirit_line">%1$d%% af dögunum þínum voru frídagar</string>
+    <string name="recap_persona_sprinter_line">%1$s var %2$s sinnum annasamari en venjulegur mánuður</string>
+    <string name="recap_persona_steady_line">Hver mánuður nálægt því venjulega</string>
+    <plurals name="recap_tile_hours">
+        <item quantity="one">klukkustund</item>
+        <item quantity="other">klukkustundir</item>
+    </plurals>
+    <plurals name="recap_tile_events">
+        <item quantity="one">viðburður</item>
+        <item quantity="other">viðburðir</item>
+    </plurals>
+    <string name="recap_tile_top_calendar_share">efsta dagatal, %1$d%%</string>
+    <string name="recap_percent">%1$d%%</string>
+    <string name="recap_tile_top_calendar">efsta dagatal</string>
+    <string name="recap_tile_busiest_month">annasamasti mánuður</string>
+    <plurals name="recap_tile_free_days">
+        <item quantity="one">dagur fyrir þig</item>
+        <item quantity="other">dagar fyrir þig</item>
+    </plurals>
+
+    <!-- ==================== Year recap ("Your 2026"): story pages ==================== -->
+    <string name="recap_cover_title">Árið þitt %1$s</string>
+    <string name="recap_cover_line">Litið yfir árið þitt</string>
+    <string name="recap_page_label">ÁRIÐ ÞITT %1$s</string>
+    <plurals name="recap_hours_unit">
+        <item quantity="one">klukkustund í dagatalinu þínu</item>
+        <item quantity="other">klukkustundir í dagatalinu þínu</item>
+    </plurals>
+    <plurals name="recap_hours_since_unit">
+        <item quantity="one">klukkustund síðan %1$s</item>
+        <item quantity="other">klukkustundir síðan %1$s</item>
+    </plurals>
+    <plurals name="recap_events_unit">
+        <item quantity="one">viðburður í dagatalinu þínu</item>
+        <item quantity="other">viðburðir í dagatalinu þínu</item>
+    </plurals>
+    <plurals name="recap_events_count">
+        <item quantity="one">%1$s viðburður</item>
+        <item quantity="other">%1$s viðburðir</item>
+    </plurals>
+    <plurals name="recap_hours_days">
+        <item quantity="one">Það er meira en %1$d dagur</item>
+        <item quantity="other">Það eru meira en %1$d dagar</item>
+    </plurals>
+    <string name="recap_hours_december">Að meðtöldu því sem eftir er af desember.</string>
+    <string name="recap_since_body">Samstillingarferillinn þinn hefst %1$s.</string>
+    <string name="recap_keep_full_year">Halda heilu ári</string>
+    <string name="recap_sync_settings">Samstillingarstillingar</string>
+    <string name="recap_top_calendar_title">Mestur tími þinn fór í %1$s</string>
+    <string name="recap_top_calendar_title_unnamed">Mestur tími þinn fór í eitt dagatal</string>
+    <string name="recap_top_calendar_next">Næst kom %1$s með %2$d%%.</string>
+    <string name="recap_busiest_month_title">%1$s var annasamasti mánuðurinn þinn</string>
+    <plurals name="recap_busiest_day">
+        <item quantity="one">Annasamasti dagurinn þinn: %1$s, %2$d viðburður.</item>
+        <item quantity="other">Annasamasti dagurinn þinn: %1$s, %2$d viðburðir.</item>
+    </plurals>
+    <plurals name="recap_repeats_title">
+        <item quantity="one">%1$s, %2$d sinni</item>
+        <item quantity="other">%1$s, %2$d sinnum</item>
+    </plurals>
+    <plurals name="recap_repeats_next">
+        <item quantity="one">Svo %1$s, %2$d sinni.</item>
+        <item quantity="other">Svo %1$s, %2$d sinnum.</item>
+    </plurals>
+    <plurals name="recap_free_days_big">
+        <item quantity="one">%1$d dagur</item>
+        <item quantity="other">%1$d dagar</item>
+    </plurals>
+    <string name="recap_free_days_unit">án nokkurs á dagskrá</string>
+    <plurals name="recap_free_days_title">
+        <item quantity="one">%1$d dagur fyrir þig</item>
+        <item quantity="other">%1$d dagar fyrir þig</item>
+    </plurals>
+    <string name="recap_free_run">Lengsta tímabilið: %1$s til %2$s.</string>
+    <string name="recap_last_title">Skál fyrir %1$s</string>
+    <string name="recap_support_title">Búið til í símanum þínum, ekki á netþjóni</string>
+    <string name="recap_support_detail">Engar auglýsingar, engin rakning. Hjálpaðu til við að halda KashCal þannig.</string>
+    <string name="recap_cd_calendars">Klukkustundir eftir dagatali: %1$s</string>
+    <string name="recap_cd_months">Viðburðir á mánuði: %1$s</string>
+    <string name="recap_cd_repeats">Oftast endurtekið: %1$s</string>
+    <string name="recap_drawer_row_new_cd">%1$s, nýtt</string>
+
 </resources>

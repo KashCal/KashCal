@@ -1684,4 +1684,110 @@
     <string name="print_doc_numbers_note">Броевите одговараат на деталите, каде секој настан е наведен во целост.</string>
     <string name="print_doc_times_in">Времињата се прикажани во %1$s</string>
 
+    <!-- ==================== Year recap ("Your 2026"): share card ==================== -->
+    <string name="recap_card_eyebrow">МОЈАТА %1$s ГОДИНА</string>
+    <string name="recap_persona_early_bird">Раноранител</string>
+    <string name="recap_persona_night_owl">Ноќна птица</string>
+    <string name="recap_persona_weekend_warrior">Херој на викендот</string>
+    <string name="recap_persona_creature_of_habit">Човек на навики</string>
+    <string name="recap_persona_juggler">Жонглер</string>
+    <string name="recap_persona_free_spirit">Слободен дух</string>
+    <string name="recap_persona_sprinter">Спринтер</string>
+    <string name="recap_persona_steady">Постојано темпо</string>
+    <plurals name="recap_persona_early_bird_line">
+        <item quantity="one">%1$d ден започна пред %2$s</item>
+        <item quantity="other">%1$d дена започнаа пред %2$s</item>
+    </plurals>
+    <plurals name="recap_persona_night_owl_line">
+        <item quantity="one">%1$d ден траеше по %2$s</item>
+        <item quantity="other">%1$d дена траеја по %2$s</item>
+    </plurals>
+    <string name="recap_persona_weekend_warrior_line">%1$d%% од вашите часови беа за викенд</string>
+    <string name="recap_persona_creature_of_habit_line">%1$d%% од вашите настани беа повторувања</string>
+    <plurals name="recap_persona_juggler_line">
+        <item quantity="one">%1$d ден со %2$d или повеќе настани</item>
+        <item quantity="other">%1$d дена со %2$d или повеќе настани</item>
+    </plurals>
+    <string name="recap_persona_free_spirit_line">%1$d%% од вашите денови беа слободни</string>
+    <string name="recap_persona_sprinter_line">%1$s имаше %2$s пати повеќе од вообичаен месец</string>
+    <string name="recap_persona_steady_line">Секој месец близу до вообичаеното</string>
+    <plurals name="recap_tile_hours">
+        <item quantity="one">час</item>
+        <item quantity="other">часа</item>
+    </plurals>
+    <plurals name="recap_tile_events">
+        <item quantity="one">настан</item>
+        <item quantity="other">настани</item>
+    </plurals>
+    <string name="recap_tile_top_calendar_share">главен календар, %1$d%%</string>
+    <string name="recap_percent">%1$d%%</string>
+    <string name="recap_tile_top_calendar">главен календар</string>
+    <string name="recap_tile_busiest_month">најзафатен месец</string>
+    <plurals name="recap_tile_free_days">
+        <item quantity="one">ден само за вас</item>
+        <item quantity="other">дена само за вас</item>
+    </plurals>
+
+    <!-- ==================== Year recap ("Your 2026"): story pages ==================== -->
+    <string name="recap_cover_title">Вашата %1$s година</string>
+    <string name="recap_cover_line">Поглед наназад кон вашата година</string>
+    <string name="recap_page_label">ВАШАТА %1$s ГОДИНА</string>
+    <plurals name="recap_hours_unit">
+        <item quantity="one">час во вашиот календар</item>
+        <item quantity="other">часа во вашиот календар</item>
+    </plurals>
+    <plurals name="recap_hours_since_unit">
+        <item quantity="one">час од %1$s</item>
+        <item quantity="other">часа од %1$s</item>
+    </plurals>
+    <plurals name="recap_events_unit">
+        <item quantity="one">настан во вашиот календар</item>
+        <item quantity="other">настани во вашиот календар</item>
+    </plurals>
+    <plurals name="recap_events_count">
+        <item quantity="one">%1$s настан</item>
+        <item quantity="other">%1$s настани</item>
+    </plurals>
+    <plurals name="recap_hours_days">
+        <item quantity="one">Тоа е повеќе од %1$d ден</item>
+        <item quantity="other">Тоа е повеќе од %1$d дена</item>
+    </plurals>
+    <string name="recap_hours_december">Вклучувајќи го остатокот од декември.</string>
+    <string name="recap_since_body">Вашата историја на синхронизација почнува од %1$s.</string>
+    <string name="recap_keep_full_year">Чувајте цела година</string>
+    <string name="recap_sync_settings">Поставки за синхронизација</string>
+    <string name="recap_top_calendar_title">Најмногу време посветивте на %1$s</string>
+    <string name="recap_top_calendar_title_unnamed">Најмногу време посветивте на еден календар</string>
+    <string name="recap_top_calendar_next">Следуваше %1$s, со %2$d%%.</string>
+    <string name="recap_busiest_month_title">%1$s беше вашиот најзафатен месец</string>
+    <plurals name="recap_busiest_day">
+        <item quantity="one">Вашиот најзафатен ден: %1$s, %2$d настан.</item>
+        <item quantity="other">Вашиот најзафатен ден: %1$s, %2$d настани.</item>
+    </plurals>
+    <plurals name="recap_repeats_title">
+        <item quantity="one">%1$s, %2$d пат</item>
+        <item quantity="other">%1$s, %2$d пати</item>
+    </plurals>
+    <plurals name="recap_repeats_next">
+        <item quantity="one">Потоа %1$s, %2$d пат.</item>
+        <item quantity="other">Потоа %1$s, %2$d пати.</item>
+    </plurals>
+    <plurals name="recap_free_days_big">
+        <item quantity="one">%1$d ден</item>
+        <item quantity="other">%1$d дена</item>
+    </plurals>
+    <string name="recap_free_days_unit">без ништо закажано</string>
+    <plurals name="recap_free_days_title">
+        <item quantity="one">%1$d ден само за вас</item>
+        <item quantity="other">%1$d дена само за вас</item>
+    </plurals>
+    <string name="recap_free_run">Најдолгиот период: %1$s – %2$s.</string>
+    <string name="recap_last_title">Наздравје за %1$s</string>
+    <string name="recap_support_title">Направено на вашиот телефон, не на сервер</string>
+    <string name="recap_support_detail">Без реклами, без следење. Помогнете KashCal да остане таков.</string>
+    <string name="recap_cd_calendars">Часови по календар: %1$s</string>
+    <string name="recap_cd_months">Настани по месец: %1$s</string>
+    <string name="recap_cd_repeats">Најчесто повторувани: %1$s</string>
+    <string name="recap_drawer_row_new_cd">%1$s, ново</string>
+
 </resources>

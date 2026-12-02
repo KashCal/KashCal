@@ -685,6 +685,43 @@ class DeviceEventMapperTest {
         assertEquals("PUBLIC", synthetic.classification)
     }
 
+    // The provider stores EXDATE as RFC 5545 stamps; the export Event, like a Room row, holds
+    // epoch milliseconds, and the ICS mapper reads only those.
+
+    private val march12At10NewYork = 1_710_252_000_000L // 2024-03-12T14:00:00Z
+
+    @Test
+    fun `toExportEvent turns a UTC EXDATE stamp into epoch milliseconds`() {
+        val event = createDeviceEvent(rrule = "FREQ=WEEKLY", exdate = "20240312T140000Z")
+
+        assertEquals(march12At10NewYork.toString(), event.toExportEvent().exdate)
+    }
+
+    @Test
+    fun `toExportEvent reads local EXDATE stamps in the zone of their prefix`() {
+        val event = createDeviceEvent(rrule = "FREQ=WEEKLY", timezone = "UTC", exdate = "America/New_York;20240312T100000")
+
+        assertEquals(march12At10NewYork.toString(), event.toExportEvent().exdate)
+    }
+
+    @Test
+    fun `toExportEvent turns an all-day series' EXDATE dates into UTC midnights`() {
+        val event = createDeviceEvent(rrule = "FREQ=DAILY", isAllDay = true, timezone = "UTC", exdate = "20240312\n20240313")
+
+        assertEquals("1710201600000,1710288000000", event.toExportEvent().exdate)
+    }
+
+    @Test
+    fun `toExportEvent drops EXDATE stamps it can't read and keeps the rest`() {
+        val timed = createDeviceEvent(rrule = "FREQ=WEEKLY", exdate = "garbage,20240319,20240312T140000Z")
+        val allDay = createDeviceEvent(rrule = "FREQ=DAILY", isAllDay = true, timezone = "UTC", exdate = "20241399,20240312")
+
+        assertEquals(march12At10NewYork.toString(), timed.toExportEvent().exdate)
+        assertEquals("1710201600000", allDay.toExportEvent().exdate)
+        assertNull(createDeviceEvent(rrule = "FREQ=WEEKLY", exdate = "garbage").toExportEvent().exdate)
+        assertNull(createDeviceEvent(rrule = "FREQ=WEEKLY").toExportEvent().exdate)
+    }
+
     @Test
     fun `toExportEvent recurring master preserves RRULE and uses own id for UID`() {
         val event = createDeviceEvent(
@@ -1111,7 +1148,8 @@ class DeviceEventMapperTest {
         availability: Int = 0,
         status: Int = 1,
         timezone: String = "America/New_York",
-        categories: List<String> = emptyList()
+        categories: List<String> = emptyList(),
+        exdate: String? = null,
     ): DeviceEvent = DeviceEvent(
         id = id,
         calendarId = calendarId,
@@ -1124,7 +1162,7 @@ class DeviceEventMapperTest {
         isAllDay = isAllDay,
         rrule = rrule,
         rdate = null,
-        exdate = null,
+        exdate = exdate,
         exrule = null,
         timezone = timezone,
         originalId = originalId,

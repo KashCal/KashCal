@@ -1599,4 +1599,94 @@
     <string name="print_doc_numbers_note">Các số khớp với trang chi tiết, nơi liệt kê đầy đủ mọi sự kiện.</string>
     <string name="print_doc_times_in">Giờ hiển thị theo %1$s</string>
 
+    <!-- ==================== Year recap ("Your 2026"): share card ==================== -->
+    <string name="recap_card_eyebrow">NĂM %1$s CỦA TÔI</string>
+    <string name="recap_persona_early_bird">Người dậy sớm</string>
+    <string name="recap_persona_night_owl">Cú đêm</string>
+    <string name="recap_persona_weekend_warrior">Chiến binh cuối tuần</string>
+    <string name="recap_persona_creature_of_habit">Người nề nếp</string>
+    <string name="recap_persona_juggler">Người đa nhiệm</string>
+    <string name="recap_persona_free_spirit">Tâm hồn tự do</string>
+    <string name="recap_persona_sprinter">Người bứt tốc</string>
+    <string name="recap_persona_steady">Người đều đặn</string>
+    <plurals name="recap_persona_early_bird_line">
+        <item quantity="other">%1$d ngày bắt đầu trước %2$s</item>
+    </plurals>
+    <plurals name="recap_persona_night_owl_line">
+        <item quantity="other">%1$d ngày kéo dài quá %2$s</item>
+    </plurals>
+    <string name="recap_persona_weekend_warrior_line">%1$d%% số giờ của bạn rơi vào cuối tuần</string>
+    <string name="recap_persona_creature_of_habit_line">%1$d%% sự kiện của bạn là sự kiện lặp lại</string>
+    <plurals name="recap_persona_juggler_line">
+        <item quantity="other">%1$d ngày có từ %2$d sự kiện trở lên</item>
+    </plurals>
+    <string name="recap_persona_free_spirit_line">%1$d%% số ngày của bạn để trống</string>
+    <string name="recap_persona_sprinter_line">%1$s gấp %2$s lần tháng thường lệ</string>
+    <string name="recap_persona_steady_line">Tháng nào cũng gần như thường lệ</string>
+    <plurals name="recap_tile_hours">
+        <item quantity="other">giờ</item>
+    </plurals>
+    <plurals name="recap_tile_events">
+        <item quantity="other">sự kiện</item>
+    </plurals>
+    <string name="recap_tile_top_calendar_share">lịch hàng đầu, %1$d%%</string>
+    <string name="recap_percent">%1$d%%</string>
+    <string name="recap_tile_top_calendar">lịch hàng đầu</string>
+    <string name="recap_tile_busiest_month">tháng bận nhất</string>
+    <plurals name="recap_tile_free_days">
+        <item quantity="other">ngày cho riêng bạn</item>
+    </plurals>
+
+    <!-- ==================== Year recap ("Your 2026"): story pages ==================== -->
+    <string name="recap_cover_title">Năm %1$s của bạn</string>
+    <string name="recap_cover_line">Nhìn lại năm của bạn</string>
+    <string name="recap_page_label">NĂM %1$s CỦA BẠN</string>
+    <plurals name="recap_hours_unit">
+        <item quantity="other">giờ trên lịch của bạn</item>
+    </plurals>
+    <plurals name="recap_hours_since_unit">
+        <item quantity="other">giờ kể từ %1$s</item>
+    </plurals>
+    <plurals name="recap_events_unit">
+        <item quantity="other">sự kiện trên lịch của bạn</item>
+    </plurals>
+    <plurals name="recap_events_count">
+        <item quantity="other">%1$s sự kiện</item>
+    </plurals>
+    <plurals name="recap_hours_days">
+        <item quantity="other">Tức là hơn %1$d ngày</item>
+    </plurals>
+    <string name="recap_hours_december">Bao gồm phần còn lại của tháng 12.</string>
+    <string name="recap_since_body">Lịch sử đồng bộ của bạn bắt đầu từ %1$s.</string>
+    <string name="recap_keep_full_year">Giữ trọn một năm</string>
+    <string name="recap_sync_settings">Cài đặt đồng bộ</string>
+    <string name="recap_top_calendar_title">Phần lớn thời gian của bạn dành cho %1$s</string>
+    <string name="recap_top_calendar_title_unnamed">Phần lớn thời gian của bạn dành cho một lịch</string>
+    <string name="recap_top_calendar_next">Tiếp theo là %1$s, chiếm %2$d%%.</string>
+    <string name="recap_busiest_month_title">%1$s là tháng bận nhất của bạn</string>
+    <plurals name="recap_busiest_day">
+        <item quantity="other">Ngày bận nhất: %1$s, %2$d sự kiện.</item>
+    </plurals>
+    <plurals name="recap_repeats_title">
+        <item quantity="other">%1$s, %2$d lần</item>
+    </plurals>
+    <plurals name="recap_repeats_next">
+        <item quantity="other">Tiếp theo là %1$s, %2$d lần.</item>
+    </plurals>
+    <plurals name="recap_free_days_big">
+        <item quantity="other">%1$d ngày</item>
+    </plurals>
+    <string name="recap_free_days_unit">không có gì trong lịch</string>
+    <plurals name="recap_free_days_title">
+        <item quantity="other">%1$d ngày cho riêng bạn</item>
+    </plurals>
+    <string name="recap_free_run">Chuỗi dài nhất: %1$s đến %2$s.</string>
+    <string name="recap_last_title">Nâng ly chào %1$s</string>
+    <string name="recap_support_title">Tạo trên điện thoại của bạn, không phải máy chủ</string>
+    <string name="recap_support_detail">Không quảng cáo, không theo dõi. Hãy giúp KashCal giữ nguyên như vậy.</string>
+    <string name="recap_cd_calendars">Số giờ theo lịch: %1$s</string>
+    <string name="recap_cd_months">Sự kiện mỗi tháng: %1$s</string>
+    <string name="recap_cd_repeats">Lặp lại nhiều nhất: %1$s</string>
+    <string name="recap_drawer_row_new_cd">%1$s, mới</string>
+
 </resources>

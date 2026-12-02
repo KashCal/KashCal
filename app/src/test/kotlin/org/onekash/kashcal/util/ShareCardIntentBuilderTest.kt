@@ -12,7 +12,8 @@ import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
 
 /**
- * Tests [ShareCardIntentBuilder.buildPayload], which ShareCardSheet's Send handler calls.
+ * Tests [ShareCardIntentBuilder.buildPayload], which both share sheets reach through
+ * shareCapturedCard.
  *
  * With both URIs: one `ACTION_SEND_MULTIPLE` with both in `EXTRA_STREAM` and in ClipData, the
  * wildcard type and the read grant flag. With only the PNG (the ICS export failed): a plain

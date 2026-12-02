@@ -1685,4 +1685,110 @@
     <string name="print_doc_numbers_note">La numeroj kongruas kun la detaloj, kiuj listigas ĉiun eventon plene.</string>
     <string name="print_doc_times_in">Horoj laŭ %1$s</string>
 
+    <!-- ==================== Year recap ("Your 2026"): share card ==================== -->
+    <string name="recap_card_eyebrow">MIA %1$s</string>
+    <string name="recap_persona_early_bird">Matenemulo</string>
+    <string name="recap_persona_night_owl">Noktemulo</string>
+    <string name="recap_persona_weekend_warrior">Semajnfina heroo</string>
+    <string name="recap_persona_creature_of_habit">Kutimemulo</string>
+    <string name="recap_persona_juggler">Ĵonglisto</string>
+    <string name="recap_persona_free_spirit">Libera animo</string>
+    <string name="recap_persona_sprinter">Spurtemulo</string>
+    <string name="recap_persona_steady">Konstanta</string>
+    <plurals name="recap_persona_early_bird_line">
+        <item quantity="one">%1$d tago komenciĝis antaŭ %2$s</item>
+        <item quantity="other">%1$d tagoj komenciĝis antaŭ %2$s</item>
+    </plurals>
+    <plurals name="recap_persona_night_owl_line">
+        <item quantity="one">%1$d tago daŭris post %2$s</item>
+        <item quantity="other">%1$d tagoj daŭris post %2$s</item>
+    </plurals>
+    <string name="recap_persona_weekend_warrior_line">%1$d%% de viaj horoj estis dum semajnfinoj</string>
+    <string name="recap_persona_creature_of_habit_line">%1$d%% de viaj eventoj estis ripetoj</string>
+    <plurals name="recap_persona_juggler_line">
+        <item quantity="one">%1$d tago kun %2$d aŭ pli da eventoj</item>
+        <item quantity="other">%1$d tagoj kun %2$d aŭ pli da eventoj</item>
+    </plurals>
+    <string name="recap_persona_free_spirit_line">%1$d%% de viaj tagoj estis liberaj</string>
+    <string name="recap_persona_sprinter_line">%1$s estis %2$s-oble via kutima monato</string>
+    <string name="recap_persona_steady_line">Ĉiu monato proksima al via kutimo</string>
+    <plurals name="recap_tile_hours">
+        <item quantity="one">horo</item>
+        <item quantity="other">horoj</item>
+    </plurals>
+    <plurals name="recap_tile_events">
+        <item quantity="one">evento</item>
+        <item quantity="other">eventoj</item>
+    </plurals>
+    <string name="recap_tile_top_calendar_share">ĉefa kalendaro, %1$d%%</string>
+    <string name="recap_percent">%1$d%%</string>
+    <string name="recap_tile_top_calendar">ĉefa kalendaro</string>
+    <string name="recap_tile_busiest_month">plej okupita monato</string>
+    <plurals name="recap_tile_free_days">
+        <item quantity="one">tago por vi</item>
+        <item quantity="other">tagoj por vi</item>
+    </plurals>
+
+    <!-- ==================== Year recap ("Your 2026"): story pages ==================== -->
+    <string name="recap_cover_title">Via %1$s</string>
+    <string name="recap_cover_line">Retrorigardo al via jaro</string>
+    <string name="recap_page_label">VIA %1$s</string>
+    <plurals name="recap_hours_unit">
+        <item quantity="one">horo en via kalendaro</item>
+        <item quantity="other">horoj en via kalendaro</item>
+    </plurals>
+    <plurals name="recap_hours_since_unit">
+        <item quantity="one">horo ekde %1$s</item>
+        <item quantity="other">horoj ekde %1$s</item>
+    </plurals>
+    <plurals name="recap_events_unit">
+        <item quantity="one">evento en via kalendaro</item>
+        <item quantity="other">eventoj en via kalendaro</item>
+    </plurals>
+    <plurals name="recap_events_count">
+        <item quantity="one">%1$s evento</item>
+        <item quantity="other">%1$s eventoj</item>
+    </plurals>
+    <plurals name="recap_hours_days">
+        <item quantity="one">Tio estas pli ol %1$d tago</item>
+        <item quantity="other">Tio estas pli ol %1$d tagoj</item>
+    </plurals>
+    <string name="recap_hours_december">Inkluzive de la resto de decembro.</string>
+    <string name="recap_since_body">Via sinkroniga historio komenciĝas je %1$s.</string>
+    <string name="recap_keep_full_year">Konservi plenan jaron</string>
+    <string name="recap_sync_settings">Sinkronigaj agordoj</string>
+    <string name="recap_top_calendar_title">Plej multe de via tempo iris al %1$s</string>
+    <string name="recap_top_calendar_title_unnamed">Plej multe de via tempo iris al unu kalendaro</string>
+    <string name="recap_top_calendar_next">Sekvis %1$s, kun %2$d%%.</string>
+    <string name="recap_busiest_month_title">%1$s estis via plej okupita monato</string>
+    <plurals name="recap_busiest_day">
+        <item quantity="one">Via plej okupita tago: %1$s, %2$d evento.</item>
+        <item quantity="other">Via plej okupita tago: %1$s, %2$d eventoj.</item>
+    </plurals>
+    <plurals name="recap_repeats_title">
+        <item quantity="one">%1$s, %2$d fojon</item>
+        <item quantity="other">%1$s, %2$d fojojn</item>
+    </plurals>
+    <plurals name="recap_repeats_next">
+        <item quantity="one">Poste %1$s, %2$d fojon.</item>
+        <item quantity="other">Poste %1$s, %2$d fojojn.</item>
+    </plurals>
+    <plurals name="recap_free_days_big">
+        <item quantity="one">%1$d tago</item>
+        <item quantity="other">%1$d tagoj</item>
+    </plurals>
+    <string name="recap_free_days_unit">sen io planita</string>
+    <plurals name="recap_free_days_title">
+        <item quantity="one">%1$d tago por vi</item>
+        <item quantity="other">%1$d tagoj por vi</item>
+    </plurals>
+    <string name="recap_free_run">La plej longa periodo: de %1$s ĝis %2$s.</string>
+    <string name="recap_last_title">Toston al %1$s!</string>
+    <string name="recap_support_title">Farita en via telefono, ne en servilo</string>
+    <string name="recap_support_detail">Sen reklamoj, sen spurado. Helpu teni KashCal tia.</string>
+    <string name="recap_cd_calendars">Horoj laŭ kalendaro: %1$s</string>
+    <string name="recap_cd_months">Eventoj po monato: %1$s</string>
+    <string name="recap_cd_repeats">Plej ripetitaj: %1$s</string>
+    <string name="recap_drawer_row_new_cd">%1$s, nova</string>
+
 </resources>

@@ -1685,4 +1685,110 @@
     <string name="print_doc_numbers_note">ቁጥሮቹ ከዝርዝሮቹ ጋር ይዛመዳሉ፤ ዝርዝሮቹ እያንዳንዱን ክስተት ሙሉ በሙሉ ይዘረዝራሉ።</string>
     <string name="print_doc_times_in">ሰዓቶች በ%1$s ይታያሉ</string>
 
+    <!-- ==================== Year recap ("Your 2026"): share card ==================== -->
+    <string name="recap_card_eyebrow">የእኔ %1$s</string>
+    <string name="recap_persona_early_bird">ማለዳ ተነሺ</string>
+    <string name="recap_persona_night_owl">የምሽት ሰው</string>
+    <string name="recap_persona_weekend_warrior">የቅዳሜና እሁድ ጀግና</string>
+    <string name="recap_persona_creature_of_habit">የልማድ ሰው</string>
+    <string name="recap_persona_juggler">ብዙ ነገር አስተባባሪ</string>
+    <string name="recap_persona_free_spirit">ነፃ መንፈስ</string>
+    <string name="recap_persona_sprinter">ፈጣን ሯጭ</string>
+    <string name="recap_persona_steady">የተረጋጋ</string>
+    <plurals name="recap_persona_early_bird_line">
+        <item quantity="one">%1$d ቀን ከ%2$s በፊት ጀመረ</item>
+        <item quantity="other">%1$d ቀናት ከ%2$s በፊት ጀመሩ</item>
+    </plurals>
+    <plurals name="recap_persona_night_owl_line">
+        <item quantity="one">%1$d ቀን ከ%2$s በኋላ ቀጠለ</item>
+        <item quantity="other">%1$d ቀናት ከ%2$s በኋላ ቀጠሉ</item>
+    </plurals>
+    <string name="recap_persona_weekend_warrior_line">ከሰዓቶችዎ %1$d%% በቅዳሜና እሁድ ነበሩ</string>
+    <string name="recap_persona_creature_of_habit_line">ከክስተቶችዎ %1$d%% ተደጋጋሚ ነበሩ</string>
+    <plurals name="recap_persona_juggler_line">
+        <item quantity="one">%2$d ወይም ከዚያ በላይ ክስተቶች ያሉት %1$d ቀን</item>
+        <item quantity="other">%2$d ወይም ከዚያ በላይ ክስተቶች ያሉት %1$d ቀናት</item>
+    </plurals>
+    <string name="recap_persona_free_spirit_line">ከቀናትዎ %1$d%% ነፃ ነበሩ</string>
+    <string name="recap_persona_sprinter_line">%1$s ከተለመደው ወርዎ %2$s እጥፍ ነበር</string>
+    <string name="recap_persona_steady_line">እያንዳንዱ ወር ከተለመደው ጋር ተቀራራቢ</string>
+    <plurals name="recap_tile_hours">
+        <item quantity="one">ሰዓት</item>
+        <item quantity="other">ሰዓቶች</item>
+    </plurals>
+    <plurals name="recap_tile_events">
+        <item quantity="one">ክስተት</item>
+        <item quantity="other">ክስተቶች</item>
+    </plurals>
+    <string name="recap_tile_top_calendar_share">ዋና ቀን መቁጠሪያ፣ %1$d%%</string>
+    <string name="recap_percent">%1$d%%</string>
+    <string name="recap_tile_top_calendar">ዋና ቀን መቁጠሪያ</string>
+    <string name="recap_tile_busiest_month">በጣም የተጨናነቀ ወር</string>
+    <plurals name="recap_tile_free_days">
+        <item quantity="one">ለራስዎ ቀን</item>
+        <item quantity="other">ለራስዎ ቀናት</item>
+    </plurals>
+
+    <!-- ==================== Year recap ("Your 2026"): story pages ==================== -->
+    <string name="recap_cover_title">የእርስዎ %1$s</string>
+    <string name="recap_cover_line">ዓመትዎን መለስ ብለው ይመልከቱ</string>
+    <string name="recap_page_label">የእርስዎ %1$s</string>
+    <plurals name="recap_hours_unit">
+        <item quantity="one">ሰዓት በቀን መቁጠሪያዎ ላይ</item>
+        <item quantity="other">ሰዓቶች በቀን መቁጠሪያዎ ላይ</item>
+    </plurals>
+    <plurals name="recap_hours_since_unit">
+        <item quantity="one">ሰዓት ከ%1$s ጀምሮ</item>
+        <item quantity="other">ሰዓቶች ከ%1$s ጀምሮ</item>
+    </plurals>
+    <plurals name="recap_events_unit">
+        <item quantity="one">ክስተት በቀን መቁጠሪያዎ ላይ</item>
+        <item quantity="other">ክስተቶች በቀን መቁጠሪያዎ ላይ</item>
+    </plurals>
+    <plurals name="recap_events_count">
+        <item quantity="one">%1$s ክስተት</item>
+        <item quantity="other">%1$s ክስተቶች</item>
+    </plurals>
+    <plurals name="recap_hours_days">
+        <item quantity="one">ይህ ከ%1$d ቀን በላይ ነው</item>
+        <item quantity="other">ይህ ከ%1$d ቀናት በላይ ነው</item>
+    </plurals>
+    <string name="recap_hours_december">የቀረውን ታኅሣሥ ጨምሮ።</string>
+    <string name="recap_since_body">የማመሳሰል ታሪክዎ በ%1$s ይጀምራል።</string>
+    <string name="recap_keep_full_year">ሙሉ ዓመት ያቆዩ</string>
+    <string name="recap_sync_settings">የማመሳሰል ቅንብሮች</string>
+    <string name="recap_top_calendar_title">አብዛኛው ጊዜዎ ለ%1$s ሄደ</string>
+    <string name="recap_top_calendar_title_unnamed">አብዛኛው ጊዜዎ ለአንድ ቀን መቁጠሪያ ሄደ</string>
+    <string name="recap_top_calendar_next">ቀጣዩ %1$s ነበር፣ በ%2$d%%።</string>
+    <string name="recap_busiest_month_title">%1$s በጣም የተጨናነቀ ወርዎ ነበር</string>
+    <plurals name="recap_busiest_day">
+        <item quantity="one">በጣም የተጨናነቀ ቀንዎ: %1$s፣ %2$d ክስተት።</item>
+        <item quantity="other">በጣም የተጨናነቀ ቀንዎ: %1$s፣ %2$d ክስተቶች።</item>
+    </plurals>
+    <plurals name="recap_repeats_title">
+        <item quantity="one">%1$s፣ %2$d ጊዜ</item>
+        <item quantity="other">%1$s፣ %2$d ጊዜ</item>
+    </plurals>
+    <plurals name="recap_repeats_next">
+        <item quantity="one">ከዚያ %1$s፣ %2$d ጊዜ።</item>
+        <item quantity="other">ከዚያ %1$s፣ %2$d ጊዜ።</item>
+    </plurals>
+    <plurals name="recap_free_days_big">
+        <item quantity="one">%1$d ቀን</item>
+        <item quantity="other">%1$d ቀናት</item>
+    </plurals>
+    <string name="recap_free_days_unit">ምንም ያልታቀደበት</string>
+    <plurals name="recap_free_days_title">
+        <item quantity="one">%1$d ቀን ለራስዎ</item>
+        <item quantity="other">%1$d ቀናት ለራስዎ</item>
+    </plurals>
+    <string name="recap_free_run">ረጅሙ ጊዜ: ከ%1$s እስከ %2$s።</string>
+    <string name="recap_last_title">ለ%1$s!</string>
+    <string name="recap_support_title">በስልክዎ ላይ የተሰራ እንጂ በአገልጋይ አይደለም</string>
+    <string name="recap_support_detail">ማስታወቂያ የለም፣ ክትትል የለም። KashCal እንዲሁ እንዲቆይ ይርዱ።</string>
+    <string name="recap_cd_calendars">ሰዓቶች በቀን መቁጠሪያ: %1$s</string>
+    <string name="recap_cd_months">ክስተቶች በወር: %1$s</string>
+    <string name="recap_cd_repeats">በጣም የተደጋገሙ: %1$s</string>
+    <string name="recap_drawer_row_new_cd">%1$s፣ አዲስ</string>
+
 </resources>

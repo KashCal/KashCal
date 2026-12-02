@@ -17,10 +17,14 @@ import org.onekash.kashcal.domain.insights.generators.MeetingFreeDaysGenerator
 import org.onekash.kashcal.domain.insights.generators.NextFreeBlockGenerator
 import org.onekash.kashcal.domain.insights.generators.TomorrowPreviewGenerator
 import org.onekash.kashcal.domain.insights.generators.WeekendLoadGenerator
+import org.onekash.kashcal.domain.recap.YearRecapReader
+import org.onekash.kashcal.domain.recap.YearRecapSource
 
 @Module
 @InstallIn(SingletonComponent::class)
 abstract class InsightsModule {
+
+    @Binds abstract fun bindYearRecapSource(impl: YearRecapReader): YearRecapSource
 
     @Binds @IntoSet abstract fun bindBusiestDay(impl: BusiestDayGenerator): InsightGenerator
     @Binds @IntoSet abstract fun bindLightestDay(impl: LightestDayGenerator): InsightGenerator

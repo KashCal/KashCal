@@ -1685,4 +1685,110 @@
     <string name="print_doc_numbers_note">Els números coincideixen amb els detalls, que mostren cada esdeveniment al complet.</string>
     <string name="print_doc_times_in">Hores mostrades en %1$s</string>
 
+    <!-- ==================== Year recap ("Your 2026"): share card ==================== -->
+    <string name="recap_card_eyebrow">EL MEU %1$s</string>
+    <string name="recap_persona_early_bird">Matiner</string>
+    <string name="recap_persona_night_owl">Nocturn</string>
+    <string name="recap_persona_weekend_warrior">Rei del cap de setmana</string>
+    <string name="recap_persona_creature_of_habit">Animal de costums</string>
+    <string name="recap_persona_juggler">Malabarista</string>
+    <string name="recap_persona_free_spirit">Esperit lliure</string>
+    <string name="recap_persona_sprinter">A ratxes</string>
+    <string name="recap_persona_steady">Constant</string>
+    <plurals name="recap_persona_early_bird_line">
+        <item quantity="one">%1$d dia va començar abans de les %2$s</item>
+        <item quantity="other">%1$d dies van començar abans de les %2$s</item>
+    </plurals>
+    <plurals name="recap_persona_night_owl_line">
+        <item quantity="one">%1$d dia es va allargar més enllà de les %2$s</item>
+        <item quantity="other">%1$d dies es van allargar més enllà de les %2$s</item>
+    </plurals>
+    <string name="recap_persona_weekend_warrior_line">El %1$d%% de les teves hores van ser en cap de setmana</string>
+    <string name="recap_persona_creature_of_habit_line">El %1$d%% dels teus esdeveniments es repetien</string>
+    <plurals name="recap_persona_juggler_line">
+        <item quantity="one">%1$d dia amb %2$d esdeveniments o més</item>
+        <item quantity="other">%1$d dies amb %2$d esdeveniments o més</item>
+    </plurals>
+    <string name="recap_persona_free_spirit_line">El %1$d%% dels teus dies van ser lliures</string>
+    <string name="recap_persona_sprinter_line">%1$s va tenir %2$s vegades més que un mes habitual</string>
+    <string name="recap_persona_steady_line">Cada mes, a prop del teu ritme habitual</string>
+    <plurals name="recap_tile_hours">
+        <item quantity="one">hora</item>
+        <item quantity="other">hores</item>
+    </plurals>
+    <plurals name="recap_tile_events">
+        <item quantity="one">esdeveniment</item>
+        <item quantity="other">esdeveniments</item>
+    </plurals>
+    <string name="recap_tile_top_calendar_share">calendari principal, %1$d%%</string>
+    <string name="recap_percent">%1$d%%</string>
+    <string name="recap_tile_top_calendar">calendari principal</string>
+    <string name="recap_tile_busiest_month">mes més ocupat</string>
+    <plurals name="recap_tile_free_days">
+        <item quantity="one">dia per a tu</item>
+        <item quantity="other">dies per a tu</item>
+    </plurals>
+
+    <!-- ==================== Year recap ("Your 2026"): story pages ==================== -->
+    <string name="recap_cover_title">El teu %1$s</string>
+    <string name="recap_cover_line">Una mirada enrere al teu any</string>
+    <string name="recap_page_label">EL TEU %1$s</string>
+    <plurals name="recap_hours_unit">
+        <item quantity="one">hora al teu calendari</item>
+        <item quantity="other">hores al teu calendari</item>
+    </plurals>
+    <plurals name="recap_hours_since_unit">
+        <item quantity="one">hora des del %1$s</item>
+        <item quantity="other">hores des del %1$s</item>
+    </plurals>
+    <plurals name="recap_events_unit">
+        <item quantity="one">esdeveniment al teu calendari</item>
+        <item quantity="other">esdeveniments al teu calendari</item>
+    </plurals>
+    <plurals name="recap_events_count">
+        <item quantity="one">%1$s esdeveniment</item>
+        <item quantity="other">%1$s esdeveniments</item>
+    </plurals>
+    <plurals name="recap_hours_days">
+        <item quantity="one">Això és més de %1$d dia</item>
+        <item quantity="other">Això és més de %1$d dies</item>
+    </plurals>
+    <string name="recap_hours_december">Inclosa la resta de desembre.</string>
+    <string name="recap_since_body">El teu historial de sincronització comença el %1$s.</string>
+    <string name="recap_keep_full_year">Conserva un any sencer</string>
+    <string name="recap_sync_settings">Configuració de sincronització</string>
+    <string name="recap_top_calendar_title">La major part del teu temps va ser per a %1$s</string>
+    <string name="recap_top_calendar_title_unnamed">La major part del teu temps va ser per a un calendari</string>
+    <string name="recap_top_calendar_next">Després venia %1$s, amb el %2$d%%.</string>
+    <string name="recap_busiest_month_title">%1$s va ser el teu mes més ocupat</string>
+    <plurals name="recap_busiest_day">
+        <item quantity="one">El teu dia més ocupat: %1$s, %2$d esdeveniment.</item>
+        <item quantity="other">El teu dia més ocupat: %1$s, %2$d esdeveniments.</item>
+    </plurals>
+    <plurals name="recap_repeats_title">
+        <item quantity="one">%1$s, %2$d vegada</item>
+        <item quantity="other">%1$s, %2$d vegades</item>
+    </plurals>
+    <plurals name="recap_repeats_next">
+        <item quantity="one">Després, %1$s, %2$d vegada.</item>
+        <item quantity="other">Després, %1$s, %2$d vegades.</item>
+    </plurals>
+    <plurals name="recap_free_days_big">
+        <item quantity="one">%1$d dia</item>
+        <item quantity="other">%1$d dies</item>
+    </plurals>
+    <string name="recap_free_days_unit">sense res programat</string>
+    <plurals name="recap_free_days_title">
+        <item quantity="one">%1$d dia per a tu</item>
+        <item quantity="other">%1$d dies per a tu</item>
+    </plurals>
+    <string name="recap_free_run">La ratxa més llarga: del %1$s al %2$s.</string>
+    <string name="recap_last_title">Per un bon %1$s!</string>
+    <string name="recap_support_title">Fet al teu telèfon, no en un servidor</string>
+    <string name="recap_support_detail">Sense anuncis ni seguiment. Ajuda a mantenir KashCal així.</string>
+    <string name="recap_cd_calendars">Hores per calendari: %1$s</string>
+    <string name="recap_cd_months">Esdeveniments per mes: %1$s</string>
+    <string name="recap_cd_repeats">Més repetits: %1$s</string>
+    <string name="recap_drawer_row_new_cd">%1$s, nou</string>
+
 </resources>

@@ -1940,4 +1940,158 @@
     <string name="print_doc_numbers_note">Meaitseálann na huimhreacha na sonraí, ina liostaítear gach imeacht ina iomláine.</string>
     <string name="print_doc_times_in">Amanna de réir %1$s</string>
 
+    <!-- ==================== Year recap ("Your 2026"): share card ==================== -->
+    <string name="recap_card_eyebrow">MO %1$s</string>
+    <string name="recap_persona_early_bird">Éiritheoir moch</string>
+    <string name="recap_persona_night_owl">Éan oíche</string>
+    <string name="recap_persona_weekend_warrior">Laoch an deireadh seachtaine</string>
+    <string name="recap_persona_creature_of_habit">Duine nósmhar</string>
+    <string name="recap_persona_juggler">Lámhchleasaí</string>
+    <string name="recap_persona_free_spirit">Spiorad saor</string>
+    <string name="recap_persona_sprinter">Rábálaí</string>
+    <string name="recap_persona_steady">Seasta</string>
+    <plurals name="recap_persona_early_bird_line">
+        <item quantity="one">Thosaigh %1$d lá roimh %2$s</item>
+        <item quantity="two">Thosaigh %1$d lá roimh %2$s</item>
+        <item quantity="few">Thosaigh %1$d lá roimh %2$s</item>
+        <item quantity="many">Thosaigh %1$d lá roimh %2$s</item>
+        <item quantity="other">Thosaigh %1$d lá roimh %2$s</item>
+    </plurals>
+    <plurals name="recap_persona_night_owl_line">
+        <item quantity="one">Lean %1$d lá thar %2$s</item>
+        <item quantity="two">Lean %1$d lá thar %2$s</item>
+        <item quantity="few">Lean %1$d lá thar %2$s</item>
+        <item quantity="many">Lean %1$d lá thar %2$s</item>
+        <item quantity="other">Lean %1$d lá thar %2$s</item>
+    </plurals>
+    <string name="recap_persona_weekend_warrior_line">Bhí %1$d%% de do chuid ama ag an deireadh seachtaine</string>
+    <string name="recap_persona_creature_of_habit_line">Athrá a bhí i %1$d%% de d\'imeachtaí</string>
+    <plurals name="recap_persona_juggler_line">
+        <item quantity="one">%1$d lá le %2$d imeacht nó níos mó</item>
+        <item quantity="two">%1$d lá le %2$d imeacht nó níos mó</item>
+        <item quantity="few">%1$d lá le %2$d imeacht nó níos mó</item>
+        <item quantity="many">%1$d lá le %2$d imeacht nó níos mó</item>
+        <item quantity="other">%1$d lá le %2$d imeacht nó níos mó</item>
+    </plurals>
+    <string name="recap_persona_free_spirit_line">Bhí %1$d%% de do laethanta saor</string>
+    <string name="recap_persona_sprinter_line">Bhí %1$s %2$s oiread le do ghnáthmhí</string>
+    <string name="recap_persona_steady_line">Gach mí gar don ghnáth</string>
+    <plurals name="recap_tile_hours">
+        <item quantity="one">uair an chloig</item>
+        <item quantity="two">uair an chloig</item>
+        <item quantity="few">huaire an chloig</item>
+        <item quantity="many">n-uaire an chloig</item>
+        <item quantity="other">uair an chloig</item>
+    </plurals>
+    <plurals name="recap_tile_events">
+        <item quantity="one">imeacht</item>
+        <item quantity="two">imeacht</item>
+        <item quantity="few">imeacht</item>
+        <item quantity="many">n-imeacht</item>
+        <item quantity="other">imeacht</item>
+    </plurals>
+    <string name="recap_tile_top_calendar_share">príomhfhéilire, %1$d%%</string>
+    <string name="recap_percent">%1$d%%</string>
+    <string name="recap_tile_top_calendar">príomhfhéilire</string>
+    <string name="recap_tile_busiest_month">an mhí is gnóthaí</string>
+    <plurals name="recap_tile_free_days">
+        <item quantity="one">lá duit féin</item>
+        <item quantity="two">lá duit féin</item>
+        <item quantity="few">lá duit féin</item>
+        <item quantity="many">lá duit féin</item>
+        <item quantity="other">lá duit féin</item>
+    </plurals>
+
+    <!-- ==================== Year recap ("Your 2026"): story pages ==================== -->
+    <string name="recap_cover_title">Do %1$s</string>
+    <string name="recap_cover_line">Súil siar ar do bhliain</string>
+    <string name="recap_page_label">DO %1$s</string>
+    <plurals name="recap_hours_unit">
+        <item quantity="one">uair an chloig ar d\'fhéilire</item>
+        <item quantity="two">uair an chloig ar d\'fhéilire</item>
+        <item quantity="few">huaire an chloig ar d\'fhéilire</item>
+        <item quantity="many">n-uaire an chloig ar d\'fhéilire</item>
+        <item quantity="other">uair an chloig ar d\'fhéilire</item>
+    </plurals>
+    <plurals name="recap_hours_since_unit">
+        <item quantity="one">uair an chloig ó %1$s</item>
+        <item quantity="two">uair an chloig ó %1$s</item>
+        <item quantity="few">huaire an chloig ó %1$s</item>
+        <item quantity="many">n-uaire an chloig ó %1$s</item>
+        <item quantity="other">uair an chloig ó %1$s</item>
+    </plurals>
+    <plurals name="recap_events_unit">
+        <item quantity="one">imeacht ar d\'fhéilire</item>
+        <item quantity="two">imeacht ar d\'fhéilire</item>
+        <item quantity="few">imeacht ar d\'fhéilire</item>
+        <item quantity="many">n-imeacht ar d\'fhéilire</item>
+        <item quantity="other">imeacht ar d\'fhéilire</item>
+    </plurals>
+    <plurals name="recap_events_count">
+        <item quantity="one">%1$s imeacht</item>
+        <item quantity="two">%1$s imeacht</item>
+        <item quantity="few">%1$s imeacht</item>
+        <item quantity="many">%1$s n-imeacht</item>
+        <item quantity="other">%1$s imeacht</item>
+    </plurals>
+    <plurals name="recap_hours_days">
+        <item quantity="one">Sin níos mó ná %1$d lá</item>
+        <item quantity="two">Sin níos mó ná %1$d lá</item>
+        <item quantity="few">Sin níos mó ná %1$d lá</item>
+        <item quantity="many">Sin níos mó ná %1$d lá</item>
+        <item quantity="other">Sin níos mó ná %1$d lá</item>
+    </plurals>
+    <string name="recap_hours_december">An chuid eile de mhí na Nollag san áireamh.</string>
+    <string name="recap_since_body">Tosaíonn do stair sioncronúithe ar %1$s.</string>
+    <string name="recap_keep_full_year">Coinnigh bliain iomlán</string>
+    <string name="recap_sync_settings">Socruithe sioncronúithe</string>
+    <string name="recap_top_calendar_title">Chuaigh an chuid is mó de d\'am chuig %1$s</string>
+    <string name="recap_top_calendar_title_unnamed">Chuaigh an chuid is mó de d\'am chuig féilire amháin</string>
+    <string name="recap_top_calendar_next">Ina dhiaidh sin bhí %1$s, ag %2$d%%.</string>
+    <string name="recap_busiest_month_title">%1$s: an mhí ba ghnóthaí agat</string>
+    <plurals name="recap_busiest_day">
+        <item quantity="one">An lá ba ghnóthaí agat: %1$s, %2$d imeacht.</item>
+        <item quantity="two">An lá ba ghnóthaí agat: %1$s, %2$d imeacht.</item>
+        <item quantity="few">An lá ba ghnóthaí agat: %1$s, %2$d imeacht.</item>
+        <item quantity="many">An lá ba ghnóthaí agat: %1$s, %2$d n-imeacht.</item>
+        <item quantity="other">An lá ba ghnóthaí agat: %1$s, %2$d imeacht.</item>
+    </plurals>
+    <plurals name="recap_repeats_title">
+        <item quantity="one">%1$s, %2$d uair</item>
+        <item quantity="two">%1$s, %2$d uair</item>
+        <item quantity="few">%1$s, %2$d huaire</item>
+        <item quantity="many">%1$s, %2$d n-uaire</item>
+        <item quantity="other">%1$s, %2$d uair</item>
+    </plurals>
+    <plurals name="recap_repeats_next">
+        <item quantity="one">Ansin %1$s, %2$d uair.</item>
+        <item quantity="two">Ansin %1$s, %2$d uair.</item>
+        <item quantity="few">Ansin %1$s, %2$d huaire.</item>
+        <item quantity="many">Ansin %1$s, %2$d n-uaire.</item>
+        <item quantity="other">Ansin %1$s, %2$d uair.</item>
+    </plurals>
+    <plurals name="recap_free_days_big">
+        <item quantity="one">%1$d lá</item>
+        <item quantity="two">%1$d lá</item>
+        <item quantity="few">%1$d lá</item>
+        <item quantity="many">%1$d lá</item>
+        <item quantity="other">%1$d lá</item>
+    </plurals>
+    <string name="recap_free_days_unit">gan aon rud sceidealta</string>
+    <plurals name="recap_free_days_title">
+        <item quantity="one">%1$d lá duit féin</item>
+        <item quantity="two">%1$d lá duit féin</item>
+        <item quantity="few">%1$d lá duit féin</item>
+        <item quantity="many">%1$d lá duit féin</item>
+        <item quantity="other">%1$d lá duit féin</item>
+    </plurals>
+    <string name="recap_free_run">An tréimhse is faide: %1$s go %2$s.</string>
+    <string name="recap_last_title">Seo chuig %1$s!</string>
+    <string name="recap_support_title">Déanta ar d\'fhón, ní ar fhreastalaí</string>
+    <string name="recap_support_detail">Gan fógraí, gan rianú. Cabhraigh le KashCal a choinneáil mar sin.</string>
+    <string name="recap_cd_calendars">Uaireanta de réir féilire: %1$s</string>
+    <string name="recap_cd_months">Imeachtaí in aghaidh na míosa: %1$s</string>
+    <string name="recap_cd_repeats">Na cinn is minice: %1$s</string>
+    <string name="recap_drawer_row_new_cd">%1$s, nua</string>
+
 </resources>

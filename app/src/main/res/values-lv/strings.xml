@@ -1770,4 +1770,126 @@
     <string name="print_doc_numbers_note">Numuri atbilst detaļām, kurās visi notikumi norādīti pilnībā.</string>
     <string name="print_doc_times_in">Laika josla: %1$s</string>
 
+    <!-- ==================== Year recap ("Your 2026"): share card ==================== -->
+    <string name="recap_card_eyebrow">MANS %1$s</string>
+    <string name="recap_persona_early_bird">Cīrulis</string>
+    <string name="recap_persona_night_owl">Pūce</string>
+    <string name="recap_persona_weekend_warrior">Nedēļas nogales varonis</string>
+    <string name="recap_persona_creature_of_habit">Ieradumu cilvēks</string>
+    <string name="recap_persona_juggler">Žonglieris</string>
+    <string name="recap_persona_free_spirit">Brīvs gars</string>
+    <string name="recap_persona_sprinter">Sprinteris</string>
+    <string name="recap_persona_steady">Vienmērīgs temps</string>
+    <plurals name="recap_persona_early_bird_line">
+        <item quantity="zero">%1$d dienas sākās pirms %2$s</item>
+        <item quantity="one">%1$d diena sākās pirms %2$s</item>
+        <item quantity="other">%1$d dienas sākās pirms %2$s</item>
+    </plurals>
+    <plurals name="recap_persona_night_owl_line">
+        <item quantity="zero">%1$d dienas ieilga pēc %2$s</item>
+        <item quantity="one">%1$d diena ieilga pēc %2$s</item>
+        <item quantity="other">%1$d dienas ieilga pēc %2$s</item>
+    </plurals>
+    <string name="recap_persona_weekend_warrior_line">%1$d%% tavu stundu bija nedēļas nogalēs</string>
+    <string name="recap_persona_creature_of_habit_line">%1$d%% tavu notikumu atkārtojās</string>
+    <plurals name="recap_persona_juggler_line">
+        <item quantity="zero">%1$d dienas ar %2$d vai vairāk notikumiem</item>
+        <item quantity="one">%1$d diena ar %2$d vai vairāk notikumiem</item>
+        <item quantity="other">%1$d dienas ar %2$d vai vairāk notikumiem</item>
+    </plurals>
+    <string name="recap_persona_free_spirit_line">%1$d%% tavu dienu bija brīvas</string>
+    <string name="recap_persona_sprinter_line">%1$s bija %2$s reizes noslogotāks nekā parasti</string>
+    <string name="recap_persona_steady_line">Katrs mēnesis tuvu ierastajam</string>
+    <plurals name="recap_tile_hours">
+        <item quantity="zero">stundas</item>
+        <item quantity="one">stunda</item>
+        <item quantity="other">stundas</item>
+    </plurals>
+    <plurals name="recap_tile_events">
+        <item quantity="zero">notikumi</item>
+        <item quantity="one">notikums</item>
+        <item quantity="other">notikumi</item>
+    </plurals>
+    <string name="recap_tile_top_calendar_share">galvenais kalendārs, %1$d%%</string>
+    <string name="recap_percent">%1$d%%</string>
+    <string name="recap_tile_top_calendar">galvenais kalendārs</string>
+    <string name="recap_tile_busiest_month">noslogotākais mēnesis</string>
+    <plurals name="recap_tile_free_days">
+        <item quantity="zero">dienas sev</item>
+        <item quantity="one">diena sev</item>
+        <item quantity="other">dienas sev</item>
+    </plurals>
+
+    <!-- ==================== Year recap ("Your 2026"): story pages ==================== -->
+    <string name="recap_cover_title">Tavs %1$s</string>
+    <string name="recap_cover_line">Atskats uz tavu gadu</string>
+    <string name="recap_page_label">TAVS %1$s</string>
+    <plurals name="recap_hours_unit">
+        <item quantity="zero">stundas tavā kalendārā</item>
+        <item quantity="one">stunda tavā kalendārā</item>
+        <item quantity="other">stundas tavā kalendārā</item>
+    </plurals>
+    <plurals name="recap_hours_since_unit">
+        <item quantity="zero">stundas kopš %1$s</item>
+        <item quantity="one">stunda kopš %1$s</item>
+        <item quantity="other">stundas kopš %1$s</item>
+    </plurals>
+    <plurals name="recap_events_unit">
+        <item quantity="zero">notikumi tavā kalendārā</item>
+        <item quantity="one">notikums tavā kalendārā</item>
+        <item quantity="other">notikumi tavā kalendārā</item>
+    </plurals>
+    <plurals name="recap_events_count">
+        <item quantity="zero">%1$s notikumi</item>
+        <item quantity="one">%1$s notikums</item>
+        <item quantity="other">%1$s notikumi</item>
+    </plurals>
+    <plurals name="recap_hours_days">
+        <item quantity="zero">Tas ir vairāk nekā %1$d dienas</item>
+        <item quantity="one">Tas ir vairāk nekā %1$d diena</item>
+        <item quantity="other">Tas ir vairāk nekā %1$d dienas</item>
+    </plurals>
+    <string name="recap_hours_december">Ieskaitot atlikušo decembri.</string>
+    <string name="recap_since_body">Tava sinhronizācijas vēsture sākas %1$s.</string>
+    <string name="recap_keep_full_year">Glabāt visu gadu</string>
+    <string name="recap_sync_settings">Sinhronizācijas iestatījumi</string>
+    <string name="recap_top_calendar_title">Visvairāk laika: %1$s</string>
+    <string name="recap_top_calendar_title_unnamed">Visvairāk laika aizņēma viens kalendārs</string>
+    <string name="recap_top_calendar_next">Tālāk %1$s, %2$d%%.</string>
+    <string name="recap_busiest_month_title">%1$s bija tavs noslogotākais mēnesis</string>
+    <plurals name="recap_busiest_day">
+        <item quantity="zero">Noslogotākā diena: %1$s, %2$d notikumi.</item>
+        <item quantity="one">Noslogotākā diena: %1$s, %2$d notikums.</item>
+        <item quantity="other">Noslogotākā diena: %1$s, %2$d notikumi.</item>
+    </plurals>
+    <plurals name="recap_repeats_title">
+        <item quantity="zero">%1$s, %2$d reizes</item>
+        <item quantity="one">%1$s, %2$d reize</item>
+        <item quantity="other">%1$s, %2$d reizes</item>
+    </plurals>
+    <plurals name="recap_repeats_next">
+        <item quantity="zero">Tad %1$s, %2$d reizes.</item>
+        <item quantity="one">Tad %1$s, %2$d reize.</item>
+        <item quantity="other">Tad %1$s, %2$d reizes.</item>
+    </plurals>
+    <plurals name="recap_free_days_big">
+        <item quantity="zero">%1$d dienas</item>
+        <item quantity="one">%1$d diena</item>
+        <item quantity="other">%1$d dienas</item>
+    </plurals>
+    <string name="recap_free_days_unit">bez plāniem</string>
+    <plurals name="recap_free_days_title">
+        <item quantity="zero">%1$d dienas sev</item>
+        <item quantity="one">%1$d diena sev</item>
+        <item quantity="other">%1$d dienas sev</item>
+    </plurals>
+    <string name="recap_free_run">Garākais posms: %1$s – %2$s.</string>
+    <string name="recap_last_title">Uz %1$s!</string>
+    <string name="recap_support_title">Aprēķināts tavā telefonā, nevis serverī</string>
+    <string name="recap_support_detail">Bez reklāmām, bez izsekošanas. Palīdzi KashCal tādu saglabāt.</string>
+    <string name="recap_cd_calendars">Stundas pa kalendāriem: %1$s</string>
+    <string name="recap_cd_months">Notikumi pa mēnešiem: %1$s</string>
+    <string name="recap_cd_repeats">Visbiežāk atkārtojās: %1$s</string>
+    <string name="recap_drawer_row_new_cd">%1$s, jauns</string>
+
 </resources>

@@ -2471,4 +2471,164 @@
     <!-- Printed under the week grid: %1$s is the time zone name, e.g. "Eastern Time" -->
     <string name="print_doc_times_in">Times shown in %1$s</string>
 
+    <!-- ==================== Year recap ("Your 2026"): share card ==================== -->
+    <!-- Small label at the top of the shareable year card: %1$s is the year, e.g. "MY 2026". Uppercase where the language uses it for labels. -->
+    <string name="recap_card_eyebrow">MY %1$s</string>
+    <!-- Year recap persona: most days started early in the morning. Translate the idea (a person who starts the day early), not the bird. -->
+    <string name="recap_persona_early_bird">Early bird</string>
+    <!-- Year recap persona: many days ran late into the evening. Translate the idea (a person active late in the evening). -->
+    <string name="recap_persona_night_owl">Night owl</string>
+    <!-- Year recap persona: a large share of the year's planned hours fell on weekends. Translate the idea, not the words. -->
+    <string name="recap_persona_weekend_warrior">Weekend warrior</string>
+    <!-- Year recap persona: most events came from repeating series (the same things every week). Translate the idea. -->
+    <string name="recap_persona_creature_of_habit">Creature of habit</string>
+    <!-- Year recap persona: many days had five or more events. Translate the idea (someone keeping many things going at once). -->
+    <string name="recap_persona_juggler">Juggler</string>
+    <!-- Year recap persona: many days had nothing planned. Translate the idea (an easygoing, unscheduled person), kindly. -->
+    <string name="recap_persona_free_spirit">Free spirit</string>
+    <!-- Year recap persona: one month was much busier than the rest. Translate the idea (someone who works in bursts). -->
+    <string name="recap_persona_sprinter">Sprinter</string>
+    <!-- Year recap persona: every month was about as busy as the others. Translate the idea (an even, steady pace). -->
+    <string name="recap_persona_steady">Steady</string>
+    <!-- Line under the Early bird persona: %1$d is a number of days, %2$s a time of day, e.g. "64 days started before 8:00 AM" -->
+    <plurals name="recap_persona_early_bird_line">
+        <item quantity="one">%1$d day started before %2$s</item>
+        <item quantity="other">%1$d days started before %2$s</item>
+    </plurals>
+    <!-- Line under the Night owl persona: %1$d is a number of days, %2$s a time of day, e.g. "41 days ran past 7:00 PM" -->
+    <plurals name="recap_persona_night_owl_line">
+        <item quantity="one">%1$d day ran past %2$s</item>
+        <item quantity="other">%1$d days ran past %2$s</item>
+    </plurals>
+    <!-- Line under the Weekend warrior persona: %1$d is a percentage; keep %% for the percent sign -->
+    <string name="recap_persona_weekend_warrior_line">%1$d%% of your hours were on weekends</string>
+    <!-- Line under the Creature of habit persona: %1$d is a percentage; keep %% for the percent sign -->
+    <string name="recap_persona_creature_of_habit_line">%1$d%% of your events were repeats</string>
+    <!-- Line under the Juggler persona: %1$d is a number of days, %2$d the events per day (5) -->
+    <plurals name="recap_persona_juggler_line">
+        <item quantity="one">%1$d day with %2$d or more events</item>
+        <item quantity="other">%1$d days with %2$d or more events</item>
+    </plurals>
+    <!-- Line under the Free spirit persona: %1$d is a percentage; keep %% for the percent sign -->
+    <string name="recap_persona_free_spirit_line">%1$d%% of your days were free</string>
+    <!-- Line under the Sprinter persona: %1$s is a month name, %2$s a number such as "2" or "1.7", e.g. "March was 2 times your usual month" -->
+    <string name="recap_persona_sprinter_line">%1$s was %2$s times your usual month</string>
+    <!-- Line under the Steady persona: every month had about the same number of events -->
+    <string name="recap_persona_steady_line">Every month close to your usual</string>
+    <!-- Label under the big hours number on the year card -->
+    <plurals name="recap_tile_hours">
+        <item quantity="one">hour</item>
+        <item quantity="other">hours</item>
+    </plurals>
+    <!-- Label under the big event count when the year had no timed events -->
+    <plurals name="recap_tile_events">
+        <item quantity="one">event</item>
+        <item quantity="other">events</item>
+    </plurals>
+    <!-- Label under the top calendar's name on the year card: %1$d is its share in percent; keep %% -->
+    <string name="recap_tile_top_calendar_share">top calendar, %1$d%%</string>
+    <!-- A share in percent on the year recap, e.g. "41%": %1$d is the number; keep %% for the percent sign and place it as the language does -->
+    <string name="recap_percent">%1$d%%</string>
+    <!-- Label under the top calendar's share when its name isn't shown (it looks like an account name) -->
+    <string name="recap_tile_top_calendar">top calendar</string>
+    <!-- Label under the busiest month's name on the year card -->
+    <string name="recap_tile_busiest_month">busiest month</string>
+    <!-- Label under the number of days with nothing planned -->
+    <plurals name="recap_tile_free_days">
+        <item quantity="one">day to yourself</item>
+        <item quantity="other">days to yourself</item>
+    </plurals>
+
+    <!-- ==================== Year recap ("Your 2026"): story pages ==================== -->
+    <!-- Big text on the year recap's first page and its drawer row: %1$s is the year, e.g. "Your 2026" -->
+    <string name="recap_cover_title">Your %1$s</string>
+    <!-- Line under it on the first page -->
+    <string name="recap_cover_line">A look back at your year</string>
+    <!-- Small label at the top of each year recap page: %1$s is the year, e.g. "YOUR 2026". Uppercase where the language uses it for labels. -->
+    <string name="recap_page_label">YOUR %1$s</string>
+    <!-- Under the big number of hours: hours of timed events on the user's calendar this year -->
+    <plurals name="recap_hours_unit">
+        <item quantity="one">hour on your calendar</item>
+        <item quantity="other">hours on your calendar</item>
+    </plurals>
+    <!-- Under the big number of hours when the phone keeps less than the year: %1$s is a date, e.g. "June 4" -->
+    <plurals name="recap_hours_since_unit">
+        <item quantity="one">hour since %1$s</item>
+        <item quantity="other">hours since %1$s</item>
+    </plurals>
+    <!-- Under the big number when the year had only all-day events -->
+    <plurals name="recap_events_unit">
+        <item quantity="one">event on your calendar</item>
+        <item quantity="other">events on your calendar</item>
+    </plurals>
+    <!-- A number of events: %1$s is the count, already formatted -->
+    <plurals name="recap_events_count">
+        <item quantity="one">%1$s event</item>
+        <item quantity="other">%1$s events</item>
+    </plurals>
+    <!-- Hours page title: the hours expressed as whole days, rounded down -->
+    <plurals name="recap_hours_days">
+        <item quantity="one">That\'s more than %1$d day</item>
+        <item quantity="other">That\'s more than %1$d days</item>
+    </plurals>
+    <!-- Hours page line in December: the count includes events already planned for the rest of the month -->
+    <string name="recap_hours_december">Including the rest of December.</string>
+    <!-- Hours page line when the phone keeps less than the year: %1$s is the first day it keeps, e.g. "June 4" -->
+    <string name="recap_since_body">Your sync history starts on %1$s.</string>
+    <!-- Row on the hours page that opens the sync history setting -->
+    <string name="recap_keep_full_year">Keep a full year</string>
+    <!-- Link text in that row -->
+    <string name="recap_sync_settings">Sync settings</string>
+    <!-- Top calendar page title: %1$s is the calendar's name, e.g. "Work" -->
+    <string name="recap_top_calendar_title">Most of your time went to %1$s</string>
+    <!-- Top calendar page title when the calendar's name isn't shown because it looks like an account name -->
+    <string name="recap_top_calendar_title_unnamed">Most of your time went to one calendar</string>
+    <!-- Top calendar page line: %1$s is the second calendar's name, %2$d its share; keep %% -->
+    <string name="recap_top_calendar_next">%1$s was next, at %2$d%%.</string>
+    <!-- Busiest month page title: %1$s is a month name -->
+    <string name="recap_busiest_month_title">%1$s was your busiest month</string>
+    <!-- Busiest month page line: %1$s is a date such as "Tuesday, March 17", %2$d the number of events that day -->
+    <plurals name="recap_busiest_day">
+        <item quantity="one">Your busiest day: %1$s, %2$d event.</item>
+        <item quantity="other">Your busiest day: %1$s, %2$d events.</item>
+    </plurals>
+    <!-- Most repeated event page title: %1$s is an event title, %2$d how many times it was on the calendar -->
+    <plurals name="recap_repeats_title">
+        <item quantity="one">%1$s, %2$d time</item>
+        <item quantity="other">%1$s, %2$d times</item>
+    </plurals>
+    <!-- Most repeated event page line: %1$s is the second most repeated title, %2$d its count -->
+    <plurals name="recap_repeats_next">
+        <item quantity="one">Then %1$s, %2$d time.</item>
+        <item quantity="other">Then %1$s, %2$d times.</item>
+    </plurals>
+    <!-- Big number on the free days page -->
+    <plurals name="recap_free_days_big">
+        <item quantity="one">%1$d day</item>
+        <item quantity="other">%1$d days</item>
+    </plurals>
+    <!-- Under the big number on the free days page -->
+    <string name="recap_free_days_unit">with nothing scheduled</string>
+    <!-- Free days page title: days this year with nothing planned -->
+    <plurals name="recap_free_days_title">
+        <item quantity="one">%1$d day to yourself</item>
+        <item quantity="other">%1$d days to yourself</item>
+    </plurals>
+    <!-- Free days page line: %1$s and %2$s are the first and last day of the longest run of free days, e.g. "Aug 3" and "Aug 11" -->
+    <string name="recap_free_run">The longest stretch: %1$s to %2$s.</string>
+    <!-- Last page title, a toast to the coming year: %1$s is the next year, e.g. "Here's to 2027" -->
+    <string name="recap_last_title">Here\'s to %1$s</string>
+    <!-- Row on the last page that opens the donate page; the recap was worked out on the phone itself -->
+    <string name="recap_support_title">Made on your phone, not a server</string>
+    <!-- Second line of that row -->
+    <string name="recap_support_detail">No ads, no tracking. Help keep KashCal that way.</string>
+    <!-- TalkBack: the bar showing each calendar's share of hours; %1$s lists them, e.g. "Work 41%, Family 27%" -->
+    <string name="recap_cd_calendars">Hours by calendar: %1$s</string>
+    <!-- TalkBack: the bars showing events per month; %1$s lists them, e.g. "January 74, February 81" -->
+    <string name="recap_cd_months">Events per month: %1$s</string>
+    <!-- TalkBack: the list of most repeated events; %1$s lists them, e.g. "Team standup 212, Swim practice 94" -->
+    <string name="recap_cd_repeats">Most repeated: %1$s</string>
+    <!-- TalkBack for the drawer row with its badge: %1$s is the row's label, e.g. "Your 2026, new" -->
+    <string name="recap_drawer_row_new_cd">%1$s, new</string>
+
 </resources>

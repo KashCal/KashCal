@@ -1685,4 +1685,110 @@
     <string name="print_doc_numbers_note">ಸಂಖ್ಯೆಗಳು ವಿವರಗಳ ಪುಟಕ್ಕೆ ಹೊಂದಿಕೆಯಾಗುತ್ತವೆ, ಅಲ್ಲಿ ಪ್ರತಿ ಈವೆಂಟ್ ಪೂರ್ಣವಾಗಿ ಇದೆ.</string>
     <string name="print_doc_times_in">ಸಮಯಗಳನ್ನು %1$s ನಲ್ಲಿ ತೋರಿಸಲಾಗಿದೆ</string>
 
+    <!-- ==================== Year recap ("Your 2026"): share card ==================== -->
+    <string name="recap_card_eyebrow">ನನ್ನ %1$s</string>
+    <string name="recap_persona_early_bird">ಬೇಗ ದಿನ ಶುರು ಮಾಡುವವರು</string>
+    <string name="recap_persona_night_owl">ತಡರಾತ್ರಿಯವರೆಗೂ ಸಕ್ರಿಯ</string>
+    <string name="recap_persona_weekend_warrior">ವೀಕೆಂಡ್ ವೀರ</string>
+    <string name="recap_persona_creature_of_habit">ಅಭ್ಯಾಸಗಳ ಜೀವಿ</string>
+    <string name="recap_persona_juggler">ಹಲವು ಕೆಲಸಗಳ ಜಾದೂಗಾರ</string>
+    <string name="recap_persona_free_spirit">ಸ್ವಚ್ಛಂದ ಮನಸ್ಸು</string>
+    <string name="recap_persona_sprinter">ಹುರುಪಿನ ಓಟಗಾರ</string>
+    <string name="recap_persona_steady">ಸ್ಥಿರ ಗತಿ</string>
+    <plurals name="recap_persona_early_bird_line">
+        <item quantity="one">%1$d ದಿನ %2$s ಕ್ಕಿಂತ ಮೊದಲು ಶುರುವಾಯಿತು</item>
+        <item quantity="other">%1$d ದಿನಗಳು %2$s ಕ್ಕಿಂತ ಮೊದಲು ಶುರುವಾದವು</item>
+    </plurals>
+    <plurals name="recap_persona_night_owl_line">
+        <item quantity="one">%1$d ದಿನ %2$s ದಾಟಿ ಸಾಗಿತು</item>
+        <item quantity="other">%1$d ದಿನಗಳು %2$s ದಾಟಿ ಸಾಗಿದವು</item>
+    </plurals>
+    <string name="recap_persona_weekend_warrior_line">ನಿಮ್ಮ ಗಂಟೆಗಳಲ್ಲಿ %1$d%% ವಾರಾಂತ್ಯಗಳಲ್ಲಿದ್ದವು</string>
+    <string name="recap_persona_creature_of_habit_line">ನಿಮ್ಮ ಈವೆಂಟ್‌ಗಳಲ್ಲಿ %1$d%% ಪುನರಾವರ್ತಿತವಾಗಿದ್ದವು</string>
+    <plurals name="recap_persona_juggler_line">
+        <item quantity="one">%2$d ಅಥವಾ ಹೆಚ್ಚು ಈವೆಂಟ್‌ಗಳಿದ್ದ %1$d ದಿನ</item>
+        <item quantity="other">%2$d ಅಥವಾ ಹೆಚ್ಚು ಈವೆಂಟ್‌ಗಳಿದ್ದ %1$d ದಿನಗಳು</item>
+    </plurals>
+    <string name="recap_persona_free_spirit_line">ನಿಮ್ಮ ದಿನಗಳಲ್ಲಿ %1$d%% ಖಾಲಿಯಾಗಿದ್ದವು</string>
+    <string name="recap_persona_sprinter_line">%1$s ನಿಮ್ಮ ಸಾಮಾನ್ಯ ತಿಂಗಳಿಗಿಂತ %2$s ಪಟ್ಟು</string>
+    <string name="recap_persona_steady_line">ಪ್ರತಿ ತಿಂಗಳೂ ನಿಮ್ಮ ಸಾಮಾನ್ಯಕ್ಕೆ ಹತ್ತಿರ</string>
+    <plurals name="recap_tile_hours">
+        <item quantity="one">ಗಂಟೆ</item>
+        <item quantity="other">ಗಂಟೆಗಳು</item>
+    </plurals>
+    <plurals name="recap_tile_events">
+        <item quantity="one">ಈವೆಂಟ್</item>
+        <item quantity="other">ಈವೆಂಟ್‌ಗಳು</item>
+    </plurals>
+    <string name="recap_tile_top_calendar_share">ಟಾಪ್ ಕ್ಯಾಲೆಂಡರ್, %1$d%%</string>
+    <string name="recap_percent">%1$d%%</string>
+    <string name="recap_tile_top_calendar">ಟಾಪ್ ಕ್ಯಾಲೆಂಡರ್</string>
+    <string name="recap_tile_busiest_month">ಅತ್ಯಂತ ಬ್ಯುಸಿ ತಿಂಗಳು</string>
+    <plurals name="recap_tile_free_days">
+        <item quantity="one">ನಿಮಗಾಗಿ ದಿನ</item>
+        <item quantity="other">ನಿಮಗಾಗಿ ದಿನಗಳು</item>
+    </plurals>
+
+    <!-- ==================== Year recap ("Your 2026"): story pages ==================== -->
+    <string name="recap_cover_title">ನಿಮ್ಮ %1$s</string>
+    <string name="recap_cover_line">ನಿಮ್ಮ ವರ್ಷದ ಒಂದು ಹಿನ್ನೋಟ</string>
+    <string name="recap_page_label">ನಿಮ್ಮ %1$s</string>
+    <plurals name="recap_hours_unit">
+        <item quantity="one">ಗಂಟೆ ನಿಮ್ಮ ಕ್ಯಾಲೆಂಡರ್‌ನಲ್ಲಿ</item>
+        <item quantity="other">ಗಂಟೆಗಳು ನಿಮ್ಮ ಕ್ಯಾಲೆಂಡರ್‌ನಲ್ಲಿ</item>
+    </plurals>
+    <plurals name="recap_hours_since_unit">
+        <item quantity="one">ಗಂಟೆ, %1$s ರಿಂದ</item>
+        <item quantity="other">ಗಂಟೆಗಳು, %1$s ರಿಂದ</item>
+    </plurals>
+    <plurals name="recap_events_unit">
+        <item quantity="one">ಈವೆಂಟ್ ನಿಮ್ಮ ಕ್ಯಾಲೆಂಡರ್‌ನಲ್ಲಿ</item>
+        <item quantity="other">ಈವೆಂಟ್‌ಗಳು ನಿಮ್ಮ ಕ್ಯಾಲೆಂಡರ್‌ನಲ್ಲಿ</item>
+    </plurals>
+    <plurals name="recap_events_count">
+        <item quantity="one">%1$s ಈವೆಂಟ್</item>
+        <item quantity="other">%1$s ಈವೆಂಟ್‌ಗಳು</item>
+    </plurals>
+    <plurals name="recap_hours_days">
+        <item quantity="one">ಅಂದರೆ %1$d ದಿನಕ್ಕಿಂತ ಹೆಚ್ಚು</item>
+        <item quantity="other">ಅಂದರೆ %1$d ದಿನಗಳಿಗಿಂತ ಹೆಚ್ಚು</item>
+    </plurals>
+    <string name="recap_hours_december">ಡಿಸೆಂಬರ್‌ನ ಉಳಿದ ದಿನಗಳನ್ನೂ ಸೇರಿಸಿ.</string>
+    <string name="recap_since_body">ನಿಮ್ಮ ಸಿಂಕ್ ಇತಿಹಾಸ %1$s ರಿಂದ ಶುರುವಾಗುತ್ತದೆ.</string>
+    <string name="recap_keep_full_year">ಪೂರ್ಣ ವರ್ಷವನ್ನು ಇರಿಸಿ</string>
+    <string name="recap_sync_settings">ಸಿಂಕ್ ಸೆಟ್ಟಿಂಗ್‌ಗಳು</string>
+    <string name="recap_top_calendar_title">ನಿಮ್ಮ ಹೆಚ್ಚಿನ ಸಮಯ %1$s ಗೆ ಹೋಯಿತು</string>
+    <string name="recap_top_calendar_title_unnamed">ನಿಮ್ಮ ಹೆಚ್ಚಿನ ಸಮಯ ಒಂದು ಕ್ಯಾಲೆಂಡರ್‌ಗೆ ಹೋಯಿತು</string>
+    <string name="recap_top_calendar_next">ನಂತರ %1$s, %2$d%%.</string>
+    <string name="recap_busiest_month_title">%1$s ನಿಮ್ಮ ಅತ್ಯಂತ ಬ್ಯುಸಿ ತಿಂಗಳು</string>
+    <plurals name="recap_busiest_day">
+        <item quantity="one">ನಿಮ್ಮ ಅತ್ಯಂತ ಬ್ಯುಸಿ ದಿನ: %1$s, %2$d ಈವೆಂಟ್.</item>
+        <item quantity="other">ನಿಮ್ಮ ಅತ್ಯಂತ ಬ್ಯುಸಿ ದಿನ: %1$s, %2$d ಈವೆಂಟ್‌ಗಳು.</item>
+    </plurals>
+    <plurals name="recap_repeats_title">
+        <item quantity="one">%1$s, %2$d ಬಾರಿ</item>
+        <item quantity="other">%1$s, %2$d ಬಾರಿ</item>
+    </plurals>
+    <plurals name="recap_repeats_next">
+        <item quantity="one">ನಂತರ %1$s, %2$d ಬಾರಿ.</item>
+        <item quantity="other">ನಂತರ %1$s, %2$d ಬಾರಿ.</item>
+    </plurals>
+    <plurals name="recap_free_days_big">
+        <item quantity="one">%1$d ದಿನ</item>
+        <item quantity="other">%1$d ದಿನಗಳು</item>
+    </plurals>
+    <string name="recap_free_days_unit">ಏನೂ ನಿಗದಿಯಾಗದೆ</string>
+    <plurals name="recap_free_days_title">
+        <item quantity="one">ನಿಮಗಾಗಿ %1$d ದಿನ</item>
+        <item quantity="other">ನಿಮಗಾಗಿ %1$d ದಿನಗಳು</item>
+    </plurals>
+    <string name="recap_free_run">ಅತ್ಯಂತ ದೀರ್ಘ ಬಿಡುವು: %1$s ರಿಂದ %2$s ವರೆಗೆ.</string>
+    <string name="recap_last_title">%1$s ಕ್ಕೆ ಶುಭಾಶಯಗಳು!</string>
+    <string name="recap_support_title">ನಿಮ್ಮ ಫೋನ್‌ನಲ್ಲಿ ತಯಾರಾಗಿದೆ, ಸರ್ವರ್‌ನಲ್ಲಿ ಅಲ್ಲ</string>
+    <string name="recap_support_detail">ಜಾಹೀರಾತುಗಳಿಲ್ಲ, ಟ್ರ್ಯಾಕಿಂಗ್ ಇಲ್ಲ. KashCal ಹೀಗೆಯೇ ಇರಲು ಸಹಾಯ ಮಾಡಿ.</string>
+    <string name="recap_cd_calendars">ಕ್ಯಾಲೆಂಡರ್‌ವಾರು ಗಂಟೆಗಳು: %1$s</string>
+    <string name="recap_cd_months">ತಿಂಗಳವಾರು ಈವೆಂಟ್‌ಗಳು: %1$s</string>
+    <string name="recap_cd_repeats">ಹೆಚ್ಚು ಪುನರಾವರ್ತಿತವಾದವು: %1$s</string>
+    <string name="recap_drawer_row_new_cd">%1$s, ಹೊಸದು</string>
+
 </resources>

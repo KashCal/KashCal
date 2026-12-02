@@ -1684,4 +1684,110 @@
     <string name="print_doc_numbers_note">Numren motsvarar detaljerna, där varje händelse visas i sin helhet.</string>
     <string name="print_doc_times_in">Tider visas i %1$s</string>
 
+    <!-- ==================== Year recap ("Your 2026"): share card ==================== -->
+    <string name="recap_card_eyebrow">MITT %1$s</string>
+    <string name="recap_persona_early_bird">Morgonpigg</string>
+    <string name="recap_persona_night_owl">Nattuggla</string>
+    <string name="recap_persona_weekend_warrior">Helgkrigare</string>
+    <string name="recap_persona_creature_of_habit">Vanemänniska</string>
+    <string name="recap_persona_juggler">Jonglör</string>
+    <string name="recap_persona_free_spirit">Fri själ</string>
+    <string name="recap_persona_sprinter">Spurtare</string>
+    <string name="recap_persona_steady">Jämn takt</string>
+    <plurals name="recap_persona_early_bird_line">
+        <item quantity="one">%1$d dag började före %2$s</item>
+        <item quantity="other">%1$d dagar började före %2$s</item>
+    </plurals>
+    <plurals name="recap_persona_night_owl_line">
+        <item quantity="one">%1$d dag drog ut efter %2$s</item>
+        <item quantity="other">%1$d dagar drog ut efter %2$s</item>
+    </plurals>
+    <string name="recap_persona_weekend_warrior_line">%1$d%% av dina timmar låg på helger</string>
+    <string name="recap_persona_creature_of_habit_line">%1$d%% av dina händelser var upprepningar</string>
+    <plurals name="recap_persona_juggler_line">
+        <item quantity="one">%1$d dag med %2$d eller fler händelser</item>
+        <item quantity="other">%1$d dagar med %2$d eller fler händelser</item>
+    </plurals>
+    <string name="recap_persona_free_spirit_line">%1$d%% av dina dagar var lediga</string>
+    <string name="recap_persona_sprinter_line">%1$s var %2$s gånger så intensiv som en vanlig månad</string>
+    <string name="recap_persona_steady_line">Varje månad nära det vanliga</string>
+    <plurals name="recap_tile_hours">
+        <item quantity="one">timme</item>
+        <item quantity="other">timmar</item>
+    </plurals>
+    <plurals name="recap_tile_events">
+        <item quantity="one">händelse</item>
+        <item quantity="other">händelser</item>
+    </plurals>
+    <string name="recap_tile_top_calendar_share">toppkalender, %1$d%%</string>
+    <string name="recap_percent">%1$d%%</string>
+    <string name="recap_tile_top_calendar">toppkalender</string>
+    <string name="recap_tile_busiest_month">mest intensiva månad</string>
+    <plurals name="recap_tile_free_days">
+        <item quantity="one">dag för dig själv</item>
+        <item quantity="other">dagar för dig själv</item>
+    </plurals>
+
+    <!-- ==================== Year recap ("Your 2026"): story pages ==================== -->
+    <string name="recap_cover_title">Ditt %1$s</string>
+    <string name="recap_cover_line">En tillbakablick på ditt år</string>
+    <string name="recap_page_label">DITT %1$s</string>
+    <plurals name="recap_hours_unit">
+        <item quantity="one">timme i din kalender</item>
+        <item quantity="other">timmar i din kalender</item>
+    </plurals>
+    <plurals name="recap_hours_since_unit">
+        <item quantity="one">timme sedan %1$s</item>
+        <item quantity="other">timmar sedan %1$s</item>
+    </plurals>
+    <plurals name="recap_events_unit">
+        <item quantity="one">händelse i din kalender</item>
+        <item quantity="other">händelser i din kalender</item>
+    </plurals>
+    <plurals name="recap_events_count">
+        <item quantity="one">%1$s händelse</item>
+        <item quantity="other">%1$s händelser</item>
+    </plurals>
+    <plurals name="recap_hours_days">
+        <item quantity="one">Det är mer än %1$d dag</item>
+        <item quantity="other">Det är mer än %1$d dagar</item>
+    </plurals>
+    <string name="recap_hours_december">Inklusive resten av december.</string>
+    <string name="recap_since_body">Din synkhistorik börjar den %1$s.</string>
+    <string name="recap_keep_full_year">Behåll ett helt år</string>
+    <string name="recap_sync_settings">Synkinställningar</string>
+    <string name="recap_top_calendar_title">Mest av din tid gick till %1$s</string>
+    <string name="recap_top_calendar_title_unnamed">Mest av din tid gick till en kalender</string>
+    <string name="recap_top_calendar_next">Sedan kom %1$s med %2$d%%.</string>
+    <string name="recap_busiest_month_title">%1$s var din mest intensiva månad</string>
+    <plurals name="recap_busiest_day">
+        <item quantity="one">Din mest intensiva dag: %1$s, %2$d händelse.</item>
+        <item quantity="other">Din mest intensiva dag: %1$s, %2$d händelser.</item>
+    </plurals>
+    <plurals name="recap_repeats_title">
+        <item quantity="one">%1$s, %2$d gång</item>
+        <item quantity="other">%1$s, %2$d gånger</item>
+    </plurals>
+    <plurals name="recap_repeats_next">
+        <item quantity="one">Sedan %1$s, %2$d gång.</item>
+        <item quantity="other">Sedan %1$s, %2$d gånger.</item>
+    </plurals>
+    <plurals name="recap_free_days_big">
+        <item quantity="one">%1$d dag</item>
+        <item quantity="other">%1$d dagar</item>
+    </plurals>
+    <string name="recap_free_days_unit">utan något inplanerat</string>
+    <plurals name="recap_free_days_title">
+        <item quantity="one">%1$d dag för dig själv</item>
+        <item quantity="other">%1$d dagar för dig själv</item>
+    </plurals>
+    <string name="recap_free_run">Den längsta perioden: %1$s till %2$s.</string>
+    <string name="recap_last_title">Skål för %1$s</string>
+    <string name="recap_support_title">Gjord i din telefon, inte på en server</string>
+    <string name="recap_support_detail">Inga annonser, ingen spårning. Hjälp till att hålla KashCal så.</string>
+    <string name="recap_cd_calendars">Timmar per kalender: %1$s</string>
+    <string name="recap_cd_months">Händelser per månad: %1$s</string>
+    <string name="recap_cd_repeats">Oftast upprepade: %1$s</string>
+    <string name="recap_drawer_row_new_cd">%1$s, ny</string>
+
 </resources>

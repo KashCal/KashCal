@@ -1599,4 +1599,94 @@
     <string name="print_doc_numbers_note">番号は、すべての予定を詳しく記載した詳細ページに対応しています。</string>
     <string name="print_doc_times_in">時刻は%1$sで表示しています</string>
 
+    <!-- ==================== Year recap ("Your 2026"): share card ==================== -->
+    <string name="recap_card_eyebrow">私の%1$s</string>
+    <string name="recap_persona_early_bird">朝型</string>
+    <string name="recap_persona_night_owl">夜型</string>
+    <string name="recap_persona_weekend_warrior">週末充実派</string>
+    <string name="recap_persona_creature_of_habit">ルーティン派</string>
+    <string name="recap_persona_juggler">マルチタスク派</string>
+    <string name="recap_persona_free_spirit">自由気まま</string>
+    <string name="recap_persona_sprinter">短期集中型</string>
+    <string name="recap_persona_steady">安定ペース</string>
+    <plurals name="recap_persona_early_bird_line">
+        <item quantity="other">%2$sより前に始まった日が%1$d日</item>
+    </plurals>
+    <plurals name="recap_persona_night_owl_line">
+        <item quantity="other">%2$s以降まで続いた日が%1$d日</item>
+    </plurals>
+    <string name="recap_persona_weekend_warrior_line">時間の%1$d%%が週末でした</string>
+    <string name="recap_persona_creature_of_habit_line">予定の%1$d%%が繰り返しでした</string>
+    <plurals name="recap_persona_juggler_line">
+        <item quantity="other">予定が%2$d件以上の日が%1$d日</item>
+    </plurals>
+    <string name="recap_persona_free_spirit_line">%1$d%%の日が空いていました</string>
+    <string name="recap_persona_sprinter_line">%1$sはいつもの月の%2$s倍でした</string>
+    <string name="recap_persona_steady_line">毎月いつもどおりのペースでした</string>
+    <plurals name="recap_tile_hours">
+        <item quantity="other">時間</item>
+    </plurals>
+    <plurals name="recap_tile_events">
+        <item quantity="other">予定</item>
+    </plurals>
+    <string name="recap_tile_top_calendar_share">最多のカレンダー・%1$d%%</string>
+    <string name="recap_percent">%1$d%%</string>
+    <string name="recap_tile_top_calendar">最多のカレンダー</string>
+    <string name="recap_tile_busiest_month">いちばん忙しい月</string>
+    <plurals name="recap_tile_free_days">
+        <item quantity="other">自分の時間の日</item>
+    </plurals>
+
+    <!-- ==================== Year recap ("Your 2026"): story pages ==================== -->
+    <string name="recap_cover_title">あなたの%1$s年</string>
+    <string name="recap_cover_line">1年を振り返ります</string>
+    <string name="recap_page_label">あなたの%1$s年</string>
+    <plurals name="recap_hours_unit">
+        <item quantity="other">カレンダー上の時間</item>
+    </plurals>
+    <plurals name="recap_hours_since_unit">
+        <item quantity="other">%1$s以降の時間</item>
+    </plurals>
+    <plurals name="recap_events_unit">
+        <item quantity="other">カレンダー上の予定</item>
+    </plurals>
+    <plurals name="recap_events_count">
+        <item quantity="other">%1$s件の予定</item>
+    </plurals>
+    <plurals name="recap_hours_days">
+        <item quantity="other">%1$d日以上に相当します</item>
+    </plurals>
+    <string name="recap_hours_december">12月の残りの予定も含みます。</string>
+    <string name="recap_since_body">同期履歴は%1$sから始まっています。</string>
+    <string name="recap_keep_full_year">1年分を保持</string>
+    <string name="recap_sync_settings">同期設定</string>
+    <string name="recap_top_calendar_title">いちばん時間を使ったのは%1$sでした</string>
+    <string name="recap_top_calendar_title_unnamed">時間の大半は1つのカレンダーでした</string>
+    <string name="recap_top_calendar_next">次は%1$sで、%2$d%%でした。</string>
+    <string name="recap_busiest_month_title">いちばん忙しかったのは%1$sでした</string>
+    <plurals name="recap_busiest_day">
+        <item quantity="other">いちばん忙しかった日：%1$s、予定%2$d件。</item>
+    </plurals>
+    <plurals name="recap_repeats_title">
+        <item quantity="other">%1$s、%2$d回</item>
+    </plurals>
+    <plurals name="recap_repeats_next">
+        <item quantity="other">次は%1$s、%2$d回。</item>
+    </plurals>
+    <plurals name="recap_free_days_big">
+        <item quantity="other">%1$d日</item>
+    </plurals>
+    <string name="recap_free_days_unit">予定なし</string>
+    <plurals name="recap_free_days_title">
+        <item quantity="other">自分のための%1$d日</item>
+    </plurals>
+    <string name="recap_free_run">最長の連続：%1$s〜%2$s。</string>
+    <string name="recap_last_title">%1$sに乾杯</string>
+    <string name="recap_support_title">サーバーではなくスマホで作成</string>
+    <string name="recap_support_detail">広告なし、トラッキングなし。このままのKashCalを支えてください。</string>
+    <string name="recap_cd_calendars">カレンダー別の時間：%1$s</string>
+    <string name="recap_cd_months">月別の予定数：%1$s</string>
+    <string name="recap_cd_repeats">繰り返しの多い予定：%1$s</string>
+    <string name="recap_drawer_row_new_cd">%1$s、新着</string>
+
 </resources>

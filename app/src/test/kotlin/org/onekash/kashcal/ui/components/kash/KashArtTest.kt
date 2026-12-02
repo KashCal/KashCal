@@ -37,15 +37,16 @@ class KashArtTest {
     private val widths = mapOf(
         "kash_asleep" to 480, "kash_wink" to 480, "kash_gift" to 480, "kash_cheer" to 480,
         "kash_mug" to 480, "kash_armful" to 640, "kash_wave_body" to 640, "kash_wave_arm" to 640,
+        "kash_calendar" to 640, "kash_chart" to 480, "kash_page" to 480, "kash_year" to 480,
     )
 
     @Test
     fun `every pose and wave layer has its own light and dark drawable`() {
         val ids = KashPose.entries.flatMap { listOf(kashDrawable(it, false), kashDrawable(it, true)) } +
             listOf(false, true).flatMap { dark -> kashWaveLayers(dark).let { listOf(it.body, it.arm) } }
-        assertEquals(6, KashPose.entries.size)
-        assertEquals(16, ids.size)
-        assertEquals("ids are distinct", 16, ids.toSet().size)
+        assertEquals(10, KashPose.entries.size)
+        assertEquals(24, ids.size)
+        assertEquals("ids are distinct", 24, ids.toSet().size)
         KashPose.entries.forEach { assertNotEquals(kashDrawable(it, false), kashDrawable(it, true)) }
     }
 
@@ -63,7 +64,7 @@ class KashArtTest {
     @Test
     fun `all of Kash's art together stays within 400 KB`() {
         val files = artDir.listFiles { f -> f.name.startsWith("kash_") && f.name.endsWith(".webp") }.orEmpty()
-        assertEquals(16, files.size)
+        assertEquals(24, files.size)
         assertTrue("total ${files.sumOf { it.length() }} bytes", files.sumOf { it.length() } <= 400 * 1024)
     }
 

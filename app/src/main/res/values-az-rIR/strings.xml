@@ -1688,4 +1688,110 @@
     <string name="print_doc_numbers_note">رقم‌لر هر حادیثه‌نی تام سیرالایان تفصیلاتلا اویغوندور.</string>
     <string name="print_doc_times_in">واختلار %1$s ایله گؤستریلیر</string>
 
+    <!-- ==================== Year recap ("Your 2026"): share card ==================== -->
+    <string name="recap_card_eyebrow">منیم %1$s ایلیم</string>
+    <string name="recap_persona_early_bird">تئز دوران</string>
+    <string name="recap_persona_night_owl">گئجه قوشو</string>
+    <string name="recap_persona_weekend_warrior">هفته‌سونو قهرمانی</string>
+    <string name="recap_persona_creature_of_habit">عادت آدامی</string>
+    <string name="recap_persona_juggler">هر ایشه یئتیشن</string>
+    <string name="recap_persona_free_spirit">آزاد روح</string>
+    <string name="recap_persona_sprinter">سیچراییشلی</string>
+    <string name="recap_persona_steady">مونتظم</string>
+    <plurals name="recap_persona_early_bird_line">
+        <item quantity="one">%1$d گون ساعت %2$s‌دن قاباق باشلادی</item>
+        <item quantity="other">%1$d گون ساعت %2$s‌دن قاباق باشلادی</item>
+    </plurals>
+    <plurals name="recap_persona_night_owl_line">
+        <item quantity="one">%1$d گون ساعت %2$s‌دن سونرایا اوزاندی</item>
+        <item quantity="other">%1$d گون ساعت %2$s‌دن سونرایا اوزاندی</item>
+    </plurals>
+    <string name="recap_persona_weekend_warrior_line">ساعت‌لارینیزین %1$d%% قدری هفته‌سونونا دوشدو</string>
+    <string name="recap_persona_creature_of_habit_line">حادیثه‌لرینیزین %1$d%% قدری تکرارلانان ایدی</string>
+    <plurals name="recap_persona_juggler_line">
+        <item quantity="one">%2$d و یا داها چوخ حادیثه‌لی %1$d گون</item>
+        <item quantity="other">%2$d و یا داها چوخ حادیثه‌لی %1$d گون</item>
+    </plurals>
+    <string name="recap_persona_free_spirit_line">گون‌لرینیزین %1$d%% قدری بوش ایدی</string>
+    <string name="recap_persona_sprinter_line">%1$s عادی آیینیزین %2$s قاتی ایدی</string>
+    <string name="recap_persona_steady_line">هر آی عادی سویه‌نیزه یاخین</string>
+    <plurals name="recap_tile_hours">
+        <item quantity="one">ساعت</item>
+        <item quantity="other">ساعت</item>
+    </plurals>
+    <plurals name="recap_tile_events">
+        <item quantity="one">حادیثه</item>
+        <item quantity="other">حادیثه</item>
+    </plurals>
+    <string name="recap_tile_top_calendar_share">ان چوخ ایشله‌نن تقویم، %1$d%%</string>
+    <string name="recap_percent">%1$d%%</string>
+    <string name="recap_tile_top_calendar">ان چوخ ایشله‌نن تقویم</string>
+    <string name="recap_tile_busiest_month">ان ایشلی آی</string>
+    <plurals name="recap_tile_free_days">
+        <item quantity="one">اؤزونوزه قالان گون</item>
+        <item quantity="other">اؤزونوزه قالان گون</item>
+    </plurals>
+
+    <!-- ==================== Year recap ("Your 2026"): story pages ==================== -->
+    <string name="recap_cover_title">سیزین %1$s ایلینیز</string>
+    <string name="recap_cover_line">ایلینیزه بیر گئری باخیش</string>
+    <string name="recap_page_label">سیزین %1$s ایلینیز</string>
+    <plurals name="recap_hours_unit">
+        <item quantity="one">ساعت تقویمینیزده</item>
+        <item quantity="other">ساعت تقویمینیزده</item>
+    </plurals>
+    <plurals name="recap_hours_since_unit">
+        <item quantity="one">ساعت، %1$s تاریخیندن بری</item>
+        <item quantity="other">ساعت، %1$s تاریخیندن بری</item>
+    </plurals>
+    <plurals name="recap_events_unit">
+        <item quantity="one">حادیثه تقویمینیزده</item>
+        <item quantity="other">حادیثه تقویمینیزده</item>
+    </plurals>
+    <plurals name="recap_events_count">
+        <item quantity="one">%1$s حادیثه</item>
+        <item quantity="other">%1$s حادیثه</item>
+    </plurals>
+    <plurals name="recap_hours_days">
+        <item quantity="one">بو، %1$d گوندن چوخدور</item>
+        <item quantity="other">بو، %1$d گوندن چوخدور</item>
+    </plurals>
+    <string name="recap_hours_december">دئکابرین قالانی دا داخیل.</string>
+    <string name="recap_since_body">همزمانلاشدیرما گئری باخیشینیز %1$s تاریخیندن باشلاییر.</string>
+    <string name="recap_keep_full_year">بوتون بیر ایلی ساخلا</string>
+    <string name="recap_sync_settings">همزمانلاشدیرما تنظیماتی</string>
+    <string name="recap_top_calendar_title">واختینیزین چوخو %1$s تقویمینه گئتدی</string>
+    <string name="recap_top_calendar_title_unnamed">واختینیزین چوخو بیر تقویمه گئتدی</string>
+    <string name="recap_top_calendar_next">سونرا %2$d%% ایله %1$s گلدی.</string>
+    <string name="recap_busiest_month_title">ان ایشلی آیینیز %1$s ایدی</string>
+    <plurals name="recap_busiest_day">
+        <item quantity="one">ان ایشلی گونونوز: %1$s، %2$d حادیثه.</item>
+        <item quantity="other">ان ایشلی گونونوز: %1$s، %2$d حادیثه.</item>
+    </plurals>
+    <plurals name="recap_repeats_title">
+        <item quantity="one">%1$s، %2$d دفعه</item>
+        <item quantity="other">%1$s، %2$d دفعه</item>
+    </plurals>
+    <plurals name="recap_repeats_next">
+        <item quantity="one">سونرا %1$s، %2$d دفعه.</item>
+        <item quantity="other">سونرا %1$s، %2$d دفعه.</item>
+    </plurals>
+    <plurals name="recap_free_days_big">
+        <item quantity="one">%1$d گون</item>
+        <item quantity="other">%1$d گون</item>
+    </plurals>
+    <string name="recap_free_days_unit">هئچ بیر پلان اولمادان</string>
+    <plurals name="recap_free_days_title">
+        <item quantity="one">اؤزونوزه قالان %1$d گون</item>
+        <item quantity="other">اؤزونوزه قالان %1$d گون</item>
+    </plurals>
+    <string name="recap_free_run">ان اوزون دؤوره: %1$s – %2$s.</string>
+    <string name="recap_last_title">یاشاسین %1$s</string>
+    <string name="recap_support_title">سرورده یوخ، تلفونونوزدا حاضیرلاندی</string>
+    <string name="recap_support_detail">رئکلام یوخ، ایزله‌مه یوخ. KashCal-ی بئله ساخلاماغا کؤمک ائدین.</string>
+    <string name="recap_cd_calendars">تقویمه گؤره ساعت‌لار: %1$s</string>
+    <string name="recap_cd_months">آی‌لارا گؤره حادیثه‌لر: %1$s</string>
+    <string name="recap_cd_repeats">ان چوخ تکرارلانان: %1$s</string>
+    <string name="recap_drawer_row_new_cd">%1$s، یئنی</string>
+
 </resources>

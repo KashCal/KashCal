@@ -34,13 +34,14 @@ internal fun stepFromDrag(distancePx: Float, velocityPx: Float, minDistancePx: F
     }
 
 /**
- * Makes a sideways drag on this element take one step through [onStep]: 1 for the next day or
- * month, -1 for the previous one, by [stepFromDrag] at [STEP_DISTANCE] or [STEP_FLING_VELOCITY].
- * A drag toward the reading direction's start is the next one, mirrored right to left the way
- * the AutoMirrored arrows are. [canGoBack] and [canGoForward] turn each way off, read when the
- * drag ends; off while [enabled] is false, including a drag switched off before it ends (the
- * drag node reports that cancel as a stop with no speed). Used by the day sheet and the date
- * pickers' month grids, so all their swipes page alike (`StepSwipeTest`).
+ * Makes a sideways drag on this element take one step through [onStep]: 1 for the next day,
+ * month or page, -1 for the previous one, by [stepFromDrag] at [STEP_DISTANCE] or
+ * [STEP_FLING_VELOCITY]. A drag toward the reading direction's start is the next one, mirrored
+ * right to left the way the AutoMirrored arrows are. [canGoBack] and [canGoForward] turn each way
+ * off, read when the drag ends; off while [enabled] is false, including a drag switched off
+ * before it ends (the drag node reports that cancel as a stop with no speed). Used by the day
+ * sheet, the date pickers' month grids and [org.onekash.kashcal.ui.components.PagerSheet] (What's
+ * New, the year recap), so all their swipes page alike (`StepSwipeTest`).
  */
 @Composable
 internal fun Modifier.stepSwipe(

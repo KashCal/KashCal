@@ -1,0 +1,2 @@
+• Your 2026: see how you spent your year, then share your card
+• Device calendars: deleting or editing one occurrence keeps the rest of the series (#457)

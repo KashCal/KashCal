@@ -101,11 +101,17 @@ import org.robolectric.Robolectric
  *     platform parses it, seconds-only forms included); all-day rows and rows
  *     without a timezone expand in UTC; a UTC UNTIL is applied here as an
  *     instant for every row, as the platform does, because the app's engine
- *     reads it on the phone's clock for all-day rows;
+ *     reads it on the phone's clock for all-day rows; EXDATE drops the
+ *     occurrences it names, read as the platform reads it, and one that doesn't
+ *     parse drops the whole series ([exdateMillis]);
  *   - an exception whose ORIGINAL_SYNC_ID names a series in the same calendar
  *     replaces that series' occurrence at ORIGINAL_INSTANCE_TIME, or just
  *     removes it when cancelled or deleted; an exception without a sync id
  *     is a plain event to the view, so the series keeps its occurrence;
+ *   - an app's insert of an exception whose series has no sync id either
+ *     drops every occurrence of that series until an update of the series
+ *     carries DTSTART with its RRULE or RDATE
+ *     ([seriesDroppedByUnsyncedException]);
  *   - deleted rows and deleted or cancelled series yield nothing, and so does
  *     a one-off an update set to STATUS_CANCELED (the platform deletes its
  *     instances on that update; a one-off inserted already cancelled keeps its
@@ -119,20 +125,22 @@ import org.robolectric.Robolectric
  *     "Ärzte", "cafe" does not find "Café");
  *   - HAS_ALARM is 1 when the event has reminder rows.
  *
- * Not modelled: RDATE and EXDATE (a series with only an RDATE shows as a
- * one-off at its DTSTART, and RDATE/EXDATE values are not applied), the
- * platform's own recurrence expander (so differences between it and the
- * app's engine are invisible here), the platform's RRULE parser (it rejects
- * unknown or repeated parts), the refusal of SELF_ATTENDEE_STATUS writes from
- * sync adapters too, the account a sync adapter must name on URIs other than
- * extended properties, the refusal of a bulk extended-property update, the
- * all-day rewrite of start, end and a `P<n>S` duration (which also throws on
- * the `PT<n>S` form), the dirty flag an app's attendee or reminder write sets
- * on its event, stable Instances ids, and the events a calendar delete
- * removes. The view is recomputed from the rows on
- * every query; the platform maintains its Instances table incrementally, so
- * right after a write it can briefly differ from what a full re-expansion
- * (this view) shows.
+ * Not modelled: RDATE (a series with only an RDATE shows as a one-off at its
+ * DTSTART, and RDATE values are not applied), the platform's own recurrence
+ * expander (so differences between it and the app's engine are invisible here),
+ * the platform's RRULE parser (it rejects unknown or repeated parts), the
+ * refusal of SELF_ATTENDEE_STATUS writes from sync adapters too, the account a
+ * sync adapter must name on URIs other than extended properties, the refusal of
+ * a bulk extended-property update, the all-day rewrite of start, end and a
+ * `P<n>S` duration (which also throws on the `PT<n>S` form), the dirty flag an
+ * app's attendee or reminder write sets on its event, stable Instances ids,
+ * the events a calendar delete removes, the same drop for a sync adapter's
+ * exception insert (CalendarProvider2.java:2455 updates instances for every
+ * insert), and the instances of a series' unsynced exceptions that its
+ * re-expansion also drops (CalendarInstancesHelper.java:79-89, :836-845). The
+ * view is recomputed from the rows on every query; the platform maintains its
+ * Instances table incrementally, so apart from the drop above, right after a
+ * write it can briefly differ from what a full re-expansion (this view) shows.
  */
 class SqliteCalendarProvider : ContentProvider() {
 
@@ -333,10 +341,26 @@ class SqliteCalendarProvider : ContentProvider() {
         if (!v.containsKey(Events.ORGANIZER)) {
             v.getAsLong(Events.CALENDAR_ID)?.let(::ownerOf)?.let { v.put(Events.ORGANIZER, it) }
         }
-        if (!syncAdapter) v.put(Events.DIRTY, 1)
+        if (!syncAdapter) {
+            v.put(Events.DIRTY, 1)
+            unsyncedSeriesOf(v)?.let { seriesDroppedByUnsyncedException += it }
+        }
         val id = db.insertOrThrow(EVENTS, null, v)
         backfillExceptionOriginalIds(id, v)
         return id
+    }
+
+    /**
+     * Returns the series [v] is an exception of when neither the row (after [pairOriginalIds])
+     * nor that series has a sync id, else null.
+     */
+    private fun unsyncedSeriesOf(v: ContentValues): Long? {
+        val originalId = v.getAsLong(Events.ORIGINAL_ID) ?: return null
+        if (!v.getAsString(Events.ORIGINAL_SYNC_ID).isNullOrEmpty()) return null
+        val seriesSyncId = db.query(
+            EVENTS, arrayOf(Events._SYNC_ID), "${Events._ID} = ?", arrayOf(originalId.toString()), null, null, null,
+        ).use { if (it.moveToFirst()) it.getString(0) else null }
+        return originalId.takeIf { seriesSyncId.isNullOrEmpty() }
     }
 
     private fun updateEvents(v: ContentValues, sel: String?, args: Array<String>?, syncAdapter: Boolean): Int {
@@ -359,6 +383,9 @@ class SqliteCalendarProvider : ContentProvider() {
             val ids = idsOf(EVENTS, sel, args)
             if (status == Events.STATUS_CANCELED) instancesDroppedByCancel += ids else instancesDroppedByCancel -= ids.toSet()
         }
+        if (v.containsKey(Events.DTSTART) && (v.containsKey(Events.RRULE) || v.containsKey(Events.RDATE))) {
+            seriesDroppedByUnsyncedException -= idsOf(EVENTS, sel, args).toSet()
+        }
         return db.update(EVENTS, v, sel, args)
     }
 
@@ -368,6 +395,17 @@ class SqliteCalendarProvider : ContentProvider() {
      * keeps a cancelled one-off that no update cancelled.
      */
     private val instancesDroppedByCancel = mutableSetOf<Long>()
+
+    /**
+     * Series that lost every occurrence to an app's exception insert. When neither the
+     * exception nor its series has a sync id, the platform's incremental update deletes the
+     * series' instances by ORIGINAL_ID and its re-expansion links exceptions to series only
+     * by sync id, so the series isn't rebuilt (CalendarInstancesHelper.java:769-794, :180,
+     * :243, :361). An update of the series that carries DTSTART with its RRULE or RDATE
+     * re-expands it. On a phone the series still shows in windows the platform hadn't
+     * expanded yet; here it shows nowhere until that update.
+     */
+    private val seriesDroppedByUnsyncedException = mutableSetOf<Long>()
 
     /**
      * The platform pairs ORIGINAL_ID and ORIGINAL_SYNC_ID on every Events
@@ -541,8 +579,8 @@ class SqliteCalendarProvider : ContentProvider() {
      * occurrences. This view is recomputed on every query and can't show
      * that, so the write is refused instead. Simplified: the platform reads
      * the update's RRULE or RDATE value, this checks for the RRULE key, which
-     * matches every series update the app writes (it writes RDATE only as
-     * null, on exceptions).
+     * every series update the app writes carries (an exclusion carries a
+     * stored RDATE beside it).
      */
     private fun checkSeriesReexpands(values: ContentValues, stored: ContentValues) {
         val isSeries = !stored.getAsString(Events.RRULE).isNullOrEmpty() || !stored.getAsString(Events.RDATE).isNullOrEmpty()
@@ -671,7 +709,11 @@ class SqliteCalendarProvider : ContentProvider() {
             val calendarId = row[Events.CALENDAR_ID] as Long
             val rrule = row[Events.RRULE] as String?
             if (!rrule.isNullOrEmpty()) {
-                if (deleted || cancelled) continue
+                if (deleted || cancelled || row[Events._ID] as Long in seriesDroppedByUnsyncedException) continue
+                // Exclusions match an occurrence's exact start, as the platform compares every
+                // time field (RecurrenceProcessor.java:679-686); the engine would match an
+                // all-day exclusion by date.
+                val exdates = exdateMillis(row[Events.EXDATE] as String?)?.toSet() ?: continue
                 val duration = recurringDurationMs(row, allDay, dtstart)
                 val tz = (row[Events.EVENT_TIMEZONE] as String?).takeUnless { allDay || it.isNullOrEmpty() } ?: "UTC"
                 // The platform compares a UTC UNTIL as an instant (RFC 5545
@@ -689,7 +731,7 @@ class SqliteCalendarProvider : ContentProvider() {
                     isAllDay = allDay,
                     rdateStrings = null,
                     exdateStrings = null,
-                ).filter { utcUntil == null || it <= utcUntil }
+                ).filter { (utcUntil == null || it <= utcUntil) && it !in exdates }
                 val key = "$calendarId:${row[Events._SYNC_ID]}"
                 byKey.getOrPut(key) { mutableListOf() } += starts.map { Occurrence(row, it, it + duration) }
             } else {
@@ -730,6 +772,39 @@ class SqliteCalendarProvider : ContentProvider() {
                     if (row[Events.SELF_ATTENDEE_STATUS] == null) row[Events.SELF_ATTENDEE_STATUS] = Attendees.ATTENDEE_STATUS_NONE.toLong()
                     add(row)
                 }
+            }
+        }
+    }
+
+    /**
+     * Returns the instants a stored EXDATE names, read the way the platform reads it
+     * (RecurrenceSet.parseRecurrenceDates in frameworks/opt/calendar), or null when it doesn't
+     * parse, which makes the platform skip the whole series. Lines are split on newlines; a line's
+     * `zone;` prefix is the zone its local stamps and dates are read in (UTC without one), and a
+     * prefix that isn't a zone id reads as GMT, since the platform's Time builds its calendar
+     * with java.util.TimeZone.getTimeZone (Time.java:104-112). Stamps are `yyyyMMdd` (midnight in
+     * the line's zone), `yyyyMMdd'T'HHmmss` or `yyyyMMdd'T'HHmmss'Z'`; a stamp with spaces or an
+     * empty stamp between commas doesn't parse (RecurrenceSet.java:155-161 parses each one
+     * untrimmed), and empty strings at the end of a split are dropped, as Java's split does;
+     * unlike the platform, an empty line or a prefix with nothing after it reads as no stamps.
+     */
+    private fun exdateMillis(exdate: String?): List<Long>? {
+        if (exdate.isNullOrBlank()) return emptyList()
+        return exdate.split('\n').dropLastWhile { it.isEmpty() }.flatMap { line ->
+            val prefixEnd = line.indexOf(';')
+            val zone = if (prefixEnd < 0) java.time.ZoneOffset.UTC
+            else java.util.TimeZone.getTimeZone(line.substring(0, prefixEnd)).toZoneId()
+            line.substring(prefixEnd + 1).split(',').dropLastWhile { it.isEmpty() }.map { stamp ->
+                runCatching {
+                    when (stamp.length) {
+                        8 -> java.time.LocalDate.parse(stamp, java.time.format.DateTimeFormatter.BASIC_ISO_DATE)
+                            .atStartOfDay(zone).toInstant().toEpochMilli()
+                        15 -> java.time.LocalDateTime.parse(stamp, LOCAL_STAMP).atZone(zone).toInstant().toEpochMilli()
+                        16 -> if (!stamp.endsWith('Z')) null else java.time.LocalDateTime.parse(stamp.dropLast(1), LOCAL_STAMP)
+                            .toInstant(java.time.ZoneOffset.UTC).toEpochMilli()
+                        else -> null
+                    }
+                }.getOrNull() ?: return null
             }
         }
     }
@@ -1025,12 +1100,12 @@ class SqliteCalendarProvider : ContentProvider() {
 
         /**
          * Events columns the app writes although the documented list leaves them
-         * out. The platform accepts both. STATUS marks a new exception row
-         * confirmed, or cancelled to delete a single occurrence;
-         * HAS_ATTENDEE_DATA is set on an event saved with guests and copied from
-         * the series onto a row cut from it. Whether to cancel through the
-         * series' EXDATE instead, and whether to stop writing HAS_ATTENDEE_DATA,
-         * is an open follow-up.
+         * out. The platform accepts both. STATUS marks a new exception row of a
+         * synced series confirmed, or cancelled to delete a single occurrence (a
+         * series without a sync id uses its EXDATE instead); HAS_ATTENDEE_DATA is
+         * set on an event saved with guests and copied from the series onto a row
+         * cut from it. Whether to stop writing HAS_ATTENDEE_DATA is an open
+         * follow-up.
          */
         private val EVENTS_APP_ALLOWANCES = setOf(Events.STATUS, Events.HAS_ATTENDEE_DATA)
 
@@ -1257,6 +1332,8 @@ class SqliteCalendarProvider : ContentProvider() {
 
         private val UTC_UNTIL = Regex("UNTIL=(\\d{8}T\\d{6}Z)", RegexOption.IGNORE_CASE)
         private val UTC_UNTIL_PART = Regex(";?UNTIL=\\d{8}T\\d{6}Z", RegexOption.IGNORE_CASE)
+
+        private val LOCAL_STAMP = java.time.format.DateTimeFormatter.ofPattern("yyyyMMdd'T'HHmmss")
 
         private fun parseUtcUntil(value: String): Long =
             java.time.LocalDateTime.parse(value.uppercase(), java.time.format.DateTimeFormatter.ofPattern("yyyyMMdd'T'HHmmss'Z'"))

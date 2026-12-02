@@ -1599,4 +1599,94 @@
     <string name="print_doc_numbers_note">編號對應詳細資訊頁面，該頁完整列出每個事件。</string>
     <string name="print_doc_times_in">時間以%1$s顯示</string>
 
+    <!-- ==================== Year recap ("Your 2026"): share card ==================== -->
+    <string name="recap_card_eyebrow">我的%1$s</string>
+    <string name="recap_persona_early_bird">早起型</string>
+    <string name="recap_persona_night_owl">夜貓子</string>
+    <string name="recap_persona_weekend_warrior">週末玩家</string>
+    <string name="recap_persona_creature_of_habit">規律派</string>
+    <string name="recap_persona_juggler">多工高手</string>
+    <string name="recap_persona_free_spirit">隨興自在</string>
+    <string name="recap_persona_sprinter">衝刺型</string>
+    <string name="recap_persona_steady">穩健型</string>
+    <plurals name="recap_persona_early_bird_line">
+        <item quantity="other">%1$d 天在%2$s前開始</item>
+    </plurals>
+    <plurals name="recap_persona_night_owl_line">
+        <item quantity="other">%1$d 天忙到%2$s之後</item>
+    </plurals>
+    <string name="recap_persona_weekend_warrior_line">%1$d%% 的時數在週末</string>
+    <string name="recap_persona_creature_of_habit_line">%1$d%% 的事件是重複事件</string>
+    <plurals name="recap_persona_juggler_line">
+        <item quantity="other">%1$d 天有 %2$d 個以上的事件</item>
+    </plurals>
+    <string name="recap_persona_free_spirit_line">%1$d%% 的日子沒有安排</string>
+    <string name="recap_persona_sprinter_line">%1$s是平常月份的 %2$s 倍</string>
+    <string name="recap_persona_steady_line">每個月都接近平常的水準</string>
+    <plurals name="recap_tile_hours">
+        <item quantity="other">小時</item>
+    </plurals>
+    <plurals name="recap_tile_events">
+        <item quantity="other">事件</item>
+    </plurals>
+    <string name="recap_tile_top_calendar_share">最常用行事曆，%1$d%%</string>
+    <string name="recap_percent">%1$d%%</string>
+    <string name="recap_tile_top_calendar">最常用行事曆</string>
+    <string name="recap_tile_busiest_month">最忙的月份</string>
+    <plurals name="recap_tile_free_days">
+        <item quantity="other">屬於自己的日子</item>
+    </plurals>
+
+    <!-- ==================== Year recap ("Your 2026"): story pages ==================== -->
+    <string name="recap_cover_title">你的%1$s</string>
+    <string name="recap_cover_line">回顧你的這一年</string>
+    <string name="recap_page_label">你的%1$s</string>
+    <plurals name="recap_hours_unit">
+        <item quantity="other">行事曆上的時數</item>
+    </plurals>
+    <plurals name="recap_hours_since_unit">
+        <item quantity="other">自%1$s以來的時數</item>
+    </plurals>
+    <plurals name="recap_events_unit">
+        <item quantity="other">行事曆上的事件</item>
+    </plurals>
+    <plurals name="recap_events_count">
+        <item quantity="other">%1$s 個事件</item>
+    </plurals>
+    <plurals name="recap_hours_days">
+        <item quantity="other">超過 %1$d 天</item>
+    </plurals>
+    <string name="recap_hours_december">包含 12 月剩下的日子。</string>
+    <string name="recap_since_body">你的同步紀錄從%1$s開始。</string>
+    <string name="recap_keep_full_year">保留一整年</string>
+    <string name="recap_sync_settings">同步設定</string>
+    <string name="recap_top_calendar_title">你大部分的時間都給了%1$s</string>
+    <string name="recap_top_calendar_title_unnamed">你大部分的時間都給了同一個行事曆</string>
+    <string name="recap_top_calendar_next">接著是%1$s，佔 %2$d%%。</string>
+    <string name="recap_busiest_month_title">%1$s是你最忙的月份</string>
+    <plurals name="recap_busiest_day">
+        <item quantity="other">最忙的一天：%1$s，%2$d 個事件。</item>
+    </plurals>
+    <plurals name="recap_repeats_title">
+        <item quantity="other">%1$s，%2$d 次</item>
+    </plurals>
+    <plurals name="recap_repeats_next">
+        <item quantity="other">接著是%1$s，%2$d 次。</item>
+    </plurals>
+    <plurals name="recap_free_days_big">
+        <item quantity="other">%1$d 天</item>
+    </plurals>
+    <string name="recap_free_days_unit">沒有任何安排</string>
+    <plurals name="recap_free_days_title">
+        <item quantity="other">屬於自己的 %1$d 天</item>
+    </plurals>
+    <string name="recap_free_run">最長的空檔：%1$s到%2$s。</string>
+    <string name="recap_last_title">敬%1$s</string>
+    <string name="recap_support_title">在你的手機上產生，不經過伺服器</string>
+    <string name="recap_support_detail">沒有廣告，沒有追蹤。幫助開序曆維持這樣。</string>
+    <string name="recap_cd_calendars">各行事曆時數：%1$s</string>
+    <string name="recap_cd_months">每月事件數：%1$s</string>
+    <string name="recap_cd_repeats">最常重複：%1$s</string>
+    <string name="recap_drawer_row_new_cd">%1$s，新</string>
+
 </resources>

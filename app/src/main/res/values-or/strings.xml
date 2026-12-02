@@ -1685,4 +1685,110 @@
     <string name="print_doc_numbers_note">ସଂଖ୍ୟାଗୁଡ଼ିକ ବିବରଣୀ ପୃଷ୍ଠା ସହ ମେଳ ଖାଏ, ଯେଉଁଠି ପ୍ରତ୍ୟେକ ଇଭେଣ୍ଟ ସମ୍ପୂର୍ଣ୍ଣ ଭାବେ ଦିଆଯାଇଛି।</string>
     <string name="print_doc_times_in">ସମୟ %1$s ଅନୁସାରେ ଦେଖାଯାଇଛି</string>
 
+    <!-- ==================== Year recap ("Your 2026"): share card ==================== -->
+    <string name="recap_card_eyebrow">ମୋର %1$s</string>
+    <string name="recap_persona_early_bird">ସକାଳୁ ଆରମ୍ଭ କରୁଥିବା</string>
+    <string name="recap_persona_night_owl">ରାତି ଜାଗୁଆ</string>
+    <string name="recap_persona_weekend_warrior">ୱିକେଣ୍ଡର ଯୋଦ୍ଧା</string>
+    <string name="recap_persona_creature_of_habit">ଅଭ୍ୟାସର ମଣିଷ</string>
+    <string name="recap_persona_juggler">ଅନେକ କାମର କାରିଗର</string>
+    <string name="recap_persona_free_spirit">ମୁକ୍ତ ମନ</string>
+    <string name="recap_persona_sprinter">ଝଡ଼ ବେଗର ମଣିଷ</string>
+    <string name="recap_persona_steady">ସ୍ଥିର ଗତି</string>
+    <plurals name="recap_persona_early_bird_line">
+        <item quantity="one">%1$d ଦିନ %2$s ପୂର୍ବରୁ ଆରମ୍ଭ ହେଲା</item>
+        <item quantity="other">%1$d ଦିନ %2$s ପୂର୍ବରୁ ଆରମ୍ଭ ହେଲା</item>
+    </plurals>
+    <plurals name="recap_persona_night_owl_line">
+        <item quantity="one">%1$d ଦିନ %2$s ପରେ ବି ଚାଲିଲା</item>
+        <item quantity="other">%1$d ଦିନ %2$s ପରେ ବି ଚାଲିଲା</item>
+    </plurals>
+    <string name="recap_persona_weekend_warrior_line">ଆପଣଙ୍କ ଘଣ୍ଟାର %1$d%% ସପ୍ତାହାନ୍ତରେ ଥିଲା</string>
+    <string name="recap_persona_creature_of_habit_line">ଆପଣଙ୍କ ଇଭେଣ୍ଟର %1$d%% ପୁନରାବୃତ୍ତ ଥିଲା</string>
+    <plurals name="recap_persona_juggler_line">
+        <item quantity="one">%2$d କିମ୍ବା ଅଧିକ ଇଭେଣ୍ଟ ଥିବା %1$d ଦିନ</item>
+        <item quantity="other">%2$d କିମ୍ବା ଅଧିକ ଇଭେଣ୍ଟ ଥିବା %1$d ଦିନ</item>
+    </plurals>
+    <string name="recap_persona_free_spirit_line">ଆପଣଙ୍କ ଦିନର %1$d%% ଖାଲି ଥିଲା</string>
+    <string name="recap_persona_sprinter_line">%1$s ଆପଣଙ୍କ ସାଧାରଣ ମାସର %2$s ଗୁଣ ଥିଲା</string>
+    <string name="recap_persona_steady_line">ପ୍ରତି ମାସ ଆପଣଙ୍କ ସାଧାରଣ ନିକଟରେ</string>
+    <plurals name="recap_tile_hours">
+        <item quantity="one">ଘଣ୍ଟା</item>
+        <item quantity="other">ଘଣ୍ଟା</item>
+    </plurals>
+    <plurals name="recap_tile_events">
+        <item quantity="one">ଇଭେଣ୍ଟ</item>
+        <item quantity="other">ଇଭେଣ୍ଟ</item>
+    </plurals>
+    <string name="recap_tile_top_calendar_share">ଶୀର୍ଷ କ୍ୟାଲେଣ୍ଡର, %1$d%%</string>
+    <string name="recap_percent">%1$d%%</string>
+    <string name="recap_tile_top_calendar">ଶୀର୍ଷ କ୍ୟାଲେଣ୍ଡର</string>
+    <string name="recap_tile_busiest_month">ସବୁଠାରୁ ବ୍ୟସ୍ତ ମାସ</string>
+    <plurals name="recap_tile_free_days">
+        <item quantity="one">ନିଜ ପାଇଁ ଦିନ</item>
+        <item quantity="other">ନିଜ ପାଇଁ ଦିନ</item>
+    </plurals>
+
+    <!-- ==================== Year recap ("Your 2026"): story pages ==================== -->
+    <string name="recap_cover_title">ଆପଣଙ୍କ %1$s</string>
+    <string name="recap_cover_line">ଆପଣଙ୍କ ବର୍ଷ ଉପରେ ଏକ ନଜର</string>
+    <string name="recap_page_label">ଆପଣଙ୍କ %1$s</string>
+    <plurals name="recap_hours_unit">
+        <item quantity="one">ଘଣ୍ଟା ଆପଣଙ୍କ କ୍ୟାଲେଣ୍ଡରରେ</item>
+        <item quantity="other">ଘଣ୍ଟା ଆପଣଙ୍କ କ୍ୟାଲେଣ୍ଡରରେ</item>
+    </plurals>
+    <plurals name="recap_hours_since_unit">
+        <item quantity="one">ଘଣ୍ଟା, %1$s ଠାରୁ</item>
+        <item quantity="other">ଘଣ୍ଟା, %1$s ଠାରୁ</item>
+    </plurals>
+    <plurals name="recap_events_unit">
+        <item quantity="one">ଇଭେଣ୍ଟ ଆପଣଙ୍କ କ୍ୟାଲେଣ୍ଡରରେ</item>
+        <item quantity="other">ଇଭେଣ୍ଟ ଆପଣଙ୍କ କ୍ୟାଲେଣ୍ଡରରେ</item>
+    </plurals>
+    <plurals name="recap_events_count">
+        <item quantity="one">%1$s ଇଭେଣ୍ଟ</item>
+        <item quantity="other">%1$s ଇଭେଣ୍ଟ</item>
+    </plurals>
+    <plurals name="recap_hours_days">
+        <item quantity="one">ଅର୍ଥାତ୍ %1$d ଦିନରୁ ଅଧିକ</item>
+        <item quantity="other">ଅର୍ଥାତ୍ %1$d ଦିନରୁ ଅଧିକ</item>
+    </plurals>
+    <string name="recap_hours_december">ଡିସେମ୍ବରର ବାକି ଦିନ ସହିତ।</string>
+    <string name="recap_since_body">ଆପଣଙ୍କ ସିଙ୍କ ଇତିହାସ %1$s ରୁ ଆରମ୍ଭ ହୁଏ।</string>
+    <string name="recap_keep_full_year">ପୂରା ବର୍ଷ ରଖନ୍ତୁ</string>
+    <string name="recap_sync_settings">ସିଙ୍କ ସେଟିଂସ</string>
+    <string name="recap_top_calendar_title">ଆପଣଙ୍କ ଅଧିକାଂଶ ସମୟ %1$s ରେ ଗଲା</string>
+    <string name="recap_top_calendar_title_unnamed">ଆପଣଙ୍କ ଅଧିକାଂଶ ସମୟ ଗୋଟିଏ କ୍ୟାଲେଣ୍ଡରରେ ଗଲା</string>
+    <string name="recap_top_calendar_next">ତାପରେ %1$s, %2$d%%।</string>
+    <string name="recap_busiest_month_title">%1$s ଥିଲା ଆପଣଙ୍କ ସବୁଠାରୁ ବ୍ୟସ୍ତ ମାସ</string>
+    <plurals name="recap_busiest_day">
+        <item quantity="one">ଆପଣଙ୍କ ସବୁଠାରୁ ବ୍ୟସ୍ତ ଦିନ: %1$s, %2$d ଇଭେଣ୍ଟ।</item>
+        <item quantity="other">ଆପଣଙ୍କ ସବୁଠାରୁ ବ୍ୟସ୍ତ ଦିନ: %1$s, %2$d ଇଭେଣ୍ଟ।</item>
+    </plurals>
+    <plurals name="recap_repeats_title">
+        <item quantity="one">%1$s, %2$d ଥର</item>
+        <item quantity="other">%1$s, %2$d ଥର</item>
+    </plurals>
+    <plurals name="recap_repeats_next">
+        <item quantity="one">ତାପରେ %1$s, %2$d ଥର।</item>
+        <item quantity="other">ତାପରେ %1$s, %2$d ଥର।</item>
+    </plurals>
+    <plurals name="recap_free_days_big">
+        <item quantity="one">%1$d ଦିନ</item>
+        <item quantity="other">%1$d ଦିନ</item>
+    </plurals>
+    <string name="recap_free_days_unit">କିଛି ନିର୍ଧାରିତ ନଥିବା</string>
+    <plurals name="recap_free_days_title">
+        <item quantity="one">ନିଜ ପାଇଁ %1$d ଦିନ</item>
+        <item quantity="other">ନିଜ ପାଇଁ %1$d ଦିନ</item>
+    </plurals>
+    <string name="recap_free_run">ସବୁଠାରୁ ଲମ୍ବା ବିରତି: %1$s ରୁ %2$s ପର୍ଯ୍ୟନ୍ତ।</string>
+    <string name="recap_last_title">%1$s ପାଇଁ ଶୁଭକାମନା!</string>
+    <string name="recap_support_title">ଆପଣଙ୍କ ଫୋନରେ ତିଆରି, ସର୍ଭରରେ ନୁହେଁ</string>
+    <string name="recap_support_detail">ବିଜ୍ଞାପନ ନାହିଁ, ଟ୍ରାକିଂ ନାହିଁ। KashCal କୁ ଏହିପରି ରଖିବାରେ ସାହାଯ୍ୟ କରନ୍ତୁ।</string>
+    <string name="recap_cd_calendars">କ୍ୟାଲେଣ୍ଡର ଅନୁସାରେ ଘଣ୍ଟା: %1$s</string>
+    <string name="recap_cd_months">ମାସ ଅନୁସାରେ ଇଭେଣ୍ଟ: %1$s</string>
+    <string name="recap_cd_repeats">ସବୁଠାରୁ ଅଧିକ ପୁନରାବୃତ୍ତ: %1$s</string>
+    <string name="recap_drawer_row_new_cd">%1$s, ନୂଆ</string>
+
 </resources>

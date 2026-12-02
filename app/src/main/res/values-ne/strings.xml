@@ -1685,4 +1685,110 @@
     <string name="print_doc_numbers_note">अङ्कहरू विवरणसँग मेल खान्छन्, जसमा हरेक कार्यक्रम पूर्ण रूपमा सूचीबद्ध छ।</string>
     <string name="print_doc_times_in">समय %1$s मा देखाइएको छ</string>
 
+    <!-- ==================== Year recap ("Your 2026"): share card ==================== -->
+    <string name="recap_card_eyebrow">मेरो %1$s</string>
+    <string name="recap_persona_early_bird">बिहानै सुरु गर्ने</string>
+    <string name="recap_persona_night_owl">राति अबेरसम्म सक्रिय</string>
+    <string name="recap_persona_weekend_warrior">सप्ताहान्तमा व्यस्त</string>
+    <string name="recap_persona_creature_of_habit">बानीमा पक्का</string>
+    <string name="recap_persona_juggler">धेरै काम सम्हाल्ने</string>
+    <string name="recap_persona_free_spirit">स्वतन्त्र मन</string>
+    <string name="recap_persona_sprinter">झट्कामा काम गर्ने</string>
+    <string name="recap_persona_steady">स्थिर गति</string>
+    <plurals name="recap_persona_early_bird_line">
+        <item quantity="one">%1$d दिन %2$s भन्दा अघि सुरु भयो</item>
+        <item quantity="other">%1$d दिन %2$s भन्दा अघि सुरु भए</item>
+    </plurals>
+    <plurals name="recap_persona_night_owl_line">
+        <item quantity="one">%1$d दिन %2$s पछिसम्म चल्यो</item>
+        <item quantity="other">%1$d दिन %2$s पछिसम्म चले</item>
+    </plurals>
+    <string name="recap_persona_weekend_warrior_line">तपाईंका %1$d%% घण्टा सप्ताहान्तमा थिए</string>
+    <string name="recap_persona_creature_of_habit_line">तपाईंका %1$d%% कार्यक्रम दोहोरिने थिए</string>
+    <plurals name="recap_persona_juggler_line">
+        <item quantity="one">%2$d वा बढी कार्यक्रम भएको %1$d दिन</item>
+        <item quantity="other">%2$d वा बढी कार्यक्रम भएका %1$d दिन</item>
+    </plurals>
+    <string name="recap_persona_free_spirit_line">तपाईंका %1$d%% दिन खाली थिए</string>
+    <string name="recap_persona_sprinter_line">%1$s तपाईंको सामान्य महिनाभन्दा %2$s गुणा थियो</string>
+    <string name="recap_persona_steady_line">हरेक महिना सामान्यको नजिक</string>
+    <plurals name="recap_tile_hours">
+        <item quantity="one">घण्टा</item>
+        <item quantity="other">घण्टा</item>
+    </plurals>
+    <plurals name="recap_tile_events">
+        <item quantity="one">कार्यक्रम</item>
+        <item quantity="other">कार्यक्रम</item>
+    </plurals>
+    <string name="recap_tile_top_calendar_share">शीर्ष क्यालेन्डर, %1$d%%</string>
+    <string name="recap_percent">%1$d%%</string>
+    <string name="recap_tile_top_calendar">शीर्ष क्यालेन्डर</string>
+    <string name="recap_tile_busiest_month">सबैभन्दा व्यस्त महिना</string>
+    <plurals name="recap_tile_free_days">
+        <item quantity="one">आफ्नै लागि दिन</item>
+        <item quantity="other">आफ्नै लागि दिन</item>
+    </plurals>
+
+    <!-- ==================== Year recap ("Your 2026"): story pages ==================== -->
+    <string name="recap_cover_title">तपाईंको %1$s</string>
+    <string name="recap_cover_line">तपाईंको वर्षमा एक फर्केर हेराइ</string>
+    <string name="recap_page_label">तपाईंको %1$s</string>
+    <plurals name="recap_hours_unit">
+        <item quantity="one">तपाईंको क्यालेन्डरमा घण्टा</item>
+        <item quantity="other">तपाईंको क्यालेन्डरमा घण्टा</item>
+    </plurals>
+    <plurals name="recap_hours_since_unit">
+        <item quantity="one">%1$s देखि घण्टा</item>
+        <item quantity="other">%1$s देखि घण्टा</item>
+    </plurals>
+    <plurals name="recap_events_unit">
+        <item quantity="one">तपाईंको क्यालेन्डरमा कार्यक्रम</item>
+        <item quantity="other">तपाईंको क्यालेन्डरमा कार्यक्रम</item>
+    </plurals>
+    <plurals name="recap_events_count">
+        <item quantity="one">%1$s कार्यक्रम</item>
+        <item quantity="other">%1$s कार्यक्रम</item>
+    </plurals>
+    <plurals name="recap_hours_days">
+        <item quantity="one">यो %1$d दिनभन्दा बढी हो</item>
+        <item quantity="other">यो %1$d दिनभन्दा बढी हो</item>
+    </plurals>
+    <string name="recap_hours_december">डिसेम्बरको बाँकी समयसहित।</string>
+    <string name="recap_since_body">तपाईंको सिंक इतिहास %1$s मा सुरु हुन्छ।</string>
+    <string name="recap_keep_full_year">पूरा वर्ष राख्नुहोस्</string>
+    <string name="recap_sync_settings">सिंक सेटिङ</string>
+    <string name="recap_top_calendar_title">तपाईंको धेरैजसो समय %1$s मा गयो</string>
+    <string name="recap_top_calendar_title_unnamed">तपाईंको धेरैजसो समय एउटै क्यालेन्डरमा गयो</string>
+    <string name="recap_top_calendar_next">त्यसपछि %1$s, %2$d%% मा।</string>
+    <string name="recap_busiest_month_title">%1$s तपाईंको सबैभन्दा व्यस्त महिना थियो</string>
+    <plurals name="recap_busiest_day">
+        <item quantity="one">तपाईंको सबैभन्दा व्यस्त दिन: %1$s, %2$d कार्यक्रम।</item>
+        <item quantity="other">तपाईंको सबैभन्दा व्यस्त दिन: %1$s, %2$d कार्यक्रम।</item>
+    </plurals>
+    <plurals name="recap_repeats_title">
+        <item quantity="one">%1$s, %2$d पटक</item>
+        <item quantity="other">%1$s, %2$d पटक</item>
+    </plurals>
+    <plurals name="recap_repeats_next">
+        <item quantity="one">त्यसपछि %1$s, %2$d पटक।</item>
+        <item quantity="other">त्यसपछि %1$s, %2$d पटक।</item>
+    </plurals>
+    <plurals name="recap_free_days_big">
+        <item quantity="one">%1$d दिन</item>
+        <item quantity="other">%1$d दिन</item>
+    </plurals>
+    <string name="recap_free_days_unit">केही पनि तालिका नभएको</string>
+    <plurals name="recap_free_days_title">
+        <item quantity="one">आफ्नै लागि %1$d दिन</item>
+        <item quantity="other">आफ्नै लागि %1$d दिन</item>
+    </plurals>
+    <string name="recap_free_run">सबैभन्दा लामो अवधि: %1$s देखि %2$s सम्म।</string>
+    <string name="recap_last_title">%1$s का लागि शुभकामना</string>
+    <string name="recap_support_title">सर्भरमा होइन, तपाईंको फोनमै बनाइएको</string>
+    <string name="recap_support_detail">कुनै विज्ञापन छैन, कुनै ट्र्याकिङ छैन। KashCal लाई यस्तै राख्न मद्दत गर्नुहोस्।</string>
+    <string name="recap_cd_calendars">क्यालेन्डर अनुसार घण्टा: %1$s</string>
+    <string name="recap_cd_months">महिना अनुसार कार्यक्रम: %1$s</string>
+    <string name="recap_cd_repeats">सबैभन्दा धेरै दोहोरिएका: %1$s</string>
+    <string name="recap_drawer_row_new_cd">%1$s, नयाँ</string>
+
 </resources>

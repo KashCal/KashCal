@@ -170,6 +170,40 @@ class AndroidCalendarProviderRepositoryExceptionWriteTest {
     }
 
     @Test
+    fun `deleting an occurrence of a series that is gone fails without writing`() = runTest {
+        provider.db.execSQL("DELETE FROM ${SqliteCalendarProvider.EVENTS} WHERE ${Events._ID} = ?", arrayOf<Any>(masterId))
+
+        val result = repo.deleteSingleOccurrence(masterId, OCCURRENCE_TS, isAllDay = false)
+
+        val error = (result.exceptionOrNull() as CalendarErrorException).error
+        assertEquals(CalendarError.DeviceCalendar.EventNotFound, error)
+        assertEquals(0, eventRowCount())
+    }
+
+    @Test
+    fun `an occurrence of a series is not written when its sync id can't be read`() = runTest {
+        // Unreadable must not pass for "never synced", which takes the EXDATE path.
+        provider.updateRow(SqliteCalendarProvider.EVENTS, masterId, Events._SYNC_ID to null)
+        for (failure in SqliteCalendarProvider.QueryFailure.entries) {
+            for ((name, write) in listOf<Pair<String, suspend () -> Result<*>>>(
+                "delete" to { repo.deleteSingleOccurrence(masterId, OCCURRENCE_TS, isAllDay = false) },
+                "change" to { createExceptionKeepingReminders() },
+            )) {
+                provider.projectionFailures[Events._SYNC_ID] = failure
+                val rowsBefore = eventRowCount()
+                val updatesBefore = provider.appEventUpdates.size
+
+                val result = write()
+
+                assertTrue("$name, $failure must fail", result.isFailure)
+                assertEquals("$name, $failure must insert no row", rowsBefore, eventRowCount())
+                assertEquals("$name, $failure must update no row", updatesBefore, provider.appEventUpdates.size)
+                provider.projectionFailures.clear()
+            }
+        }
+    }
+
+    @Test
     fun `a new exception fails without writing when the series reminders can't be read`() = runTest {
         seedMasterReminders()
         for (failure in SqliteCalendarProvider.QueryFailure.entries) {

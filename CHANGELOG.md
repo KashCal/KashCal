@@ -1,7 +1,22 @@
+## [2026.12.02]
+
+Your year happened one event at a time. Here it is, all at once.
+
+The hours you gave away. The month that never let up. The meeting you couldn't escape. The days that were all yours. And the kind of planner you turned out to be.
+
+Worth bragging about? There's a card for that. It shows your numbers, never your plans.
+
+No judgment. Mostly.
+
+### Everything in this release
+
+- Added `Your 2026`, a look back at your year, with a card to share
+- Fixed deleting or editing one occurrence of a repeating event in a device calendar removing the whole series (#457)
+
 ## [2026.12.01]
 
 - Added meeting links shown by name: Teams, Zoom, Google Meet, Webex and others show the platform instead of the long link
-- Added a `Join` button on the event, its card and its reminder, from 10 minutes before the start until the end
+- Added a `Join` button on the event and in its reminder, and on its card from 10 minutes before the start until the end
 - Fixed contacts not syncing for iCloud accounts added through `Add CalDAV`, unless the Apple ID ended in `@icloud.com`
 
 ## [2026.11.22]

@@ -16,6 +16,9 @@ import org.onekash.kashcal.error.CalendarError
  * - [createdEventId] is the next id handed out; each create, new exception and split row
  *   takes one
  * - calls are recorded, for example in [createdEvents], [updatedEvents] and [deletedEventIds]
+ *
+ * Reads: [getInstancesForDayRange] ignores the day range and filters [instances] by calendar
+ * id only; each call is recorded in [dayRangeCalls] so tests can check the range asked for.
  */
 class FakeCalendarProviderRepository : CalendarProviderRepository {
 
@@ -246,12 +249,23 @@ class FakeCalendarProviderRepository : CalendarProviderRepository {
         return calendars.firstOrNull { it.id == id }
     }
 
+    /** One [getInstancesForDayRange] call, recorded before any configured throw. */
+    data class DayRangeCall(
+        val startDayCode: Int,
+        val endDayCode: Int,
+        val calendarIds: Set<Long>,
+        val hideDeclined: Boolean,
+    )
+
+    val dayRangeCalls = mutableListOf<DayRangeCall>()
+
     override suspend fun getInstancesForDayRange(
         startDayCode: Int,
         endDayCode: Int,
         enabledCalendarIds: Set<Long>,
         hideDeclined: Boolean
     ): List<DeviceCalendarInstance> {
+        dayRangeCalls += DayRangeCall(startDayCode, endDayCode, enabledCalendarIds, hideDeclined)
         if (shouldThrowSecurityException) throw SecurityException("Calendar permission revoked")
         return instances.filter { it.calendarId in enabledCalendarIds }
     }
@@ -1003,6 +1017,8 @@ class FakeCalendarProviderRepository : CalendarProviderRepository {
         maxReminders = 5
         ensureCalendarVisibleCalls.clear()
         getDeviceCalendarsCallCount = 0
+        dayRangeCalls.clear()
+        searchCalls.clear()
     }
 }
 

@@ -1769,4 +1769,126 @@
     <string name="print_doc_numbers_note">Numerele corespund detaliilor, care listează complet fiecare eveniment.</string>
     <string name="print_doc_times_in">Ore afișate în %1$s</string>
 
+    <!-- ==================== Year recap ("Your 2026"): share card ==================== -->
+    <string name="recap_card_eyebrow">ANUL MEU %1$s</string>
+    <string name="recap_persona_early_bird">Matinal</string>
+    <string name="recap_persona_night_owl">Bufniță de noapte</string>
+    <string name="recap_persona_weekend_warrior">Erou de weekend</string>
+    <string name="recap_persona_creature_of_habit">Om cu tabieturi</string>
+    <string name="recap_persona_juggler">Omul-orchestră</string>
+    <string name="recap_persona_free_spirit">Spirit liber</string>
+    <string name="recap_persona_sprinter">Sprinter</string>
+    <string name="recap_persona_steady">Constant</string>
+    <plurals name="recap_persona_early_bird_line">
+        <item quantity="one">%1$d zi a început înainte de %2$s</item>
+        <item quantity="few">%1$d zile au început înainte de %2$s</item>
+        <item quantity="other">%1$d de zile au început înainte de %2$s</item>
+    </plurals>
+    <plurals name="recap_persona_night_owl_line">
+        <item quantity="one">%1$d zi s-a prelungit după %2$s</item>
+        <item quantity="few">%1$d zile s-au prelungit după %2$s</item>
+        <item quantity="other">%1$d de zile s-au prelungit după %2$s</item>
+    </plurals>
+    <string name="recap_persona_weekend_warrior_line">%1$d%% din orele tale au fost în weekend</string>
+    <string name="recap_persona_creature_of_habit_line">%1$d%% din evenimentele tale s-au repetat</string>
+    <plurals name="recap_persona_juggler_line">
+        <item quantity="one">%1$d zi cu cel puțin %2$d evenimente</item>
+        <item quantity="few">%1$d zile cu cel puțin %2$d evenimente</item>
+        <item quantity="other">%1$d de zile cu cel puțin %2$d evenimente</item>
+    </plurals>
+    <string name="recap_persona_free_spirit_line">%1$d%% din zilele tale au fost libere</string>
+    <string name="recap_persona_sprinter_line">%1$s a avut de %2$s ori mai mult decât o lună obișnuită</string>
+    <string name="recap_persona_steady_line">Fiecare lună aproape de obișnuit</string>
+    <plurals name="recap_tile_hours">
+        <item quantity="one">oră</item>
+        <item quantity="few">ore</item>
+        <item quantity="other">de ore</item>
+    </plurals>
+    <plurals name="recap_tile_events">
+        <item quantity="one">eveniment</item>
+        <item quantity="few">evenimente</item>
+        <item quantity="other">de evenimente</item>
+    </plurals>
+    <string name="recap_tile_top_calendar_share">calendarul principal, %1$d%%</string>
+    <string name="recap_percent">%1$d%%</string>
+    <string name="recap_tile_top_calendar">calendarul principal</string>
+    <string name="recap_tile_busiest_month">cea mai aglomerată lună</string>
+    <plurals name="recap_tile_free_days">
+        <item quantity="one">zi doar pentru tine</item>
+        <item quantity="few">zile doar pentru tine</item>
+        <item quantity="other">de zile doar pentru tine</item>
+    </plurals>
+
+    <!-- ==================== Year recap ("Your 2026"): story pages ==================== -->
+    <string name="recap_cover_title">Anul tău %1$s</string>
+    <string name="recap_cover_line">O privire înapoi asupra anului tău</string>
+    <string name="recap_page_label">ANUL TĂU %1$s</string>
+    <plurals name="recap_hours_unit">
+        <item quantity="one">oră în calendarul tău</item>
+        <item quantity="few">ore în calendarul tău</item>
+        <item quantity="other">de ore în calendarul tău</item>
+    </plurals>
+    <plurals name="recap_hours_since_unit">
+        <item quantity="one">oră începând cu %1$s</item>
+        <item quantity="few">ore începând cu %1$s</item>
+        <item quantity="other">de ore începând cu %1$s</item>
+    </plurals>
+    <plurals name="recap_events_unit">
+        <item quantity="one">eveniment în calendarul tău</item>
+        <item quantity="few">evenimente în calendarul tău</item>
+        <item quantity="other">de evenimente în calendarul tău</item>
+    </plurals>
+    <plurals name="recap_events_count">
+        <item quantity="one">%1$s eveniment</item>
+        <item quantity="few">%1$s evenimente</item>
+        <item quantity="other">%1$s de evenimente</item>
+    </plurals>
+    <plurals name="recap_hours_days">
+        <item quantity="one">Asta înseamnă mai mult de %1$d zi</item>
+        <item quantity="few">Asta înseamnă mai mult de %1$d zile</item>
+        <item quantity="other">Asta înseamnă mai mult de %1$d de zile</item>
+    </plurals>
+    <string name="recap_hours_december">Inclusiv restul lunii decembrie.</string>
+    <string name="recap_since_body">Istoricul tău de sincronizare începe pe %1$s.</string>
+    <string name="recap_keep_full_year">Păstrează un an întreg</string>
+    <string name="recap_sync_settings">Setări sincronizare</string>
+    <string name="recap_top_calendar_title">Cel mai mult timp l-ai dedicat calendarului %1$s</string>
+    <string name="recap_top_calendar_title_unnamed">Cel mai mult timp l-ai dedicat unui singur calendar</string>
+    <string name="recap_top_calendar_next">A urmat %1$s, cu %2$d%%.</string>
+    <string name="recap_busiest_month_title">%1$s a fost cea mai aglomerată lună</string>
+    <plurals name="recap_busiest_day">
+        <item quantity="one">Cea mai aglomerată zi: %1$s, %2$d eveniment.</item>
+        <item quantity="few">Cea mai aglomerată zi: %1$s, %2$d evenimente.</item>
+        <item quantity="other">Cea mai aglomerată zi: %1$s, %2$d de evenimente.</item>
+    </plurals>
+    <plurals name="recap_repeats_title">
+        <item quantity="one">%1$s, %2$d dată</item>
+        <item quantity="few">%1$s, de %2$d ori</item>
+        <item quantity="other">%1$s, de %2$d de ori</item>
+    </plurals>
+    <plurals name="recap_repeats_next">
+        <item quantity="one">Apoi %1$s, %2$d dată.</item>
+        <item quantity="few">Apoi %1$s, de %2$d ori.</item>
+        <item quantity="other">Apoi %1$s, de %2$d de ori.</item>
+    </plurals>
+    <plurals name="recap_free_days_big">
+        <item quantity="one">%1$d zi</item>
+        <item quantity="few">%1$d zile</item>
+        <item quantity="other">%1$d de zile</item>
+    </plurals>
+    <string name="recap_free_days_unit">fără nimic programat</string>
+    <plurals name="recap_free_days_title">
+        <item quantity="one">%1$d zi doar pentru tine</item>
+        <item quantity="few">%1$d zile doar pentru tine</item>
+        <item quantity="other">%1$d de zile doar pentru tine</item>
+    </plurals>
+    <string name="recap_free_run">Cea mai lungă perioadă: %1$s – %2$s.</string>
+    <string name="recap_last_title">Pentru un %1$s frumos!</string>
+    <string name="recap_support_title">Făcut pe telefonul tău, nu pe un server</string>
+    <string name="recap_support_detail">Fără reclame, fără urmărire. Ajută KashCal să rămână așa.</string>
+    <string name="recap_cd_calendars">Ore pe calendar: %1$s</string>
+    <string name="recap_cd_months">Evenimente pe lună: %1$s</string>
+    <string name="recap_cd_repeats">Cele mai repetate: %1$s</string>
+    <string name="recap_drawer_row_new_cd">%1$s, nou</string>
+
 </resources>

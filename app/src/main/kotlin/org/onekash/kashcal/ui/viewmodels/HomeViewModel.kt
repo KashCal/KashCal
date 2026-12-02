@@ -4457,11 +4457,11 @@ class HomeViewModel(
                             DragSaveCheck.FRESH -> Unit
                         }
                         // Provider writes set AVAILABILITY and EVENT_COLOR on every call,
-                        // and a new exception row otherwise gets the defaults, so carry the
-                        // instance's current values or the drag resets the event to busy and
-                        // strips its per-event colour. Guests and tags are not passed: an
-                        // existing row keeps its own, and a new exception or the future half
-                        // of a split copies the series'.
+                        // and a new row otherwise gets the defaults, so carry the instance's
+                        // current values or the drag resets the event to busy and strips its
+                        // per-event colour. Guests and tags are not passed: an existing row
+                        // keeps its own, and a new row or the future half of a split copies
+                        // the series'.
                         // Reminders are null so the provider keeps them as stored, types
                         // included: the instance only carries their minutes, and none at all
                         // when the range load failed to read them.
@@ -4945,8 +4945,7 @@ class HomeViewModel(
     }
 
     /**
-     * Deletes one occurrence of a device series: a cancelled exception row, or the existing
-     * exception row cancelled.
+     * Deletes one occurrence of a device series ([DeviceEventWriter.deleteSingleOccurrence]).
      */
     suspend fun deleteDeviceSingleOccurrence(
         masterEventId: Long,
@@ -5101,7 +5100,8 @@ class HomeViewModel(
      * Saves a device event from the form, picking the writer method for the edit scope the way
      * [saveEvent] picks EventCoordinator's:
      * - "This and future" on an occurrence: split the series there
-     * - One occurrence: create or update its exception row
+     * - One occurrence: update its exception row, or save it as a new row
+     *   ([DeviceEventWriter.editSingleOccurrence])
      * - A non-recurring event in another calendar: move it
      * - An existing event: update it in place (a whole series for "All events")
      * - Otherwise: create a new event

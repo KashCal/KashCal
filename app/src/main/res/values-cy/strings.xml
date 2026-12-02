@@ -2025,4 +2025,174 @@
     <string name="print_doc_numbers_note">Mae\'r rhifau\'n cyfateb i\'r manylion, sy\'n rhestru pob digwyddiad yn llawn.</string>
     <string name="print_doc_times_in">Amseroedd yn ôl %1$s</string>
 
+    <!-- ==================== Year recap ("Your 2026"): share card ==================== -->
+    <string name="recap_card_eyebrow">FY %1$s</string>
+    <string name="recap_persona_early_bird">Codwr cynnar</string>
+    <string name="recap_persona_night_owl">Aderyn y nos</string>
+    <string name="recap_persona_weekend_warrior">Arwr y penwythnos</string>
+    <string name="recap_persona_creature_of_habit">Creadur o arfer</string>
+    <string name="recap_persona_juggler">Jyglwr</string>
+    <string name="recap_persona_free_spirit">Ysbryd rhydd</string>
+    <string name="recap_persona_sprinter">Gwibiwr</string>
+    <string name="recap_persona_steady">Cyson</string>
+    <plurals name="recap_persona_early_bird_line">
+        <item quantity="zero">Dechreuodd %1$d diwrnod cyn %2$s</item>
+        <item quantity="one">Dechreuodd %1$d diwrnod cyn %2$s</item>
+        <item quantity="two">Dechreuodd %1$d ddiwrnod cyn %2$s</item>
+        <item quantity="few">Dechreuodd %1$d diwrnod cyn %2$s</item>
+        <item quantity="many">Dechreuodd %1$d diwrnod cyn %2$s</item>
+        <item quantity="other">Dechreuodd %1$d diwrnod cyn %2$s</item>
+    </plurals>
+    <plurals name="recap_persona_night_owl_line">
+        <item quantity="zero">Parhaodd %1$d diwrnod ar ôl %2$s</item>
+        <item quantity="one">Parhaodd %1$d diwrnod ar ôl %2$s</item>
+        <item quantity="two">Parhaodd %1$d ddiwrnod ar ôl %2$s</item>
+        <item quantity="few">Parhaodd %1$d diwrnod ar ôl %2$s</item>
+        <item quantity="many">Parhaodd %1$d diwrnod ar ôl %2$s</item>
+        <item quantity="other">Parhaodd %1$d diwrnod ar ôl %2$s</item>
+    </plurals>
+    <string name="recap_persona_weekend_warrior_line">Roedd %1$d%% o\'ch oriau ar benwythnosau</string>
+    <string name="recap_persona_creature_of_habit_line">Roedd %1$d%% o\'ch digwyddiadau yn ailadrodd</string>
+    <plurals name="recap_persona_juggler_line">
+        <item quantity="zero">%1$d diwrnod gyda %2$d digwyddiad neu fwy</item>
+        <item quantity="one">%1$d diwrnod gyda %2$d digwyddiad neu fwy</item>
+        <item quantity="two">%1$d ddiwrnod gyda %2$d digwyddiad neu fwy</item>
+        <item quantity="few">%1$d diwrnod gyda %2$d digwyddiad neu fwy</item>
+        <item quantity="many">%1$d diwrnod gyda %2$d digwyddiad neu fwy</item>
+        <item quantity="other">%1$d diwrnod gyda %2$d digwyddiad neu fwy</item>
+    </plurals>
+    <string name="recap_persona_free_spirit_line">Roedd %1$d%% o\'ch diwrnodau yn rhydd</string>
+    <string name="recap_persona_sprinter_line">Roedd %1$s %2$s gwaith eich mis arferol</string>
+    <string name="recap_persona_steady_line">Pob mis yn agos at yr arfer</string>
+    <plurals name="recap_tile_hours">
+        <item quantity="zero">awr</item>
+        <item quantity="one">awr</item>
+        <item quantity="two">awr</item>
+        <item quantity="few">awr</item>
+        <item quantity="many">awr</item>
+        <item quantity="other">awr</item>
+    </plurals>
+    <plurals name="recap_tile_events">
+        <item quantity="zero">digwyddiad</item>
+        <item quantity="one">digwyddiad</item>
+        <item quantity="two">ddigwyddiad</item>
+        <item quantity="few">digwyddiad</item>
+        <item quantity="many">digwyddiad</item>
+        <item quantity="other">digwyddiad</item>
+    </plurals>
+    <string name="recap_tile_top_calendar_share">prif galendr, %1$d%%</string>
+    <string name="recap_percent">%1$d%%</string>
+    <string name="recap_tile_top_calendar">prif galendr</string>
+    <string name="recap_tile_busiest_month">mis prysuraf</string>
+    <plurals name="recap_tile_free_days">
+        <item quantity="zero">diwrnod i chi\'ch hun</item>
+        <item quantity="one">diwrnod i chi\'ch hun</item>
+        <item quantity="two">ddiwrnod i chi\'ch hun</item>
+        <item quantity="few">diwrnod i chi\'ch hun</item>
+        <item quantity="many">diwrnod i chi\'ch hun</item>
+        <item quantity="other">diwrnod i chi\'ch hun</item>
+    </plurals>
+
+    <!-- ==================== Year recap ("Your 2026"): story pages ==================== -->
+    <string name="recap_cover_title">Eich %1$s</string>
+    <string name="recap_cover_line">Golwg yn ôl ar eich blwyddyn</string>
+    <string name="recap_page_label">EICH %1$s</string>
+    <plurals name="recap_hours_unit">
+        <item quantity="zero">awr ar eich calendr</item>
+        <item quantity="one">awr ar eich calendr</item>
+        <item quantity="two">awr ar eich calendr</item>
+        <item quantity="few">awr ar eich calendr</item>
+        <item quantity="many">awr ar eich calendr</item>
+        <item quantity="other">awr ar eich calendr</item>
+    </plurals>
+    <plurals name="recap_hours_since_unit">
+        <item quantity="zero">awr ers %1$s</item>
+        <item quantity="one">awr ers %1$s</item>
+        <item quantity="two">awr ers %1$s</item>
+        <item quantity="few">awr ers %1$s</item>
+        <item quantity="many">awr ers %1$s</item>
+        <item quantity="other">awr ers %1$s</item>
+    </plurals>
+    <plurals name="recap_events_unit">
+        <item quantity="zero">digwyddiad ar eich calendr</item>
+        <item quantity="one">digwyddiad ar eich calendr</item>
+        <item quantity="two">ddigwyddiad ar eich calendr</item>
+        <item quantity="few">digwyddiad ar eich calendr</item>
+        <item quantity="many">digwyddiad ar eich calendr</item>
+        <item quantity="other">digwyddiad ar eich calendr</item>
+    </plurals>
+    <plurals name="recap_events_count">
+        <item quantity="zero">%1$s digwyddiad</item>
+        <item quantity="one">%1$s digwyddiad</item>
+        <item quantity="two">%1$s ddigwyddiad</item>
+        <item quantity="few">%1$s digwyddiad</item>
+        <item quantity="many">%1$s digwyddiad</item>
+        <item quantity="other">%1$s digwyddiad</item>
+    </plurals>
+    <plurals name="recap_hours_days">
+        <item quantity="zero">Mae hynny\'n fwy na %1$d diwrnod</item>
+        <item quantity="one">Mae hynny\'n fwy na %1$d diwrnod</item>
+        <item quantity="two">Mae hynny\'n fwy na %1$d ddiwrnod</item>
+        <item quantity="few">Mae hynny\'n fwy na %1$d diwrnod</item>
+        <item quantity="many">Mae hynny\'n fwy na %1$d diwrnod</item>
+        <item quantity="other">Mae hynny\'n fwy na %1$d diwrnod</item>
+    </plurals>
+    <string name="recap_hours_december">Gan gynnwys gweddill mis Rhagfyr.</string>
+    <string name="recap_since_body">Mae eich hanes cysoni yn dechrau ar %1$s.</string>
+    <string name="recap_keep_full_year">Cadw blwyddyn lawn</string>
+    <string name="recap_sync_settings">Gosodiadau cysoni</string>
+    <string name="recap_top_calendar_title">Aeth y rhan fwyaf o\'ch amser i %1$s</string>
+    <string name="recap_top_calendar_title_unnamed">Aeth y rhan fwyaf o\'ch amser i un calendr</string>
+    <string name="recap_top_calendar_next">Yn nesaf roedd %1$s, ar %2$d%%.</string>
+    <string name="recap_busiest_month_title">%1$s oedd eich mis prysuraf</string>
+    <plurals name="recap_busiest_day">
+        <item quantity="zero">Eich diwrnod prysuraf: %1$s, %2$d digwyddiad.</item>
+        <item quantity="one">Eich diwrnod prysuraf: %1$s, %2$d digwyddiad.</item>
+        <item quantity="two">Eich diwrnod prysuraf: %1$s, %2$d ddigwyddiad.</item>
+        <item quantity="few">Eich diwrnod prysuraf: %1$s, %2$d digwyddiad.</item>
+        <item quantity="many">Eich diwrnod prysuraf: %1$s, %2$d digwyddiad.</item>
+        <item quantity="other">Eich diwrnod prysuraf: %1$s, %2$d digwyddiad.</item>
+    </plurals>
+    <plurals name="recap_repeats_title">
+        <item quantity="zero">%1$s, %2$d tro</item>
+        <item quantity="one">%1$s, %2$d tro</item>
+        <item quantity="two">%1$s, %2$d dro</item>
+        <item quantity="few">%1$s, %2$d thro</item>
+        <item quantity="many">%1$s, %2$d thro</item>
+        <item quantity="other">%1$s, %2$d tro</item>
+    </plurals>
+    <plurals name="recap_repeats_next">
+        <item quantity="zero">Yna %1$s, %2$d tro.</item>
+        <item quantity="one">Yna %1$s, %2$d tro.</item>
+        <item quantity="two">Yna %1$s, %2$d dro.</item>
+        <item quantity="few">Yna %1$s, %2$d thro.</item>
+        <item quantity="many">Yna %1$s, %2$d thro.</item>
+        <item quantity="other">Yna %1$s, %2$d tro.</item>
+    </plurals>
+    <plurals name="recap_free_days_big">
+        <item quantity="zero">%1$d diwrnod</item>
+        <item quantity="one">%1$d diwrnod</item>
+        <item quantity="two">%1$d ddiwrnod</item>
+        <item quantity="few">%1$d diwrnod</item>
+        <item quantity="many">%1$d diwrnod</item>
+        <item quantity="other">%1$d diwrnod</item>
+    </plurals>
+    <string name="recap_free_days_unit">heb ddim wedi\'i drefnu</string>
+    <plurals name="recap_free_days_title">
+        <item quantity="zero">%1$d diwrnod i chi\'ch hun</item>
+        <item quantity="one">%1$d diwrnod i chi\'ch hun</item>
+        <item quantity="two">%1$d ddiwrnod i chi\'ch hun</item>
+        <item quantity="few">%1$d diwrnod i chi\'ch hun</item>
+        <item quantity="many">%1$d diwrnod i chi\'ch hun</item>
+        <item quantity="other">%1$d diwrnod i chi\'ch hun</item>
+    </plurals>
+    <string name="recap_free_run">Y cyfnod hiraf: %1$s i %2$s.</string>
+    <string name="recap_last_title">Iechyd da i %1$s!</string>
+    <string name="recap_support_title">Wedi\'i wneud ar eich ffôn, nid ar weinydd</string>
+    <string name="recap_support_detail">Dim hysbysebion, dim tracio. Helpwch i gadw KashCal felly.</string>
+    <string name="recap_cd_calendars">Oriau fesul calendr: %1$s</string>
+    <string name="recap_cd_months">Digwyddiadau fesul mis: %1$s</string>
+    <string name="recap_cd_repeats">Yn ailadrodd fwyaf: %1$s</string>
+    <string name="recap_drawer_row_new_cd">%1$s, newydd</string>
+
 </resources>

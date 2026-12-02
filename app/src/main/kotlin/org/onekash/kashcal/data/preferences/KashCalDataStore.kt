@@ -624,6 +624,13 @@ class KashCalDataStore(
         setPreference(PreferencesKeys.LAST_WHATSNEW_VERSION_SHOWN, version)
     }
 
+    suspend fun getLastRecapYearShown(): Int =
+        getPreference(PreferencesKeys.LAST_RECAP_YEAR_SHOWN, 0).first()
+
+    suspend fun setLastRecapYearShown(year: Int) {
+        setPreference(PreferencesKeys.LAST_RECAP_YEAR_SHOWN, year)
+    }
+
     // ========== Permission Tracking ==========
 
     /** Times the notification permission was denied; decides rationale vs permanently denied. */

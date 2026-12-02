@@ -1684,4 +1684,110 @@
     <string name="print_doc_numbers_note">Die Nummern entsprechen den Details, in denen jeder Termin vollständig aufgeführt ist.</string>
     <string name="print_doc_times_in">Zeiten in %1$s</string>
 
+    <!-- ==================== Year recap ("Your 2026"): share card ==================== -->
+    <string name="recap_card_eyebrow">MEIN %1$s</string>
+    <string name="recap_persona_early_bird">Frühaufsteher</string>
+    <string name="recap_persona_night_owl">Nachteule</string>
+    <string name="recap_persona_weekend_warrior">Wochenendheld</string>
+    <string name="recap_persona_creature_of_habit">Gewohnheitstier</string>
+    <string name="recap_persona_juggler">Jongleur</string>
+    <string name="recap_persona_free_spirit">Freigeist</string>
+    <string name="recap_persona_sprinter">Sprinter</string>
+    <string name="recap_persona_steady">Gleichmäßig</string>
+    <plurals name="recap_persona_early_bird_line">
+        <item quantity="one">%1$d Tag begann vor %2$s</item>
+        <item quantity="other">%1$d Tage begannen vor %2$s</item>
+    </plurals>
+    <plurals name="recap_persona_night_owl_line">
+        <item quantity="one">%1$d Tag dauerte bis nach %2$s</item>
+        <item quantity="other">%1$d Tage dauerten bis nach %2$s</item>
+    </plurals>
+    <string name="recap_persona_weekend_warrior_line">%1$d%% deiner Stunden lagen am Wochenende</string>
+    <string name="recap_persona_creature_of_habit_line">%1$d%% deiner Termine waren Wiederholungen</string>
+    <plurals name="recap_persona_juggler_line">
+        <item quantity="one">%1$d Tag mit %2$d oder mehr Terminen</item>
+        <item quantity="other">%1$d Tage mit %2$d oder mehr Terminen</item>
+    </plurals>
+    <string name="recap_persona_free_spirit_line">%1$d%% deiner Tage waren frei</string>
+    <string name="recap_persona_sprinter_line">%1$s war %2$s-mal so voll wie ein üblicher Monat</string>
+    <string name="recap_persona_steady_line">Jeder Monat nah an deinem Durchschnitt</string>
+    <plurals name="recap_tile_hours">
+        <item quantity="one">Stunde</item>
+        <item quantity="other">Stunden</item>
+    </plurals>
+    <plurals name="recap_tile_events">
+        <item quantity="one">Termin</item>
+        <item quantity="other">Termine</item>
+    </plurals>
+    <string name="recap_tile_top_calendar_share">Top-Kalender, %1$d%%</string>
+    <string name="recap_percent">%1$d%%</string>
+    <string name="recap_tile_top_calendar">Top-Kalender</string>
+    <string name="recap_tile_busiest_month">vollster Monat</string>
+    <plurals name="recap_tile_free_days">
+        <item quantity="one">Tag für dich</item>
+        <item quantity="other">Tage für dich</item>
+    </plurals>
+
+    <!-- ==================== Year recap ("Your 2026"): story pages ==================== -->
+    <string name="recap_cover_title">Dein %1$s</string>
+    <string name="recap_cover_line">Ein Rückblick auf dein Jahr</string>
+    <string name="recap_page_label">DEIN %1$s</string>
+    <plurals name="recap_hours_unit">
+        <item quantity="one">Stunde in deinem Kalender</item>
+        <item quantity="other">Stunden in deinem Kalender</item>
+    </plurals>
+    <plurals name="recap_hours_since_unit">
+        <item quantity="one">Stunde seit %1$s</item>
+        <item quantity="other">Stunden seit %1$s</item>
+    </plurals>
+    <plurals name="recap_events_unit">
+        <item quantity="one">Termin in deinem Kalender</item>
+        <item quantity="other">Termine in deinem Kalender</item>
+    </plurals>
+    <plurals name="recap_events_count">
+        <item quantity="one">%1$s Termin</item>
+        <item quantity="other">%1$s Termine</item>
+    </plurals>
+    <plurals name="recap_hours_days">
+        <item quantity="one">Das ist mehr als %1$d Tag</item>
+        <item quantity="other">Das sind mehr als %1$d Tage</item>
+    </plurals>
+    <string name="recap_hours_december">Einschließlich des restlichen Dezembers.</string>
+    <string name="recap_since_body">Dein Sync-Zeitraum beginnt am %1$s.</string>
+    <string name="recap_keep_full_year">Ein ganzes Jahr behalten</string>
+    <string name="recap_sync_settings">Sync-Einstellungen</string>
+    <string name="recap_top_calendar_title">Die meiste Zeit ging an %1$s</string>
+    <string name="recap_top_calendar_title_unnamed">Die meiste Zeit ging an einen Kalender</string>
+    <string name="recap_top_calendar_next">Danach kam %1$s mit %2$d%%.</string>
+    <string name="recap_busiest_month_title">%1$s war dein vollster Monat</string>
+    <plurals name="recap_busiest_day">
+        <item quantity="one">Dein vollster Tag: %1$s, %2$d Termin.</item>
+        <item quantity="other">Dein vollster Tag: %1$s, %2$d Termine.</item>
+    </plurals>
+    <plurals name="recap_repeats_title">
+        <item quantity="one">%1$s, %2$d-mal</item>
+        <item quantity="other">%1$s, %2$d-mal</item>
+    </plurals>
+    <plurals name="recap_repeats_next">
+        <item quantity="one">Dann %1$s, %2$d-mal.</item>
+        <item quantity="other">Dann %1$s, %2$d-mal.</item>
+    </plurals>
+    <plurals name="recap_free_days_big">
+        <item quantity="one">%1$d Tag</item>
+        <item quantity="other">%1$d Tage</item>
+    </plurals>
+    <string name="recap_free_days_unit">ohne Termine</string>
+    <plurals name="recap_free_days_title">
+        <item quantity="one">%1$d Tag für dich</item>
+        <item quantity="other">%1$d Tage für dich</item>
+    </plurals>
+    <string name="recap_free_run">Am längsten am Stück: %1$s bis %2$s.</string>
+    <string name="recap_last_title">Auf %1$s!</string>
+    <string name="recap_support_title">Auf deinem Handy erstellt, nicht auf einem Server</string>
+    <string name="recap_support_detail">Keine Werbung, kein Tracking. Hilf mit, dass KashCal so bleibt.</string>
+    <string name="recap_cd_calendars">Stunden nach Kalender: %1$s</string>
+    <string name="recap_cd_months">Termine pro Monat: %1$s</string>
+    <string name="recap_cd_repeats">Am häufigsten wiederholt: %1$s</string>
+    <string name="recap_drawer_row_new_cd">%1$s, neu</string>
+
 </resources>

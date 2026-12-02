@@ -150,10 +150,12 @@ class DeviceEventWriter @Inject constructor(
 
     /**
      * Changes one occurrence of a series. Updates the occurrence's existing
-     * exception row if there is one, otherwise creates it. A new exception row
-     * gets a copy of the series' guests and tags (the provider stores them per
-     * event row, so it would otherwise have none); an existing one keeps its
-     * own. The draft's guests and tags are not written for one occurrence.
+     * exception row if there is one, otherwise saves it as a new row
+     * ([CalendarProviderRepository.createException]: an exception, or for a
+     * series without a sync id an event of its own). A new row gets a copy of
+     * the series' guests and tags (the provider stores them per event row, so
+     * it would otherwise have none); an existing one keeps its own. The draft's
+     * guests and tags are not written for one occurrence.
      */
     suspend fun editSingleOccurrence(
         masterEventId: Long,
@@ -281,7 +283,7 @@ class DeviceEventWriter @Inject constructor(
     suspend fun deleteEvent(eventId: Long): Result<Unit> =
         repository.deleteEvent(eventId).signalOnSuccess()
 
-    /** Deletes one occurrence of a series (a cancelled exception row). */
+    /** Deletes one occurrence of a series ([CalendarProviderRepository.deleteSingleOccurrence]). */
     suspend fun deleteSingleOccurrence(
         masterEventId: Long,
         originalInstanceTime: Long,

@@ -1685,4 +1685,110 @@
     <string name="print_doc_numbers_note">Numbers match the details, which list every event in full.</string>
     <string name="print_doc_times_in">Times shown in %1$s</string>
 
+    <!-- ==================== Year recap ("Your 2026"): share card ==================== -->
+    <string name="recap_card_eyebrow">MY %1$s</string>
+    <string name="recap_persona_early_bird">Early bird</string>
+    <string name="recap_persona_night_owl">Night owl</string>
+    <string name="recap_persona_weekend_warrior">Weekend warrior</string>
+    <string name="recap_persona_creature_of_habit">Creature of habit</string>
+    <string name="recap_persona_juggler">Juggler</string>
+    <string name="recap_persona_free_spirit">Free spirit</string>
+    <string name="recap_persona_sprinter">Sprinter</string>
+    <string name="recap_persona_steady">Steady</string>
+    <plurals name="recap_persona_early_bird_line">
+        <item quantity="one">%1$d day started before %2$s</item>
+        <item quantity="other">%1$d days started before %2$s</item>
+    </plurals>
+    <plurals name="recap_persona_night_owl_line">
+        <item quantity="one">%1$d day ran past %2$s</item>
+        <item quantity="other">%1$d days ran past %2$s</item>
+    </plurals>
+    <string name="recap_persona_weekend_warrior_line">%1$d%% of your hours were on weekends</string>
+    <string name="recap_persona_creature_of_habit_line">%1$d%% of your events were repeats</string>
+    <plurals name="recap_persona_juggler_line">
+        <item quantity="one">%1$d day with %2$d or more events</item>
+        <item quantity="other">%1$d days with %2$d or more events</item>
+    </plurals>
+    <string name="recap_persona_free_spirit_line">%1$d%% of your days were free</string>
+    <string name="recap_persona_sprinter_line">%1$s was %2$s times your usual month</string>
+    <string name="recap_persona_steady_line">Every month close to your usual</string>
+    <plurals name="recap_tile_hours">
+        <item quantity="one">hour</item>
+        <item quantity="other">hours</item>
+    </plurals>
+    <plurals name="recap_tile_events">
+        <item quantity="one">event</item>
+        <item quantity="other">events</item>
+    </plurals>
+    <string name="recap_tile_top_calendar_share">top calendar, %1$d%%</string>
+    <string name="recap_percent">%1$d%%</string>
+    <string name="recap_tile_top_calendar">top calendar</string>
+    <string name="recap_tile_busiest_month">busiest month</string>
+    <plurals name="recap_tile_free_days">
+        <item quantity="one">day to yourself</item>
+        <item quantity="other">days to yourself</item>
+    </plurals>
+
+    <!-- ==================== Year recap ("Your 2026"): story pages ==================== -->
+    <string name="recap_cover_title">Your %1$s</string>
+    <string name="recap_cover_line">A look back at your year</string>
+    <string name="recap_page_label">YOUR %1$s</string>
+    <plurals name="recap_hours_unit">
+        <item quantity="one">hour on your calendar</item>
+        <item quantity="other">hours on your calendar</item>
+    </plurals>
+    <plurals name="recap_hours_since_unit">
+        <item quantity="one">hour since %1$s</item>
+        <item quantity="other">hours since %1$s</item>
+    </plurals>
+    <plurals name="recap_events_unit">
+        <item quantity="one">event on your calendar</item>
+        <item quantity="other">events on your calendar</item>
+    </plurals>
+    <plurals name="recap_events_count">
+        <item quantity="one">%1$s event</item>
+        <item quantity="other">%1$s events</item>
+    </plurals>
+    <plurals name="recap_hours_days">
+        <item quantity="one">That\'s more than %1$d day</item>
+        <item quantity="other">That\'s more than %1$d days</item>
+    </plurals>
+    <string name="recap_hours_december">Including the rest of December.</string>
+    <string name="recap_since_body">Your sync history starts on %1$s.</string>
+    <string name="recap_keep_full_year">Keep a full year</string>
+    <string name="recap_sync_settings">Sync settings</string>
+    <string name="recap_top_calendar_title">Most of your time went to %1$s</string>
+    <string name="recap_top_calendar_title_unnamed">Most of your time went to one calendar</string>
+    <string name="recap_top_calendar_next">%1$s was next, at %2$d%%.</string>
+    <string name="recap_busiest_month_title">%1$s was your busiest month</string>
+    <plurals name="recap_busiest_day">
+        <item quantity="one">Your busiest day: %1$s, %2$d event.</item>
+        <item quantity="other">Your busiest day: %1$s, %2$d events.</item>
+    </plurals>
+    <plurals name="recap_repeats_title">
+        <item quantity="one">%1$s, %2$d time</item>
+        <item quantity="other">%1$s, %2$d times</item>
+    </plurals>
+    <plurals name="recap_repeats_next">
+        <item quantity="one">Then %1$s, %2$d time.</item>
+        <item quantity="other">Then %1$s, %2$d times.</item>
+    </plurals>
+    <plurals name="recap_free_days_big">
+        <item quantity="one">%1$d day</item>
+        <item quantity="other">%1$d days</item>
+    </plurals>
+    <string name="recap_free_days_unit">with nothing scheduled</string>
+    <plurals name="recap_free_days_title">
+        <item quantity="one">%1$d day to yourself</item>
+        <item quantity="other">%1$d days to yourself</item>
+    </plurals>
+    <string name="recap_free_run">The longest stretch: %1$s to %2$s.</string>
+    <string name="recap_last_title">Here\'s to %1$s</string>
+    <string name="recap_support_title">Made on your phone, not a server</string>
+    <string name="recap_support_detail">No ads, no tracking. Help keep KashCal that way.</string>
+    <string name="recap_cd_calendars">Hours by calendar: %1$s</string>
+    <string name="recap_cd_months">Events per month: %1$s</string>
+    <string name="recap_cd_repeats">Most repeated: %1$s</string>
+    <string name="recap_drawer_row_new_cd">%1$s, new</string>
+
 </resources>

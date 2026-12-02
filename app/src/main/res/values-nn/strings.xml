@@ -1684,4 +1684,110 @@
     <string name="print_doc_numbers_note">Numra samsvarar med detaljane, som viser kvar hending i heilskap.</string>
     <string name="print_doc_times_in">Tider vist i %1$s</string>
 
+    <!-- ==================== Year recap ("Your 2026"): share card ==================== -->
+    <string name="recap_card_eyebrow">MITT %1$s</string>
+    <string name="recap_persona_early_bird">A-menneske</string>
+    <string name="recap_persona_night_owl">B-menneske</string>
+    <string name="recap_persona_weekend_warrior">Helgekrigar</string>
+    <string name="recap_persona_creature_of_habit">Vanemenneske</string>
+    <string name="recap_persona_juggler">Sjonglør</string>
+    <string name="recap_persona_free_spirit">Fri sjel</string>
+    <string name="recap_persona_sprinter">Spurtar</string>
+    <string name="recap_persona_steady">Jamn</string>
+    <plurals name="recap_persona_early_bird_line">
+        <item quantity="one">%1$d dag starta før %2$s</item>
+        <item quantity="other">%1$d dagar starta før %2$s</item>
+    </plurals>
+    <plurals name="recap_persona_night_owl_line">
+        <item quantity="one">%1$d dag varte til etter %2$s</item>
+        <item quantity="other">%1$d dagar varte til etter %2$s</item>
+    </plurals>
+    <string name="recap_persona_weekend_warrior_line">%1$d%% av timane dine var i helgane</string>
+    <string name="recap_persona_creature_of_habit_line">%1$d%% av hendingane dine var gjentakingar</string>
+    <plurals name="recap_persona_juggler_line">
+        <item quantity="one">%1$d dag med %2$d eller fleire hendingar</item>
+        <item quantity="other">%1$d dagar med %2$d eller fleire hendingar</item>
+    </plurals>
+    <string name="recap_persona_free_spirit_line">%1$d%% av dagane dine var ledige</string>
+    <string name="recap_persona_sprinter_line">%1$s var %2$s gonger så travel som ein vanleg månad</string>
+    <string name="recap_persona_steady_line">Kvar månad nær det vanlege</string>
+    <plurals name="recap_tile_hours">
+        <item quantity="one">time</item>
+        <item quantity="other">timar</item>
+    </plurals>
+    <plurals name="recap_tile_events">
+        <item quantity="one">hending</item>
+        <item quantity="other">hendingar</item>
+    </plurals>
+    <string name="recap_tile_top_calendar_share">toppkalender, %1$d%%</string>
+    <string name="recap_percent">%1$d%%</string>
+    <string name="recap_tile_top_calendar">toppkalender</string>
+    <string name="recap_tile_busiest_month">travlaste månad</string>
+    <plurals name="recap_tile_free_days">
+        <item quantity="one">dag for deg sjølv</item>
+        <item quantity="other">dagar for deg sjølv</item>
+    </plurals>
+
+    <!-- ==================== Year recap ("Your 2026"): story pages ==================== -->
+    <string name="recap_cover_title">Ditt %1$s</string>
+    <string name="recap_cover_line">Eit tilbakeblikk på året ditt</string>
+    <string name="recap_page_label">DITT %1$s</string>
+    <plurals name="recap_hours_unit">
+        <item quantity="one">time i kalenderen din</item>
+        <item quantity="other">timar i kalenderen din</item>
+    </plurals>
+    <plurals name="recap_hours_since_unit">
+        <item quantity="one">time sidan %1$s</item>
+        <item quantity="other">timar sidan %1$s</item>
+    </plurals>
+    <plurals name="recap_events_unit">
+        <item quantity="one">hending i kalenderen din</item>
+        <item quantity="other">hendingar i kalenderen din</item>
+    </plurals>
+    <plurals name="recap_events_count">
+        <item quantity="one">%1$s hending</item>
+        <item quantity="other">%1$s hendingar</item>
+    </plurals>
+    <plurals name="recap_hours_days">
+        <item quantity="one">Det er meir enn %1$d dag</item>
+        <item quantity="other">Det er meir enn %1$d dagar</item>
+    </plurals>
+    <string name="recap_hours_december">Inkludert resten av desember.</string>
+    <string name="recap_since_body">Synkroniseringshistorikken din startar %1$s.</string>
+    <string name="recap_keep_full_year">Behald eit heilt år</string>
+    <string name="recap_sync_settings">Synkroniseringsinnstillingar</string>
+    <string name="recap_top_calendar_title">Mesteparten av tida di gjekk til %1$s</string>
+    <string name="recap_top_calendar_title_unnamed">Mesteparten av tida di gjekk til éin kalender</string>
+    <string name="recap_top_calendar_next">Deretter kom %1$s med %2$d%%.</string>
+    <string name="recap_busiest_month_title">%1$s var den travlaste månaden din</string>
+    <plurals name="recap_busiest_day">
+        <item quantity="one">Den travlaste dagen din: %1$s, %2$d hending.</item>
+        <item quantity="other">Den travlaste dagen din: %1$s, %2$d hendingar.</item>
+    </plurals>
+    <plurals name="recap_repeats_title">
+        <item quantity="one">%1$s, %2$d gong</item>
+        <item quantity="other">%1$s, %2$d gonger</item>
+    </plurals>
+    <plurals name="recap_repeats_next">
+        <item quantity="one">Deretter %1$s, %2$d gong.</item>
+        <item quantity="other">Deretter %1$s, %2$d gonger.</item>
+    </plurals>
+    <plurals name="recap_free_days_big">
+        <item quantity="one">%1$d dag</item>
+        <item quantity="other">%1$d dagar</item>
+    </plurals>
+    <string name="recap_free_days_unit">utan noko planlagt</string>
+    <plurals name="recap_free_days_title">
+        <item quantity="one">%1$d dag for deg sjølv</item>
+        <item quantity="other">%1$d dagar for deg sjølv</item>
+    </plurals>
+    <string name="recap_free_run">Den lengste perioden: %1$s til %2$s.</string>
+    <string name="recap_last_title">Skål for %1$s</string>
+    <string name="recap_support_title">Laga på telefonen din, ikkje på ein server</string>
+    <string name="recap_support_detail">Ingen reklame, inga sporing. Hjelp til å halde KashCal slik.</string>
+    <string name="recap_cd_calendars">Timar per kalender: %1$s</string>
+    <string name="recap_cd_months">Hendingar per månad: %1$s</string>
+    <string name="recap_cd_repeats">Oftast gjenteke: %1$s</string>
+    <string name="recap_drawer_row_new_cd">%1$s, ny</string>
+
 </resources>

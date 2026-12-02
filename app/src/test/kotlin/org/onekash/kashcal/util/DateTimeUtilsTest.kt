@@ -9,10 +9,12 @@ import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import org.junit.runner.RunWith
+import org.onekash.kashcal.testutil.ARABIC_DIGITS
 import org.onekash.kashcal.ui.shared.formatReminderShort
 import org.robolectric.RobolectricTestRunner
 import java.time.LocalDate
 import java.time.ZoneId
+import java.util.Locale
 
 /**
  * Tests [DateTimeUtils] and [formatReminderShort].
@@ -26,6 +28,13 @@ import java.time.ZoneId
 class DateTimeUtilsTest {
 
     private val resources: Resources = ApplicationProvider.getApplicationContext<Context>().resources
+
+    @Test
+    fun `formatYear writes the locale's digits without grouping`() {
+        assertEquals("2026", DateTimeUtils.formatYear(2026, Locale.US))
+        assertEquals("12026", DateTimeUtils.formatYear(12026, Locale.US))
+        assertEquals("\u0662\u0660\u0662\u0666", DateTimeUtils.formatYear(2026, Locale.forLanguageTag(ARABIC_DIGITS)))
+    }
 
     // ==================== All-day Dates Read in UTC ====================
 

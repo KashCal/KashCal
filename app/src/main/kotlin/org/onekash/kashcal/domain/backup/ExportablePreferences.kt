@@ -166,6 +166,8 @@ object ExportablePreferences {
         PreferencesKeys.SHOWN_LOCAL_CALENDAR_INTRO.name,
         PreferencesKeys.SHOWN_SHARE_CARD_TOOLTIP.name,
         PreferencesKeys.LAST_WHATSNEW_VERSION_SHOWN.name,
+        // A restore at worst shows the year recap once more
+        PreferencesKeys.LAST_RECAP_YEAR_SHOWN.name,
         // Permission-banner dismissal, tied to this device's contacts permission
         PreferencesKeys.CONTACT_SUGGESTIONS_DECLINED.name,
         // App lock: tied to this device's enrolled biometric or screen lock, so each device

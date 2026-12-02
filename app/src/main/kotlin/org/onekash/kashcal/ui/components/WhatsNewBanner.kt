@@ -2,8 +2,6 @@ package org.onekash.kashcal.ui.components
 
 import android.content.Intent
 import android.net.Uri
-import androidx.activity.compose.BackHandler
-import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -16,47 +14,30 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.pager.HorizontalPager
-import androidx.compose.foundation.pager.rememberPagerState
-import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
 import androidx.compose.material.icons.filled.Favorite
 import androidx.compose.material3.Button
-import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.ModalBottomSheet
-import androidx.compose.material3.ModalBottomSheetProperties
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
-import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringArrayResource
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.semantics.testTag
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import kotlinx.coroutines.launch
 import org.onekash.kashcal.R
 import org.onekash.kashcal.domain.whatsnew.ReleaseNote
 import org.onekash.kashcal.ui.components.hub.AccountAvatar
@@ -69,17 +50,14 @@ internal const val WHATS_NEW_SIZER_TAG = "whats_new_sizer"
 
 /**
  * Shows the release notes the user hasn't acknowledged as a post-update bottom sheet, one page
- * per entry of [releases] in list order (oldest first, as `WhatsNewGate` returns them).
+ * per entry of [releases] in list order (oldest first, as `WhatsNewGate` returns them), in the
+ * shared [PagerSheet] shell, which also says how each exit reaches [onDismiss].
  *
- * The user pages with swipes, Next and Back, or system back ([whatsNewBackAction]); the controls
- * each page shows come from [WhatsNewPagerControls]. Skip, Done, swiping the sheet down and
- * tapping the scrim all call [onDismiss], and system back does too on the first page. A page
- * shows the parts its [ReleaseNote] sets: illustration, body, bullets, caption, a button that
- * opens a URL, and the "Find it in" path, which starts at the avatar showing [userInitials].
- * Illustrations ([WhatsNewHeroArt]) word their sample times with [timePattern] and play only on
- * the page the pager has settled on.
+ * The last page's Done calls [onDismiss] too. A page shows the parts its [ReleaseNote] sets:
+ * illustration, body, bullets, caption, a button that opens a URL, and the "Find it in" path,
+ * which starts at the avatar showing [userInitials]. Illustrations ([WhatsNewHeroArt]) word their
+ * sample times with [timePattern] and play only on the page the pager has settled on.
  */
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun WhatsNewBanner(
     releases: List<ReleaseNote>,
@@ -90,130 +68,36 @@ fun WhatsNewBanner(
     val context = LocalContext.current
     val motionEnabled = remember { heroMotionEnabled(context.contentResolver) }
     val now = remember { System.currentTimeMillis() }
-    val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
-    val pagerState = rememberPagerState(pageCount = { releases.size })
-    val scope = rememberCoroutineScope()
-    val page = pagerState.currentPage
-    val controls = WhatsNewPagerControls.at(page, releases.size)
-    // Steps from the page a running scroll is heading to: currentPage only moves past halfway,
-    // so a step from it mid-animation would land on the wrong page.
-    fun step(delta: Int) {
-        scope.launch { pagerState.animateScrollToPage(pagerState.targetPage + delta) }
-    }
 
-    ModalBottomSheet(
-        onDismissRequest = onDismiss,
-        sheetState = sheetState,
-        // Back goes through the BackHandler below, so it can page back before it closes.
-        properties = ModalBottomSheetProperties(shouldDismissOnBackPress = false),
-    ) {
-        BackHandler {
-            when (whatsNewBackAction(pagerState.targetPage)) {
-                WhatsNewBackAction.PREVIOUS_PAGE -> step(-1)
-                WhatsNewBackAction.DISMISS -> onDismiss()
-            }
-        }
-
-        Column(
-            modifier = Modifier
-                .fillMaxWidth()
-                .verticalScroll(rememberScrollState())
-                .padding(bottom = 24.dp),
-        ) {
-            if (controls.showDots) {
-                Box(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(horizontal = 8.dp),
-                    contentAlignment = Alignment.CenterEnd,
-                ) {
-                    HideableTextButton(
-                        text = stringResource(R.string.whats_new_skip),
-                        visible = controls.showSkip,
-                        onClick = onDismiss,
-                    )
-                }
-            }
-
-            // Every page is laid out once, invisible and inert, under the pager so the box takes
-            // the tallest page's height and the sheet keeps one height while paging.
-            Box(modifier = Modifier.testTag(WHATS_NEW_PAGER_TAG)) {
-                releases.forEach { release ->
-                    WhatsNewPage(
-                        release = release,
-                        userInitials = userInitials,
-                        timePattern = timePattern,
-                        now = now,
-                        motionEnabled = motionEnabled,
-                        playing = false,
-                        measureOnly = true,
-                    )
-                }
-                HorizontalPager(
-                    state = pagerState,
-                    modifier = Modifier.matchParentSize(),
-                    verticalAlignment = Alignment.Top,
-                ) { index ->
-                    WhatsNewPage(
-                        release = releases[index],
-                        userInitials = userInitials,
-                        timePattern = timePattern,
-                        now = now,
-                        motionEnabled = motionEnabled,
-                        playing = index == pagerState.settledPage,
-                        measureOnly = false,
-                    )
-                }
-            }
-
-            if (controls.showDots) {
-                PageDots(page = page, count = releases.size)
-            } else {
-                Spacer(modifier = Modifier.height(24.dp))
-            }
-
-            Row(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(horizontal = 16.dp),
-                horizontalArrangement = Arrangement.SpaceBetween,
-                verticalAlignment = Alignment.CenterVertically,
-            ) {
-                HideableTextButton(
-                    text = stringResource(R.string.action_back),
-                    visible = controls.showBack,
-                    onClick = { step(-1) },
+    PagerSheet(
+        pageCount = releases.size,
+        onDismiss = onDismiss,
+        sizerTag = WHATS_NEW_SIZER_TAG,
+        pagerTag = WHATS_NEW_PAGER_TAG,
+        primaryAction = { controls, _, next ->
+            Button(onClick = { if (controls.isLast) onDismiss() else next() }) {
+                Text(
+                    text = stringResource(if (controls.isLast) R.string.action_done else R.string.whats_new_next),
                 )
-                Button(
-                    onClick = {
-                        if (controls.isLast) onDismiss() else step(1)
-                    },
-                ) {
-                    Text(
-                        text = stringResource(if (controls.isLast) R.string.action_done else R.string.whats_new_next),
-                    )
-                }
             }
-        }
-    }
-}
-
-/** A text button that, when not [visible], keeps its space but can't be seen, read or tapped. */
-@Composable
-private fun HideableTextButton(text: String, visible: Boolean, onClick: () -> Unit) {
-    TextButton(
-        onClick = onClick,
-        enabled = visible,
-        modifier = if (visible) Modifier else Modifier.alpha(0f).clearAndSetSemantics {},
-    ) {
-        Text(text = text, style = MaterialTheme.typography.labelLarge)
+        },
+    ) { index, measureOnly, settled ->
+        WhatsNewPage(
+            release = releases[index],
+            userInitials = userInitials,
+            timePattern = timePattern,
+            now = now,
+            motionEnabled = motionEnabled,
+            playing = settled,
+            measureOnly = measureOnly,
+        )
     }
 }
 
 /**
  * One page: illustration, then [ReleaseSection], then the "Find it in" path; the illustration
- * animates while [playing]. A [measureOnly] copy only sizes the pager: it is invisible, hidden
- * from TalkBack, draws an empty illustration frame (its height is fixed) and has no buttons.
+ * animates while [playing]. A [measureOnly] copy only sizes the pager ([PagerSheet] hides it): it
+ * draws an empty illustration frame (its height is fixed) and has no buttons.
  */
 @Composable
 private fun WhatsNewPage(
@@ -228,13 +112,6 @@ private fun WhatsNewPage(
 ) {
     Column(
         modifier = modifier
-            .then(
-                if (measureOnly) {
-                    Modifier.alpha(0f).clearAndSetSemantics { testTag = WHATS_NEW_SIZER_TAG }
-                } else {
-                    Modifier
-                },
-            )
             .fillMaxWidth()
             .padding(horizontal = 24.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
@@ -350,33 +227,6 @@ private fun PathChip(label: String, current: Boolean) {
             style = MaterialTheme.typography.labelLarge,
             modifier = Modifier.padding(horizontal = 10.dp, vertical = 5.dp),
         )
-    }
-}
-
-/** The page position as dots, the current one stretched; TalkBack reads "Page N of M". */
-@Composable
-private fun PageDots(page: Int, count: Int) {
-    val description = stringResource(R.string.whats_new_page_of, page + 1, count)
-    Row(
-        modifier = Modifier
-            .fillMaxWidth()
-            .padding(vertical = 16.dp)
-            .semantics { contentDescription = description },
-        horizontalArrangement = Arrangement.spacedBy(6.dp, Alignment.CenterHorizontally),
-    ) {
-        repeat(count) { index ->
-            val current = index == page
-            val width by animateDpAsState(if (current) 24.dp else 8.dp, label = "dot")
-            Box(
-                modifier = Modifier
-                    .height(8.dp)
-                    .width(width)
-                    .clip(CircleShape)
-                    .background(
-                        if (current) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.outlineVariant,
-                    ),
-            )
-        }
     }
 }
 

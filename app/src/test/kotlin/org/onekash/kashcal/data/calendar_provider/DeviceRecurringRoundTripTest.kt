@@ -18,6 +18,7 @@ import org.onekash.kashcal.data.calendar_provider.DeviceRoundTripFixture.Compani
 import org.onekash.kashcal.data.calendar_provider.DeviceRoundTripFixture.Companion.DAY0
 import org.onekash.kashcal.data.calendar_provider.DeviceRoundTripFixture.Companion.DAY_CODE
 import org.onekash.kashcal.data.calendar_provider.DeviceRoundTripFixture.Companion.EVENT_COLOR
+import org.onekash.kashcal.data.calendar_provider.DeviceRoundTripFixture.Companion.EVENT_ZONE
 import org.onekash.kashcal.data.calendar_provider.DeviceRoundTripFixture.Companion.HOUR
 import org.onekash.kashcal.data.calendar_provider.DeviceRoundTripFixture.Companion.LOCAL_CAL
 import org.onekash.kashcal.data.calendar_provider.DeviceRoundTripFixture.Companion.MINUTE
@@ -46,13 +47,10 @@ import java.time.LocalDate
  * moves its clocks forward on 2024-03-10, so from the second occurrence on the
  * same local time is an hour earlier in UTC; [occ] accounts for that.
  *
- * On the platform an exception only hides the series occurrence it replaces
- * when it carries the series' sync id, which the series only has once its
- * sync adapter has uploaded it (earlier exceptions pick it up then). Tests
- * about the normal case mark the series synced first; the local-series tests
- * pin what a local calendar, which never gets a sync id, shows. They pin the
- * fully expanded state: the platform maintains occurrences incrementally, and
- * right after such a write its own view can differ until it re-expands.
+ * A series only has a sync id once its sync adapter has uploaded it. Tests
+ * about exception rows mark the series synced first; the tests of a series
+ * without a sync id (a local calendar's, or one not uploaded yet) pin the
+ * EXDATE and standalone-event writes the app makes for it instead.
  */
 @RunWith(RobolectricTestRunner::class)
 @Config(manifest = Config.NONE, sdk = [34])
@@ -204,25 +202,32 @@ class DeviceRecurringRoundTripTest {
     }
 
     @Test
-    fun `editing one occurrence of a series that was never synced also leaves the original occurrence showing`() = runTest {
-        // Platform outcome, not an app choice: without the series' sync id the
-        // exception can't tell the provider which occurrence it replaces.
-        // (Fully expanded state; see the class notes.)
+    fun `editing one occurrence of a series that was never synced replaces just that occurrence`() = runTest {
         val id = createSeries(seriesDraft(calendarId = LOCAL_CAL), synced = false)
 
-        f.writer.editSingleOccurrence(id, occ(1), movedDraft(1).copy(calendarId = LOCAL_CAL))
+        val copyId = f.writer.editSingleOccurrence(
+            id, occ(1), movedDraft(1).copy(calendarId = LOCAL_CAL, reminders = listOf(5)),
+        ).getOrThrow().eventId
 
-        assertEquals(listOf(occ(0), occ(1), occ(1) + 2 * HOUR, occ(2), occ(3)), march().map { it.startTs })
+        val occurrences = march()
+        assertEquals(listOf(occ(0), occ(1) + 2 * HOUR, occ(2), occ(3)), occurrences.map { it.startTs })
+        assertEquals("Standup (moved)", occurrences[1].title)
+        assertTrue(listOf(0, 2, 3).all { occurrences[it].title == "Standup" })
+        assertTrue(exceptionRows(id).isEmpty())
+        // The draft's reminder minutes, not the series' 10, become alerts on the copy.
+        assertEquals(listOf(5 to Reminders.METHOD_ALERT), f.provider.reminderRows(copyId))
     }
 
     @Test
-    fun `an occurrence edited before the series first syncs replaces it once the series syncs`() = runTest {
+    fun `an occurrence edited before the series first syncs stays replaced after it syncs`() = runTest {
         val id = createSeries(synced = false)
-        f.writer.editSingleOccurrence(id, occ(1), movedDraft(1))
+        f.writer.editSingleOccurrence(id, occ(1), movedDraft(1)).getOrThrow()
+        val replaced = listOf(occ(0), occ(1) + 2 * HOUR, occ(2), occ(3))
+        assertEquals(replaced, march().map { it.startTs })
 
         f.markSynced(id, "series-$id")
 
-        assertEquals(listOf(occ(0), occ(1) + 2 * HOUR, occ(2), occ(3)), march().map { it.startTs })
+        assertEquals(replaced, march().map { it.startTs })
     }
 
     // ---- one occurrence switched between timed and all-day ----
@@ -466,15 +471,280 @@ class DeviceRecurringRoundTripTest {
     }
 
     @Test
-    fun `deleting one occurrence of a series that was never synced leaves it showing`() = runTest {
-        // Platform outcome: the cancellation can't name the series' occurrence
-        // without the series' sync id, and the app hides the cancellation row.
-        // (Fully expanded state; see the class notes.)
+    fun `deleting one occurrence of a series that was never synced removes just that one`() = runTest {
         val id = createSeries(seriesDraft(calendarId = LOCAL_CAL), synced = false)
 
-        f.writer.deleteSingleOccurrence(id, occ(1), isAllDay = false)
+        f.writer.deleteSingleOccurrence(id, occ(1), isAllDay = false).getOrThrow()
 
-        assertEquals((0..3).map(::occ), march().map { it.startTs })
+        assertEquals(listOf(occ(0), occ(2), occ(3)), march().map { it.startTs })
+        assertTrue(exceptionRows(id).isEmpty())
+    }
+
+    // ---- one occurrence of a series without a sync id ----
+    // The occurrence is excluded through the series' EXDATE and a changed occurrence is saved as
+    // an event of its own (the repository's SeriesRow.hasSyncId says why).
+
+    /** Occurrence 1 (Tue 12 Mar, 10:00 New York) as the series' UTC EXDATE stamp. */
+    private val occ1Stamp = "20240312T140000Z"
+
+    private fun storedExdate(id: Long) = f.eventRow(id)!![Events.EXDATE]
+
+    @Test
+    fun `excluding an occurrence carries the series' start, rule, length, zone and all-day flag`() = runTest {
+        val id = createSeries(synced = false)
+        val before = f.eventRow(id)!!
+
+        f.writer.deleteSingleOccurrence(id, occ(1), isAllDay = false).getOrThrow()
+
+        val update = f.provider.appEventUpdates.last()
+        assertEquals(listOf(id), update.rowIds)
+        assertTrue(
+            update.columns.toString(),
+            update.columns.containsAll(setOf(Events.EXDATE, Events.DTSTART, Events.RRULE, Events.DURATION, Events.EVENT_TIMEZONE, Events.ALL_DAY)),
+        )
+        val after = f.eventRow(id)!!
+        for (column in listOf(Events.DTSTART, Events.RRULE, Events.DURATION, Events.EVENT_TIMEZONE, Events.ALL_DAY)) {
+            assertEquals(column, before[column], after[column])
+        }
+        assertEquals(occ1Stamp, storedExdate(id))
+    }
+
+    @Test
+    fun `deleting two occurrences of a never-synced series one after another keeps the rest`() = runTest {
+        val id = createSeries(synced = false)
+
+        f.writer.deleteSingleOccurrence(id, occ(1), isAllDay = false).getOrThrow()
+        f.writer.deleteSingleOccurrence(id, occ(2), isAllDay = false).getOrThrow()
+
+        assertEquals(listOf(occ(0), occ(3)), march().map { it.startTs })
+    }
+
+    @Test
+    fun `deleting an occurrence a never-synced series already excludes writes nothing`() = runTest {
+        val id = createSeries(synced = false)
+        f.writer.deleteSingleOccurrence(id, occ(1), isAllDay = false).getOrThrow()
+        val updates = f.provider.appEventUpdates.size
+
+        f.writer.deleteSingleOccurrence(id, occ(1), isAllDay = false).getOrThrow()
+
+        assertEquals(updates, f.provider.appEventUpdates.size)
+        assertEquals(occ1Stamp, storedExdate(id))
+    }
+
+    @Test
+    fun `excluding an occurrence keeps the stamps already there in one form`() = runTest {
+        val id = createSeries(synced = false)
+        // Occurrence 2 (19 Mar, 10:00 New York), stored the way some apps write local stamps.
+        f.provider.updateRow(SqliteCalendarProvider.EVENTS, id, Events.EXDATE to "America/New_York;20240319T100000")
+
+        f.writer.deleteSingleOccurrence(id, occ(1), isAllDay = false).getOrThrow()
+
+        assertEquals("20240319T140000Z,$occ1Stamp", storedExdate(id))
+        assertEquals(listOf(occ(0), occ(3)), march().map { it.startTs })
+    }
+
+    @Test
+    fun `an exclusion list with a stamp the app can't read is kept as stored and added to on a new line`() = runTest {
+        val id = createSeries(synced = false)
+        f.provider.updateRow(SqliteCalendarProvider.EVENTS, id, Events.EXDATE to "America/New_York;20240319T100000,garbage")
+
+        f.writer.deleteSingleOccurrence(id, occ(1), isAllDay = false).getOrThrow()
+
+        assertEquals("America/New_York;20240319T100000,garbage\n$occ1Stamp", storedExdate(id))
+    }
+
+    @Test
+    fun `a stamp with a space after the comma counts as unreadable and is kept`() = runTest {
+        val id = createSeries(synced = false)
+        // The platform parses each piece untrimmed, so it can't read this list either.
+        f.provider.updateRow(SqliteCalendarProvider.EVENTS, id, Events.EXDATE to "20240319T140000Z, 20240326T140000Z")
+
+        f.writer.deleteSingleOccurrence(id, occ(1), isAllDay = false).getOrThrow()
+
+        assertEquals("20240319T140000Z, 20240326T140000Z\n$occ1Stamp", storedExdate(id))
+    }
+
+    @Test
+    fun `a date stamp on a timed series counts as unreadable and is kept`() = runTest {
+        val id = createSeries(synced = false)
+        f.provider.updateRow(SqliteCalendarProvider.EVENTS, id, Events.EXDATE to "20240319")
+
+        f.writer.deleteSingleOccurrence(id, occ(1), isAllDay = false).getOrThrow()
+
+        assertEquals("20240319\n$occ1Stamp", storedExdate(id))
+    }
+
+    @Test
+    fun `an exclusion stored in another form for the same occurrence counts as already there`() = runTest {
+        val id = createSeries(synced = false)
+        // Occurrence 1 at 10:00 New York, written by another app as a local stamp.
+        f.provider.updateRow(SqliteCalendarProvider.EVENTS, id, Events.EXDATE to "America/New_York;20240312T100000")
+        val updates = f.provider.appEventUpdates.size
+        val rows = f.provider.rows(SqliteCalendarProvider.EVENTS).size
+
+        f.writer.deleteSingleOccurrence(id, occ(1), isAllDay = false).getOrThrow()
+        val change = f.writer.editSingleOccurrence(id, occ(1), movedDraft(1))
+
+        assertEquals(updates, f.provider.appEventUpdates.size)
+        assertEquals(CalendarError.DeviceCalendar.EventNotFound, (change.exceptionOrNull() as CalendarErrorException).error)
+        assertEquals(rows, f.provider.rows(SqliteCalendarProvider.EVENTS).size)
+    }
+
+    @Test
+    fun `a local stamp without a prefix is read in UTC, as the platform reads it`() = runTest {
+        val id = createSeries(synced = false)
+        // 10:00 UTC on 19 Mar names no occurrence (they are at 14:00 UTC from 12 Mar on).
+        f.provider.updateRow(SqliteCalendarProvider.EVENTS, id, Events.EXDATE to "20240319T100000")
+
+        f.writer.deleteSingleOccurrence(id, occ(1), isAllDay = false).getOrThrow()
+
+        assertEquals("20240319T100000Z,$occ1Stamp", storedExdate(id))
+        assertEquals(listOf(occ(0), occ(2), occ(3)), march().map { it.startTs })
+    }
+
+    @Test
+    fun `a prefix that isn't a zone id makes its stamps unreadable`() = runTest {
+        val id = createSeries(synced = false)
+        f.provider.updateRow(SqliteCalendarProvider.EVENTS, id, Events.EXDATE to "TZID=America/New_York;20240319T100000")
+
+        f.writer.deleteSingleOccurrence(id, occ(1), isAllDay = false).getOrThrow()
+
+        assertEquals("TZID=America/New_York;20240319T100000\n$occ1Stamp", storedExdate(id))
+    }
+
+    @Test
+    fun `each line of a multi-line exclusion list is read with its own prefix`() = runTest {
+        val id = createSeries(synced = false)
+        f.provider.updateRow(
+            SqliteCalendarProvider.EVENTS, id,
+            Events.EXDATE to "America/New_York;20240319T100000\nAmerica/New_York;20240326T100000",
+        )
+
+        f.writer.deleteSingleOccurrence(id, occ(1), isAllDay = false).getOrThrow()
+
+        assertEquals("20240319T140000Z,20240326T140000Z,$occ1Stamp", storedExdate(id))
+        assertEquals(listOf(occ(0)), march().map { it.startTs })
+    }
+
+    @Test
+    fun `a time that isn't midnight on an all-day series counts as unreadable and is kept`() = runTest {
+        val id = createSeries(
+            f.draft(title = "Gym", isAllDay = true, startTs = DAY0, endTs = DAY0 + DAY - 1, rrule = "FREQ=DAILY;COUNT=3", reminders = emptyList()),
+            synced = false,
+        )
+        f.provider.updateRow(SqliteCalendarProvider.EVENTS, id, Events.EXDATE to "20240306T100000Z")
+
+        f.writer.deleteSingleOccurrence(id, DAY0 + 2 * DAY, isAllDay = true).getOrThrow()
+
+        assertEquals("20240306T100000Z\n20240307", storedExdate(id))
+    }
+
+    @Test
+    fun `excluding an occurrence carries a stored RDATE and leaves out a column stored as null`() = runTest {
+        val id = createSeries(synced = false)
+        f.provider.updateRow(SqliteCalendarProvider.EVENTS, id, Events.RDATE to "20240330T140000Z", Events.ALL_DAY to null)
+
+        f.writer.deleteSingleOccurrence(id, occ(1), isAllDay = false).getOrThrow()
+
+        val update = f.provider.appEventUpdates.last()
+        assertTrue(update.columns.toString(), Events.RDATE in update.columns)
+        assertFalse(update.columns.toString(), Events.ALL_DAY in update.columns)
+        assertEquals("20240330T140000Z", f.eventRow(id)!![Events.RDATE])
+    }
+
+    @Test
+    fun `a series whose sync id is empty takes the exclusion path`() = runTest {
+        val id = createSeries(synced = false)
+        f.provider.updateRow(SqliteCalendarProvider.EVENTS, id, Events._SYNC_ID to "")
+
+        f.writer.deleteSingleOccurrence(id, occ(1), isAllDay = false).getOrThrow()
+
+        assertEquals(listOf(occ(0), occ(2), occ(3)), march().map { it.startTs })
+        assertTrue(exceptionRows(id).isEmpty())
+        assertEquals(occ1Stamp, storedExdate(id))
+    }
+
+    @Test
+    fun `deleting one day of a never-synced all-day series removes just that day`() = runTest {
+        val id = createSeries(
+            f.draft(title = "Gym", isAllDay = true, startTs = DAY0, endTs = DAY0 + DAY - 1, rrule = "FREQ=DAILY;COUNT=3", reminders = emptyList()),
+            synced = false,
+        )
+
+        f.writer.deleteSingleOccurrence(id, DAY0 + DAY, isAllDay = true).getOrThrow()
+
+        assertEquals(listOf(DAY_CODE, DAY_CODE + 2), march().map { it.startDay })
+        assertEquals("20240306", storedExdate(id))
+    }
+
+    @Test
+    fun `the changed copy of a never-synced series' occurrence is an event of its own with the series' guests, tags and reminder types`() = runTest {
+        val guest = f.guest("ana@example.test", "Ana")
+        val id = createSeries(seriesDraft().copy(attendees = listOf(guest), categories = listOf("Team")), synced = false)
+        f.provider.insertRow(SqliteCalendarProvider.REMINDERS, Reminders.EVENT_ID to id, Reminders.MINUTES to 30, Reminders.METHOD to Reminders.METHOD_EMAIL)
+
+        // The draft's color and availability differ from the series', so the copy shows
+        // which ones it got.
+        val draftColor = 0xFF445566.toInt()
+        val draft = movedDraft(1).copy(reminders = null, availability = Events.AVAILABILITY_BUSY, eventColor = draftColor)
+
+        val copyId = f.writer.editSingleOccurrence(id, occ(1), draft).getOrThrow().eventId
+
+        val moved = march()[1]
+        assertEquals(copyId, moved.eventId)
+        assertNull(moved.originalId)
+        val row = f.eventRow(copyId)!!
+        assertNull(row[Events.RRULE])
+        assertNull(row[Events.ORIGINAL_ID])
+        assertEquals((occ(1) + 3 * HOUR).toString(), row[Events.DTEND])
+        assertEquals(Events.AVAILABILITY_BUSY.toString(), row[Events.AVAILABILITY])
+        assertEquals(f.eventRow(id)!![Events.ORGANIZER], row[Events.ORGANIZER])
+        assertEquals(listOf("Team"), moved.categories)
+        assertEquals(listOf(10 to Reminders.METHOD_ALERT, 30 to Reminders.METHOD_EMAIL), f.provider.reminderRows(copyId))
+        assertTrue("ana@example.test" in f.reader.getAttendeesWithOwner(copyId, SYNCED_CAL).attendees.map { it.email })
+        assertEquals(draftColor, moved.eventColor)
+    }
+
+    @Test
+    fun `changing an occurrence a never-synced series already excludes writes nothing`() = runTest {
+        val id = createSeries(synced = false)
+        f.writer.editSingleOccurrence(id, occ(1), movedDraft(1)).getOrThrow()
+        val rows = f.provider.rows(SqliteCalendarProvider.EVENTS).size
+
+        // A second save from a screen still showing the original occurrence.
+        val result = f.writer.editSingleOccurrence(id, occ(1), movedDraft(1, title = "Standup (again)"))
+
+        assertEquals(CalendarError.DeviceCalendar.EventNotFound, (result.exceptionOrNull() as CalendarErrorException).error)
+        assertEquals(rows, f.provider.rows(SqliteCalendarProvider.EVENTS).size)
+        assertEquals(listOf("Standup", "Standup (moved)", "Standup", "Standup"), march().map { it.title })
+    }
+
+    @Test
+    fun `deleting an occurrence a never-synced series already has an exception row for cancels that row`() = runTest {
+        val id = createSeries(synced = false)
+        // An exception row on a series without a sync id, as another app or older data may leave.
+        val leftover = f.provider.insertRow(
+            SqliteCalendarProvider.EVENTS,
+            Events.CALENDAR_ID to SYNCED_CAL, Events.TITLE to "Standup (moved)", Events.DTSTART to occ(1) + 2 * HOUR,
+            Events.DTEND to occ(1) + 3 * HOUR, Events.EVENT_TIMEZONE to EVENT_ZONE, Events.ORIGINAL_ID to id,
+            Events.ORIGINAL_INSTANCE_TIME to occ(1), Events.STATUS to Events.STATUS_CONFIRMED,
+        )
+
+        f.writer.deleteSingleOccurrence(id, occ(1), isAllDay = false).getOrThrow()
+
+        assertEquals(Events.STATUS_CANCELED.toString(), f.eventRow(leftover)!![Events.STATUS])
+        assertNull(storedExdate(id))
+    }
+
+    @Test
+    fun `the export read of a never-synced series lists a deleted occurrence in its EXDATE`() = runTest {
+        val id = createSeries(synced = false)
+        f.writer.deleteSingleOccurrence(id, occ(1), isAllDay = false).getOrThrow()
+
+        val export = f.reader.getEventWithExceptionsForExport(id)!!
+
+        assertEquals(occ1Stamp, export.master.exdate)
+        assertTrue(export.exceptions.isEmpty())
     }
 
     @Test
@@ -489,6 +759,10 @@ class DeviceRecurringRoundTripTest {
     // ---- ending the old series keeps what it stored ----
 
     private val timeColumns = setOf(Events.DTSTART, Events.DURATION, Events.EVENT_TIMEZONE, Events.ALL_DAY)
+
+    /** The columns of the one read the ending update is built from (with the series' sync id). */
+    private val seriesReadColumns = timeColumns +
+        setOf(Events.RRULE, Events.RDATE, Events.EXDATE, Events._SYNC_ID)
 
     /** The columns of the last app update of series [id], the one that ended it. */
     private fun endingUpdateOf(id: Long) = f.provider.appEventUpdates.last { id in it.rowIds }.columns
@@ -579,7 +853,7 @@ class DeviceRecurringRoundTripTest {
         for (failure in SqliteCalendarProvider.QueryFailure.entries) {
             // Only the read of the fields the ending update carries fails; the series itself
             // reads fine.
-            f.provider.exactProjectionFailures[timeColumns] = failure
+            f.provider.exactProjectionFailures[seriesReadColumns] = failure
 
             val deleted = f.writer.deleteThisAndFuture(id, occ(2), isAllDay = false)
             val split = f.writer.editThisAndFuture(id, occ(2), seriesDraft(rrule = "FREQ=WEEKLY;BYDAY=TU").copy(startTs = occ(2), endTs = occ(2) + HOUR))

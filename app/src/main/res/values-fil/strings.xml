@@ -1685,4 +1685,110 @@
     <string name="print_doc_numbers_note">Tugma ang mga numero sa mga detalye, kung saan nakalista nang buo ang bawat event.</string>
     <string name="print_doc_times_in">Ipinapakita ang oras sa %1$s</string>
 
+    <!-- ==================== Year recap ("Your 2026"): share card ==================== -->
+    <string name="recap_card_eyebrow">ANG AKING %1$s</string>
+    <string name="recap_persona_early_bird">Maagang gumising</string>
+    <string name="recap_persona_night_owl">Gising hanggang gabi</string>
+    <string name="recap_persona_weekend_warrior">Bida tuwing weekend</string>
+    <string name="recap_persona_creature_of_habit">Tapat sa rutina</string>
+    <string name="recap_persona_juggler">Maraming hawak</string>
+    <string name="recap_persona_free_spirit">Malayang diwa</string>
+    <string name="recap_persona_sprinter">Mabilis umarangkada</string>
+    <string name="recap_persona_steady">Tuloy-tuloy</string>
+    <plurals name="recap_persona_early_bird_line">
+        <item quantity="one">%1$d araw na nagsimula bago mag-%2$s</item>
+        <item quantity="other">%1$d araw na nagsimula bago mag-%2$s</item>
+    </plurals>
+    <plurals name="recap_persona_night_owl_line">
+        <item quantity="one">%1$d araw na lumampas ng %2$s</item>
+        <item quantity="other">%1$d araw na lumampas ng %2$s</item>
+    </plurals>
+    <string name="recap_persona_weekend_warrior_line">%1$d%% ng iyong oras ay sa weekend</string>
+    <string name="recap_persona_creature_of_habit_line">%1$d%% ng iyong mga event ay umuulit</string>
+    <plurals name="recap_persona_juggler_line">
+        <item quantity="one">%1$d araw na may %2$d o higit pang event</item>
+        <item quantity="other">%1$d araw na may %2$d o higit pang event</item>
+    </plurals>
+    <string name="recap_persona_free_spirit_line">%1$d%% ng iyong mga araw ay libre</string>
+    <string name="recap_persona_sprinter_line">Ang %1$s ay %2$s beses ng karaniwan mong buwan</string>
+    <string name="recap_persona_steady_line">Bawat buwan ay malapit sa karaniwan</string>
+    <plurals name="recap_tile_hours">
+        <item quantity="one">oras</item>
+        <item quantity="other">oras</item>
+    </plurals>
+    <plurals name="recap_tile_events">
+        <item quantity="one">event</item>
+        <item quantity="other">event</item>
+    </plurals>
+    <string name="recap_tile_top_calendar_share">nangungunang kalendaryo, %1$d%%</string>
+    <string name="recap_percent">%1$d%%</string>
+    <string name="recap_tile_top_calendar">nangungunang kalendaryo</string>
+    <string name="recap_tile_busiest_month">pinakaabalang buwan</string>
+    <plurals name="recap_tile_free_days">
+        <item quantity="one">araw para sa sarili</item>
+        <item quantity="other">araw para sa sarili</item>
+    </plurals>
+
+    <!-- ==================== Year recap ("Your 2026"): story pages ==================== -->
+    <string name="recap_cover_title">Ang Iyong %1$s</string>
+    <string name="recap_cover_line">Isang pagbabalik-tanaw sa iyong taon</string>
+    <string name="recap_page_label">ANG IYONG %1$s</string>
+    <plurals name="recap_hours_unit">
+        <item quantity="one">oras sa iyong kalendaryo</item>
+        <item quantity="other">oras sa iyong kalendaryo</item>
+    </plurals>
+    <plurals name="recap_hours_since_unit">
+        <item quantity="one">oras mula %1$s</item>
+        <item quantity="other">oras mula %1$s</item>
+    </plurals>
+    <plurals name="recap_events_unit">
+        <item quantity="one">event sa iyong kalendaryo</item>
+        <item quantity="other">event sa iyong kalendaryo</item>
+    </plurals>
+    <plurals name="recap_events_count">
+        <item quantity="one">%1$s event</item>
+        <item quantity="other">%1$s event</item>
+    </plurals>
+    <plurals name="recap_hours_days">
+        <item quantity="one">Higit sa %1$d araw iyan</item>
+        <item quantity="other">Higit sa %1$d araw iyan</item>
+    </plurals>
+    <string name="recap_hours_december">Kasama ang natitirang bahagi ng Disyembre.</string>
+    <string name="recap_since_body">Nagsisimula ang iyong kasaysayan ng sync sa %1$s.</string>
+    <string name="recap_keep_full_year">Panatilihin ang buong taon</string>
+    <string name="recap_sync_settings">Settings ng sync</string>
+    <string name="recap_top_calendar_title">Karamihan ng iyong oras ay napunta sa %1$s</string>
+    <string name="recap_top_calendar_title_unnamed">Karamihan ng iyong oras ay napunta sa isang kalendaryo</string>
+    <string name="recap_top_calendar_next">Sumunod ang %1$s, sa %2$d%%.</string>
+    <string name="recap_busiest_month_title">Ang %1$s ang pinakaabala mong buwan</string>
+    <plurals name="recap_busiest_day">
+        <item quantity="one">Pinakaabala mong araw: %1$s, %2$d event.</item>
+        <item quantity="other">Pinakaabala mong araw: %1$s, %2$d event.</item>
+    </plurals>
+    <plurals name="recap_repeats_title">
+        <item quantity="one">%1$s, %2$d beses</item>
+        <item quantity="other">%1$s, %2$d beses</item>
+    </plurals>
+    <plurals name="recap_repeats_next">
+        <item quantity="one">Sunod ang %1$s, %2$d beses.</item>
+        <item quantity="other">Sunod ang %1$s, %2$d beses.</item>
+    </plurals>
+    <plurals name="recap_free_days_big">
+        <item quantity="one">%1$d araw</item>
+        <item quantity="other">%1$d araw</item>
+    </plurals>
+    <string name="recap_free_days_unit">na walang nakaiskedyul</string>
+    <plurals name="recap_free_days_title">
+        <item quantity="one">%1$d araw para sa sarili</item>
+        <item quantity="other">%1$d araw para sa sarili</item>
+    </plurals>
+    <string name="recap_free_run">Pinakamahabang tuloy-tuloy: %1$s hanggang %2$s.</string>
+    <string name="recap_last_title">Mabuhay ang %1$s</string>
+    <string name="recap_support_title">Ginawa sa iyong telepono, hindi sa server</string>
+    <string name="recap_support_detail">Walang ads, walang pagsubaybay. Tumulong na panatilihing ganito ang KashCal.</string>
+    <string name="recap_cd_calendars">Oras ayon sa kalendaryo: %1$s</string>
+    <string name="recap_cd_months">Mga event bawat buwan: %1$s</string>
+    <string name="recap_cd_repeats">Pinakamadalas umulit: %1$s</string>
+    <string name="recap_drawer_row_new_cd">%1$s, bago</string>
+
 </resources>

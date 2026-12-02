@@ -23,8 +23,11 @@ import org.onekash.kashcal.data.calendar_provider.DeviceCalendar
 import org.onekash.kashcal.data.db.entity.Account
 import org.onekash.kashcal.data.db.entity.Calendar
 import org.onekash.kashcal.domain.model.AccountProvider
+import org.onekash.kashcal.testutil.ARABIC_DIGITS
+import org.onekash.kashcal.testutil.WithLocale
 import org.onekash.kashcal.ui.model.CalendarGroup
 import org.onekash.kashcal.ui.viewmodels.ViewMode
+import org.onekash.kashcal.ui.viewmodels.YearRecapRow
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
 
@@ -203,5 +206,79 @@ class CalendarDrawerTest {
         assertTrue(marked("Tablet"))
         assertTrue(marked("My calendar"))
         assertFalse(marked("Work"))
+    }
+
+    private var recapClicks = 0
+
+    private fun showRecapRow(row: YearRecapRow?, localeTag: String? = null) {
+        composeTestRule.setContent {
+            MaterialTheme {
+                WithLocale(localeTag) { CalendarDrawer(
+                    currentViewMode = ViewMode.WEEK,
+                    calendarGroups = emptyList<CalendarGroup>().toImmutableList(),
+                    deviceCalendarsEnabled = false,
+                    enabledDeviceCalendars = emptyList<DeviceCalendar>().toImmutableList(),
+                    hiddenDeviceCalendarIds = persistentSetOf(),
+                    mutedDeviceCalendarIds = persistentSetOf(),
+                    deviceRemindersEnabled = true,
+                    onViewSelect = {},
+                    onToggleCalendar = {},
+                    onToggleDeviceCalendarVisibility = {},
+                    onSettingsClick = {},
+                    yearRecapRow = row,
+                    onYearRecapClick = { recapClicks++ },
+                ) }
+            }
+        }
+    }
+
+    @Test
+    fun `the row writes the year in the locale's digits`() {
+        showRecapRow(YearRecapRow(2026, isNew = false), localeTag = ARABIC_DIGITS)
+        rowText("Your ٢٠٢٦").assertExists()
+    }
+
+    // The row reads as one button to TalkBack, so its texts are only in the unmerged tree.
+    private fun rowText(text: String) = composeTestRule.onNodeWithText(text, useUnmergedTree = true)
+
+    private fun rowTop(text: String) = rowText(text).fetchSemanticsNode().positionInRoot.y
+
+    @Test
+    fun `the year recap row sits under Insights with its badge`() {
+        showRecapRow(YearRecapRow(2026, isNew = true))
+        rowText("Your 2026").assertExists()
+        rowText("New").assertExists()
+        assertTrue(top("Insights") < rowTop("Your 2026"))
+        assertTrue(rowTop("Your 2026") < top("Month"))
+    }
+
+    @Test
+    fun `the row has no badge once seen`() {
+        showRecapRow(YearRecapRow(2026, isNew = false))
+        rowText("Your 2026").assertExists()
+        rowText("New").assertDoesNotExist()
+    }
+
+    @Test
+    fun `no recap means no row`() {
+        showRecapRow(null)
+        rowText("Your 2026").assertDoesNotExist()
+    }
+
+    @Test
+    fun `tapping the row calls back`() {
+        showRecapRow(YearRecapRow(2026, isNew = true))
+        composeTestRule.onNode(SemanticsMatcher.expectValue(SemanticsProperties.ContentDescription, listOf("Your 2026, new")))
+            .performClick()
+        assertEquals(1, recapClicks)
+    }
+
+    @Test
+    fun `the row reads as a button with its badge`() {
+        showRecapRow(YearRecapRow(2026, isNew = true))
+        composeTestRule.onNode(
+            SemanticsMatcher.expectValue(SemanticsProperties.ContentDescription, listOf("Your 2026, new")) and
+                SemanticsMatcher.expectValue(SemanticsProperties.Role, androidx.compose.ui.semantics.Role.Button),
+        ).assertExists()
     }
 }

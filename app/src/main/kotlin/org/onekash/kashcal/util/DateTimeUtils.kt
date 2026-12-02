@@ -4,6 +4,7 @@ import android.content.res.Resources
 import android.text.format.DateFormat
 import android.text.format.DateUtils
 import org.onekash.kashcal.R
+import java.text.NumberFormat
 import java.time.DayOfWeek
 import java.time.Instant
 import java.time.LocalDate
@@ -45,6 +46,14 @@ object DateTimeUtils {
     fun localizedFormatter(skeleton: String, locale: Locale = Locale.getDefault()): DateTimeFormatter =
         DateTimeFormatter.ofPattern(localizedPattern(skeleton, locale), locale)
             .withDecimalStyle(DecimalStyle.of(locale))
+
+    /**
+     * Returns [year] in [locale]'s digits with no grouping ("2026", not "2,026"), for a year set
+     * inside a sentence. Not [localizedFormatter] with "y": some locales add a suffix there
+     * (Japanese "2026年"), which a sentence like "Your %1$s" doesn't want.
+     */
+    fun formatYear(year: Int, locale: Locale): String =
+        NumberFormat.getIntegerInstance(locale).apply { isGroupingUsed = false }.format(year)
 
     /**
      * Returns true if [locale] orders day before month in its short date pattern from

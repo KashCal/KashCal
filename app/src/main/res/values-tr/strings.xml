@@ -1684,4 +1684,110 @@
     <string name="print_doc_numbers_note">Numaralar, her etkinliğin eksiksiz listelendiği ayrıntılarla eşleşir.</string>
     <string name="print_doc_times_in">Saat dilimi: %1$s</string>
 
+    <!-- ==================== Year recap ("Your 2026"): share card ==================== -->
+    <string name="recap_card_eyebrow">%1$s YILIM</string>
+    <string name="recap_persona_early_bird">Sabah insanı</string>
+    <string name="recap_persona_night_owl">Gece kuşu</string>
+    <string name="recap_persona_weekend_warrior">Hafta sonu kahramanı</string>
+    <string name="recap_persona_creature_of_habit">Rutin sever</string>
+    <string name="recap_persona_juggler">Her işe yetişen</string>
+    <string name="recap_persona_free_spirit">Özgür ruh</string>
+    <string name="recap_persona_sprinter">Depar ustası</string>
+    <string name="recap_persona_steady">İstikrarlı</string>
+    <plurals name="recap_persona_early_bird_line">
+        <item quantity="one">%1$d gün saat %2$s öncesinde başladı</item>
+        <item quantity="other">%1$d gün saat %2$s öncesinde başladı</item>
+    </plurals>
+    <plurals name="recap_persona_night_owl_line">
+        <item quantity="one">%1$d gün saat %2$s sonrasına uzadı</item>
+        <item quantity="other">%1$d gün saat %2$s sonrasına uzadı</item>
+    </plurals>
+    <string name="recap_persona_weekend_warrior_line">Saatlerinin %%%1$d kadarı hafta sonundaydı</string>
+    <string name="recap_persona_creature_of_habit_line">Etkinliklerinin %%%1$d kadarı tekrarlıydı</string>
+    <plurals name="recap_persona_juggler_line">
+        <item quantity="one">%2$d veya daha fazla etkinlikli %1$d gün</item>
+        <item quantity="other">%2$d veya daha fazla etkinlikli %1$d gün</item>
+    </plurals>
+    <string name="recap_persona_free_spirit_line">Günlerinin %%%1$d kadarı boştu</string>
+    <string name="recap_persona_sprinter_line">%1$s, olağan bir ayının %2$s katıydı</string>
+    <string name="recap_persona_steady_line">Her ay olağan temponda</string>
+    <plurals name="recap_tile_hours">
+        <item quantity="one">saat</item>
+        <item quantity="other">saat</item>
+    </plurals>
+    <plurals name="recap_tile_events">
+        <item quantity="one">etkinlik</item>
+        <item quantity="other">etkinlik</item>
+    </plurals>
+    <string name="recap_tile_top_calendar_share">en çok kullanılan takvim, %%%1$d</string>
+    <string name="recap_percent">%%%1$d</string>
+    <string name="recap_tile_top_calendar">en çok kullanılan takvim</string>
+    <string name="recap_tile_busiest_month">en yoğun ay</string>
+    <plurals name="recap_tile_free_days">
+        <item quantity="one">kendine ayırdığın gün</item>
+        <item quantity="other">kendine ayırdığın gün</item>
+    </plurals>
+
+    <!-- ==================== Year recap ("Your 2026"): story pages ==================== -->
+    <string name="recap_cover_title">Senin %1$s yılın</string>
+    <string name="recap_cover_line">Yılına bir bakış</string>
+    <string name="recap_page_label">SENİN %1$s YILIN</string>
+    <plurals name="recap_hours_unit">
+        <item quantity="one">saat takviminde</item>
+        <item quantity="other">saat takviminde</item>
+    </plurals>
+    <plurals name="recap_hours_since_unit">
+        <item quantity="one">saat, %1$s tarihinden beri</item>
+        <item quantity="other">saat, %1$s tarihinden beri</item>
+    </plurals>
+    <plurals name="recap_events_unit">
+        <item quantity="one">etkinlik takviminde</item>
+        <item quantity="other">etkinlik takviminde</item>
+    </plurals>
+    <plurals name="recap_events_count">
+        <item quantity="one">%1$s etkinlik</item>
+        <item quantity="other">%1$s etkinlik</item>
+    </plurals>
+    <plurals name="recap_hours_days">
+        <item quantity="one">Bu, %1$d günden fazla demek</item>
+        <item quantity="other">Bu, %1$d günden fazla demek</item>
+    </plurals>
+    <string name="recap_hours_december">Aralık ayının geri kalanı dahil.</string>
+    <string name="recap_since_body">Eşitleme geçmişin %1$s tarihinde başlıyor.</string>
+    <string name="recap_keep_full_year">Bir yılın tamamını sakla</string>
+    <string name="recap_sync_settings">Eşitleme ayarları</string>
+    <string name="recap_top_calendar_title">Zamanının çoğunu %1$s aldı</string>
+    <string name="recap_top_calendar_title_unnamed">Zamanının çoğunu tek bir takvim aldı</string>
+    <string name="recap_top_calendar_next">Ardından %%%2$d ile %1$s geldi.</string>
+    <string name="recap_busiest_month_title">En yoğun ayın %1$s oldu</string>
+    <plurals name="recap_busiest_day">
+        <item quantity="one">En yoğun günün: %1$s, %2$d etkinlik.</item>
+        <item quantity="other">En yoğun günün: %1$s, %2$d etkinlik.</item>
+    </plurals>
+    <plurals name="recap_repeats_title">
+        <item quantity="one">%1$s, %2$d kez</item>
+        <item quantity="other">%1$s, %2$d kez</item>
+    </plurals>
+    <plurals name="recap_repeats_next">
+        <item quantity="one">Ardından %1$s, %2$d kez.</item>
+        <item quantity="other">Ardından %1$s, %2$d kez.</item>
+    </plurals>
+    <plurals name="recap_free_days_big">
+        <item quantity="one">%1$d gün</item>
+        <item quantity="other">%1$d gün</item>
+    </plurals>
+    <string name="recap_free_days_unit">hiçbir şey planlanmamış</string>
+    <plurals name="recap_free_days_title">
+        <item quantity="one">Kendine ayırdığın %1$d gün</item>
+        <item quantity="other">Kendine ayırdığın %1$d gün</item>
+    </plurals>
+    <string name="recap_free_run">En uzun dönem: %1$s – %2$s.</string>
+    <string name="recap_last_title">%1$s yılına şerefe</string>
+    <string name="recap_support_title">Sunucuda değil, telefonunda hazırlandı</string>
+    <string name="recap_support_detail">Reklam yok, izleme yok. KashCal\'ın böyle kalmasına yardım et.</string>
+    <string name="recap_cd_calendars">Takvime göre saatler: %1$s</string>
+    <string name="recap_cd_months">Aylara göre etkinlikler: %1$s</string>
+    <string name="recap_cd_repeats">En çok tekrarlananlar: %1$s</string>
+    <string name="recap_drawer_row_new_cd">%1$s, yeni</string>
+
 </resources>

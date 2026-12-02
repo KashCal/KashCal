@@ -1855,4 +1855,142 @@
     <string name="print_doc_numbers_note">Čísla zodpovedajú podrobnostiam, kde je každá udalosť uvedená celá.</string>
     <string name="print_doc_times_in">Časy v pásme %1$s</string>
 
+    <!-- ==================== Year recap ("Your 2026"): share card ==================== -->
+    <string name="recap_card_eyebrow">MÔJ %1$s</string>
+    <string name="recap_persona_early_bird">Ranné vtáča</string>
+    <string name="recap_persona_night_owl">Nočná sova</string>
+    <string name="recap_persona_weekend_warrior">Víkendový nadšenec</string>
+    <string name="recap_persona_creature_of_habit">Milovník rutiny</string>
+    <string name="recap_persona_juggler">Žonglér</string>
+    <string name="recap_persona_free_spirit">Voľný duch</string>
+    <string name="recap_persona_sprinter">Šprintér</string>
+    <string name="recap_persona_steady">Vyrovnané tempo</string>
+    <plurals name="recap_persona_early_bird_line">
+        <item quantity="one">%1$d deň sa začal pred %2$s</item>
+        <item quantity="few">%1$d dni sa začali pred %2$s</item>
+        <item quantity="many">%1$d dní sa začalo pred %2$s</item>
+        <item quantity="other">%1$d dní sa začalo pred %2$s</item>
+    </plurals>
+    <plurals name="recap_persona_night_owl_line">
+        <item quantity="one">%1$d deň sa skončil po %2$s</item>
+        <item quantity="few">%1$d dni sa skončili po %2$s</item>
+        <item quantity="many">%1$d dní sa skončilo po %2$s</item>
+        <item quantity="other">%1$d dní sa skončilo po %2$s</item>
+    </plurals>
+    <string name="recap_persona_weekend_warrior_line">%1$d%% vašich hodín pripadlo na víkendy</string>
+    <string name="recap_persona_creature_of_habit_line">%1$d%% vašich udalostí sa opakovalo</string>
+    <plurals name="recap_persona_juggler_line">
+        <item quantity="one">%1$d deň s %2$d a viac udalosťami</item>
+        <item quantity="few">%1$d dni s %2$d a viac udalosťami</item>
+        <item quantity="many">%1$d dní s %2$d a viac udalosťami</item>
+        <item quantity="other">%1$d dní s %2$d a viac udalosťami</item>
+    </plurals>
+    <string name="recap_persona_free_spirit_line">%1$d%% vašich dní bolo voľných</string>
+    <string name="recap_persona_sprinter_line">%1$s: %2$s× viac ako bežný mesiac</string>
+    <string name="recap_persona_steady_line">Každý mesiac blízko vášmu priemeru</string>
+    <plurals name="recap_tile_hours">
+        <item quantity="one">hodina</item>
+        <item quantity="few">hodiny</item>
+        <item quantity="many">hodín</item>
+        <item quantity="other">hodín</item>
+    </plurals>
+    <plurals name="recap_tile_events">
+        <item quantity="one">udalosť</item>
+        <item quantity="few">udalosti</item>
+        <item quantity="many">udalostí</item>
+        <item quantity="other">udalostí</item>
+    </plurals>
+    <string name="recap_tile_top_calendar_share">hlavný kalendár, %1$d%%</string>
+    <string name="recap_percent">%1$d%%</string>
+    <string name="recap_tile_top_calendar">hlavný kalendár</string>
+    <string name="recap_tile_busiest_month">najrušnejší mesiac</string>
+    <plurals name="recap_tile_free_days">
+        <item quantity="one">deň pre seba</item>
+        <item quantity="few">dni pre seba</item>
+        <item quantity="many">dní pre seba</item>
+        <item quantity="other">dní pre seba</item>
+    </plurals>
+
+    <!-- ==================== Year recap ("Your 2026"): story pages ==================== -->
+    <string name="recap_cover_title">Váš %1$s</string>
+    <string name="recap_cover_line">Pohľad späť na váš rok</string>
+    <string name="recap_page_label">VÁŠ %1$s</string>
+    <plurals name="recap_hours_unit">
+        <item quantity="one">hodina v kalendári</item>
+        <item quantity="few">hodiny v kalendári</item>
+        <item quantity="many">hodín v kalendári</item>
+        <item quantity="other">hodín v kalendári</item>
+    </plurals>
+    <plurals name="recap_hours_since_unit">
+        <item quantity="one">hodina od %1$s</item>
+        <item quantity="few">hodiny od %1$s</item>
+        <item quantity="many">hodín od %1$s</item>
+        <item quantity="other">hodín od %1$s</item>
+    </plurals>
+    <plurals name="recap_events_unit">
+        <item quantity="one">udalosť v kalendári</item>
+        <item quantity="few">udalosti v kalendári</item>
+        <item quantity="many">udalostí v kalendári</item>
+        <item quantity="other">udalostí v kalendári</item>
+    </plurals>
+    <plurals name="recap_events_count">
+        <item quantity="one">%1$s udalosť</item>
+        <item quantity="few">%1$s udalosti</item>
+        <item quantity="many">%1$s udalostí</item>
+        <item quantity="other">%1$s udalostí</item>
+    </plurals>
+    <plurals name="recap_hours_days">
+        <item quantity="one">To je viac ako %1$d deň</item>
+        <item quantity="few">To je viac ako %1$d dni</item>
+        <item quantity="many">To je viac ako %1$d dní</item>
+        <item quantity="other">To je viac ako %1$d dní</item>
+    </plurals>
+    <string name="recap_hours_december">Vrátane zvyšku decembra.</string>
+    <string name="recap_since_body">História synchronizácie začína %1$s.</string>
+    <string name="recap_keep_full_year">Uchovávať celý rok</string>
+    <string name="recap_sync_settings">Nastavenia synchronizácie</string>
+    <string name="recap_top_calendar_title">Najviac času zabral kalendár %1$s</string>
+    <string name="recap_top_calendar_title_unnamed">Najviac času zabral jeden kalendár</string>
+    <string name="recap_top_calendar_next">Ďalej %1$s: %2$d%%.</string>
+    <string name="recap_busiest_month_title">Najrušnejší mesiac: %1$s</string>
+    <plurals name="recap_busiest_day">
+        <item quantity="one">Najrušnejší deň: %1$s, %2$d udalosť.</item>
+        <item quantity="few">Najrušnejší deň: %1$s, %2$d udalosti.</item>
+        <item quantity="many">Najrušnejší deň: %1$s, %2$d udalostí.</item>
+        <item quantity="other">Najrušnejší deň: %1$s, %2$d udalostí.</item>
+    </plurals>
+    <plurals name="recap_repeats_title">
+        <item quantity="one">%1$s, %2$d-krát</item>
+        <item quantity="few">%1$s, %2$d-krát</item>
+        <item quantity="many">%1$s, %2$d-krát</item>
+        <item quantity="other">%1$s, %2$d-krát</item>
+    </plurals>
+    <plurals name="recap_repeats_next">
+        <item quantity="one">Potom %1$s, %2$d-krát.</item>
+        <item quantity="few">Potom %1$s, %2$d-krát.</item>
+        <item quantity="many">Potom %1$s, %2$d-krát.</item>
+        <item quantity="other">Potom %1$s, %2$d-krát.</item>
+    </plurals>
+    <plurals name="recap_free_days_big">
+        <item quantity="one">%1$d deň</item>
+        <item quantity="few">%1$d dni</item>
+        <item quantity="many">%1$d dní</item>
+        <item quantity="other">%1$d dní</item>
+    </plurals>
+    <string name="recap_free_days_unit">bez akýchkoľvek plánov</string>
+    <plurals name="recap_free_days_title">
+        <item quantity="one">%1$d deň pre seba</item>
+        <item quantity="few">%1$d dni pre seba</item>
+        <item quantity="many">%1$d dní pre seba</item>
+        <item quantity="other">%1$d dní pre seba</item>
+    </plurals>
+    <string name="recap_free_run">Najdlhší úsek: %1$s až %2$s.</string>
+    <string name="recap_last_title">Na rok %1$s!</string>
+    <string name="recap_support_title">Vypočítané v telefóne, nie na serveri</string>
+    <string name="recap_support_detail">Bez reklám a sledovania. Pomôžte, aby KashCal taký zostal.</string>
+    <string name="recap_cd_calendars">Hodiny podľa kalendárov: %1$s</string>
+    <string name="recap_cd_months">Udalosti po mesiacoch: %1$s</string>
+    <string name="recap_cd_repeats">Najčastejšie opakované: %1$s</string>
+    <string name="recap_drawer_row_new_cd">%1$s, nové</string>
+
 </resources>

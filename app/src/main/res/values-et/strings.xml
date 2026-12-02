@@ -1685,4 +1685,110 @@
     <string name="print_doc_numbers_note">Numbrid vastavad üksikasjadele, kus on kõik sündmused täielikult kirjas.</string>
     <string name="print_doc_times_in">Ajavöönd: %1$s</string>
 
+    <!-- ==================== Year recap ("Your 2026"): share card ==================== -->
+    <string name="recap_card_eyebrow">MINU %1$s</string>
+    <string name="recap_persona_early_bird">Lõoke</string>
+    <string name="recap_persona_night_owl">Öökull</string>
+    <string name="recap_persona_weekend_warrior">Nädalavahetuse kangelane</string>
+    <string name="recap_persona_creature_of_habit">Harjumuste inimene</string>
+    <string name="recap_persona_juggler">Žonglöör</string>
+    <string name="recap_persona_free_spirit">Vaba hing</string>
+    <string name="recap_persona_sprinter">Sprinter</string>
+    <string name="recap_persona_steady">Ühtlane tempo</string>
+    <plurals name="recap_persona_early_bird_line">
+        <item quantity="one">%1$d päev algas enne %2$s</item>
+        <item quantity="other">%1$d päeva algasid enne %2$s</item>
+    </plurals>
+    <plurals name="recap_persona_night_owl_line">
+        <item quantity="one">%1$d päev lõppes pärast %2$s</item>
+        <item quantity="other">%1$d päeva lõppesid pärast %2$s</item>
+    </plurals>
+    <string name="recap_persona_weekend_warrior_line">%1$d%% sinu tundidest olid nädalavahetustel</string>
+    <string name="recap_persona_creature_of_habit_line">%1$d%% sinu sündmustest kordusid</string>
+    <plurals name="recap_persona_juggler_line">
+        <item quantity="one">%1$d päev %2$d või enama sündmusega</item>
+        <item quantity="other">%1$d päeva %2$d või enama sündmusega</item>
+    </plurals>
+    <string name="recap_persona_free_spirit_line">%1$d%% sinu päevadest olid vabad</string>
+    <string name="recap_persona_sprinter_line">%1$s oli %2$s korda tavalisest kuust tihedam</string>
+    <string name="recap_persona_steady_line">Iga kuu oli tavalise lähedal</string>
+    <plurals name="recap_tile_hours">
+        <item quantity="one">tund</item>
+        <item quantity="other">tundi</item>
+    </plurals>
+    <plurals name="recap_tile_events">
+        <item quantity="one">sündmus</item>
+        <item quantity="other">sündmust</item>
+    </plurals>
+    <string name="recap_tile_top_calendar_share">peamine kalender, %1$d%%</string>
+    <string name="recap_percent">%1$d%%</string>
+    <string name="recap_tile_top_calendar">peamine kalender</string>
+    <string name="recap_tile_busiest_month">kõige tihedam kuu</string>
+    <plurals name="recap_tile_free_days">
+        <item quantity="one">päev endale</item>
+        <item quantity="other">päeva endale</item>
+    </plurals>
+
+    <!-- ==================== Year recap ("Your 2026"): story pages ==================== -->
+    <string name="recap_cover_title">Sinu %1$s</string>
+    <string name="recap_cover_line">Pilk tagasi sinu aastale</string>
+    <string name="recap_page_label">SINU %1$s</string>
+    <plurals name="recap_hours_unit">
+        <item quantity="one">tund kalendris</item>
+        <item quantity="other">tundi kalendris</item>
+    </plurals>
+    <plurals name="recap_hours_since_unit">
+        <item quantity="one">tund alates %1$s</item>
+        <item quantity="other">tundi alates %1$s</item>
+    </plurals>
+    <plurals name="recap_events_unit">
+        <item quantity="one">sündmus kalendris</item>
+        <item quantity="other">sündmust kalendris</item>
+    </plurals>
+    <plurals name="recap_events_count">
+        <item quantity="one">%1$s sündmus</item>
+        <item quantity="other">%1$s sündmust</item>
+    </plurals>
+    <plurals name="recap_hours_days">
+        <item quantity="one">See on üle %1$d päeva</item>
+        <item quantity="other">See on üle %1$d päeva</item>
+    </plurals>
+    <string name="recap_hours_december">Koos ülejäänud detsembriga.</string>
+    <string name="recap_since_body">Sinu sünkroonimise ajalugu algab %1$s.</string>
+    <string name="recap_keep_full_year">Hoia terve aasta</string>
+    <string name="recap_sync_settings">Sünkroonimise seaded</string>
+    <string name="recap_top_calendar_title">Kõige rohkem aega: %1$s</string>
+    <string name="recap_top_calendar_title_unnamed">Kõige rohkem aega läks ühele kalendrile</string>
+    <string name="recap_top_calendar_next">Järgmine oli %1$s, %2$d%%.</string>
+    <string name="recap_busiest_month_title">%1$s oli sinu kõige tihedam kuu</string>
+    <plurals name="recap_busiest_day">
+        <item quantity="one">Kõige tihedam päev: %1$s, %2$d sündmus.</item>
+        <item quantity="other">Kõige tihedam päev: %1$s, %2$d sündmust.</item>
+    </plurals>
+    <plurals name="recap_repeats_title">
+        <item quantity="one">%1$s, %2$d kord</item>
+        <item quantity="other">%1$s, %2$d korda</item>
+    </plurals>
+    <plurals name="recap_repeats_next">
+        <item quantity="one">Siis %1$s, %2$d kord.</item>
+        <item quantity="other">Siis %1$s, %2$d korda.</item>
+    </plurals>
+    <plurals name="recap_free_days_big">
+        <item quantity="one">%1$d päev</item>
+        <item quantity="other">%1$d päeva</item>
+    </plurals>
+    <string name="recap_free_days_unit">ilma plaanideta</string>
+    <plurals name="recap_free_days_title">
+        <item quantity="one">%1$d päev endale</item>
+        <item quantity="other">%1$d päeva endale</item>
+    </plurals>
+    <string name="recap_free_run">Pikim periood: %1$s kuni %2$s.</string>
+    <string name="recap_last_title">Terviseks, %1$s!</string>
+    <string name="recap_support_title">Arvutatud sinu telefonis, mitte serveris</string>
+    <string name="recap_support_detail">Ei reklaame ega jälgimist. Aita KashCalil selliseks jääda.</string>
+    <string name="recap_cd_calendars">Tunnid kalendrite kaupa: %1$s</string>
+    <string name="recap_cd_months">Sündmused kuude kaupa: %1$s</string>
+    <string name="recap_cd_repeats">Kõige sagedamini kordus: %1$s</string>
+    <string name="recap_drawer_row_new_cd">%1$s, uus</string>
+
 </resources>

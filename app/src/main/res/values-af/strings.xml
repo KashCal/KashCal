@@ -1685,4 +1685,110 @@
     <string name="print_doc_numbers_note">Nommers stem ooreen met die besonderhede, wat elke gebeurtenis volledig lys.</string>
     <string name="print_doc_times_in">Tye getoon in %1$s</string>
 
+    <!-- ==================== Year recap ("Your 2026"): share card ==================== -->
+    <string name="recap_card_eyebrow">MY %1$s</string>
+    <string name="recap_persona_early_bird">Vroegopstaner</string>
+    <string name="recap_persona_night_owl">Nagvoël</string>
+    <string name="recap_persona_weekend_warrior">Naweekvegter</string>
+    <string name="recap_persona_creature_of_habit">Gewoontemens</string>
+    <string name="recap_persona_juggler">Jongleur</string>
+    <string name="recap_persona_free_spirit">Vrye gees</string>
+    <string name="recap_persona_sprinter">Naelloper</string>
+    <string name="recap_persona_steady">Bestendig</string>
+    <plurals name="recap_persona_early_bird_line">
+        <item quantity="one">%1$d dag het voor %2$s begin</item>
+        <item quantity="other">%1$d dae het voor %2$s begin</item>
+    </plurals>
+    <plurals name="recap_persona_night_owl_line">
+        <item quantity="one">%1$d dag het ná %2$s aangehou</item>
+        <item quantity="other">%1$d dae het ná %2$s aangehou</item>
+    </plurals>
+    <string name="recap_persona_weekend_warrior_line">%1$d%% van jou ure was oor naweke</string>
+    <string name="recap_persona_creature_of_habit_line">%1$d%% van jou gebeurtenisse was herhalings</string>
+    <plurals name="recap_persona_juggler_line">
+        <item quantity="one">%1$d dag met %2$d of meer gebeurtenisse</item>
+        <item quantity="other">%1$d dae met %2$d of meer gebeurtenisse</item>
+    </plurals>
+    <string name="recap_persona_free_spirit_line">%1$d%% van jou dae was vry</string>
+    <string name="recap_persona_sprinter_line">%1$s was %2$s keer jou gewone maand</string>
+    <string name="recap_persona_steady_line">Elke maand naby aan jou gewone</string>
+    <plurals name="recap_tile_hours">
+        <item quantity="one">uur</item>
+        <item quantity="other">ure</item>
+    </plurals>
+    <plurals name="recap_tile_events">
+        <item quantity="one">gebeurtenis</item>
+        <item quantity="other">gebeurtenisse</item>
+    </plurals>
+    <string name="recap_tile_top_calendar_share">topkalender, %1$d%%</string>
+    <string name="recap_percent">%1$d%%</string>
+    <string name="recap_tile_top_calendar">topkalender</string>
+    <string name="recap_tile_busiest_month">besigste maand</string>
+    <plurals name="recap_tile_free_days">
+        <item quantity="one">dag vir jouself</item>
+        <item quantity="other">dae vir jouself</item>
+    </plurals>
+
+    <!-- ==================== Year recap ("Your 2026"): story pages ==================== -->
+    <string name="recap_cover_title">Jou %1$s</string>
+    <string name="recap_cover_line">\'n Terugblik op jou jaar</string>
+    <string name="recap_page_label">JOU %1$s</string>
+    <plurals name="recap_hours_unit">
+        <item quantity="one">uur op jou kalender</item>
+        <item quantity="other">ure op jou kalender</item>
+    </plurals>
+    <plurals name="recap_hours_since_unit">
+        <item quantity="one">uur sedert %1$s</item>
+        <item quantity="other">ure sedert %1$s</item>
+    </plurals>
+    <plurals name="recap_events_unit">
+        <item quantity="one">gebeurtenis op jou kalender</item>
+        <item quantity="other">gebeurtenisse op jou kalender</item>
+    </plurals>
+    <plurals name="recap_events_count">
+        <item quantity="one">%1$s gebeurtenis</item>
+        <item quantity="other">%1$s gebeurtenisse</item>
+    </plurals>
+    <plurals name="recap_hours_days">
+        <item quantity="one">Dis meer as %1$d dag</item>
+        <item quantity="other">Dis meer as %1$d dae</item>
+    </plurals>
+    <string name="recap_hours_december">Insluitend die res van Desember.</string>
+    <string name="recap_since_body">Jou sinkroniseringsgeskiedenis begin op %1$s.</string>
+    <string name="recap_keep_full_year">Hou \'n volle jaar</string>
+    <string name="recap_sync_settings">Sinkroniseringsinstellings</string>
+    <string name="recap_top_calendar_title">Die meeste van jou tyd het na %1$s gegaan</string>
+    <string name="recap_top_calendar_title_unnamed">Die meeste van jou tyd het na een kalender gegaan</string>
+    <string name="recap_top_calendar_next">%1$s was volgende, met %2$d%%.</string>
+    <string name="recap_busiest_month_title">%1$s was jou besigste maand</string>
+    <plurals name="recap_busiest_day">
+        <item quantity="one">Jou besigste dag: %1$s, %2$d gebeurtenis.</item>
+        <item quantity="other">Jou besigste dag: %1$s, %2$d gebeurtenisse.</item>
+    </plurals>
+    <plurals name="recap_repeats_title">
+        <item quantity="one">%1$s, %2$d keer</item>
+        <item quantity="other">%1$s, %2$d keer</item>
+    </plurals>
+    <plurals name="recap_repeats_next">
+        <item quantity="one">Dan %1$s, %2$d keer.</item>
+        <item quantity="other">Dan %1$s, %2$d keer.</item>
+    </plurals>
+    <plurals name="recap_free_days_big">
+        <item quantity="one">%1$d dag</item>
+        <item quantity="other">%1$d dae</item>
+    </plurals>
+    <string name="recap_free_days_unit">met niks geskeduleer nie</string>
+    <plurals name="recap_free_days_title">
+        <item quantity="one">%1$d dag vir jouself</item>
+        <item quantity="other">%1$d dae vir jouself</item>
+    </plurals>
+    <string name="recap_free_run">Die langste tydperk: %1$s tot %2$s.</string>
+    <string name="recap_last_title">Op %1$s!</string>
+    <string name="recap_support_title">Op jou foon gemaak, nie op \'n bediener nie</string>
+    <string name="recap_support_detail">Geen advertensies, geen opsporing nie. Help om KashCal so te hou.</string>
+    <string name="recap_cd_calendars">Ure per kalender: %1$s</string>
+    <string name="recap_cd_months">Gebeurtenisse per maand: %1$s</string>
+    <string name="recap_cd_repeats">Meeste herhaal: %1$s</string>
+    <string name="recap_drawer_row_new_cd">%1$s, nuut</string>
+
 </resources>

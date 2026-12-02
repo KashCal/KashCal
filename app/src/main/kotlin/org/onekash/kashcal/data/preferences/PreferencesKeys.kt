@@ -233,6 +233,12 @@ object PreferencesKeys {
      */
     val LAST_WHATSNEW_VERSION_SHOWN = intPreferencesKey("last_whatsnew_version_shown")
 
+    /**
+     * Latest year whose recap the user has closed, 0 for none. Gates the launch sheet and the
+     * drawer row's "New" badge; see [org.onekash.kashcal.domain.recap.YearRecapGate].
+     */
+    val LAST_RECAP_YEAR_SHOWN = intPreferencesKey("last_recap_year_shown")
+
     // ========== Permission Tracking ==========
 
     /** Times the notification permission was denied; decides rationale vs permanently denied. */

@@ -1685,4 +1685,110 @@
     <string name="print_doc_numbers_note">സംഖ്യകൾ വിശദാംശ പേജുമായി യോജിക്കുന്നു, അവിടെ ഓരോ ഇവന്റും പൂർണ്ണമായി നൽകിയിരിക്കുന്നു.</string>
     <string name="print_doc_times_in">സമയം %1$s പ്രകാരം കാണിക്കുന്നു</string>
 
+    <!-- ==================== Year recap ("Your 2026"): share card ==================== -->
+    <string name="recap_card_eyebrow">എന്റെ %1$s</string>
+    <string name="recap_persona_early_bird">നേരത്തേ തുടങ്ങുന്നവർ</string>
+    <string name="recap_persona_night_owl">രാത്രി വൈകിയും സജീവം</string>
+    <string name="recap_persona_weekend_warrior">വീക്കെൻഡ് താരം</string>
+    <string name="recap_persona_creature_of_habit">ശീലങ്ങളുടെ ആൾ</string>
+    <string name="recap_persona_juggler">പലതും ഒരുമിച്ച്</string>
+    <string name="recap_persona_free_spirit">സ്വതന്ത്ര മനസ്സ്</string>
+    <string name="recap_persona_sprinter">കുതിപ്പിന്റെ ആൾ</string>
+    <string name="recap_persona_steady">സ്ഥിരമായ താളം</string>
+    <plurals name="recap_persona_early_bird_line">
+        <item quantity="one">%1$d ദിവസം %2$s-ന് മുമ്പ് തുടങ്ങി</item>
+        <item quantity="other">%1$d ദിവസങ്ങൾ %2$s-ന് മുമ്പ് തുടങ്ങി</item>
+    </plurals>
+    <plurals name="recap_persona_night_owl_line">
+        <item quantity="one">%1$d ദിവസം %2$s കഴിഞ്ഞും നീണ്ടു</item>
+        <item quantity="other">%1$d ദിവസങ്ങൾ %2$s കഴിഞ്ഞും നീണ്ടു</item>
+    </plurals>
+    <string name="recap_persona_weekend_warrior_line">നിങ്ങളുടെ സമയത്തിന്റെ %1$d%% വാരാന്ത്യങ്ങളിലായിരുന്നു</string>
+    <string name="recap_persona_creature_of_habit_line">നിങ്ങളുടെ ഇവന്റുകളിൽ %1$d%% ആവർത്തിക്കുന്നവയായിരുന്നു</string>
+    <plurals name="recap_persona_juggler_line">
+        <item quantity="one">%2$d-ഓ അതിലധികമോ ഇവന്റുകളുള്ള %1$d ദിവസം</item>
+        <item quantity="other">%2$d-ഓ അതിലധികമോ ഇവന്റുകളുള്ള %1$d ദിവസങ്ങൾ</item>
+    </plurals>
+    <string name="recap_persona_free_spirit_line">നിങ്ങളുടെ ദിവസങ്ങളിൽ %1$d%% ഒഴിവായിരുന്നു</string>
+    <string name="recap_persona_sprinter_line">%1$s നിങ്ങളുടെ സാധാരണ മാസത്തിന്റെ %2$s മടങ്ങായിരുന്നു</string>
+    <string name="recap_persona_steady_line">എല്ലാ മാസവും സാധാരണയോട് അടുത്ത്</string>
+    <plurals name="recap_tile_hours">
+        <item quantity="one">മണിക്കൂർ</item>
+        <item quantity="other">മണിക്കൂർ</item>
+    </plurals>
+    <plurals name="recap_tile_events">
+        <item quantity="one">ഇവന്റ്</item>
+        <item quantity="other">ഇവന്റുകൾ</item>
+    </plurals>
+    <string name="recap_tile_top_calendar_share">മുൻനിര കലണ്ടർ, %1$d%%</string>
+    <string name="recap_percent">%1$d%%</string>
+    <string name="recap_tile_top_calendar">മുൻനിര കലണ്ടർ</string>
+    <string name="recap_tile_busiest_month">ഏറ്റവും തിരക്കുള്ള മാസം</string>
+    <plurals name="recap_tile_free_days">
+        <item quantity="one">നിങ്ങൾക്കായുള്ള ദിവസം</item>
+        <item quantity="other">നിങ്ങൾക്കായുള്ള ദിവസങ്ങൾ</item>
+    </plurals>
+
+    <!-- ==================== Year recap ("Your 2026"): story pages ==================== -->
+    <string name="recap_cover_title">നിങ്ങളുടെ %1$s</string>
+    <string name="recap_cover_line">നിങ്ങളുടെ വർഷത്തിലേക്ക് ഒരു തിരിഞ്ഞുനോട്ടം</string>
+    <string name="recap_page_label">നിങ്ങളുടെ %1$s</string>
+    <plurals name="recap_hours_unit">
+        <item quantity="one">മണിക്കൂർ നിങ്ങളുടെ കലണ്ടറിൽ</item>
+        <item quantity="other">മണിക്കൂർ നിങ്ങളുടെ കലണ്ടറിൽ</item>
+    </plurals>
+    <plurals name="recap_hours_since_unit">
+        <item quantity="one">മണിക്കൂർ, %1$s മുതൽ</item>
+        <item quantity="other">മണിക്കൂർ, %1$s മുതൽ</item>
+    </plurals>
+    <plurals name="recap_events_unit">
+        <item quantity="one">ഇവന്റ് നിങ്ങളുടെ കലണ്ടറിൽ</item>
+        <item quantity="other">ഇവന്റുകൾ നിങ്ങളുടെ കലണ്ടറിൽ</item>
+    </plurals>
+    <plurals name="recap_events_count">
+        <item quantity="one">%1$s ഇവന്റ്</item>
+        <item quantity="other">%1$s ഇവന്റുകൾ</item>
+    </plurals>
+    <plurals name="recap_hours_days">
+        <item quantity="one">അതായത് %1$d ദിവസത്തിലധികം</item>
+        <item quantity="other">അതായത് %1$d ദിവസത്തിലധികം</item>
+    </plurals>
+    <string name="recap_hours_december">ഡിസംബറിലെ ബാക്കി ദിവസങ്ങൾ ഉൾപ്പെടെ.</string>
+    <string name="recap_since_body">നിങ്ങളുടെ സിങ്ക് ചരിത്രം %1$s-ന് തുടങ്ങുന്നു.</string>
+    <string name="recap_keep_full_year">ഒരു വർഷം മുഴുവൻ സൂക്ഷിക്കുക</string>
+    <string name="recap_sync_settings">സിങ്ക് ക്രമീകരണങ്ങൾ</string>
+    <string name="recap_top_calendar_title">നിങ്ങളുടെ കൂടുതൽ സമയവും %1$s-നായിരുന്നു</string>
+    <string name="recap_top_calendar_title_unnamed">നിങ്ങളുടെ കൂടുതൽ സമയവും ഒരു കലണ്ടറിനായിരുന്നു</string>
+    <string name="recap_top_calendar_next">തൊട്ടുപിന്നിൽ %1$s, %2$d%%.</string>
+    <string name="recap_busiest_month_title">%1$s ആയിരുന്നു ഏറ്റവും തിരക്കുള്ള മാസം</string>
+    <plurals name="recap_busiest_day">
+        <item quantity="one">ഏറ്റവും തിരക്കുള്ള ദിവസം: %1$s, %2$d ഇവന്റ്.</item>
+        <item quantity="other">ഏറ്റവും തിരക്കുള്ള ദിവസം: %1$s, %2$d ഇവന്റുകൾ.</item>
+    </plurals>
+    <plurals name="recap_repeats_title">
+        <item quantity="one">%1$s, %2$d തവണ</item>
+        <item quantity="other">%1$s, %2$d തവണ</item>
+    </plurals>
+    <plurals name="recap_repeats_next">
+        <item quantity="one">പിന്നെ %1$s, %2$d തവണ.</item>
+        <item quantity="other">പിന്നെ %1$s, %2$d തവണ.</item>
+    </plurals>
+    <plurals name="recap_free_days_big">
+        <item quantity="one">%1$d ദിവസം</item>
+        <item quantity="other">%1$d ദിവസങ്ങൾ</item>
+    </plurals>
+    <string name="recap_free_days_unit">ഒന്നും ഷെഡ്യൂൾ ചെയ്യാതെ</string>
+    <plurals name="recap_free_days_title">
+        <item quantity="one">നിങ്ങൾക്കായി %1$d ദിവസം</item>
+        <item quantity="other">നിങ്ങൾക്കായി %1$d ദിവസങ്ങൾ</item>
+    </plurals>
+    <string name="recap_free_run">ഏറ്റവും നീണ്ട ഇടവേള: %1$s മുതൽ %2$s വരെ.</string>
+    <string name="recap_last_title">%1$s-ന് ആശംസകൾ!</string>
+    <string name="recap_support_title">നിങ്ങളുടെ ഫോണിൽ തയ്യാറാക്കിയത്, സെർവറിലല്ല</string>
+    <string name="recap_support_detail">പരസ്യങ്ങളില്ല, ട്രാക്കിങ്ങില്ല. KashCal ഇങ്ങനെ തന്നെ നിലനിർത്താൻ സഹായിക്കുക.</string>
+    <string name="recap_cd_calendars">കലണ്ടർ തിരിച്ചുള്ള മണിക്കൂറുകൾ: %1$s</string>
+    <string name="recap_cd_months">മാസം തിരിച്ചുള്ള ഇവന്റുകൾ: %1$s</string>
+    <string name="recap_cd_repeats">കൂടുതൽ ആവർത്തിച്ചവ: %1$s</string>
+    <string name="recap_drawer_row_new_cd">%1$s, പുതിയത്</string>
+
 </resources>

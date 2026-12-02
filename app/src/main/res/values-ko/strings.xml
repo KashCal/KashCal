@@ -1599,4 +1599,94 @@
     <string name="print_doc_numbers_note">번호는 모든 일정을 자세히 담은 상세정보 페이지와 일치해요.</string>
     <string name="print_doc_times_in">시간은 %1$s 기준이에요</string>
 
+    <!-- ==================== Year recap ("Your 2026"): share card ==================== -->
+    <string name="recap_card_eyebrow">나의 %1$s</string>
+    <string name="recap_persona_early_bird">아침형</string>
+    <string name="recap_persona_night_owl">저녁형</string>
+    <string name="recap_persona_weekend_warrior">주말 활동파</string>
+    <string name="recap_persona_creature_of_habit">루틴형</string>
+    <string name="recap_persona_juggler">멀티태스커</string>
+    <string name="recap_persona_free_spirit">자유로운 영혼</string>
+    <string name="recap_persona_sprinter">몰아치기형</string>
+    <string name="recap_persona_steady">꾸준형</string>
+    <plurals name="recap_persona_early_bird_line">
+        <item quantity="other">%2$s 전에 시작한 날 %1$d일</item>
+    </plurals>
+    <plurals name="recap_persona_night_owl_line">
+        <item quantity="other">%2$s 넘어서까지 이어진 날 %1$d일</item>
+    </plurals>
+    <string name="recap_persona_weekend_warrior_line">시간의 %1$d%%가 주말이었어요</string>
+    <string name="recap_persona_creature_of_habit_line">일정의 %1$d%%가 반복 일정이었어요</string>
+    <plurals name="recap_persona_juggler_line">
+        <item quantity="other">일정이 %2$d개 이상인 날 %1$d일</item>
+    </plurals>
+    <string name="recap_persona_free_spirit_line">%1$d%%의 날이 비어 있었어요</string>
+    <string name="recap_persona_sprinter_line">%1$s은 평소 달의 %2$s배였어요</string>
+    <string name="recap_persona_steady_line">매달 평소와 비슷했어요</string>
+    <plurals name="recap_tile_hours">
+        <item quantity="other">시간</item>
+    </plurals>
+    <plurals name="recap_tile_events">
+        <item quantity="other">일정</item>
+    </plurals>
+    <string name="recap_tile_top_calendar_share">최다 캘린더, %1$d%%</string>
+    <string name="recap_percent">%1$d%%</string>
+    <string name="recap_tile_top_calendar">최다 캘린더</string>
+    <string name="recap_tile_busiest_month">가장 바쁜 달</string>
+    <plurals name="recap_tile_free_days">
+        <item quantity="other">나만의 날</item>
+    </plurals>
+
+    <!-- ==================== Year recap ("Your 2026"): story pages ==================== -->
+    <string name="recap_cover_title">나의 %1$s</string>
+    <string name="recap_cover_line">한 해를 돌아봐요</string>
+    <string name="recap_page_label">나의 %1$s</string>
+    <plurals name="recap_hours_unit">
+        <item quantity="other">캘린더에 담긴 시간</item>
+    </plurals>
+    <plurals name="recap_hours_since_unit">
+        <item quantity="other">%1$s 이후 시간</item>
+    </plurals>
+    <plurals name="recap_events_unit">
+        <item quantity="other">캘린더에 담긴 일정</item>
+    </plurals>
+    <plurals name="recap_events_count">
+        <item quantity="other">일정 %1$s개</item>
+    </plurals>
+    <plurals name="recap_hours_days">
+        <item quantity="other">%1$d일이 넘어요</item>
+    </plurals>
+    <string name="recap_hours_december">12월 남은 일정도 포함해요.</string>
+    <string name="recap_since_body">동기화 기록은 %1$s부터 시작해요.</string>
+    <string name="recap_keep_full_year">1년 전체 보관</string>
+    <string name="recap_sync_settings">동기화 설정</string>
+    <string name="recap_top_calendar_title">가장 많은 시간을 %1$s에 썼어요</string>
+    <string name="recap_top_calendar_title_unnamed">가장 많은 시간을 한 캘린더에 썼어요</string>
+    <string name="recap_top_calendar_next">다음은 %1$s, %2$d%%였어요.</string>
+    <string name="recap_busiest_month_title">가장 바빴던 달은 %1$s였어요</string>
+    <plurals name="recap_busiest_day">
+        <item quantity="other">가장 바빴던 날: %1$s, 일정 %2$d개.</item>
+    </plurals>
+    <plurals name="recap_repeats_title">
+        <item quantity="other">%1$s, %2$d회</item>
+    </plurals>
+    <plurals name="recap_repeats_next">
+        <item quantity="other">다음은 %1$s, %2$d회.</item>
+    </plurals>
+    <plurals name="recap_free_days_big">
+        <item quantity="other">%1$d일</item>
+    </plurals>
+    <string name="recap_free_days_unit">일정 없는 날</string>
+    <plurals name="recap_free_days_title">
+        <item quantity="other">나만의 %1$d일</item>
+    </plurals>
+    <string name="recap_free_run">가장 긴 기간: %1$s~%2$s.</string>
+    <string name="recap_last_title">%1$s년을 위하여</string>
+    <string name="recap_support_title">서버가 아닌 휴대폰에서 만들었어요</string>
+    <string name="recap_support_detail">광고도 추적도 없어요. KashCal이 계속 이렇게 남도록 도와주세요.</string>
+    <string name="recap_cd_calendars">캘린더별 시간: %1$s</string>
+    <string name="recap_cd_months">월별 일정: %1$s</string>
+    <string name="recap_cd_repeats">가장 많이 반복: %1$s</string>
+    <string name="recap_drawer_row_new_cd">%1$s, 새 항목</string>
+
 </resources>

@@ -49,6 +49,7 @@ import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.withContext
 import org.onekash.kashcal.domain.meeting.meetingDisplay
 import org.onekash.kashcal.domain.reader.DeviceEventReader
+import org.onekash.kashcal.domain.recap.YearRecapGate
 import org.onekash.kashcal.domain.share.singleOccurrenceForShare
 import org.onekash.kashcal.data.db.entity.Event
 import org.onekash.kashcal.data.ics.IcsImportFile
@@ -75,6 +76,7 @@ import org.onekash.kashcal.ui.components.importSummary
 import org.onekash.kashcal.ui.components.NotificationPermissionDialog
 import org.onekash.kashcal.ui.components.OnboardingSheet
 import org.onekash.kashcal.ui.components.WhatsNewBanner
+import org.onekash.kashcal.ui.components.recap.YearRecapSheet
 import org.onekash.kashcal.ui.components.QuickAddDialog
 import org.onekash.kashcal.ui.components.ShareAvailabilitySheet
 import org.onekash.kashcal.ui.components.RecentChangesSheet
@@ -102,12 +104,14 @@ import org.onekash.kashcal.ui.viewmodels.HomeViewModel
 import org.onekash.kashcal.ui.viewmodels.PendingAction
 import org.onekash.kashcal.ui.viewmodels.PrintEvent
 import org.onekash.kashcal.ui.viewmodels.PrintWeekViewModel
+import org.onekash.kashcal.ui.viewmodels.YearRecapViewModel
 import org.onekash.kashcal.ui.viewmodels.QuickAddViewModel
 import org.onekash.kashcal.ui.viewmodels.ShareAvailabilityViewModel
 import org.onekash.kashcal.util.CalendarContractAction
 import org.onekash.kashcal.util.CalendarIntentData
 import org.onekash.kashcal.util.CalendarIntentParser
 import org.onekash.kashcal.util.DateTimeUtils
+import org.onekash.kashcal.util.ExternalLinks
 import org.onekash.kashcal.util.IcsExporter
 import org.onekash.kashcal.util.IcsShareIntentParser
 import org.onekash.kashcal.util.SearchIntentRouter
@@ -128,6 +132,7 @@ class MainActivity : FragmentActivity() {
     private val homeViewModel: HomeViewModel by viewModels()
     private val appLockViewModel: AppLockViewModel by viewModels()
     private val printViewModel: PrintWeekViewModel by viewModels()
+    private val yearRecapViewModel: YearRecapViewModel by viewModels()
     // The last print job's launcher, which holds the WebView until the print system is done.
     private var printLauncher: WebViewPrintLauncher? = null
     // True from a print request until its launcher reports Started or Failed.
@@ -187,6 +192,13 @@ class MainActivity : FragmentActivity() {
 
         handleIncomingIntent(intent)
 
+        // Only a fresh launcher open may open the year recap; every create still loads it, so
+        // the drawer row survives a process-death restore.
+        yearRecapViewModel.start(
+            plainLauncherOpen = savedInstanceState == null &&
+                YearRecapGate.isPlainLauncherOpen(intent?.action, intent?.categories),
+        )
+
         setContent {
             val themeMode by homeViewModel.themeMode.collectAsStateWithLifecycle(initialValue = initialThemeMode)
             val colorSource by homeViewModel.colorSource.collectAsStateWithLifecycle(initialValue = initialColorSource)
@@ -206,6 +218,8 @@ class MainActivity : FragmentActivity() {
                 val defaultReminderAllDay by homeViewModel.defaultReminderAllDay.collectAsStateWithLifecycle()
                 val defaultEventDuration by homeViewModel.defaultEventDuration.collectAsStateWithLifecycle()
                 val quickAddEnabled by homeViewModel.quickAddEnabled.collectAsStateWithLifecycle()
+                val yearRecapState by yearRecapViewModel.uiState.collectAsStateWithLifecycle()
+                val appLocked by appLockViewModel.lockState.collectAsStateWithLifecycle()
 
                 val coroutineScope = rememberCoroutineScope()
 
@@ -585,6 +599,8 @@ class MainActivity : FragmentActivity() {
                 ) {
 
                 HomeScreen(
+                    yearRecapRow = yearRecapState.drawerRow,
+                    onYearRecapClick = { yearRecapViewModel.openFromDrawer() },
                     uiState = uiState,
                     weekEvents = weekEvents,
                     agendaEvents = agendaEvents,
@@ -1766,6 +1782,35 @@ class MainActivity : FragmentActivity() {
                     )
                 }
 
+                // The year recap never shares the screen with onboarding or What's New, and never
+                // shows while locked: the sheet has its own window, above the lock veil.
+                val yearRecap = yearRecapState.recap
+                if (yearRecap != null && YearRecapGate.sheetVisible(
+                        open = yearRecapState.open,
+                        onboardingShowing = uiState.showOnboardingSheet,
+                        whatsNewShowing = uiState.whatsNewReleases.isNotEmpty(),
+                        locked = appLocked,
+                    )
+                ) {
+                    val is24Hour = android.text.format.DateFormat.is24HourFormat(this@MainActivity)
+                    val recapTimePattern = remember(uiState.timeFormat, is24Hour) {
+                        DateTimeUtils.getTimePattern(uiState.timeFormat, is24Hour)
+                    }
+                    YearRecapSheet(
+                        recap = yearRecap,
+                        timePattern = recapTimePattern,
+                        renderer = shareCardRenderer,
+                        onDismiss = { yearRecapViewModel.dismiss() },
+                        onSupport = { ExternalLinks.openUrl(this@MainActivity, ExternalLinks.DONATE) },
+                        onOpenSyncSettings = {
+                            launchInternalActivity(
+                                Intent(this@MainActivity, SettingsActivity::class.java)
+                                    .putExtra(SettingsActivity.EXTRA_OPEN_SYNC_LOOKBACK, true)
+                            )
+                        },
+                    )
+                }
+
                 // Recent changes sheet
                 if (uiState.isRecentChangesOpen) {
                     val is24Hour = android.text.format.DateFormat.is24HourFormat(this@MainActivity)
@@ -1866,9 +1911,8 @@ class MainActivity : FragmentActivity() {
                 // The app lock veil is composed last so it draws above all content and the
                 // calendar is never visible while locked. Locking fires the unlock prompt and
                 // sets FLAG_SECURE, so the recents thumbnail is hidden only while locked.
-                val isLocked by appLockViewModel.lockState.collectAsStateWithLifecycle()
-                LaunchedEffect(isLocked) {
-                    if (isLocked) {
+                LaunchedEffect(appLocked) {
+                    if (appLocked) {
                         window.setFlags(
                             WindowManager.LayoutParams.FLAG_SECURE,
                             WindowManager.LayoutParams.FLAG_SECURE,
@@ -1878,7 +1922,7 @@ class MainActivity : FragmentActivity() {
                         window.clearFlags(WindowManager.LayoutParams.FLAG_SECURE)
                     }
                 }
-                if (isLocked) {
+                if (appLocked) {
                     AppLockVeil(onUnlock = { promptForUnlock() })
                 }
                 } // end LocalTagColors provider
@@ -2109,6 +2153,8 @@ class MainActivity : FragmentActivity() {
 
     override fun onStart() {
         super.onStart()
+        // The drawer row follows the 1 December to 31 January window while the app stays alive.
+        yearRecapViewModel.refresh()
         // onStart runs before onResume resets returningFromInternalActivity, so the flag still
         // holds here. Suppressing the re-lock on those returns means a user who just enabled
         // the lock, or lingered on the system enrollment screen past the grace window, isn't

@@ -24,6 +24,14 @@ data class CalendarEventCount(
     @ColumnInfo(name = "event_count") val eventCount: Int
 )
 
+/** One calendar's account, from [CalendarsDao.getAccountsFor]. */
+data class CalendarAccount(
+    @ColumnInfo(name = "calendar_id") val calendarId: Long,
+    @ColumnInfo(name = "provider") val provider: AccountProvider,
+    @ColumnInfo(name = "email") val email: String,
+    @ColumnInfo(name = "display_name") val displayName: String?,
+)
+
 /**
  * Reads and writes the `calendars` table.
  *
@@ -49,6 +57,16 @@ interface CalendarsDao {
     /** Returns the calendars with [ids], in no particular order; unknown ids are skipped. */
     @Query("SELECT * FROM calendars WHERE id IN (:ids)")
     suspend fun getByIds(ids: List<Long>): List<Calendar>
+
+    /** Returns the account of each calendar in [ids]; unknown ids are skipped. */
+    @Query("""
+        SELECT c.id AS calendar_id, a.provider AS provider, a.email AS email,
+               a.display_name AS display_name
+        FROM calendars c
+        INNER JOIN accounts a ON c.account_id = a.id
+        WHERE c.id IN (:ids)
+    """)
+    suspend fun getAccountsFor(ids: List<Long>): List<CalendarAccount>
 
     /** Returns the calendar at [caldavUrl], or null. `caldav_url` has a unique index. */
     @Query("SELECT * FROM calendars WHERE caldav_url = :caldavUrl")

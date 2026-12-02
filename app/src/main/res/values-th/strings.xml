@@ -1599,4 +1599,94 @@
     <string name="print_doc_numbers_note">หมายเลขตรงกับหน้ารายละเอียด ซึ่งแสดงกิจกรรมทุกรายการแบบเต็ม</string>
     <string name="print_doc_times_in">แสดงเวลาตาม %1$s</string>
 
+    <!-- ==================== Year recap ("Your 2026"): share card ==================== -->
+    <string name="recap_card_eyebrow">ปี %1$s ของฉัน</string>
+    <string name="recap_persona_early_bird">คนตื่นเช้า</string>
+    <string name="recap_persona_night_owl">คนนอนดึก</string>
+    <string name="recap_persona_weekend_warrior">สายลุยวันหยุด</string>
+    <string name="recap_persona_creature_of_habit">สายกิจวัตร</string>
+    <string name="recap_persona_juggler">สายหลายงาน</string>
+    <string name="recap_persona_free_spirit">สายชิล</string>
+    <string name="recap_persona_sprinter">สายเร่งสปีด</string>
+    <string name="recap_persona_steady">สายสม่ำเสมอ</string>
+    <plurals name="recap_persona_early_bird_line">
+        <item quantity="other">%1$d วันเริ่มก่อน %2$s</item>
+    </plurals>
+    <plurals name="recap_persona_night_owl_line">
+        <item quantity="other">%1$d วันลากยาวเกิน %2$s</item>
+    </plurals>
+    <string name="recap_persona_weekend_warrior_line">%1$d%% ของชั่วโมงอยู่ในวันหยุดสุดสัปดาห์</string>
+    <string name="recap_persona_creature_of_habit_line">%1$d%% ของกิจกรรมเป็นกิจกรรมที่เกิดซ้ำ</string>
+    <plurals name="recap_persona_juggler_line">
+        <item quantity="other">%1$d วันที่มีกิจกรรม %2$d รายการขึ้นไป</item>
+    </plurals>
+    <string name="recap_persona_free_spirit_line">%1$d%% ของวันเป็นวันว่าง</string>
+    <string name="recap_persona_sprinter_line">%1$s ยุ่งเป็น %2$s เท่าของเดือนปกติ</string>
+    <string name="recap_persona_steady_line">ทุกเดือนใกล้เคียงกับปกติ</string>
+    <plurals name="recap_tile_hours">
+        <item quantity="other">ชั่วโมง</item>
+    </plurals>
+    <plurals name="recap_tile_events">
+        <item quantity="other">กิจกรรม</item>
+    </plurals>
+    <string name="recap_tile_top_calendar_share">ปฏิทินอันดับหนึ่ง %1$d%%</string>
+    <string name="recap_percent">%1$d%%</string>
+    <string name="recap_tile_top_calendar">ปฏิทินอันดับหนึ่ง</string>
+    <string name="recap_tile_busiest_month">เดือนที่ยุ่งที่สุด</string>
+    <plurals name="recap_tile_free_days">
+        <item quantity="other">วันสำหรับตัวเอง</item>
+    </plurals>
+
+    <!-- ==================== Year recap ("Your 2026"): story pages ==================== -->
+    <string name="recap_cover_title">ปี %1$s ของคุณ</string>
+    <string name="recap_cover_line">ย้อนดูปีของคุณ</string>
+    <string name="recap_page_label">ปี %1$s ของคุณ</string>
+    <plurals name="recap_hours_unit">
+        <item quantity="other">ชั่วโมงในปฏิทินของคุณ</item>
+    </plurals>
+    <plurals name="recap_hours_since_unit">
+        <item quantity="other">ชั่วโมงตั้งแต่ %1$s</item>
+    </plurals>
+    <plurals name="recap_events_unit">
+        <item quantity="other">กิจกรรมในปฏิทินของคุณ</item>
+    </plurals>
+    <plurals name="recap_events_count">
+        <item quantity="other">%1$s กิจกรรม</item>
+    </plurals>
+    <plurals name="recap_hours_days">
+        <item quantity="other">มากกว่า %1$d วัน</item>
+    </plurals>
+    <string name="recap_hours_december">รวมช่วงที่เหลือของเดือนธันวาคม</string>
+    <string name="recap_since_body">ประวัติการซิงค์ของคุณเริ่มตั้งแต่ %1$s</string>
+    <string name="recap_keep_full_year">เก็บไว้ทั้งปี</string>
+    <string name="recap_sync_settings">การตั้งค่าการซิงค์</string>
+    <string name="recap_top_calendar_title">เวลาส่วนใหญ่ของคุณอยู่กับ %1$s</string>
+    <string name="recap_top_calendar_title_unnamed">เวลาส่วนใหญ่ของคุณอยู่กับปฏิทินเดียว</string>
+    <string name="recap_top_calendar_next">รองลงมาคือ %1$s ที่ %2$d%%</string>
+    <string name="recap_busiest_month_title">%1$s เป็นเดือนที่ยุ่งที่สุดของคุณ</string>
+    <plurals name="recap_busiest_day">
+        <item quantity="other">วันที่ยุ่งที่สุด: %1$s, %2$d กิจกรรม</item>
+    </plurals>
+    <plurals name="recap_repeats_title">
+        <item quantity="other">%1$s, %2$d ครั้ง</item>
+    </plurals>
+    <plurals name="recap_repeats_next">
+        <item quantity="other">ตามด้วย %1$s, %2$d ครั้ง</item>
+    </plurals>
+    <plurals name="recap_free_days_big">
+        <item quantity="other">%1$d วัน</item>
+    </plurals>
+    <string name="recap_free_days_unit">ที่ไม่มีอะไรในตาราง</string>
+    <plurals name="recap_free_days_title">
+        <item quantity="other">%1$d วันสำหรับตัวเอง</item>
+    </plurals>
+    <string name="recap_free_run">ช่วงที่ยาวที่สุด: %1$s ถึง %2$s</string>
+    <string name="recap_last_title">แด่ปี %1$s</string>
+    <string name="recap_support_title">สร้างบนโทรศัพท์ของคุณ ไม่ใช่บนเซิร์ฟเวอร์</string>
+    <string name="recap_support_detail">ไม่มีโฆษณา ไม่มีการติดตาม ช่วยให้ KashCal เป็นแบบนี้ต่อไป</string>
+    <string name="recap_cd_calendars">ชั่วโมงตามปฏิทิน: %1$s</string>
+    <string name="recap_cd_months">กิจกรรมต่อเดือน: %1$s</string>
+    <string name="recap_cd_repeats">เกิดซ้ำมากที่สุด: %1$s</string>
+    <string name="recap_drawer_row_new_cd">%1$s, ใหม่</string>
+
 </resources>

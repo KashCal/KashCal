@@ -1685,4 +1685,110 @@
     <string name="print_doc_numbers_note">Izinombolo zifana nemininingwane, ebala wonke umcimbi ngokugcwele.</string>
     <string name="print_doc_times_in">Izikhathi ziboniswa ku-%1$s</string>
 
+    <!-- ==================== Year recap ("Your 2026"): share card ==================== -->
+    <string name="recap_card_eyebrow">I-%1$s YAMI</string>
+    <string name="recap_persona_early_bird">Ovuka ekuseni</string>
+    <string name="recap_persona_night_owl">Umuntu wasebusuku</string>
+    <string name="recap_persona_weekend_warrior">Iqhawe lezimpelasonto</string>
+    <string name="recap_persona_creature_of_habit">Umuntu wemikhuba</string>
+    <string name="recap_persona_juggler">Ophatha okuningi</string>
+    <string name="recap_persona_free_spirit">Umoya okhululekile</string>
+    <string name="recap_persona_sprinter">Osebenza ngamagagasi</string>
+    <string name="recap_persona_steady">Uzinzile</string>
+    <plurals name="recap_persona_early_bird_line">
+        <item quantity="one">%1$d usuku luqale ngaphambi kuka-%2$s</item>
+        <item quantity="other">%1$d izinsuku ziqale ngaphambi kuka-%2$s</item>
+    </plurals>
+    <plurals name="recap_persona_night_owl_line">
+        <item quantity="one">%1$d usuku ludlule u-%2$s</item>
+        <item quantity="other">%1$d izinsuku zidlule u-%2$s</item>
+    </plurals>
+    <string name="recap_persona_weekend_warrior_line">%1$d%% wamahora akho ubusezimpelasonto</string>
+    <string name="recap_persona_creature_of_habit_line">%1$d%% wemicimbi yakho ubuphindaphindwa</string>
+    <plurals name="recap_persona_juggler_line">
+        <item quantity="one">%1$d usuku olunemicimbi engu-%2$d noma ngaphezulu</item>
+        <item quantity="other">%1$d izinsuku ezinemicimbi engu-%2$d noma ngaphezulu</item>
+    </plurals>
+    <string name="recap_persona_free_spirit_line">%1$d%% wezinsuku zakho ubukhululekile</string>
+    <string name="recap_persona_sprinter_line">U-%1$s ubephindwe ka-%2$s kunenyanga yakho evamile</string>
+    <string name="recap_persona_steady_line">Yonke inyanga iseduze nokuvamile kwakho</string>
+    <plurals name="recap_tile_hours">
+        <item quantity="one">ihora</item>
+        <item quantity="other">amahora</item>
+    </plurals>
+    <plurals name="recap_tile_events">
+        <item quantity="one">umcimbi</item>
+        <item quantity="other">imicimbi</item>
+    </plurals>
+    <string name="recap_tile_top_calendar_share">ikhalenda eliphezulu, %1$d%%</string>
+    <string name="recap_percent">%1$d%%</string>
+    <string name="recap_tile_top_calendar">ikhalenda eliphezulu</string>
+    <string name="recap_tile_busiest_month">inyanga ematasa kakhulu</string>
+    <plurals name="recap_tile_free_days">
+        <item quantity="one">usuku olwakho</item>
+        <item quantity="other">izinsuku ezakho</item>
+    </plurals>
+
+    <!-- ==================== Year recap ("Your 2026"): story pages ==================== -->
+    <string name="recap_cover_title">I-%1$s yakho</string>
+    <string name="recap_cover_line">Ukubheka emuva unyaka wakho</string>
+    <string name="recap_page_label">I-%1$s YAKHO</string>
+    <plurals name="recap_hours_unit">
+        <item quantity="one">ihora ekhalendeni lakho</item>
+        <item quantity="other">amahora ekhalendeni lakho</item>
+    </plurals>
+    <plurals name="recap_hours_since_unit">
+        <item quantity="one">ihora kusukela ngo-%1$s</item>
+        <item quantity="other">amahora kusukela ngo-%1$s</item>
+    </plurals>
+    <plurals name="recap_events_unit">
+        <item quantity="one">umcimbi ekhalendeni lakho</item>
+        <item quantity="other">imicimbi ekhalendeni lakho</item>
+    </plurals>
+    <plurals name="recap_events_count">
+        <item quantity="one">%1$s umcimbi</item>
+        <item quantity="other">%1$s imicimbi</item>
+    </plurals>
+    <plurals name="recap_hours_days">
+        <item quantity="one">Lokho kungaphezu kosuku olu-%1$d</item>
+        <item quantity="other">Lokho kungaphezu kwezinsuku ezingu-%1$d</item>
+    </plurals>
+    <string name="recap_hours_december">Kufaka phakathi okusele kuDisemba.</string>
+    <string name="recap_since_body">Umlando wakho wokuvumelanisa uqala ngo-%1$s.</string>
+    <string name="recap_keep_full_year">Gcina unyaka ophelele</string>
+    <string name="recap_sync_settings">Izilungiselelo zokuvumelanisa</string>
+    <string name="recap_top_calendar_title">Isikhathi sakho esiningi siye ku-%1$s</string>
+    <string name="recap_top_calendar_title_unnamed">Isikhathi sakho esiningi siye ekhalendeni elilodwa</string>
+    <string name="recap_top_calendar_next">Kulandele u-%1$s, ngo-%2$d%%.</string>
+    <string name="recap_busiest_month_title">U-%1$s bekuyinyanga yakho ematasa kakhulu</string>
+    <plurals name="recap_busiest_day">
+        <item quantity="one">Usuku lwakho olumatasa kakhulu: %1$s, %2$d umcimbi.</item>
+        <item quantity="other">Usuku lwakho olumatasa kakhulu: %1$s, %2$d imicimbi.</item>
+    </plurals>
+    <plurals name="recap_repeats_title">
+        <item quantity="one">%1$s, %2$d isikhathi</item>
+        <item quantity="other">%1$s, %2$d izikhathi</item>
+    </plurals>
+    <plurals name="recap_repeats_next">
+        <item quantity="one">Bese %1$s, %2$d isikhathi.</item>
+        <item quantity="other">Bese %1$s, %2$d izikhathi.</item>
+    </plurals>
+    <plurals name="recap_free_days_big">
+        <item quantity="one">%1$d usuku</item>
+        <item quantity="other">%1$d izinsuku</item>
+    </plurals>
+    <string name="recap_free_days_unit">kungahleliwe lutho</string>
+    <plurals name="recap_free_days_title">
+        <item quantity="one">%1$d usuku olwakho</item>
+        <item quantity="other">%1$d izinsuku ezakho</item>
+    </plurals>
+    <string name="recap_free_run">Isikhathi eside kakhulu: %1$s kuya ku-%2$s.</string>
+    <string name="recap_last_title">Ku-%1$s!</string>
+    <string name="recap_support_title">Kwenziwe efonini yakho, hhayi kuseva</string>
+    <string name="recap_support_detail">Azikho izikhangiso, akukho ukulandelela. Siza ukugcina i-KashCal injalo.</string>
+    <string name="recap_cd_calendars">Amahora ngekhalenda: %1$s</string>
+    <string name="recap_cd_months">Imicimbi ngenyanga: %1$s</string>
+    <string name="recap_cd_repeats">Okuphindwe kakhulu: %1$s</string>
+    <string name="recap_drawer_row_new_cd">%1$s, okusha</string>
+
 </resources>

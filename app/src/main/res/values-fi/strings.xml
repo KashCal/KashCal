@@ -1685,4 +1685,110 @@
     <string name="print_doc_numbers_note">Numerot vastaavat tietoja, joissa kaikki tapahtumat on lueteltu kokonaan.</string>
     <string name="print_doc_times_in">Aikavyöhyke: %1$s</string>
 
+    <!-- ==================== Year recap ("Your 2026"): share card ==================== -->
+    <string name="recap_card_eyebrow">MINUN %1$s</string>
+    <string name="recap_persona_early_bird">Aamuvirkku</string>
+    <string name="recap_persona_night_owl">Yökyöpeli</string>
+    <string name="recap_persona_weekend_warrior">Viikonloppusoturi</string>
+    <string name="recap_persona_creature_of_habit">Rutiinien ystävä</string>
+    <string name="recap_persona_juggler">Monitoimija</string>
+    <string name="recap_persona_free_spirit">Vapaa sielu</string>
+    <string name="recap_persona_sprinter">Spurttaaja</string>
+    <string name="recap_persona_steady">Tasainen tahti</string>
+    <plurals name="recap_persona_early_bird_line">
+        <item quantity="one">%1$d päivä alkoi ennen %2$s</item>
+        <item quantity="other">%1$d päivää alkoi ennen %2$s</item>
+    </plurals>
+    <plurals name="recap_persona_night_owl_line">
+        <item quantity="one">%1$d päivä jatkui yli %2$s</item>
+        <item quantity="other">%1$d päivää jatkui yli %2$s</item>
+    </plurals>
+    <string name="recap_persona_weekend_warrior_line">%1$d %% tunneistasi osui viikonloppuihin</string>
+    <string name="recap_persona_creature_of_habit_line">%1$d %% tapahtumistasi toistui</string>
+    <plurals name="recap_persona_juggler_line">
+        <item quantity="one">%1$d päivä, jona %2$d tai enemmän tapahtumaa</item>
+        <item quantity="other">%1$d päivää, joina %2$d tai enemmän tapahtumaa</item>
+    </plurals>
+    <string name="recap_persona_free_spirit_line">%1$d %% päivistäsi oli vapaita</string>
+    <string name="recap_persona_sprinter_line">%1$s oli %2$s kertaa tavallista kuukautta kiireisempi</string>
+    <string name="recap_persona_steady_line">Jokainen kuukausi lähellä tavallista</string>
+    <plurals name="recap_tile_hours">
+        <item quantity="one">tunti</item>
+        <item quantity="other">tuntia</item>
+    </plurals>
+    <plurals name="recap_tile_events">
+        <item quantity="one">tapahtuma</item>
+        <item quantity="other">tapahtumaa</item>
+    </plurals>
+    <string name="recap_tile_top_calendar_share">pääkalenteri, %1$d %%</string>
+    <string name="recap_percent">%1$d %%</string>
+    <string name="recap_tile_top_calendar">pääkalenteri</string>
+    <string name="recap_tile_busiest_month">kiireisin kuukausi</string>
+    <plurals name="recap_tile_free_days">
+        <item quantity="one">päivä itsellesi</item>
+        <item quantity="other">päivää itsellesi</item>
+    </plurals>
+
+    <!-- ==================== Year recap ("Your 2026"): story pages ==================== -->
+    <string name="recap_cover_title">Sinun %1$s</string>
+    <string name="recap_cover_line">Katsaus vuoteesi</string>
+    <string name="recap_page_label">SINUN %1$s</string>
+    <plurals name="recap_hours_unit">
+        <item quantity="one">tunti kalenterissasi</item>
+        <item quantity="other">tuntia kalenterissasi</item>
+    </plurals>
+    <plurals name="recap_hours_since_unit">
+        <item quantity="one">tunti %1$s alkaen</item>
+        <item quantity="other">tuntia %1$s alkaen</item>
+    </plurals>
+    <plurals name="recap_events_unit">
+        <item quantity="one">tapahtuma kalenterissasi</item>
+        <item quantity="other">tapahtumaa kalenterissasi</item>
+    </plurals>
+    <plurals name="recap_events_count">
+        <item quantity="one">%1$s tapahtuma</item>
+        <item quantity="other">%1$s tapahtumaa</item>
+    </plurals>
+    <plurals name="recap_hours_days">
+        <item quantity="one">Se on yli %1$d päivä</item>
+        <item quantity="other">Se on yli %1$d päivää</item>
+    </plurals>
+    <string name="recap_hours_december">Mukana myös loppu joulukuu.</string>
+    <string name="recap_since_body">Synkronointihistoriasi alkaa %1$s.</string>
+    <string name="recap_keep_full_year">Säilytä koko vuosi</string>
+    <string name="recap_sync_settings">Synkronoinnin asetukset</string>
+    <string name="recap_top_calendar_title">Eniten aikaa: %1$s</string>
+    <string name="recap_top_calendar_title_unnamed">Eniten aikaa meni yhteen kalenteriin</string>
+    <string name="recap_top_calendar_next">Seuraavana %1$s, %2$d %%.</string>
+    <string name="recap_busiest_month_title">%1$s oli kiireisin kuukautesi</string>
+    <plurals name="recap_busiest_day">
+        <item quantity="one">Kiireisin päivä: %1$s, %2$d tapahtuma.</item>
+        <item quantity="other">Kiireisin päivä: %1$s, %2$d tapahtumaa.</item>
+    </plurals>
+    <plurals name="recap_repeats_title">
+        <item quantity="one">%1$s, %2$d kerta</item>
+        <item quantity="other">%1$s, %2$d kertaa</item>
+    </plurals>
+    <plurals name="recap_repeats_next">
+        <item quantity="one">Sitten %1$s, %2$d kerta.</item>
+        <item quantity="other">Sitten %1$s, %2$d kertaa.</item>
+    </plurals>
+    <plurals name="recap_free_days_big">
+        <item quantity="one">%1$d päivä</item>
+        <item quantity="other">%1$d päivää</item>
+    </plurals>
+    <string name="recap_free_days_unit">ilman suunnitelmia</string>
+    <plurals name="recap_free_days_title">
+        <item quantity="one">%1$d päivä itsellesi</item>
+        <item quantity="other">%1$d päivää itsellesi</item>
+    </plurals>
+    <string name="recap_free_run">Pisin jakso: %1$s–%2$s.</string>
+    <string name="recap_last_title">Malja vuodelle %1$s!</string>
+    <string name="recap_support_title">Laskettu puhelimessasi, ei palvelimella</string>
+    <string name="recap_support_detail">Ei mainoksia, ei seurantaa. Auta KashCalia pysymään sellaisena.</string>
+    <string name="recap_cd_calendars">Tunnit kalentereittain: %1$s</string>
+    <string name="recap_cd_months">Tapahtumat kuukausittain: %1$s</string>
+    <string name="recap_cd_repeats">Toistuvimmat: %1$s</string>
+    <string name="recap_drawer_row_new_cd">%1$s, uusi</string>
+
 </resources>

@@ -1685,4 +1685,110 @@
     <string name="print_doc_numbers_note">Nambari zinalingana na maelezo, yanayoorodhesha kila tukio kikamilifu.</string>
     <string name="print_doc_times_in">Saa zimeonyeshwa kwa %1$s</string>
 
+    <!-- ==================== Year recap ("Your 2026"): share card ==================== -->
+    <string name="recap_card_eyebrow">%1$s YANGU</string>
+    <string name="recap_persona_early_bird">Mwamkaji wa mapema</string>
+    <string name="recap_persona_night_owl">Mkeshaji wa usiku</string>
+    <string name="recap_persona_weekend_warrior">Shujaa wa wikendi</string>
+    <string name="recap_persona_creature_of_habit">Mtu wa mazoea</string>
+    <string name="recap_persona_juggler">Mwenye shughuli nyingi</string>
+    <string name="recap_persona_free_spirit">Roho huru</string>
+    <string name="recap_persona_sprinter">Mkimbiaji wa kasi</string>
+    <string name="recap_persona_steady">Mwendo thabiti</string>
+    <plurals name="recap_persona_early_bird_line">
+        <item quantity="one">Siku %1$d ilianza kabla ya %2$s</item>
+        <item quantity="other">Siku %1$d zilianza kabla ya %2$s</item>
+    </plurals>
+    <plurals name="recap_persona_night_owl_line">
+        <item quantity="one">Siku %1$d iliendelea baada ya %2$s</item>
+        <item quantity="other">Siku %1$d ziliendelea baada ya %2$s</item>
+    </plurals>
+    <string name="recap_persona_weekend_warrior_line">%1$d%% ya saa zako zilikuwa wikendi</string>
+    <string name="recap_persona_creature_of_habit_line">%1$d%% ya matukio yako yalijirudia</string>
+    <plurals name="recap_persona_juggler_line">
+        <item quantity="one">Siku %1$d yenye matukio %2$d au zaidi</item>
+        <item quantity="other">Siku %1$d zenye matukio %2$d au zaidi</item>
+    </plurals>
+    <string name="recap_persona_free_spirit_line">%1$d%% ya siku zako zilikuwa huru</string>
+    <string name="recap_persona_sprinter_line">%1$s ilikuwa mara %2$s ya mwezi wako wa kawaida</string>
+    <string name="recap_persona_steady_line">Kila mwezi karibu na kawaida yako</string>
+    <plurals name="recap_tile_hours">
+        <item quantity="one">saa</item>
+        <item quantity="other">saa</item>
+    </plurals>
+    <plurals name="recap_tile_events">
+        <item quantity="one">tukio</item>
+        <item quantity="other">matukio</item>
+    </plurals>
+    <string name="recap_tile_top_calendar_share">kalenda kuu, %1$d%%</string>
+    <string name="recap_percent">%1$d%%</string>
+    <string name="recap_tile_top_calendar">kalenda kuu</string>
+    <string name="recap_tile_busiest_month">mwezi wenye shughuli nyingi zaidi</string>
+    <plurals name="recap_tile_free_days">
+        <item quantity="one">siku ya kwako mwenyewe</item>
+        <item quantity="other">siku za kwako mwenyewe</item>
+    </plurals>
+
+    <!-- ==================== Year recap ("Your 2026"): story pages ==================== -->
+    <string name="recap_cover_title">%1$s Yako</string>
+    <string name="recap_cover_line">Kuangalia nyuma mwaka wako</string>
+    <string name="recap_page_label">%1$s YAKO</string>
+    <plurals name="recap_hours_unit">
+        <item quantity="one">saa kwenye kalenda yako</item>
+        <item quantity="other">saa kwenye kalenda yako</item>
+    </plurals>
+    <plurals name="recap_hours_since_unit">
+        <item quantity="one">saa tangu %1$s</item>
+        <item quantity="other">saa tangu %1$s</item>
+    </plurals>
+    <plurals name="recap_events_unit">
+        <item quantity="one">tukio kwenye kalenda yako</item>
+        <item quantity="other">matukio kwenye kalenda yako</item>
+    </plurals>
+    <plurals name="recap_events_count">
+        <item quantity="one">Tukio %1$s</item>
+        <item quantity="other">Matukio %1$s</item>
+    </plurals>
+    <plurals name="recap_hours_days">
+        <item quantity="one">Hiyo ni zaidi ya siku %1$d</item>
+        <item quantity="other">Hiyo ni zaidi ya siku %1$d</item>
+    </plurals>
+    <string name="recap_hours_december">Ikijumuisha sehemu iliyobaki ya Desemba.</string>
+    <string name="recap_since_body">Historia yako ya kusawazisha inaanza %1$s.</string>
+    <string name="recap_keep_full_year">Hifadhi mwaka mzima</string>
+    <string name="recap_sync_settings">Mipangilio ya kusawazisha</string>
+    <string name="recap_top_calendar_title">Muda wako mwingi ulienda kwa %1$s</string>
+    <string name="recap_top_calendar_title_unnamed">Muda wako mwingi ulienda kwa kalenda moja</string>
+    <string name="recap_top_calendar_next">%1$s ilifuata, kwa %2$d%%.</string>
+    <string name="recap_busiest_month_title">%1$s ulikuwa mwezi wako wenye shughuli nyingi zaidi</string>
+    <plurals name="recap_busiest_day">
+        <item quantity="one">Siku yako yenye shughuli nyingi zaidi: %1$s, tukio %2$d.</item>
+        <item quantity="other">Siku yako yenye shughuli nyingi zaidi: %1$s, matukio %2$d.</item>
+    </plurals>
+    <plurals name="recap_repeats_title">
+        <item quantity="one">%1$s, mara %2$d</item>
+        <item quantity="other">%1$s, mara %2$d</item>
+    </plurals>
+    <plurals name="recap_repeats_next">
+        <item quantity="one">Kisha %1$s, mara %2$d.</item>
+        <item quantity="other">Kisha %1$s, mara %2$d.</item>
+    </plurals>
+    <plurals name="recap_free_days_big">
+        <item quantity="one">Siku %1$d</item>
+        <item quantity="other">Siku %1$d</item>
+    </plurals>
+    <string name="recap_free_days_unit">bila chochote kilichopangwa</string>
+    <plurals name="recap_free_days_title">
+        <item quantity="one">Siku %1$d ya kwako mwenyewe</item>
+        <item quantity="other">Siku %1$d za kwako mwenyewe</item>
+    </plurals>
+    <string name="recap_free_run">Kipindi kirefu zaidi: %1$s hadi %2$s.</string>
+    <string name="recap_last_title">Heri ya %1$s</string>
+    <string name="recap_support_title">Imetengenezwa kwenye simu yako, si kwenye seva</string>
+    <string name="recap_support_detail">Hakuna matangazo, hakuna ufuatiliaji. Saidia KashCal ibaki hivyo.</string>
+    <string name="recap_cd_calendars">Saa kwa kila kalenda: %1$s</string>
+    <string name="recap_cd_months">Matukio kwa mwezi: %1$s</string>
+    <string name="recap_cd_repeats">Yanayorudiwa zaidi: %1$s</string>
+    <string name="recap_drawer_row_new_cd">%1$s, mpya</string>
+
 </resources>

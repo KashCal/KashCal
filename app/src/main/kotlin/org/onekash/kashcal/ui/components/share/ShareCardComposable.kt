@@ -47,9 +47,8 @@ import org.onekash.kashcal.domain.share.StripePosition
 
 /**
  * Lays out the share card: pure visual, no side effects, no remembered state. It measures
- * 420 × 525 dp at the host's density; [ShareCardSheet] captures it and
- * [org.onekash.kashcal.domain.share.ShareCardRenderer] scales the capture to a 1080 × 1350 px
- * PNG.
+ * [SHARE_CARD_SIZE] at the host's density; [CardCapture] records it and
+ * [org.onekash.kashcal.domain.share.ShareCardRenderer] writes the PNG.
  *
  * [isAllDay], [isMultiDay], [multiDayRangeText] and [allDayLabel] aren't read: the caller
  * composes [timeRangeText] and [dateChip], and [stripe] carries the stripe's visibility.
@@ -83,27 +82,20 @@ fun ShareCardComposable(
         Brush.verticalGradient(listOf(Palette.brandCream, Palette.brandWarmCream))
     }
 
-    // The capture region is 420 × 525 dp, the 4:5 ratio of the 1080 × 1350 PNG. The renderer's
-    // scaleToShareCardOutput rescales any capture to that size, so the region's size doesn't
-    // change the PNG's.
-    //
-    // It must hold the rotated silhouettes' corners. A 340 dp wide silhouette rotated 4 degrees
-    // has a half-width of 170·cos(4°) + 212.5·sin(4°) ≈ 184.4 dp, and 208.7 dp with its
-    // 24.3 dp translation, so the 210 dp half-width leaves a 1.3 dp margin, and a 400 dp wide
-    // region would clip the corners.
+    // The capture region is SHARE_CARD_SIZE. It must hold the rotated silhouettes' corners. A
+    // 340 dp wide silhouette rotated 4 degrees has a half-width of
+    // 170·cos(4°) + 212.5·sin(4°) ≈ 184.4 dp, and 208.7 dp with its 24.3 dp translation, so the
+    // 210 dp half-width leaves a 1.3 dp margin, and a 400 dp wide region would clip the corners.
     //
     //   - capture region:  420 × 525 (outer Box)
     //   - silhouettes:     340 × 425, centered, rotated ±4° and translated ±24.3 dp
     //                      horizontally, corners visible inside the capture
     //   - main card:       336 × 420, centered, on top
     //
-    // requiredSize, not size: ShareCardSheet hosts the card in a Box with .height(300.dp)
-    // and .padding(horizontal = 36.dp), which is 288 × 300 dp on a 360 dp wide phone. Plain
-    // size would coerce the outer Box, silhouettes and main card to 288 dp, and the
-    // GraphicsLayer would record a 288 × 300 capture without the silhouettes. The sheet's
-    // .scale(240 / 420) on the capture host shrinks the on-screen preview.
+    // requiredSize, not size: a host narrower than the card (other than CardCapture, which
+    // requires the size itself) would otherwise shrink the region and clip the silhouettes.
     Box(
-        modifier = modifier.requiredSize(width = 420.dp, height = 525.dp),
+        modifier = modifier.requiredSize(SHARE_CARD_SIZE),
         contentAlignment = Alignment.Center,
     ) {
         // Stacked-card silhouettes peek past the main card's rounded corners. They are smaller

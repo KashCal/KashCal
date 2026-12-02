@@ -203,6 +203,7 @@ import org.onekash.kashcal.ui.viewmodels.DayDetailState
 import org.onekash.kashcal.ui.viewmodels.HomeUiState
 import org.onekash.kashcal.ui.viewmodels.ViewMode
 import org.onekash.kashcal.ui.viewmodels.WeekEventsUiState
+import org.onekash.kashcal.ui.viewmodels.YearRecapRow
 import org.onekash.kashcal.ui.viewmodels.toScopeContext
 import org.onekash.kashcal.util.DateTimeUtils
 import java.text.SimpleDateFormat
@@ -355,6 +356,9 @@ fun HomeScreen(
     // Replaces the hub's Make it yours section, whose view model needs Hilt, in plain Compose
     // tests; null keeps the real section.
     hubMakeItYours: (@Composable () -> Unit)? = null,
+    // The drawer's year recap row; null hides it
+    yearRecapRow: YearRecapRow? = null,
+    onYearRecapClick: () -> Unit = {},
 ) {
     // Month pager, covering the CalendarSpan
     val initialPage = MonthPagerUtils.INITIAL_PAGE
@@ -595,7 +599,12 @@ fun HomeScreen(
                 onSettingsClick = {
                     drawerScope.launch { drawerState?.close() }
                     onSettingsClick()
-                }
+                },
+                yearRecapRow = yearRecapRow,
+                onYearRecapClick = {
+                    drawerScope.launch { drawerState?.close() }
+                    onYearRecapClick()
+                },
             )
         }
     ) {

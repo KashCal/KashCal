@@ -1855,4 +1855,142 @@
     <string name="print_doc_numbers_note">Номера соответствуют подробностям, где все события указаны полностью.</string>
     <string name="print_doc_times_in">Часовой пояс: %1$s</string>
 
+    <!-- ==================== Year recap ("Your 2026"): share card ==================== -->
+    <string name="recap_card_eyebrow">МОЙ %1$s</string>
+    <string name="recap_persona_early_bird">Жаворонок</string>
+    <string name="recap_persona_night_owl">Сова</string>
+    <string name="recap_persona_weekend_warrior">Герой выходных</string>
+    <string name="recap_persona_creature_of_habit">Человек привычки</string>
+    <string name="recap_persona_juggler">Многостаночник</string>
+    <string name="recap_persona_free_spirit">Вольная душа</string>
+    <string name="recap_persona_sprinter">Спринтер</string>
+    <string name="recap_persona_steady">Ровный темп</string>
+    <plurals name="recap_persona_early_bird_line">
+        <item quantity="one">%1$d день начался до %2$s</item>
+        <item quantity="few">%1$d дня начались до %2$s</item>
+        <item quantity="many">%1$d дней начались до %2$s</item>
+        <item quantity="other">%1$d дня начались до %2$s</item>
+    </plurals>
+    <plurals name="recap_persona_night_owl_line">
+        <item quantity="one">%1$d день закончился после %2$s</item>
+        <item quantity="few">%1$d дня закончились после %2$s</item>
+        <item quantity="many">%1$d дней закончились после %2$s</item>
+        <item quantity="other">%1$d дня закончились после %2$s</item>
+    </plurals>
+    <string name="recap_persona_weekend_warrior_line">%1$d%% твоих часов пришлось на выходные</string>
+    <string name="recap_persona_creature_of_habit_line">%1$d%% твоих событий повторялись</string>
+    <plurals name="recap_persona_juggler_line">
+        <item quantity="one">%1$d день с %2$d и более событиями</item>
+        <item quantity="few">%1$d дня с %2$d и более событиями</item>
+        <item quantity="many">%1$d дней с %2$d и более событиями</item>
+        <item quantity="other">%1$d дня с %2$d и более событиями</item>
+    </plurals>
+    <string name="recap_persona_free_spirit_line">%1$d%% твоих дней были свободны</string>
+    <string name="recap_persona_sprinter_line">%1$s: в %2$s раза больше, чем обычно</string>
+    <string name="recap_persona_steady_line">Каждый месяц близок к обычному</string>
+    <plurals name="recap_tile_hours">
+        <item quantity="one">час</item>
+        <item quantity="few">часа</item>
+        <item quantity="many">часов</item>
+        <item quantity="other">часа</item>
+    </plurals>
+    <plurals name="recap_tile_events">
+        <item quantity="one">событие</item>
+        <item quantity="few">события</item>
+        <item quantity="many">событий</item>
+        <item quantity="other">события</item>
+    </plurals>
+    <string name="recap_tile_top_calendar_share">главный календарь, %1$d%%</string>
+    <string name="recap_percent">%1$d%%</string>
+    <string name="recap_tile_top_calendar">главный календарь</string>
+    <string name="recap_tile_busiest_month">самый загруженный месяц</string>
+    <plurals name="recap_tile_free_days">
+        <item quantity="one">день для себя</item>
+        <item quantity="few">дня для себя</item>
+        <item quantity="many">дней для себя</item>
+        <item quantity="other">дня для себя</item>
+    </plurals>
+
+    <!-- ==================== Year recap ("Your 2026"): story pages ==================== -->
+    <string name="recap_cover_title">Твой %1$s</string>
+    <string name="recap_cover_line">Оглянуться на свой год</string>
+    <string name="recap_page_label">ТВОЙ %1$s</string>
+    <plurals name="recap_hours_unit">
+        <item quantity="one">час в календаре</item>
+        <item quantity="few">часа в календаре</item>
+        <item quantity="many">часов в календаре</item>
+        <item quantity="other">часа в календаре</item>
+    </plurals>
+    <plurals name="recap_hours_since_unit">
+        <item quantity="one">час с %1$s</item>
+        <item quantity="few">часа с %1$s</item>
+        <item quantity="many">часов с %1$s</item>
+        <item quantity="other">часа с %1$s</item>
+    </plurals>
+    <plurals name="recap_events_unit">
+        <item quantity="one">событие в календаре</item>
+        <item quantity="few">события в календаре</item>
+        <item quantity="many">событий в календаре</item>
+        <item quantity="other">события в календаре</item>
+    </plurals>
+    <plurals name="recap_events_count">
+        <item quantity="one">%1$s событие</item>
+        <item quantity="few">%1$s события</item>
+        <item quantity="many">%1$s событий</item>
+        <item quantity="other">%1$s события</item>
+    </plurals>
+    <plurals name="recap_hours_days">
+        <item quantity="one">Это больше %1$d дня</item>
+        <item quantity="few">Это больше %1$d дней</item>
+        <item quantity="many">Это больше %1$d дней</item>
+        <item quantity="other">Это больше %1$d дней</item>
+    </plurals>
+    <string name="recap_hours_december">Включая остаток декабря.</string>
+    <string name="recap_since_body">История синхронизации начинается с %1$s.</string>
+    <string name="recap_keep_full_year">Хранить весь год</string>
+    <string name="recap_sync_settings">Настройки синхронизации</string>
+    <string name="recap_top_calendar_title">Больше всего времени: %1$s</string>
+    <string name="recap_top_calendar_title_unnamed">Больше всего времени ушло на один календарь</string>
+    <string name="recap_top_calendar_next">Следом %1$s: %2$d%%.</string>
+    <string name="recap_busiest_month_title">%1$s: самый загруженный месяц</string>
+    <plurals name="recap_busiest_day">
+        <item quantity="one">Самый загруженный день: %1$s, %2$d событие.</item>
+        <item quantity="few">Самый загруженный день: %1$s, %2$d события.</item>
+        <item quantity="many">Самый загруженный день: %1$s, %2$d событий.</item>
+        <item quantity="other">Самый загруженный день: %1$s, %2$d события.</item>
+    </plurals>
+    <plurals name="recap_repeats_title">
+        <item quantity="one">%1$s, %2$d раз</item>
+        <item quantity="few">%1$s, %2$d раза</item>
+        <item quantity="many">%1$s, %2$d раз</item>
+        <item quantity="other">%1$s, %2$d раза</item>
+    </plurals>
+    <plurals name="recap_repeats_next">
+        <item quantity="one">Затем %1$s, %2$d раз.</item>
+        <item quantity="few">Затем %1$s, %2$d раза.</item>
+        <item quantity="many">Затем %1$s, %2$d раз.</item>
+        <item quantity="other">Затем %1$s, %2$d раза.</item>
+    </plurals>
+    <plurals name="recap_free_days_big">
+        <item quantity="one">%1$d день</item>
+        <item quantity="few">%1$d дня</item>
+        <item quantity="many">%1$d дней</item>
+        <item quantity="other">%1$d дня</item>
+    </plurals>
+    <string name="recap_free_days_unit">без планов</string>
+    <plurals name="recap_free_days_title">
+        <item quantity="one">%1$d день для себя</item>
+        <item quantity="few">%1$d дня для себя</item>
+        <item quantity="many">%1$d дней для себя</item>
+        <item quantity="other">%1$d дня для себя</item>
+    </plurals>
+    <string name="recap_free_run">Самый долгий период: с %1$s по %2$s.</string>
+    <string name="recap_last_title">За %1$s!</string>
+    <string name="recap_support_title">Посчитано на телефоне, а не на сервере</string>
+    <string name="recap_support_detail">Без рекламы и слежки. Помоги KashCal оставаться таким.</string>
+    <string name="recap_cd_calendars">Часы по календарям: %1$s</string>
+    <string name="recap_cd_months">События по месяцам: %1$s</string>
+    <string name="recap_cd_repeats">Чаще всего повторялись: %1$s</string>
+    <string name="recap_drawer_row_new_cd">%1$s, новое</string>
+
 </resources>

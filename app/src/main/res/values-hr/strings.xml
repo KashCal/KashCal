@@ -1770,4 +1770,126 @@
     <string name="print_doc_numbers_note">Brojevi odgovaraju pojedinostima, gdje je svaki događaj naveden u cijelosti.</string>
     <string name="print_doc_times_in">Vremena prikazana u zoni %1$s</string>
 
+    <!-- ==================== Year recap ("Your 2026"): share card ==================== -->
+    <string name="recap_card_eyebrow">MOJA %1$s.</string>
+    <string name="recap_persona_early_bird">Ranoranilac</string>
+    <string name="recap_persona_night_owl">Noćna ptica</string>
+    <string name="recap_persona_weekend_warrior">Ljubitelj vikenda</string>
+    <string name="recap_persona_creature_of_habit">Ljubitelj rutine</string>
+    <string name="recap_persona_juggler">Žongler</string>
+    <string name="recap_persona_free_spirit">Slobodan duh</string>
+    <string name="recap_persona_sprinter">Sprinter</string>
+    <string name="recap_persona_steady">Ujednačen ritam</string>
+    <plurals name="recap_persona_early_bird_line">
+        <item quantity="one">%1$d dan je počeo prije %2$s</item>
+        <item quantity="few">%1$d dana su počela prije %2$s</item>
+        <item quantity="other">%1$d dana je počelo prije %2$s</item>
+    </plurals>
+    <plurals name="recap_persona_night_owl_line">
+        <item quantity="one">%1$d dan je završio nakon %2$s</item>
+        <item quantity="few">%1$d dana su završila nakon %2$s</item>
+        <item quantity="other">%1$d dana je završilo nakon %2$s</item>
+    </plurals>
+    <string name="recap_persona_weekend_warrior_line">%1$d%% vaših sati bilo je vikendom</string>
+    <string name="recap_persona_creature_of_habit_line">%1$d%% vaših događaja se ponavljalo</string>
+    <plurals name="recap_persona_juggler_line">
+        <item quantity="one">%1$d dan s %2$d ili više događaja</item>
+        <item quantity="few">%1$d dana s %2$d ili više događaja</item>
+        <item quantity="other">%1$d dana s %2$d ili više događaja</item>
+    </plurals>
+    <string name="recap_persona_free_spirit_line">%1$d%% vaših dana bilo je slobodno</string>
+    <string name="recap_persona_sprinter_line">%1$s: %2$s puta više od uobičajenog mjeseca</string>
+    <string name="recap_persona_steady_line">Svaki mjesec blizu vašeg prosjeka</string>
+    <plurals name="recap_tile_hours">
+        <item quantity="one">sat</item>
+        <item quantity="few">sata</item>
+        <item quantity="other">sati</item>
+    </plurals>
+    <plurals name="recap_tile_events">
+        <item quantity="one">događaj</item>
+        <item quantity="few">događaja</item>
+        <item quantity="other">događaja</item>
+    </plurals>
+    <string name="recap_tile_top_calendar_share">glavni kalendar, %1$d%%</string>
+    <string name="recap_percent">%1$d%%</string>
+    <string name="recap_tile_top_calendar">glavni kalendar</string>
+    <string name="recap_tile_busiest_month">najzauzetiji mjesec</string>
+    <plurals name="recap_tile_free_days">
+        <item quantity="one">dan za sebe</item>
+        <item quantity="few">dana za sebe</item>
+        <item quantity="other">dana za sebe</item>
+    </plurals>
+
+    <!-- ==================== Year recap ("Your 2026"): story pages ==================== -->
+    <string name="recap_cover_title">Vaša %1$s.</string>
+    <string name="recap_cover_line">Osvrt na vašu godinu</string>
+    <string name="recap_page_label">VAŠA %1$s.</string>
+    <plurals name="recap_hours_unit">
+        <item quantity="one">sat u kalendaru</item>
+        <item quantity="few">sata u kalendaru</item>
+        <item quantity="other">sati u kalendaru</item>
+    </plurals>
+    <plurals name="recap_hours_since_unit">
+        <item quantity="one">sat od %1$s</item>
+        <item quantity="few">sata od %1$s</item>
+        <item quantity="other">sati od %1$s</item>
+    </plurals>
+    <plurals name="recap_events_unit">
+        <item quantity="one">događaj u kalendaru</item>
+        <item quantity="few">događaja u kalendaru</item>
+        <item quantity="other">događaja u kalendaru</item>
+    </plurals>
+    <plurals name="recap_events_count">
+        <item quantity="one">%1$s događaj</item>
+        <item quantity="few">%1$s događaja</item>
+        <item quantity="other">%1$s događaja</item>
+    </plurals>
+    <plurals name="recap_hours_days">
+        <item quantity="one">To je više od %1$d dana</item>
+        <item quantity="few">To je više od %1$d dana</item>
+        <item quantity="other">To je više od %1$d dana</item>
+    </plurals>
+    <string name="recap_hours_december">Uključujući ostatak prosinca.</string>
+    <string name="recap_since_body">Povijest sinkronizacije počinje %1$s.</string>
+    <string name="recap_keep_full_year">Zadrži cijelu godinu</string>
+    <string name="recap_sync_settings">Postavke sinkronizacije</string>
+    <string name="recap_top_calendar_title">Najviše vremena otišlo je na kalendar %1$s</string>
+    <string name="recap_top_calendar_title_unnamed">Najviše vremena otišlo je na jedan kalendar</string>
+    <string name="recap_top_calendar_next">Zatim %1$s, %2$d%%.</string>
+    <string name="recap_busiest_month_title">Najzauzetiji mjesec: %1$s</string>
+    <plurals name="recap_busiest_day">
+        <item quantity="one">Najzauzetiji dan: %1$s, %2$d događaj.</item>
+        <item quantity="few">Najzauzetiji dan: %1$s, %2$d događaja.</item>
+        <item quantity="other">Najzauzetiji dan: %1$s, %2$d događaja.</item>
+    </plurals>
+    <plurals name="recap_repeats_title">
+        <item quantity="one">%1$s, %2$d put</item>
+        <item quantity="few">%1$s, %2$d puta</item>
+        <item quantity="other">%1$s, %2$d puta</item>
+    </plurals>
+    <plurals name="recap_repeats_next">
+        <item quantity="one">Zatim %1$s, %2$d put.</item>
+        <item quantity="few">Zatim %1$s, %2$d puta.</item>
+        <item quantity="other">Zatim %1$s, %2$d puta.</item>
+    </plurals>
+    <plurals name="recap_free_days_big">
+        <item quantity="one">%1$d dan</item>
+        <item quantity="few">%1$d dana</item>
+        <item quantity="other">%1$d dana</item>
+    </plurals>
+    <string name="recap_free_days_unit">bez ikakvih planova</string>
+    <plurals name="recap_free_days_title">
+        <item quantity="one">%1$d dan za sebe</item>
+        <item quantity="few">%1$d dana za sebe</item>
+        <item quantity="other">%1$d dana za sebe</item>
+    </plurals>
+    <string name="recap_free_run">Najduži niz: od %1$s do %2$s.</string>
+    <string name="recap_last_title">Živjela %1$s!</string>
+    <string name="recap_support_title">Izračunato na vašem telefonu, ne na poslužitelju</string>
+    <string name="recap_support_detail">Bez oglasa i praćenja. Pomozite da KashCal ostane takav.</string>
+    <string name="recap_cd_calendars">Sati po kalendarima: %1$s</string>
+    <string name="recap_cd_months">Događaji po mjesecima: %1$s</string>
+    <string name="recap_cd_repeats">Najčešće ponavljano: %1$s</string>
+    <string name="recap_drawer_row_new_cd">%1$s, novo</string>
+
 </resources>

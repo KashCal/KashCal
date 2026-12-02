@@ -240,8 +240,13 @@ interface CalendarProviderRepository {
     suspend fun deleteEvent(eventId: Long): Result<Unit>
 
     /**
-     * Creates an exception row for one occurrence of a series and returns its id. The row points
-     * to the master through ORIGINAL_ID and ORIGINAL_INSTANCE_TIME.
+     * Saves one changed occurrence of a series as a new row and returns its id.
+     *
+     * For a master with a sync id the row is an exception, pointing to the master through
+     * ORIGINAL_ID and ORIGINAL_INSTANCE_TIME. For a master without one (a local calendar's, or one
+     * its sync adapter hasn't uploaded yet) the occurrence is added to the master's EXDATE and the
+     * row is a one-off of its own, both in one batch; when the occurrence is already excluded,
+     * nothing is written and EventNotFound is returned.
      *
      * Guests, organizer, tags and reminders are stored per event row, so the new row gets a copy
      * of the master's guest rows, ORGANIZER and tag value (and, with [reminders] null, its
@@ -275,12 +280,14 @@ interface CalendarProviderRepository {
     ): Result<Long>
 
     /**
-     * Deletes one occurrence of a series: inserts a STATUS_CANCELED exception, or cancels the
-     * occurrence's existing exception row.
+     * Deletes one occurrence of a series: cancels the occurrence's existing exception row, or else
+     * inserts a STATUS_CANCELED exception for a master with a sync id, or adds the occurrence to
+     * the EXDATE of a master without one (see [createException]). An occurrence already in that
+     * EXDATE needs no write.
      *
-     * @param isAllDay used only when the master can't be read; otherwise the master's all-day
-     *   flag names the occurrence (a changed occurrence can show with a different flag than its
-     *   series)
+     * @param isAllDay used only when the master row is gone (a failed read fails the call);
+     *   otherwise the master's all-day flag names the occurrence (a changed occurrence can show
+     *   with a different flag than its series)
      */
     suspend fun deleteSingleOccurrence(
         masterEventId: Long,

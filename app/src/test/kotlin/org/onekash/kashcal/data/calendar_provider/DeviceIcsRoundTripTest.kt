@@ -196,6 +196,20 @@ class DeviceIcsRoundTripTest {
     }
 
     @Test
+    fun `an exported series without a sync id carries a deleted occurrence as an EXDATE`() = runTest {
+        // Its deletion lives in the series' EXDATE, not in a cancelled exception row.
+        val id = create(f.draft(title = "Standup", rrule = "FREQ=WEEKLY;BYDAY=TU;COUNT=4", startTs = T0, endTs = T0 + HOUR, reminders = listOf(10)))
+        f.writer.deleteSingleOccurrence(id, occ(1), isAllDay = false).getOrThrow()
+
+        val ics = exportIcs(id)
+
+        val exdateLines = ics.replace(Regex("\r?\n[ \t]"), "").lines().filter { it.startsWith("EXDATE") }
+        assertEquals(1, exdateLines.size)
+        val series = IcsParserService.parseForImport(ics)!!.events.single { it.rrule != null }
+        assertEquals(listOf(occ(1)), series.exdate!!.split(",").map { it.toLong() })
+    }
+
+    @Test
     fun `a series with a deleted occurrence adds no event for the deletion`() = runTest {
         val id = create(f.draft(title = "Standup", rrule = "FREQ=WEEKLY;BYDAY=TU;COUNT=4", startTs = T0, endTs = T0 + HOUR, reminders = listOf(10)))
         f.markSynced(id, "series-$id")

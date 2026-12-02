@@ -12,6 +12,7 @@ import org.onekash.kashcal.data.preferences.KashCalDataStore
 import org.onekash.kashcal.di.IoDispatcher
 import org.onekash.kashcal.domain.insights.generators.localDateToDayCode
 import org.onekash.kashcal.domain.mapper.availabilityIntToTransp
+import org.onekash.kashcal.domain.model.AccountProvider
 import org.onekash.kashcal.ui.model.localizedDisplayName
 import org.onekash.kashcal.util.DateTimeUtils
 import java.time.DayOfWeek
@@ -76,6 +77,100 @@ class InsightsRepository @Inject constructor(
         val (allOccurrences, _, _) =
             loadOccurrencesForRange(startTs, endTs - 1, startDate, endDate, zone)
         allOccurrences
+    }
+
+    /**
+     * Returns the year recap's occurrences in a time range (end exclusive), with title,
+     * whether each comes from a repeating series, and each calendar's name, color and account
+     * names (InsightsRepositoryRecapTest).
+     *
+     * Counts the same calendars as [getOccurrencesForRange] except ICS subscriptions and contact
+     * birthdays, which would make a public holiday or a birthday the year's busiest day. Day
+     * codes follow [DateTimeUtils.occurrenceStartDay]. The device query reaches one day past
+     * each end, so an all-day row on 1 January or 31 December arrives in every zone; callers
+     * filter by day code.
+     */
+    suspend fun getRecapOccurrences(startTs: Long, endTs: Long, zone: ZoneId): RecapOccurrences =
+        withContext(ioDispatcher) {
+            if (endTs <= startTs) return@withContext RecapOccurrences(emptyList(), emptyMap())
+            val rows = occurrencesDao.getOccurrencesWithEventsForInsights(startTs, endTs - 1)
+            val accounts = calendarsDao.getAccountsFor(rows.map { it.calendarId }.distinct())
+                .associateBy { it.calendarId }
+            val counted = rows.filter { row ->
+                val provider = accounts[row.calendarId]?.provider
+                provider != AccountProvider.ICS && provider != AccountProvider.CONTACTS
+            }
+            val roomOccurrences = counted.map { row ->
+                val allDay = row.event.isAllDay
+                RecapOccurrence(
+                    startTs = row.startTs,
+                    endTs = row.endTs,
+                    startDay = DateTimeUtils.occurrenceStartDay(row.startTs, row.startDay, allDay, zone),
+                    endDay = DateTimeUtils.occurrenceEndDay(row.startTs, row.endTs, row.endDay, allDay, zone),
+                    isAllDay = allDay,
+                    calendarId = row.calendarId,
+                    title = row.event.title,
+                    isRepeating = row.event.rrule != null || row.exceptionEventId != null ||
+                        row.event.originalEventId != null,
+                )
+            }
+            val calendars = buildCalendarMap(counted.map { it.calendarId }.distinct())
+                .mapValues { (id, meta) ->
+                    val account = accounts[id]
+                    RecapCalendar(meta.first, meta.second, setOfNotNull(account?.email, account?.displayName))
+                }.toMutableMap()
+
+            val startDate = Instant.ofEpochMilli(startTs).atZone(zone).toLocalDate().minusDays(1)
+            val endDate = Instant.ofEpochMilli(endTs - 1).atZone(zone).toLocalDate().plusDays(1)
+            val device = queryDeviceRecap(localDateToDayCode(startDate), localDateToDayCode(endDate), zone)
+            calendars.putAll(device.calendars)
+            RecapOccurrences(roomOccurrences + device.occurrences, calendars)
+        }
+
+    private suspend fun queryDeviceRecap(startDayCode: Int, endDayCode: Int, zone: ZoneId): RecapOccurrences =
+        try {
+            val visibleIds = visibleDeviceCalendarIds()
+            if (visibleIds.isEmpty()) {
+                RecapOccurrences(emptyList(), emptyMap())
+            } else {
+                val instances = calendarProviderRepository.getInstancesForDayRange(
+                    startDayCode, endDayCode, visibleIds, !dataStore.getShowDeclinedEvents()
+                )
+                val accountNames = calendarProviderRepository.getDeviceCalendars()
+                    .associate { it.id to it.accountName }
+                val calendars = mutableMapOf<Long, RecapCalendar>()
+                val occurrences = instances.map { inst ->
+                    // Negated like queryDeviceOccurrences, so ids can't collide with Room's.
+                    val id = -inst.calendarId
+                    calendars.getOrPut(id) {
+                        RecapCalendar(
+                            inst.calendarDisplayName,
+                            inst.calendarColor,
+                            setOfNotNull(accountNames[inst.calendarId]),
+                        )
+                    }
+                    RecapOccurrence(
+                        startTs = inst.startTs,
+                        endTs = inst.endTs,
+                        startDay = DateTimeUtils.occurrenceStartDay(inst.startTs, inst.startDay, inst.isAllDay, zone),
+                        endDay = DateTimeUtils.occurrenceEndDay(inst.startTs, inst.endTs, inst.endDay, inst.isAllDay, zone),
+                        isAllDay = inst.isAllDay,
+                        calendarId = id,
+                        title = inst.title,
+                        isRepeating = inst.hasRrule || inst.originalId != null,
+                    )
+                }
+                RecapOccurrences(occurrences, calendars)
+            }
+        } catch (e: SecurityException) {
+            Log.w(TAG, "Calendar permission revoked, year recap uses Room only", e)
+            RecapOccurrences(emptyList(), emptyMap())
+        }
+
+    /** Device calendars the user enabled and didn't hide; none when the feature is off. */
+    private suspend fun visibleDeviceCalendarIds(): Set<Long> {
+        if (!dataStore.getDeviceCalendarsEnabled()) return emptySet()
+        return dataStore.getEnabledDeviceCalendarIds() - dataStore.getHiddenDeviceCalendarIds()
     }
 
     private suspend fun loadOccurrencesForRange(
@@ -186,10 +281,7 @@ class InsightsRepository @Inject constructor(
         endDayCode: Int
     ): Pair<List<SimpleOccurrence>, Map<Long, Pair<String, Int>>> {
         return try {
-            val featureEnabled = dataStore.getDeviceCalendarsEnabled()
-            val enabledIds = if (featureEnabled) dataStore.getEnabledDeviceCalendarIds() else emptySet()
-            val hiddenIds = if (featureEnabled) dataStore.getHiddenDeviceCalendarIds() else emptySet()
-            val visibleIds = enabledIds - hiddenIds
+            val visibleIds = visibleDeviceCalendarIds()
             if (visibleIds.isEmpty()) return emptyList<SimpleOccurrence>() to emptyMap()
 
             val hideDeclined = !dataStore.getShowDeclinedEvents()

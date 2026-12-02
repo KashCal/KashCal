@@ -1685,4 +1685,110 @@
     <string name="print_doc_numbers_note">Нөмірлер мәліметтерге сәйкес келеді, онда әр оқиға толық көрсетілген.</string>
     <string name="print_doc_times_in">Уақыт %1$s бойынша көрсетілген</string>
 
+    <!-- ==================== Year recap ("Your 2026"): share card ==================== -->
+    <string name="recap_card_eyebrow">МЕНІҢ %1$s ЖЫЛЫМ</string>
+    <string name="recap_persona_early_bird">Ерте тұратын</string>
+    <string name="recap_persona_night_owl">Кешкі белсенді</string>
+    <string name="recap_persona_weekend_warrior">Демалыс күнгі батыр</string>
+    <string name="recap_persona_creature_of_habit">Әдет адамы</string>
+    <string name="recap_persona_juggler">Жонглёр</string>
+    <string name="recap_persona_free_spirit">Еркін жан</string>
+    <string name="recap_persona_sprinter">Спринтер</string>
+    <string name="recap_persona_steady">Тұрақты</string>
+    <plurals name="recap_persona_early_bird_line">
+        <item quantity="one">%1$d күн %2$s дейін басталды</item>
+        <item quantity="other">%1$d күн %2$s дейін басталды</item>
+    </plurals>
+    <plurals name="recap_persona_night_owl_line">
+        <item quantity="one">%1$d күн %2$s кейін жалғасты</item>
+        <item quantity="other">%1$d күн %2$s кейін жалғасты</item>
+    </plurals>
+    <string name="recap_persona_weekend_warrior_line">Сағаттарыңыздың %1$d%% демалыс күндеріне келді</string>
+    <string name="recap_persona_creature_of_habit_line">Оқиғаларыңыздың %1$d%% қайталанатын болды</string>
+    <plurals name="recap_persona_juggler_line">
+        <item quantity="one">%2$d не одан көп оқиғасы бар %1$d күн</item>
+        <item quantity="other">%2$d не одан көп оқиғасы бар %1$d күн</item>
+    </plurals>
+    <string name="recap_persona_free_spirit_line">Күндеріңіздің %1$d%% бос болды</string>
+    <string name="recap_persona_sprinter_line">%1$s әдеттегі айыңыздан %2$s есе көп болды</string>
+    <string name="recap_persona_steady_line">Әр ай әдеттегіге жақын болды</string>
+    <plurals name="recap_tile_hours">
+        <item quantity="one">сағат</item>
+        <item quantity="other">сағат</item>
+    </plurals>
+    <plurals name="recap_tile_events">
+        <item quantity="one">оқиға</item>
+        <item quantity="other">оқиға</item>
+    </plurals>
+    <string name="recap_tile_top_calendar_share">негізгі күнтізбе, %1$d%%</string>
+    <string name="recap_percent">%1$d%%</string>
+    <string name="recap_tile_top_calendar">негізгі күнтізбе</string>
+    <string name="recap_tile_busiest_month">ең жүктелген ай</string>
+    <plurals name="recap_tile_free_days">
+        <item quantity="one">өзіңізге арналған күн</item>
+        <item quantity="other">өзіңізге арналған күн</item>
+    </plurals>
+
+    <!-- ==================== Year recap ("Your 2026"): story pages ==================== -->
+    <string name="recap_cover_title">Сіздің %1$s жылыңыз</string>
+    <string name="recap_cover_line">Жылыңызға шолу</string>
+    <string name="recap_page_label">СІЗДІҢ %1$s ЖЫЛЫҢЫЗ</string>
+    <plurals name="recap_hours_unit">
+        <item quantity="one">күнтізбеңіздегі сағат</item>
+        <item quantity="other">күнтізбеңіздегі сағат</item>
+    </plurals>
+    <plurals name="recap_hours_since_unit">
+        <item quantity="one">%1$s бастап сағат</item>
+        <item quantity="other">%1$s бастап сағат</item>
+    </plurals>
+    <plurals name="recap_events_unit">
+        <item quantity="one">күнтізбеңіздегі оқиға</item>
+        <item quantity="other">күнтізбеңіздегі оқиға</item>
+    </plurals>
+    <plurals name="recap_events_count">
+        <item quantity="one">%1$s оқиға</item>
+        <item quantity="other">%1$s оқиға</item>
+    </plurals>
+    <plurals name="recap_hours_days">
+        <item quantity="one">Бұл %1$d күннен артық</item>
+        <item quantity="other">Бұл %1$d күннен артық</item>
+    </plurals>
+    <string name="recap_hours_december">Желтоқсанның қалған күндерін қоса.</string>
+    <string name="recap_since_body">Синхрондау тарихыңыз %1$s басталады.</string>
+    <string name="recap_keep_full_year">Толық жылды сақтау</string>
+    <string name="recap_sync_settings">Синхрондау параметрлері</string>
+    <string name="recap_top_calendar_title">Уақытыңыздың көбі осында өтті: %1$s</string>
+    <string name="recap_top_calendar_title_unnamed">Уақытыңыздың көбі бір күнтізбеге кетті</string>
+    <string name="recap_top_calendar_next">Келесісі: %1$s, %2$d%%.</string>
+    <string name="recap_busiest_month_title">Ең жүктелген айыңыз: %1$s</string>
+    <plurals name="recap_busiest_day">
+        <item quantity="one">Ең жүктелген күніңіз: %1$s, %2$d оқиға.</item>
+        <item quantity="other">Ең жүктелген күніңіз: %1$s, %2$d оқиға.</item>
+    </plurals>
+    <plurals name="recap_repeats_title">
+        <item quantity="one">%1$s, %2$d рет</item>
+        <item quantity="other">%1$s, %2$d рет</item>
+    </plurals>
+    <plurals name="recap_repeats_next">
+        <item quantity="one">Содан кейін %1$s, %2$d рет.</item>
+        <item quantity="other">Содан кейін %1$s, %2$d рет.</item>
+    </plurals>
+    <plurals name="recap_free_days_big">
+        <item quantity="one">%1$d күн</item>
+        <item quantity="other">%1$d күн</item>
+    </plurals>
+    <string name="recap_free_days_unit">ештеңе жоспарланбаған</string>
+    <plurals name="recap_free_days_title">
+        <item quantity="one">Өзіңізге арналған %1$d күн</item>
+        <item quantity="other">Өзіңізге арналған %1$d күн</item>
+    </plurals>
+    <string name="recap_free_run">Ең ұзақ кезең: %1$s – %2$s.</string>
+    <string name="recap_last_title">%1$s жылы үшін!</string>
+    <string name="recap_support_title">Серверде емес, телефоныңызда жасалды</string>
+    <string name="recap_support_detail">Жарнамасыз, бақылаусыз. KashCal осылай қалуына көмектесіңіз.</string>
+    <string name="recap_cd_calendars">Күнтізбелер бойынша сағаттар: %1$s</string>
+    <string name="recap_cd_months">Айлар бойынша оқиғалар: %1$s</string>
+    <string name="recap_cd_repeats">Ең жиі қайталанғандар: %1$s</string>
+    <string name="recap_drawer_row_new_cd">%1$s, жаңа</string>
+
 </resources>

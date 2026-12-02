@@ -1601,4 +1601,94 @@
     <string name="print_doc_numbers_note">နံပါတ်များသည် ပွဲတိုင်းကို အပြည့်အစုံ ဖော်ပြထားသော အသေးစိတ်နှင့် ကိုက်ညီသည်။</string>
     <string name="print_doc_times_in">အချိန်များကို %1$s ဖြင့် ပြသထားသည်</string>
 
+    <!-- ==================== Year recap ("Your 2026"): share card ==================== -->
+    <string name="recap_card_eyebrow">ကျွန်ုပ်၏ %1$s</string>
+    <string name="recap_persona_early_bird">စောစောစတင်သူ</string>
+    <string name="recap_persona_night_owl">ညနက်အထိ တက်ကြွသူ</string>
+    <string name="recap_persona_weekend_warrior">ပိတ်ရက် တက်ကြွသူ</string>
+    <string name="recap_persona_creature_of_habit">အလေ့အထ စွဲမြဲသူ</string>
+    <string name="recap_persona_juggler">အလုပ်များစွာ ကိုင်တွယ်သူ</string>
+    <string name="recap_persona_free_spirit">လွတ်လပ်သော စိတ်ဓာတ်ရှင်</string>
+    <string name="recap_persona_sprinter">အရှိန်ပြင်းပြင်း လုပ်သူ</string>
+    <string name="recap_persona_steady">တည်ငြိမ်သူ</string>
+    <plurals name="recap_persona_early_bird_line">
+        <item quantity="other">%2$s မတိုင်မီ စတင်ခဲ့သော ရက် %1$d ရက်</item>
+    </plurals>
+    <plurals name="recap_persona_night_owl_line">
+        <item quantity="other">%2$s ကျော်အထိ ကြာခဲ့သော ရက် %1$d ရက်</item>
+    </plurals>
+    <string name="recap_persona_weekend_warrior_line">သင့်နာရီများ၏ %1$d%% သည် ပိတ်ရက်များတွင် ဖြစ်သည်</string>
+    <string name="recap_persona_creature_of_habit_line">သင့်ပွဲများ၏ %1$d%% သည် ထပ်တလဲလဲ ပွဲများ ဖြစ်သည်</string>
+    <plurals name="recap_persona_juggler_line">
+        <item quantity="other">ပွဲ %2$d ခု သို့မဟုတ် ထို့ထက်ပိုသော ရက် %1$d ရက်</item>
+    </plurals>
+    <string name="recap_persona_free_spirit_line">သင့်ရက်များ၏ %1$d%% သည် အားလပ်ခဲ့သည်</string>
+    <string name="recap_persona_sprinter_line">%1$s သည် သင့်ပုံမှန်လ၏ %2$s ဆ ဖြစ်ခဲ့သည်</string>
+    <string name="recap_persona_steady_line">လတိုင်း ပုံမှန်နှင့် နီးစပ်သည်</string>
+    <plurals name="recap_tile_hours">
+        <item quantity="other">နာရီ</item>
+    </plurals>
+    <plurals name="recap_tile_events">
+        <item quantity="other">ပွဲ</item>
+    </plurals>
+    <string name="recap_tile_top_calendar_share">ထိပ်ဆုံး ပြက္ခဒိန်၊ %1$d%%</string>
+    <string name="recap_percent">%1$d%%</string>
+    <string name="recap_tile_top_calendar">ထိပ်ဆုံး ပြက္ခဒိန်</string>
+    <string name="recap_tile_busiest_month">အလုပ်အများဆုံး လ</string>
+    <plurals name="recap_tile_free_days">
+        <item quantity="other">ကိုယ့်အတွက် ရက်</item>
+    </plurals>
+
+    <!-- ==================== Year recap ("Your 2026"): story pages ==================== -->
+    <string name="recap_cover_title">သင့် %1$s</string>
+    <string name="recap_cover_line">သင့်နှစ်ကို ပြန်ကြည့်ခြင်း</string>
+    <string name="recap_page_label">သင့် %1$s</string>
+    <plurals name="recap_hours_unit">
+        <item quantity="other">သင့်ပြက္ခဒိန်ပေါ်ရှိ နာရီ</item>
+    </plurals>
+    <plurals name="recap_hours_since_unit">
+        <item quantity="other">%1$s ကတည်းက နာရီ</item>
+    </plurals>
+    <plurals name="recap_events_unit">
+        <item quantity="other">သင့်ပြက္ခဒိန်ပေါ်ရှိ ပွဲ</item>
+    </plurals>
+    <plurals name="recap_events_count">
+        <item quantity="other">ပွဲ %1$s ခု</item>
+    </plurals>
+    <plurals name="recap_hours_days">
+        <item quantity="other">၎င်းသည် %1$d ရက်ထက် ပိုသည်</item>
+    </plurals>
+    <string name="recap_hours_december">ဒီဇင်ဘာလ ကျန်ရက်များ အပါအဝင်။</string>
+    <string name="recap_since_body">သင့်ချိန်ကိုက်မှတ်တမ်းသည် %1$s တွင် စတင်သည်။</string>
+    <string name="recap_keep_full_year">တစ်နှစ်လုံး ထား</string>
+    <string name="recap_sync_settings">ချိန်ကိုက် ဆက်တင်များ</string>
+    <string name="recap_top_calendar_title">သင့်အချိန်အများစု %1$s တွင် ကုန်ခဲ့သည်</string>
+    <string name="recap_top_calendar_title_unnamed">သင့်အချိန်အများစု ပြက္ခဒိန်တစ်ခုတွင် ကုန်ခဲ့သည်</string>
+    <string name="recap_top_calendar_next">နောက်တစ်ခုမှာ %1$s၊ %2$d%%။</string>
+    <string name="recap_busiest_month_title">%1$s သည် သင့်အလုပ်အများဆုံး လ ဖြစ်သည်</string>
+    <plurals name="recap_busiest_day">
+        <item quantity="other">သင့်အလုပ်အများဆုံးနေ့- %1$s၊ ပွဲ %2$d ခု။</item>
+    </plurals>
+    <plurals name="recap_repeats_title">
+        <item quantity="other">%1$s၊ %2$d ကြိမ်</item>
+    </plurals>
+    <plurals name="recap_repeats_next">
+        <item quantity="other">ထို့နောက် %1$s၊ %2$d ကြိမ်။</item>
+    </plurals>
+    <plurals name="recap_free_days_big">
+        <item quantity="other">%1$d ရက်</item>
+    </plurals>
+    <string name="recap_free_days_unit">ဘာမှ စီစဉ်မထားသော</string>
+    <plurals name="recap_free_days_title">
+        <item quantity="other">ကိုယ့်အတွက် ရက် %1$d ရက်</item>
+    </plurals>
+    <string name="recap_free_run">အရှည်ဆုံးကာလ- %1$s မှ %2$s အထိ။</string>
+    <string name="recap_last_title">%1$s အတွက် ဂုဏ်ပြုကြစို့</string>
+    <string name="recap_support_title">ဆာဗာပေါ်တွင် မဟုတ်ဘဲ သင့်ဖုန်းပေါ်တွင် ပြုလုပ်ထားသည်</string>
+    <string name="recap_support_detail">ကြော်ငြာမရှိ၊ ခြေရာခံခြင်းမရှိ။ KashCal ကို ဤအတိုင်း ဆက်ရှိစေရန် ကူညီပါ။</string>
+    <string name="recap_cd_calendars">ပြက္ခဒိန်အလိုက် နာရီ- %1$s</string>
+    <string name="recap_cd_months">လအလိုက် ပွဲများ- %1$s</string>
+    <string name="recap_cd_repeats">အများဆုံး ထပ်ခဲ့သည်- %1$s</string>
+    <string name="recap_drawer_row_new_cd">%1$s၊ အသစ်</string>
+
 </resources>

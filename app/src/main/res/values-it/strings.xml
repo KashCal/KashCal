@@ -1728,4 +1728,110 @@
     <string name="print_doc_numbers_note">I numeri rimandano ai dettagli, che elencano ogni evento per intero.</string>
     <string name="print_doc_times_in">Orari in %1$s</string>
 
+    <!-- ==================== Year recap ("Your 2026"): share card ==================== -->
+    <string name="recap_card_eyebrow">IL MIO %1$s</string>
+    <string name="recap_persona_early_bird">Mattiniero</string>
+    <string name="recap_persona_night_owl">Nottambulo</string>
+    <string name="recap_persona_weekend_warrior">Re del weekend</string>
+    <string name="recap_persona_creature_of_habit">Abitudinario</string>
+    <string name="recap_persona_juggler">Giocoliere</string>
+    <string name="recap_persona_free_spirit">Spirito libero</string>
+    <string name="recap_persona_sprinter">Scattista</string>
+    <string name="recap_persona_steady">Costante</string>
+    <plurals name="recap_persona_early_bird_line">
+        <item quantity="one">%1$d giorno è iniziato prima delle %2$s</item>
+        <item quantity="other">%1$d giorni sono iniziati prima delle %2$s</item>
+    </plurals>
+    <plurals name="recap_persona_night_owl_line">
+        <item quantity="one">%1$d giorno è finito dopo le %2$s</item>
+        <item quantity="other">%1$d giorni sono finiti dopo le %2$s</item>
+    </plurals>
+    <string name="recap_persona_weekend_warrior_line">Il %1$d%% delle tue ore era nel weekend</string>
+    <string name="recap_persona_creature_of_habit_line">Il %1$d%% dei tuoi eventi erano ricorrenti</string>
+    <plurals name="recap_persona_juggler_line">
+        <item quantity="one">%1$d giorno con %2$d o più eventi</item>
+        <item quantity="other">%1$d giorni con %2$d o più eventi</item>
+    </plurals>
+    <string name="recap_persona_free_spirit_line">Il %1$d%% dei tuoi giorni era libero</string>
+    <string name="recap_persona_sprinter_line">%1$s è stato %2$s volte il tuo mese tipico</string>
+    <string name="recap_persona_steady_line">Ogni mese vicino al solito</string>
+    <plurals name="recap_tile_hours">
+        <item quantity="one">ora</item>
+        <item quantity="other">ore</item>
+    </plurals>
+    <plurals name="recap_tile_events">
+        <item quantity="one">evento</item>
+        <item quantity="other">eventi</item>
+    </plurals>
+    <string name="recap_tile_top_calendar_share">calendario principale, %1$d%%</string>
+    <string name="recap_percent">%1$d%%</string>
+    <string name="recap_tile_top_calendar">calendario principale</string>
+    <string name="recap_tile_busiest_month">mese più impegnato</string>
+    <plurals name="recap_tile_free_days">
+        <item quantity="one">giorno per te</item>
+        <item quantity="other">giorni per te</item>
+    </plurals>
+
+    <!-- ==================== Year recap ("Your 2026"): story pages ==================== -->
+    <string name="recap_cover_title">Il tuo %1$s</string>
+    <string name="recap_cover_line">Uno sguardo al tuo anno</string>
+    <string name="recap_page_label">IL TUO %1$s</string>
+    <plurals name="recap_hours_unit">
+        <item quantity="one">ora nel tuo calendario</item>
+        <item quantity="other">ore nel tuo calendario</item>
+    </plurals>
+    <plurals name="recap_hours_since_unit">
+        <item quantity="one">ora dal %1$s</item>
+        <item quantity="other">ore dal %1$s</item>
+    </plurals>
+    <plurals name="recap_events_unit">
+        <item quantity="one">evento nel tuo calendario</item>
+        <item quantity="other">eventi nel tuo calendario</item>
+    </plurals>
+    <plurals name="recap_events_count">
+        <item quantity="one">%1$s evento</item>
+        <item quantity="other">%1$s eventi</item>
+    </plurals>
+    <plurals name="recap_hours_days">
+        <item quantity="one">Più di %1$d giorno</item>
+        <item quantity="other">Più di %1$d giorni</item>
+    </plurals>
+    <string name="recap_hours_december">Compreso il resto di dicembre.</string>
+    <string name="recap_since_body">La tua cronologia di sincronizzazione inizia il %1$s.</string>
+    <string name="recap_keep_full_year">Conserva un anno intero</string>
+    <string name="recap_sync_settings">Impostazioni di sincronizzazione</string>
+    <string name="recap_top_calendar_title">Gran parte del tuo tempo è andata a %1$s</string>
+    <string name="recap_top_calendar_title_unnamed">Gran parte del tuo tempo è andata a un calendario</string>
+    <string name="recap_top_calendar_next">Poi %1$s, al %2$d%%.</string>
+    <string name="recap_busiest_month_title">%1$s è stato il tuo mese più impegnato</string>
+    <plurals name="recap_busiest_day">
+        <item quantity="one">Il tuo giorno più impegnato: %1$s, %2$d evento.</item>
+        <item quantity="other">Il tuo giorno più impegnato: %1$s, %2$d eventi.</item>
+    </plurals>
+    <plurals name="recap_repeats_title">
+        <item quantity="one">%1$s, %2$d volta</item>
+        <item quantity="other">%1$s, %2$d volte</item>
+    </plurals>
+    <plurals name="recap_repeats_next">
+        <item quantity="one">Poi %1$s, %2$d volta.</item>
+        <item quantity="other">Poi %1$s, %2$d volte.</item>
+    </plurals>
+    <plurals name="recap_free_days_big">
+        <item quantity="one">%1$d giorno</item>
+        <item quantity="other">%1$d giorni</item>
+    </plurals>
+    <string name="recap_free_days_unit">senza impegni</string>
+    <plurals name="recap_free_days_title">
+        <item quantity="one">%1$d giorno per te</item>
+        <item quantity="other">%1$d giorni per te</item>
+    </plurals>
+    <string name="recap_free_run">Il periodo più lungo: dal %1$s al %2$s.</string>
+    <string name="recap_last_title">Al %1$s!</string>
+    <string name="recap_support_title">Calcolato sul tuo telefono, non su un server</string>
+    <string name="recap_support_detail">Niente pubblicità né tracciamento. Aiuta KashCal a restare così.</string>
+    <string name="recap_cd_calendars">Ore per calendario: %1$s</string>
+    <string name="recap_cd_months">Eventi al mese: %1$s</string>
+    <string name="recap_cd_repeats">I più ripetuti: %1$s</string>
+    <string name="recap_drawer_row_new_cd">%1$s, nuovo</string>
+
 </resources>

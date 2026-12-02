@@ -1685,4 +1685,110 @@
     <string name="print_doc_numbers_note">Zenbakiak xehetasunekin bat datoz; han gertaera guztiak osorik ageri dira.</string>
     <string name="print_doc_times_in">Orduak %1$s ordu-zonan</string>
 
+    <!-- ==================== Year recap ("Your 2026"): share card ==================== -->
+    <string name="recap_card_eyebrow">NIRE %1$s</string>
+    <string name="recap_persona_early_bird">Goiztiarra</string>
+    <string name="recap_persona_night_owl">Gau-txoria</string>
+    <string name="recap_persona_weekend_warrior">Asteburuzalea</string>
+    <string name="recap_persona_creature_of_habit">Ohitura-zalea</string>
+    <string name="recap_persona_juggler">Malabarista</string>
+    <string name="recap_persona_free_spirit">Izpiritu askea</string>
+    <string name="recap_persona_sprinter">Boladaka</string>
+    <string name="recap_persona_steady">Erregularra</string>
+    <plurals name="recap_persona_early_bird_line">
+        <item quantity="one">Egun %1$d %2$s baino lehen hasi zen</item>
+        <item quantity="other">%1$d egun %2$s baino lehen hasi ziren</item>
+    </plurals>
+    <plurals name="recap_persona_night_owl_line">
+        <item quantity="one">Egun %1$d %2$s baino haratago luzatu zen</item>
+        <item quantity="other">%1$d egun %2$s baino haratago luzatu ziren</item>
+    </plurals>
+    <string name="recap_persona_weekend_warrior_line">Zure orduen %1$d%% asteburuetan izan zen</string>
+    <string name="recap_persona_creature_of_habit_line">Zure gertaeren %1$d%% errepikapenak ziren</string>
+    <plurals name="recap_persona_juggler_line">
+        <item quantity="one">Egun %1$d, %2$d gertaera edo gehiagorekin</item>
+        <item quantity="other">%1$d egun, %2$d gertaera edo gehiagorekin</item>
+    </plurals>
+    <string name="recap_persona_free_spirit_line">Zure egunen %1$d%% libre egon ziren</string>
+    <string name="recap_persona_sprinter_line">%1$s ohiko hilabete baten %2$s halako izan zen</string>
+    <string name="recap_persona_steady_line">Hilabete guztiak ohikotik gertu</string>
+    <plurals name="recap_tile_hours">
+        <item quantity="one">ordu</item>
+        <item quantity="other">ordu</item>
+    </plurals>
+    <plurals name="recap_tile_events">
+        <item quantity="one">gertaera</item>
+        <item quantity="other">gertaera</item>
+    </plurals>
+    <string name="recap_tile_top_calendar_share">egutegi nagusia, %1$d%%</string>
+    <string name="recap_percent">%1$d%%</string>
+    <string name="recap_tile_top_calendar">egutegi nagusia</string>
+    <string name="recap_tile_busiest_month">hilabeterik okupatuena</string>
+    <plurals name="recap_tile_free_days">
+        <item quantity="one">egun zuretzat</item>
+        <item quantity="other">egun zuretzat</item>
+    </plurals>
+
+    <!-- ==================== Year recap ("Your 2026"): story pages ==================== -->
+    <string name="recap_cover_title">Zure %1$s</string>
+    <string name="recap_cover_line">Zure urteari begirada bat</string>
+    <string name="recap_page_label">ZURE %1$s</string>
+    <plurals name="recap_hours_unit">
+        <item quantity="one">ordu zure egutegian</item>
+        <item quantity="other">ordu zure egutegian</item>
+    </plurals>
+    <plurals name="recap_hours_since_unit">
+        <item quantity="one">ordu, %1$s geroztik</item>
+        <item quantity="other">ordu, %1$s geroztik</item>
+    </plurals>
+    <plurals name="recap_events_unit">
+        <item quantity="one">gertaera zure egutegian</item>
+        <item quantity="other">gertaera zure egutegian</item>
+    </plurals>
+    <plurals name="recap_events_count">
+        <item quantity="one">Gertaera %1$s</item>
+        <item quantity="other">%1$s gertaera</item>
+    </plurals>
+    <plurals name="recap_hours_days">
+        <item quantity="one">Egun %1$d baino gehiago da hori</item>
+        <item quantity="other">%1$d egun baino gehiago da hori</item>
+    </plurals>
+    <string name="recap_hours_december">Abenduaren gainerakoa barne.</string>
+    <string name="recap_since_body">Zure sinkronizazio-historiaren hasiera: %1$s.</string>
+    <string name="recap_keep_full_year">Gorde urte oso bat</string>
+    <string name="recap_sync_settings">Sinkronizazio-ezarpenak</string>
+    <string name="recap_top_calendar_title">Zure denboraren zatirik handiena: %1$s</string>
+    <string name="recap_top_calendar_title_unnamed">Zure denboraren zatirik handiena egutegi bakar batean joan zen</string>
+    <string name="recap_top_calendar_next">Ondoren, %1$s: %2$d%%.</string>
+    <string name="recap_busiest_month_title">%1$s izan zen zure hilabeterik okupatuena</string>
+    <plurals name="recap_busiest_day">
+        <item quantity="one">Zure egunik okupatuena: %1$s, gertaera %2$d.</item>
+        <item quantity="other">Zure egunik okupatuena: %1$s, %2$d gertaera.</item>
+    </plurals>
+    <plurals name="recap_repeats_title">
+        <item quantity="one">%1$s, %2$d aldiz</item>
+        <item quantity="other">%1$s, %2$d aldiz</item>
+    </plurals>
+    <plurals name="recap_repeats_next">
+        <item quantity="one">Ondoren, %1$s, %2$d aldiz.</item>
+        <item quantity="other">Ondoren, %1$s, %2$d aldiz.</item>
+    </plurals>
+    <plurals name="recap_free_days_big">
+        <item quantity="one">Egun %1$d</item>
+        <item quantity="other">%1$d egun</item>
+    </plurals>
+    <string name="recap_free_days_unit">ezer programatu gabe</string>
+    <plurals name="recap_free_days_title">
+        <item quantity="one">Egun %1$d zuretzat</item>
+        <item quantity="other">%1$d egun zuretzat</item>
+    </plurals>
+    <string name="recap_free_run">Tarterik luzeena: %1$s eta %2$s artean.</string>
+    <string name="recap_last_title">Topa %1$s urteari!</string>
+    <string name="recap_support_title">Zure telefonoan egina, ez zerbitzari batean</string>
+    <string name="recap_support_detail">Iragarkirik eta jarraipenik gabe. Lagundu KashCal horrela mantentzen.</string>
+    <string name="recap_cd_calendars">Orduak egutegika: %1$s</string>
+    <string name="recap_cd_months">Gertaerak hilabeteka: %1$s</string>
+    <string name="recap_cd_repeats">Errepikatuenak: %1$s</string>
+    <string name="recap_drawer_row_new_cd">%1$s, berria</string>
+
 </resources>

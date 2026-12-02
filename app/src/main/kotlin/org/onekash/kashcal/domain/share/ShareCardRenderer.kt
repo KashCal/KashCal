@@ -57,9 +57,8 @@ fun scaleToShareCardOutput(source: Bitmap): Bitmap {
  * Writes a [GraphicsLayer]'s captured card to a PNG in the cache and returns its FileProvider
  * [Uri] for sharing.
  *
- * The host composable ([org.onekash.kashcal.ui.components.share.ShareCardSheet]) records the layer
- * inside `Modifier.drawWithContent` (`graphicsLayer.record { drawContent() }`, then
- * `drawLayer(graphicsLayer)`); this class does only the I/O. The capture, at the device's native
+ * [org.onekash.kashcal.ui.components.share.CardCapture] records the layer on screen; this class
+ * does only the I/O. The capture, at the device's native
  * density, is scaled by [scaleToShareCardOutput] so every device writes the same size.
  *
  * Bitmaps are recycled after the write. When compression fails or throws, the cache file is

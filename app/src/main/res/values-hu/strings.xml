@@ -1684,4 +1684,110 @@
     <string name="print_doc_numbers_note">A számok a részletekben szereplő tételekhez tartoznak, ahol minden esemény teljes egészében szerepel.</string>
     <string name="print_doc_times_in">Időzóna: %1$s</string>
 
+    <!-- ==================== Year recap ("Your 2026"): share card ==================== -->
+    <string name="recap_card_eyebrow">%1$s, AZ ÉN ÉVEM</string>
+    <string name="recap_persona_early_bird">Korán kelő</string>
+    <string name="recap_persona_night_owl">Éjszakai bagoly</string>
+    <string name="recap_persona_weekend_warrior">Hétvégi hős</string>
+    <string name="recap_persona_creature_of_habit">A megszokás embere</string>
+    <string name="recap_persona_juggler">Zsonglőr</string>
+    <string name="recap_persona_free_spirit">Szabad lélek</string>
+    <string name="recap_persona_sprinter">Hajrázó</string>
+    <string name="recap_persona_steady">Kiegyensúlyozott</string>
+    <plurals name="recap_persona_early_bird_line">
+        <item quantity="one">%1$d nap kezdődött %2$s előtt</item>
+        <item quantity="other">%1$d nap kezdődött %2$s előtt</item>
+    </plurals>
+    <plurals name="recap_persona_night_owl_line">
+        <item quantity="one">%1$d nap nyúlt %2$s utánra</item>
+        <item quantity="other">%1$d nap nyúlt %2$s utánra</item>
+    </plurals>
+    <string name="recap_persona_weekend_warrior_line">Óráid %1$d%%-a hétvégére esett</string>
+    <string name="recap_persona_creature_of_habit_line">Eseményeid %1$d%%-a ismétlődő volt</string>
+    <plurals name="recap_persona_juggler_line">
+        <item quantity="one">%1$d nap legalább %2$d eseménnyel</item>
+        <item quantity="other">%1$d nap legalább %2$d eseménnyel</item>
+    </plurals>
+    <string name="recap_persona_free_spirit_line">Napjaid %1$d%%-a szabad volt</string>
+    <string name="recap_persona_sprinter_line">%1$s: %2$s× egy szokásos hónapodhoz képest</string>
+    <string name="recap_persona_steady_line">Minden hónap a szokásos körül</string>
+    <plurals name="recap_tile_hours">
+        <item quantity="one">óra</item>
+        <item quantity="other">óra</item>
+    </plurals>
+    <plurals name="recap_tile_events">
+        <item quantity="one">esemény</item>
+        <item quantity="other">esemény</item>
+    </plurals>
+    <string name="recap_tile_top_calendar_share">fő naptár, %1$d%%</string>
+    <string name="recap_percent">%1$d%%</string>
+    <string name="recap_tile_top_calendar">fő naptár</string>
+    <string name="recap_tile_busiest_month">legzsúfoltabb hónap</string>
+    <plurals name="recap_tile_free_days">
+        <item quantity="one">nap csak magadra</item>
+        <item quantity="other">nap csak magadra</item>
+    </plurals>
+
+    <!-- ==================== Year recap ("Your 2026"): story pages ==================== -->
+    <string name="recap_cover_title">%1$s, a te éved</string>
+    <string name="recap_cover_line">Visszatekintés az évedre</string>
+    <string name="recap_page_label">%1$s, A TE ÉVED</string>
+    <plurals name="recap_hours_unit">
+        <item quantity="one">óra a naptáradban</item>
+        <item quantity="other">óra a naptáradban</item>
+    </plurals>
+    <plurals name="recap_hours_since_unit">
+        <item quantity="one">óra %1$s óta</item>
+        <item quantity="other">óra %1$s óta</item>
+    </plurals>
+    <plurals name="recap_events_unit">
+        <item quantity="one">esemény a naptáradban</item>
+        <item quantity="other">esemény a naptáradban</item>
+    </plurals>
+    <plurals name="recap_events_count">
+        <item quantity="one">%1$s esemény</item>
+        <item quantity="other">%1$s esemény</item>
+    </plurals>
+    <plurals name="recap_hours_days">
+        <item quantity="one">Ez több mint %1$d nap</item>
+        <item quantity="other">Ez több mint %1$d nap</item>
+    </plurals>
+    <string name="recap_hours_december">A december hátralévő részével együtt.</string>
+    <string name="recap_since_body">A szinkronizált időszak kezdete: %1$s.</string>
+    <string name="recap_keep_full_year">Teljes év megtartása</string>
+    <string name="recap_sync_settings">Szinkronizálási beállítások</string>
+    <string name="recap_top_calendar_title">Időd nagy része ide ment: %1$s</string>
+    <string name="recap_top_calendar_title_unnamed">Időd nagy része egyetlen naptárra ment</string>
+    <string name="recap_top_calendar_next">Utána: %1$s, %2$d%%.</string>
+    <string name="recap_busiest_month_title">%1$s volt a legzsúfoltabb hónapod</string>
+    <plurals name="recap_busiest_day">
+        <item quantity="one">Legzsúfoltabb napod: %1$s, %2$d esemény.</item>
+        <item quantity="other">Legzsúfoltabb napod: %1$s, %2$d esemény.</item>
+    </plurals>
+    <plurals name="recap_repeats_title">
+        <item quantity="one">%1$s, %2$d alkalom</item>
+        <item quantity="other">%1$s, %2$d alkalom</item>
+    </plurals>
+    <plurals name="recap_repeats_next">
+        <item quantity="one">Aztán %1$s, %2$d alkalom.</item>
+        <item quantity="other">Aztán %1$s, %2$d alkalom.</item>
+    </plurals>
+    <plurals name="recap_free_days_big">
+        <item quantity="one">%1$d nap</item>
+        <item quantity="other">%1$d nap</item>
+    </plurals>
+    <string name="recap_free_days_unit">semmi sem volt betervezve</string>
+    <plurals name="recap_free_days_title">
+        <item quantity="one">%1$d nap csak magadra</item>
+        <item quantity="other">%1$d nap csak magadra</item>
+    </plurals>
+    <string name="recap_free_run">A leghosszabb szakasz: %1$s – %2$s.</string>
+    <string name="recap_last_title">Jöjjön %1$s!</string>
+    <string name="recap_support_title">A telefonodon készült, nem szerveren</string>
+    <string name="recap_support_detail">Nincs reklám, nincs követés. Segíts, hogy a KashCal így maradjon.</string>
+    <string name="recap_cd_calendars">Órák naptáranként: %1$s</string>
+    <string name="recap_cd_months">Események havonta: %1$s</string>
+    <string name="recap_cd_repeats">Legtöbbször ismétlődő: %1$s</string>
+    <string name="recap_drawer_row_new_cd">%1$s, új</string>
+
 </resources>

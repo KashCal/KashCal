@@ -38,7 +38,7 @@ import org.robolectric.shadows.ShadowDialog
 
 /**
  * Tests [WhatsNewBanner] through the sheet a user sees: paging with Next, Back, swipe and system
- * back, which control each page shows ([WhatsNewPagerControls]), that every exit calls onDismiss,
+ * back, which control each page shows ([PagerControls]), that every exit calls onDismiss,
  * the page dots' spoken position, and the "Find it in" path.
  *
  * System back is sent to the sheet's own window, a ComponentDialog, the way the platform delivers

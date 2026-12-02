@@ -1684,4 +1684,110 @@
     <string name="print_doc_numbers_note">De nummers komen overeen met de details, waarin elke afspraak volledig staat.</string>
     <string name="print_doc_times_in">Tijden in %1$s</string>
 
+    <!-- ==================== Year recap ("Your 2026"): share card ==================== -->
+    <string name="recap_card_eyebrow">MIJN %1$s</string>
+    <string name="recap_persona_early_bird">Vroege vogel</string>
+    <string name="recap_persona_night_owl">Nachtuil</string>
+    <string name="recap_persona_weekend_warrior">Weekendstrijder</string>
+    <string name="recap_persona_creature_of_habit">Gewoontedier</string>
+    <string name="recap_persona_juggler">Jongleur</string>
+    <string name="recap_persona_free_spirit">Vrije geest</string>
+    <string name="recap_persona_sprinter">Sprinter</string>
+    <string name="recap_persona_steady">Gelijkmatig</string>
+    <plurals name="recap_persona_early_bird_line">
+        <item quantity="one">%1$d dag begon vóór %2$s</item>
+        <item quantity="other">%1$d dagen begonnen vóór %2$s</item>
+    </plurals>
+    <plurals name="recap_persona_night_owl_line">
+        <item quantity="one">%1$d dag liep door na %2$s</item>
+        <item quantity="other">%1$d dagen liepen door na %2$s</item>
+    </plurals>
+    <string name="recap_persona_weekend_warrior_line">%1$d%% van je uren vielen in het weekend</string>
+    <string name="recap_persona_creature_of_habit_line">%1$d%% van je afspraken waren herhalingen</string>
+    <plurals name="recap_persona_juggler_line">
+        <item quantity="one">%1$d dag met %2$d of meer afspraken</item>
+        <item quantity="other">%1$d dagen met %2$d of meer afspraken</item>
+    </plurals>
+    <string name="recap_persona_free_spirit_line">%1$d%% van je dagen waren vrij</string>
+    <string name="recap_persona_sprinter_line">%1$s was %2$s keer zo druk als je gewone maand</string>
+    <string name="recap_persona_steady_line">Elke maand dicht bij je gemiddelde</string>
+    <plurals name="recap_tile_hours">
+        <item quantity="one">uur</item>
+        <item quantity="other">uur</item>
+    </plurals>
+    <plurals name="recap_tile_events">
+        <item quantity="one">afspraak</item>
+        <item quantity="other">afspraken</item>
+    </plurals>
+    <string name="recap_tile_top_calendar_share">topagenda, %1$d%%</string>
+    <string name="recap_percent">%1$d%%</string>
+    <string name="recap_tile_top_calendar">topagenda</string>
+    <string name="recap_tile_busiest_month">drukste maand</string>
+    <plurals name="recap_tile_free_days">
+        <item quantity="one">dag voor jezelf</item>
+        <item quantity="other">dagen voor jezelf</item>
+    </plurals>
+
+    <!-- ==================== Year recap ("Your 2026"): story pages ==================== -->
+    <string name="recap_cover_title">Jouw %1$s</string>
+    <string name="recap_cover_line">Een terugblik op je jaar</string>
+    <string name="recap_page_label">JOUW %1$s</string>
+    <plurals name="recap_hours_unit">
+        <item quantity="one">uur in je agenda</item>
+        <item quantity="other">uur in je agenda</item>
+    </plurals>
+    <plurals name="recap_hours_since_unit">
+        <item quantity="one">uur sinds %1$s</item>
+        <item quantity="other">uur sinds %1$s</item>
+    </plurals>
+    <plurals name="recap_events_unit">
+        <item quantity="one">afspraak in je agenda</item>
+        <item quantity="other">afspraken in je agenda</item>
+    </plurals>
+    <plurals name="recap_events_count">
+        <item quantity="one">%1$s afspraak</item>
+        <item quantity="other">%1$s afspraken</item>
+    </plurals>
+    <plurals name="recap_hours_days">
+        <item quantity="one">Dat is meer dan %1$d dag</item>
+        <item quantity="other">Dat is meer dan %1$d dagen</item>
+    </plurals>
+    <string name="recap_hours_december">Inclusief de rest van december.</string>
+    <string name="recap_since_body">Je sync-periode begint op %1$s.</string>
+    <string name="recap_keep_full_year">Een heel jaar bewaren</string>
+    <string name="recap_sync_settings">Sync-instellingen</string>
+    <string name="recap_top_calendar_title">De meeste tijd ging naar %1$s</string>
+    <string name="recap_top_calendar_title_unnamed">De meeste tijd ging naar één agenda</string>
+    <string name="recap_top_calendar_next">Daarna kwam %1$s, met %2$d%%.</string>
+    <string name="recap_busiest_month_title">%1$s was je drukste maand</string>
+    <plurals name="recap_busiest_day">
+        <item quantity="one">Je drukste dag: %1$s, %2$d afspraak.</item>
+        <item quantity="other">Je drukste dag: %1$s, %2$d afspraken.</item>
+    </plurals>
+    <plurals name="recap_repeats_title">
+        <item quantity="one">%1$s, %2$d keer</item>
+        <item quantity="other">%1$s, %2$d keer</item>
+    </plurals>
+    <plurals name="recap_repeats_next">
+        <item quantity="one">Daarna %1$s, %2$d keer.</item>
+        <item quantity="other">Daarna %1$s, %2$d keer.</item>
+    </plurals>
+    <plurals name="recap_free_days_big">
+        <item quantity="one">%1$d dag</item>
+        <item quantity="other">%1$d dagen</item>
+    </plurals>
+    <string name="recap_free_days_unit">zonder afspraken</string>
+    <plurals name="recap_free_days_title">
+        <item quantity="one">%1$d dag voor jezelf</item>
+        <item quantity="other">%1$d dagen voor jezelf</item>
+    </plurals>
+    <string name="recap_free_run">De langste periode: %1$s tot %2$s.</string>
+    <string name="recap_last_title">Op %1$s!</string>
+    <string name="recap_support_title">Gemaakt op je telefoon, niet op een server</string>
+    <string name="recap_support_detail">Geen advertenties, geen tracking. Help KashCal zo te houden.</string>
+    <string name="recap_cd_calendars">Uren per agenda: %1$s</string>
+    <string name="recap_cd_months">Afspraken per maand: %1$s</string>
+    <string name="recap_cd_repeats">Vaakst herhaald: %1$s</string>
+    <string name="recap_drawer_row_new_cd">%1$s, nieuw</string>
+
 </resources>

@@ -923,31 +923,43 @@ class AndroidCalendarProviderRepository @Inject constructor(
         eventColor: Int?
     ): Result<Long> = withContext(Dispatchers.IO) {
         try {
-            val values = buildEventValues(title, description, location, startTs, endTs, isAllDay, null, null, timezone, isException = true)
+            val series = readSeriesRow(masterEventId)
+                ?: return@withContext Result.failure(CalendarErrorException(CalendarError.DeviceCalendar.EventNotFound))
+            // The occurrence this row replaces is a slot of the series, so the series' all-day
+            // flag names it, not the flag the row is saved with.
+            val seriesAllDay = series.isAllDay
+            val normalizedOrigTime = if (seriesAllDay)
+                DateTimeUtils.normalizeToUtcMidnight(originalInstanceTime) else originalInstanceTime
+
+            // Without a sync id the series is changed through its EXDATE and the occurrence is
+            // saved as an event of its own ([SeriesRow.hasSyncId] says why).
+            val exclusion = if (series.hasSyncId) null else {
+                mergedExdate(series.exdate, normalizedOrigTime, seriesAllDay)
+                    // Already excluded: a second save from a stale screen would add a second copy.
+                    ?: return@withContext Result.failure(CalendarErrorException(CalendarError.DeviceCalendar.EventNotFound))
+            }
+
+            val isExceptionRow = exclusion == null
+            val values = buildEventValues(
+                title, description, location, startTs, endTs, isAllDay, null, null, timezone, isException = isExceptionRow,
+            )
+            if (isExceptionRow) {
+                values.put(CalendarContract.Events.ORIGINAL_ID, masterEventId)
+                values.put(CalendarContract.Events.ORIGINAL_SYNC_ID, series.syncId)
+                values.put(CalendarContract.Events.ORIGINAL_INSTANCE_TIME, normalizedOrigTime)
+                values.put(CalendarContract.Events.ORIGINAL_ALL_DAY, if (seriesAllDay) 1 else 0)
+                values.put(CalendarContract.Events.STATUS, CalendarContract.Events.STATUS_CONFIRMED)
+            }
             values.put(CalendarContract.Events.CALENDAR_ID, calendarId)
             values.put(CalendarContract.Events.AVAILABILITY, availability)
             eventColor?.let { values.put(CalendarContract.Events.EVENT_COLOR, it) }
-            values.put(CalendarContract.Events.ORIGINAL_ID, masterEventId)
-            val masterSyncId = getMasterSyncId(masterEventId)
-            if (masterSyncId != null) {
-                values.put(CalendarContract.Events.ORIGINAL_SYNC_ID, masterSyncId)
-            }
-            // The occurrence this row replaces is a slot of the series, so the series' all-day
-            // flag names it, not the flag the row is saved with.
-            val seriesAllDay = seriesIsAllDay(masterEventId)
-                ?: return@withContext Result.failure(CalendarErrorException(CalendarError.DeviceCalendar.EventNotFound))
-            val normalizedOrigTime = if (seriesAllDay)
-                DateTimeUtils.normalizeToUtcMidnight(originalInstanceTime) else originalInstanceTime
-            values.put(CalendarContract.Events.ORIGINAL_INSTANCE_TIME, normalizedOrigTime)
-            values.put(CalendarContract.Events.ORIGINAL_ALL_DAY, if (seriesAllDay) 1 else 0)
-            values.put(CalendarContract.Events.STATUS, CalendarContract.Events.STATUS_CONFIRMED)
 
             // Read what the new row copies from the series before any write.
             val reminderRows = reminderRowsForNewRow(reminders, masterEventId)
             val seriesCopy = readSeriesCopy(masterEventId, calendarId, categories = null)
             seriesCopy.putOrganizerInto(values)
 
-            // One batch, so the row and what it copies land together.
+            // One batch, so the row, what it copies and the series' exclusion land together.
             val ops = ArrayList<android.content.ContentProviderOperation>()
             ops.add(
                 android.content.ContentProviderOperation.newInsert(CalendarContract.Events.CONTENT_URI)
@@ -956,12 +968,23 @@ class AndroidCalendarProviderRepository @Inject constructor(
             )
             ops.addAll(reminderInsertOps(reminderRows, eventBackReference = 0))
             ops.addAll(seriesCopy.insertOps(eventBackReference = 0))
+            if (exclusion != null) {
+                ops.add(
+                    android.content.ContentProviderOperation
+                        .newUpdate(ContentUris.withAppendedId(CalendarContract.Events.CONTENT_URI, masterEventId))
+                        .withValues(series.excludeValues(exclusion))
+                        // A series deleted since the read rolls the batch back, so no copy is
+                        // left beside a series that is gone.
+                        .withExpectedCount(1)
+                        .build()
+                )
+            }
 
             val results = contentResolver.applyBatch(CalendarContract.AUTHORITY, ops)
             val eventUri = results[0].uri
             val eventId = ContentUris.parseId(eventUri!!)
 
-            Log.d(TAG, "Created exception event: id=$eventId, masterId=$masterEventId, origTime=$originalInstanceTime")
+            Log.d(TAG, "Created ${if (exclusion != null) "standalone copy" else "exception event"}: id=$eventId, masterId=$masterEventId, origTime=$originalInstanceTime")
             Result.success(eventId)
         } catch (e: SecurityException) {
             Log.w(TAG, "Permission denied creating exception", e)
@@ -978,9 +1001,11 @@ class AndroidCalendarProviderRepository @Inject constructor(
         isAllDay: Boolean
     ): Result<Unit> = withContext(Dispatchers.IO) {
         try {
+            val series = readSeriesRow(masterEventId)
             // The series' own flag names the occurrence: the caller's is the flag of what it
-            // shows, which for a changed occurrence may differ.
-            val seriesAllDay = seriesIsAllDay(masterEventId) ?: isAllDay
+            // shows, which for a changed occurrence may differ. With the series gone the caller's
+            // flag stands in, so a leftover exception row can still be cancelled.
+            val seriesAllDay = series?.isAllDay ?: isAllDay
             val normalizedTime = if (seriesAllDay)
                 DateTimeUtils.normalizeToUtcMidnight(originalInstanceTime) else originalInstanceTime
 
@@ -1000,8 +1025,28 @@ class AndroidCalendarProviderRepository @Inject constructor(
                 contentResolver.update(exceptionUri, values, null, null)
                 Log.d(TAG, "Updated exception $existingExceptionId to STATUS_CANCELED")
             } else {
-                // Otherwise insert a STATUS_CANCELED exception: CalendarProvider tracks cancelled
-                // occurrences with exception rows, not EXDATE.
+                if (series == null) {
+                    return@withContext Result.failure(
+                        CalendarErrorException(CalendarError.DeviceCalendar.EventNotFound)
+                    )
+                }
+                if (!series.hasSyncId) {
+                    // Without a sync id the series excludes the occurrence through its EXDATE
+                    // ([SeriesRow.hasSyncId] says why). One already excluded needs no write.
+                    val exdate = mergedExdate(series.exdate, normalizedTime, seriesAllDay)
+                        ?: return@withContext Result.success(Unit)
+                    val masterUri = ContentUris.withAppendedId(CalendarContract.Events.CONTENT_URI, masterEventId)
+                    if (contentResolver.update(masterUri, series.excludeValues(exdate), null, null) == 0) {
+                        return@withContext Result.failure(
+                            CalendarErrorException(CalendarError.DeviceCalendar.EventNotFound)
+                        )
+                    }
+                    Log.d(TAG, "Excluded occurrence $normalizedTime from master $masterEventId through EXDATE")
+                    return@withContext Result.success(Unit)
+                }
+
+                // Otherwise insert a STATUS_CANCELED exception, which a synced series links by
+                // its sync id and its sync adapter uploads as a cancelled occurrence.
                 val masterEvent = getDeviceEvent(masterEventId)
                     ?: return@withContext Result.failure(
                         CalendarErrorException(CalendarError.DeviceCalendar.EventNotFound)
@@ -1027,10 +1072,7 @@ class AndroidCalendarProviderRepository @Inject constructor(
                     putNull(CalendarContract.Events.RDATE)
                     putNull(CalendarContract.Events.EXDATE)
                     putNull(CalendarContract.Events.EXRULE)
-                }
-                val masterSyncId = getMasterSyncId(masterEventId)
-                if (masterSyncId != null) {
-                    values.put(CalendarContract.Events.ORIGINAL_SYNC_ID, masterSyncId)
+                    put(CalendarContract.Events.ORIGINAL_SYNC_ID, series.syncId)
                 }
 
                 val uri = contentResolver.insert(CalendarContract.Events.CONTENT_URI, values)
@@ -1081,7 +1123,7 @@ class AndroidCalendarProviderRepository @Inject constructor(
                 rrule, fromTimeMs - 1, masterEvent.isAllDay
             )
 
-            val values = seriesEndValues(masterEventId, truncatedRrule)
+            val values = readSeriesRow(masterEventId)?.truncateValues(truncatedRrule)
                 ?: return@withContext Result.failure(
                     CalendarErrorException(CalendarError.DeviceCalendar.EventNotFound)
                 )
@@ -1248,7 +1290,7 @@ class AndroidCalendarProviderRepository @Inject constructor(
             val masterUri = ContentUris.withAppendedId(
                 CalendarContract.Events.CONTENT_URI, masterEventId
             )
-            val masterTruncate = seriesEndValues(masterEventId, truncatedRrule)
+            val masterTruncate = readSeriesRow(masterEventId)?.truncateValues(truncatedRrule)
                 ?: return@withContext Result.failure(
                     CalendarErrorException(CalendarError.DeviceCalendar.EventNotFound)
                 )
@@ -2068,34 +2110,95 @@ class AndroidCalendarProviderRepository @Inject constructor(
     }
 
     /**
-     * Returns the update that ends series [eventId] with [truncatedRrule], or null when the row
-     * or its DTSTART is gone.
-     *
-     * The provider rebuilds a series' occurrences only from the values in the update itself:
-     * without DTSTART it keeps the old ones, and without RRULE it treats the row as a one-off.
-     * So the update carries the series' own start, length, zone and all-day flag, written back
-     * as stored; a column stored as null is left out, so it stays null. A failed read throws,
-     * so the caller writes nothing instead of an update the phone would not show.
+     * A series row's time and recurrence columns as stored, and its sync id, read in one query so
+     * a failed read can't pass for a series without a sync id.
      */
-    private fun seriesEndValues(eventId: Long, truncatedRrule: String): android.content.ContentValues? {
+    private class SeriesRow(
+        val dtStart: Long,
+        val duration: String?,
+        val timezone: String?,
+        val allDay: Int?,
+        val rrule: String?,
+        val rdate: String?,
+        val exdate: String?,
+        val syncId: String?,
+    ) {
+        /**
+         * Whether the series has a sync id, which the platform links its exception rows by. An
+         * exception of a series without one (a local calendar's, or one its sync adapter hasn't
+         * uploaded yet) makes the platform drop every occurrence of the series: its incremental
+         * update deletes them by ORIGINAL_ID and the re-expansion links exceptions only by sync
+         * id (CalendarInstancesHelper.java:769-794, :361). An empty id counts as none, since the
+         * platform copies only a non-empty one onto an exception
+         * (CalendarProvider2.java:2438-2442).
+         */
+        val hasSyncId: Boolean get() = !syncId.isNullOrEmpty()
+
+        /** Whether the series is all-day; a null flag reads as timed. */
+        val isAllDay: Boolean get() = (allDay ?: 0) != 0
+
+        /** Returns the update that ends the series with [truncatedRrule] ([timeValues]). */
+        fun truncateValues(truncatedRrule: String) = timeValues(truncatedRrule)
+
+        /**
+         * Returns the update that sets the series' EXDATE to [exdate], with the stored RDATE
+         * ([timeValues] says why).
+         */
+        fun excludeValues(exdate: String) = timeValues(rrule).apply {
+            put(CalendarContract.Events.EXDATE, exdate)
+            rdate?.let { put(CalendarContract.Events.RDATE, it) }
+        }
+
+        /**
+         * Returns the series' time columns with [rrule].
+         *
+         * The provider decides from the update's own values whether to re-expand the series:
+         * without DTSTART it keeps the old occurrences, and without RRULE or RDATE it treats the
+         * row as a one-off, keeping only the first occurrence
+         * (CalendarInstancesHelper.java:625-654). So the update carries the series' own start,
+         * length, zone and all-day flag, written back as stored; a column stored as null is left
+         * out, so it stays null.
+         */
+        private fun timeValues(rrule: String?) = android.content.ContentValues().apply {
+            put(CalendarContract.Events.DTSTART, dtStart)
+            duration?.let { put(CalendarContract.Events.DURATION, it) }
+            timezone?.let { put(CalendarContract.Events.EVENT_TIMEZONE, it) }
+            allDay?.let { put(CalendarContract.Events.ALL_DAY, it) }
+            put(CalendarContract.Events.RRULE, rrule)
+        }
+    }
+
+    /**
+     * Returns series [eventId]'s [SeriesRow], or null when the row or its DTSTART is gone. A
+     * failed read throws, so the caller writes nothing instead of an update the phone would not
+     * show.
+     */
+    private fun readSeriesRow(eventId: Long): SeriesRow? {
         val columns = arrayOf(
             CalendarContract.Events.DTSTART,
             CalendarContract.Events.DURATION,
             CalendarContract.Events.EVENT_TIMEZONE,
             CalendarContract.Events.ALL_DAY,
+            CalendarContract.Events.RRULE,
+            CalendarContract.Events.RDATE,
+            CalendarContract.Events.EXDATE,
+            CalendarContract.Events._SYNC_ID,
         )
         val cursor = contentResolver.query(
             ContentUris.withAppendedId(CalendarContract.Events.CONTENT_URI, eventId), columns, null, null, null
         ) ?: throw IllegalStateException("Couldn't read series $eventId")
         return cursor.use { c ->
             if (!c.moveToFirst() || c.isNull(0)) return@use null
-            android.content.ContentValues().apply {
-                put(CalendarContract.Events.DTSTART, c.getLong(0))
-                if (!c.isNull(1)) put(CalendarContract.Events.DURATION, c.getString(1))
-                if (!c.isNull(2)) put(CalendarContract.Events.EVENT_TIMEZONE, c.getString(2))
-                if (!c.isNull(3)) put(CalendarContract.Events.ALL_DAY, c.getInt(3))
-                put(CalendarContract.Events.RRULE, truncatedRrule)
-            }
+            SeriesRow(
+                dtStart = c.getLong(0),
+                duration = c.getString(1),
+                timezone = c.getString(2),
+                allDay = if (c.isNull(3)) null else c.getInt(3),
+                rrule = c.getString(4),
+                rdate = c.getString(5),
+                exdate = c.getString(6),
+                syncId = c.getString(7),
+            )
         }
     }
 
@@ -2124,20 +2227,6 @@ class AndroidCalendarProviderRepository @Inject constructor(
             null, null, null
         )
         return cursor?.use { if (it.moveToFirst()) it.getInt(0) != 0 else null }
-    }
-
-    /**
-     * Returns an event's _SYNC_ID (set by sync adapters), or null. [createException] and
-     * [deleteSingleOccurrence] copy it into a new exception's ORIGINAL_SYNC_ID so sync adapters
-     * can match the exception to its master.
-     */
-    internal fun getMasterSyncId(eventId: Long): String? {
-        val cursor = contentResolver.query(
-            ContentUris.withAppendedId(CalendarContract.Events.CONTENT_URI, eventId),
-            arrayOf(CalendarContract.Events._SYNC_ID),
-            null, null, null
-        )
-        return cursor?.use { if (it.moveToFirst() && !it.isNull(0)) it.getString(0) else null }
     }
 
     // ==================== Reminder Operations ====================
@@ -2746,4 +2835,3 @@ internal fun dayCodeToEndOfDayMs(dayCode: Int): Long {
         .atZone(ZoneId.systemDefault())
         .toInstant().toEpochMilli()
 }
-

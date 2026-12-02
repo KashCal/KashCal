@@ -1684,4 +1684,110 @@
     <string name="print_doc_numbers_note">Numrene svarer til detaljerne, som viser hver begivenhed i sin helhed.</string>
     <string name="print_doc_times_in">Tider vist i %1$s</string>
 
+    <!-- ==================== Year recap ("Your 2026"): share card ==================== -->
+    <string name="recap_card_eyebrow">MIT %1$s</string>
+    <string name="recap_persona_early_bird">Morgenfrisk</string>
+    <string name="recap_persona_night_owl">Natteravn</string>
+    <string name="recap_persona_weekend_warrior">Weekendkriger</string>
+    <string name="recap_persona_creature_of_habit">Vanemenneske</string>
+    <string name="recap_persona_juggler">Jonglør</string>
+    <string name="recap_persona_free_spirit">Fri fugl</string>
+    <string name="recap_persona_sprinter">Spurter</string>
+    <string name="recap_persona_steady">Stabil</string>
+    <plurals name="recap_persona_early_bird_line">
+        <item quantity="one">%1$d dag startede før %2$s</item>
+        <item quantity="other">%1$d dage startede før %2$s</item>
+    </plurals>
+    <plurals name="recap_persona_night_owl_line">
+        <item quantity="one">%1$d dag varede til efter %2$s</item>
+        <item quantity="other">%1$d dage varede til efter %2$s</item>
+    </plurals>
+    <string name="recap_persona_weekend_warrior_line">%1$d%% af dine timer lå i weekenden</string>
+    <string name="recap_persona_creature_of_habit_line">%1$d%% af dine begivenheder var gentagelser</string>
+    <plurals name="recap_persona_juggler_line">
+        <item quantity="one">%1$d dag med %2$d eller flere begivenheder</item>
+        <item quantity="other">%1$d dage med %2$d eller flere begivenheder</item>
+    </plurals>
+    <string name="recap_persona_free_spirit_line">%1$d%% af dine dage var fri</string>
+    <string name="recap_persona_sprinter_line">%1$s var %2$s gange så travl som din normale måned</string>
+    <string name="recap_persona_steady_line">Hver måned tæt på dit normale</string>
+    <plurals name="recap_tile_hours">
+        <item quantity="one">time</item>
+        <item quantity="other">timer</item>
+    </plurals>
+    <plurals name="recap_tile_events">
+        <item quantity="one">begivenhed</item>
+        <item quantity="other">begivenheder</item>
+    </plurals>
+    <string name="recap_tile_top_calendar_share">topkalender, %1$d%%</string>
+    <string name="recap_percent">%1$d%%</string>
+    <string name="recap_tile_top_calendar">topkalender</string>
+    <string name="recap_tile_busiest_month">travleste måned</string>
+    <plurals name="recap_tile_free_days">
+        <item quantity="one">dag for dig selv</item>
+        <item quantity="other">dage for dig selv</item>
+    </plurals>
+
+    <!-- ==================== Year recap ("Your 2026"): story pages ==================== -->
+    <string name="recap_cover_title">Dit %1$s</string>
+    <string name="recap_cover_line">Et tilbageblik på dit år</string>
+    <string name="recap_page_label">DIT %1$s</string>
+    <plurals name="recap_hours_unit">
+        <item quantity="one">time i din kalender</item>
+        <item quantity="other">timer i din kalender</item>
+    </plurals>
+    <plurals name="recap_hours_since_unit">
+        <item quantity="one">time siden %1$s</item>
+        <item quantity="other">timer siden %1$s</item>
+    </plurals>
+    <plurals name="recap_events_unit">
+        <item quantity="one">begivenhed i din kalender</item>
+        <item quantity="other">begivenheder i din kalender</item>
+    </plurals>
+    <plurals name="recap_events_count">
+        <item quantity="one">%1$s begivenhed</item>
+        <item quantity="other">%1$s begivenheder</item>
+    </plurals>
+    <plurals name="recap_hours_days">
+        <item quantity="one">Det er mere end %1$d dag</item>
+        <item quantity="other">Det er mere end %1$d dage</item>
+    </plurals>
+    <string name="recap_hours_december">Inklusive resten af december.</string>
+    <string name="recap_since_body">Din synkhistorik starter %1$s.</string>
+    <string name="recap_keep_full_year">Behold et helt år</string>
+    <string name="recap_sync_settings">Synk-indstillinger</string>
+    <string name="recap_top_calendar_title">Mest af din tid gik til %1$s</string>
+    <string name="recap_top_calendar_title_unnamed">Mest af din tid gik til én kalender</string>
+    <string name="recap_top_calendar_next">Derefter kom %1$s med %2$d%%.</string>
+    <string name="recap_busiest_month_title">%1$s var din travleste måned</string>
+    <plurals name="recap_busiest_day">
+        <item quantity="one">Din travleste dag: %1$s, %2$d begivenhed.</item>
+        <item quantity="other">Din travleste dag: %1$s, %2$d begivenheder.</item>
+    </plurals>
+    <plurals name="recap_repeats_title">
+        <item quantity="one">%1$s, %2$d gang</item>
+        <item quantity="other">%1$s, %2$d gange</item>
+    </plurals>
+    <plurals name="recap_repeats_next">
+        <item quantity="one">Derefter %1$s, %2$d gang.</item>
+        <item quantity="other">Derefter %1$s, %2$d gange.</item>
+    </plurals>
+    <plurals name="recap_free_days_big">
+        <item quantity="one">%1$d dag</item>
+        <item quantity="other">%1$d dage</item>
+    </plurals>
+    <string name="recap_free_days_unit">uden noget planlagt</string>
+    <plurals name="recap_free_days_title">
+        <item quantity="one">%1$d dag for dig selv</item>
+        <item quantity="other">%1$d dage for dig selv</item>
+    </plurals>
+    <string name="recap_free_run">Den længste periode: %1$s til %2$s.</string>
+    <string name="recap_last_title">Skål for %1$s</string>
+    <string name="recap_support_title">Lavet på din telefon, ikke på en server</string>
+    <string name="recap_support_detail">Ingen reklamer, ingen sporing. Hjælp med at holde KashCal sådan.</string>
+    <string name="recap_cd_calendars">Timer pr. kalender: %1$s</string>
+    <string name="recap_cd_months">Begivenheder pr. måned: %1$s</string>
+    <string name="recap_cd_repeats">Oftest gentaget: %1$s</string>
+    <string name="recap_drawer_row_new_cd">%1$s, ny</string>
+
 </resources>

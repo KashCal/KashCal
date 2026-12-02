@@ -47,8 +47,8 @@ class ExportablePreferencesTest {
     }
 
     @Test
-    fun `exclude list contains exactly 30 key names`() {
-        assertEquals(30, ExportablePreferences.EXCLUDED_KEY_NAMES.size)
+    fun `exclude list contains exactly 31 key names`() {
+        assertEquals(31, ExportablePreferences.EXCLUDED_KEY_NAMES.size)
     }
 
     @Test

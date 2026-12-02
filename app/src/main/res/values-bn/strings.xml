@@ -1685,4 +1685,110 @@
     <string name="print_doc_numbers_note">সংখ্যাগুলো বিবরণ পৃষ্ঠার সঙ্গে মেলে, যেখানে প্রতিটি ইভেন্ট সম্পূর্ণ দেওয়া আছে।</string>
     <string name="print_doc_times_in">সময় %1$s অনুযায়ী দেখানো হয়েছে</string>
 
+    <!-- ==================== Year recap ("Your 2026"): share card ==================== -->
+    <string name="recap_card_eyebrow">আমার %1$s</string>
+    <string name="recap_persona_early_bird">ভোরের পাখি</string>
+    <string name="recap_persona_night_owl">রাতজাগা</string>
+    <string name="recap_persona_weekend_warrior">উইকেন্ডের ওস্তাদ</string>
+    <string name="recap_persona_creature_of_habit">অভ্যাসের মানুষ</string>
+    <string name="recap_persona_juggler">সব্যসাচী</string>
+    <string name="recap_persona_free_spirit">বাঁধনহারা</string>
+    <string name="recap_persona_sprinter">ঝোড়ো গতির মানুষ</string>
+    <string name="recap_persona_steady">স্থির ছন্দ</string>
+    <plurals name="recap_persona_early_bird_line">
+        <item quantity="one">%1$d দিন %2$s-এর আগে শুরু হয়েছে</item>
+        <item quantity="other">%1$d দিন %2$s-এর আগে শুরু হয়েছে</item>
+    </plurals>
+    <plurals name="recap_persona_night_owl_line">
+        <item quantity="one">%1$d দিন %2$s পেরিয়ে চলেছে</item>
+        <item quantity="other">%1$d দিন %2$s পেরিয়ে চলেছে</item>
+    </plurals>
+    <string name="recap_persona_weekend_warrior_line">আপনার %1$d%% ঘণ্টা ছিল সপ্তাহান্তে</string>
+    <string name="recap_persona_creature_of_habit_line">আপনার %1$d%% ইভেন্ট ছিল পুনরাবৃত্ত</string>
+    <plurals name="recap_persona_juggler_line">
+        <item quantity="one">%1$d দিন %2$d বা তার বেশি ইভেন্টসহ</item>
+        <item quantity="other">%1$d দিন %2$d বা তার বেশি ইভেন্টসহ</item>
+    </plurals>
+    <string name="recap_persona_free_spirit_line">আপনার %1$d%% দিন ফাঁকা ছিল</string>
+    <string name="recap_persona_sprinter_line">%1$s ছিল আপনার সাধারণ মাসের %2$s গুণ</string>
+    <string name="recap_persona_steady_line">প্রতিটি মাস আপনার স্বাভাবিকের কাছাকাছি</string>
+    <plurals name="recap_tile_hours">
+        <item quantity="one">ঘণ্টা</item>
+        <item quantity="other">ঘণ্টা</item>
+    </plurals>
+    <plurals name="recap_tile_events">
+        <item quantity="one">ইভেন্ট</item>
+        <item quantity="other">ইভেন্ট</item>
+    </plurals>
+    <string name="recap_tile_top_calendar_share">শীর্ষ ক্যালেন্ডার, %1$d%%</string>
+    <string name="recap_percent">%1$d%%</string>
+    <string name="recap_tile_top_calendar">শীর্ষ ক্যালেন্ডার</string>
+    <string name="recap_tile_busiest_month">সবচেয়ে ব্যস্ত মাস</string>
+    <plurals name="recap_tile_free_days">
+        <item quantity="one">দিন নিজের জন্য</item>
+        <item quantity="other">দিন নিজের জন্য</item>
+    </plurals>
+
+    <!-- ==================== Year recap ("Your 2026"): story pages ==================== -->
+    <string name="recap_cover_title">আপনার %1$s</string>
+    <string name="recap_cover_line">ফিরে দেখা আপনার বছর</string>
+    <string name="recap_page_label">আপনার %1$s</string>
+    <plurals name="recap_hours_unit">
+        <item quantity="one">ঘণ্টা আপনার ক্যালেন্ডারে</item>
+        <item quantity="other">ঘণ্টা আপনার ক্যালেন্ডারে</item>
+    </plurals>
+    <plurals name="recap_hours_since_unit">
+        <item quantity="one">ঘণ্টা, %1$s থেকে</item>
+        <item quantity="other">ঘণ্টা, %1$s থেকে</item>
+    </plurals>
+    <plurals name="recap_events_unit">
+        <item quantity="one">ইভেন্ট আপনার ক্যালেন্ডারে</item>
+        <item quantity="other">ইভেন্ট আপনার ক্যালেন্ডারে</item>
+    </plurals>
+    <plurals name="recap_events_count">
+        <item quantity="one">%1$s ইভেন্ট</item>
+        <item quantity="other">%1$s ইভেন্ট</item>
+    </plurals>
+    <plurals name="recap_hours_days">
+        <item quantity="one">অর্থাৎ %1$d দিনের বেশি</item>
+        <item quantity="other">অর্থাৎ %1$d দিনের বেশি</item>
+    </plurals>
+    <string name="recap_hours_december">ডিসেম্বরের বাকি দিনসহ।</string>
+    <string name="recap_since_body">আপনার সিংক ইতিহাস শুরু %1$s থেকে।</string>
+    <string name="recap_keep_full_year">পুরো বছর রাখুন</string>
+    <string name="recap_sync_settings">সিংক সেটিংস</string>
+    <string name="recap_top_calendar_title">আপনার বেশিরভাগ সময় গেছে %1$s-এ</string>
+    <string name="recap_top_calendar_title_unnamed">আপনার বেশিরভাগ সময় গেছে একটি ক্যালেন্ডারে</string>
+    <string name="recap_top_calendar_next">এরপর %1$s, %2$d%%।</string>
+    <string name="recap_busiest_month_title">%1$s ছিল আপনার সবচেয়ে ব্যস্ত মাস</string>
+    <plurals name="recap_busiest_day">
+        <item quantity="one">আপনার সবচেয়ে ব্যস্ত দিন: %1$s, %2$dটি ইভেন্ট।</item>
+        <item quantity="other">আপনার সবচেয়ে ব্যস্ত দিন: %1$s, %2$dটি ইভেন্ট।</item>
+    </plurals>
+    <plurals name="recap_repeats_title">
+        <item quantity="one">%1$s, %2$d বার</item>
+        <item quantity="other">%1$s, %2$d বার</item>
+    </plurals>
+    <plurals name="recap_repeats_next">
+        <item quantity="one">তারপর %1$s, %2$d বার।</item>
+        <item quantity="other">তারপর %1$s, %2$d বার।</item>
+    </plurals>
+    <plurals name="recap_free_days_big">
+        <item quantity="one">%1$d দিন</item>
+        <item quantity="other">%1$d দিন</item>
+    </plurals>
+    <string name="recap_free_days_unit">কোনো পরিকল্পনা ছাড়া</string>
+    <plurals name="recap_free_days_title">
+        <item quantity="one">%1$d দিন নিজের জন্য</item>
+        <item quantity="other">%1$d দিন নিজের জন্য</item>
+    </plurals>
+    <string name="recap_free_run">সবচেয়ে লম্বা টানা অবসর: %1$s থেকে %2$s।</string>
+    <string name="recap_last_title">%1$s-এর জন্য শুভকামনা!</string>
+    <string name="recap_support_title">আপনার ফোনে তৈরি, কোনো সার্ভারে নয়</string>
+    <string name="recap_support_detail">কোনো বিজ্ঞাপন নেই, কোনো ট্র্যাকিং নেই। KashCal-কে এমনই রাখতে সাহায্য করুন।</string>
+    <string name="recap_cd_calendars">ক্যালেন্ডার অনুযায়ী ঘণ্টা: %1$s</string>
+    <string name="recap_cd_months">প্রতি মাসের ইভেন্ট: %1$s</string>
+    <string name="recap_cd_repeats">সবচেয়ে বেশি পুনরাবৃত্ত: %1$s</string>
+    <string name="recap_drawer_row_new_cd">%1$s, নতুন</string>
+
 </resources>

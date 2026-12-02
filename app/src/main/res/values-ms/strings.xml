@@ -1600,4 +1600,94 @@
     <string name="print_doc_numbers_note">Nombor sepadan dengan butiran, yang menyenaraikan setiap acara secara penuh.</string>
     <string name="print_doc_times_in">Masa dipaparkan dalam %1$s</string>
 
+    <!-- ==================== Year recap ("Your 2026"): share card ==================== -->
+    <string name="recap_card_eyebrow">TAHUN %1$s SAYA</string>
+    <string name="recap_persona_early_bird">Si awal pagi</string>
+    <string name="recap_persona_night_owl">Si lewat malam</string>
+    <string name="recap_persona_weekend_warrior">Pahlawan hujung minggu</string>
+    <string name="recap_persona_creature_of_habit">Si rutin</string>
+    <string name="recap_persona_juggler">Si serba boleh</string>
+    <string name="recap_persona_free_spirit">Jiwa bebas</string>
+    <string name="recap_persona_sprinter">Si pecut</string>
+    <string name="recap_persona_steady">Si tekal</string>
+    <plurals name="recap_persona_early_bird_line">
+        <item quantity="other">%1$d hari bermula sebelum %2$s</item>
+    </plurals>
+    <plurals name="recap_persona_night_owl_line">
+        <item quantity="other">%1$d hari berlanjutan melepasi %2$s</item>
+    </plurals>
+    <string name="recap_persona_weekend_warrior_line">%1$d%% jam anda pada hujung minggu</string>
+    <string name="recap_persona_creature_of_habit_line">%1$d%% acara anda ialah acara berulang</string>
+    <plurals name="recap_persona_juggler_line">
+        <item quantity="other">%1$d hari dengan %2$d acara atau lebih</item>
+    </plurals>
+    <string name="recap_persona_free_spirit_line">%1$d%% hari anda lapang</string>
+    <string name="recap_persona_sprinter_line">%1$s ialah %2$s kali bulan biasa anda</string>
+    <string name="recap_persona_steady_line">Setiap bulan hampir sama seperti biasa</string>
+    <plurals name="recap_tile_hours">
+        <item quantity="other">jam</item>
+    </plurals>
+    <plurals name="recap_tile_events">
+        <item quantity="other">acara</item>
+    </plurals>
+    <string name="recap_tile_top_calendar_share">kalendar teratas, %1$d%%</string>
+    <string name="recap_percent">%1$d%%</string>
+    <string name="recap_tile_top_calendar">kalendar teratas</string>
+    <string name="recap_tile_busiest_month">bulan paling sibuk</string>
+    <plurals name="recap_tile_free_days">
+        <item quantity="other">hari untuk diri sendiri</item>
+    </plurals>
+
+    <!-- ==================== Year recap ("Your 2026"): story pages ==================== -->
+    <string name="recap_cover_title">Tahun %1$s anda</string>
+    <string name="recap_cover_line">Imbas kembali tahun anda</string>
+    <string name="recap_page_label">TAHUN %1$s ANDA</string>
+    <plurals name="recap_hours_unit">
+        <item quantity="other">jam dalam kalendar anda</item>
+    </plurals>
+    <plurals name="recap_hours_since_unit">
+        <item quantity="other">jam sejak %1$s</item>
+    </plurals>
+    <plurals name="recap_events_unit">
+        <item quantity="other">acara dalam kalendar anda</item>
+    </plurals>
+    <plurals name="recap_events_count">
+        <item quantity="other">%1$s acara</item>
+    </plurals>
+    <plurals name="recap_hours_days">
+        <item quantity="other">Itu lebih daripada %1$d hari</item>
+    </plurals>
+    <string name="recap_hours_december">Termasuk baki bulan Disember.</string>
+    <string name="recap_since_body">Sejarah segerak anda bermula pada %1$s.</string>
+    <string name="recap_keep_full_year">Simpan setahun penuh</string>
+    <string name="recap_sync_settings">Tetapan segerak</string>
+    <string name="recap_top_calendar_title">Kebanyakan masa anda untuk %1$s</string>
+    <string name="recap_top_calendar_title_unnamed">Kebanyakan masa anda untuk satu kalendar</string>
+    <string name="recap_top_calendar_next">%1$s di tempat kedua, %2$d%%.</string>
+    <string name="recap_busiest_month_title">%1$s bulan paling sibuk anda</string>
+    <plurals name="recap_busiest_day">
+        <item quantity="other">Hari paling sibuk: %1$s, %2$d acara.</item>
+    </plurals>
+    <plurals name="recap_repeats_title">
+        <item quantity="other">%1$s, %2$d kali</item>
+    </plurals>
+    <plurals name="recap_repeats_next">
+        <item quantity="other">Kemudian %1$s, %2$d kali.</item>
+    </plurals>
+    <plurals name="recap_free_days_big">
+        <item quantity="other">%1$d hari</item>
+    </plurals>
+    <string name="recap_free_days_unit">tanpa apa-apa dijadualkan</string>
+    <plurals name="recap_free_days_title">
+        <item quantity="other">%1$d hari untuk diri sendiri</item>
+    </plurals>
+    <string name="recap_free_run">Tempoh terpanjang: %1$s hingga %2$s.</string>
+    <string name="recap_last_title">Selamat menyambut %1$s</string>
+    <string name="recap_support_title">Dibuat di telefon anda, bukan pelayan</string>
+    <string name="recap_support_detail">Tiada iklan, tiada penjejakan. Bantu KashCal kekal begitu.</string>
+    <string name="recap_cd_calendars">Jam mengikut kalendar: %1$s</string>
+    <string name="recap_cd_months">Acara setiap bulan: %1$s</string>
+    <string name="recap_cd_repeats">Paling kerap berulang: %1$s</string>
+    <string name="recap_drawer_row_new_cd">%1$s, baharu</string>
+
 </resources>
