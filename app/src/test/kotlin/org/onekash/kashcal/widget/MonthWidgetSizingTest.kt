@@ -26,7 +26,7 @@ class MonthWidgetSizingTest {
         for (rows in 4..6) {
             assertEquals(rows, automaticMonthWidgetWeeks(304f, monthWeekCount = rows))
             assertEquals(rows - 1, automaticMonthWidgetWeeks(300f, monthWeekCount = rows))
-            assertTrue(automaticMonthWidgetWeeks(250f, monthWeekCount = rows) < rows)
+            assertEquals(rows - 1, automaticMonthWidgetWeeks(270f, monthWeekCount = rows))
         }
     }
 

@@ -13,8 +13,9 @@ internal fun automaticMonthWidgetWeeks(
     val monthRows = monthWeekCount.coerceIn(1, WORST_CASE_MONTH_WEEKS)
     val minimumWeekHeight = DAY_NUMBER_BLOCK_HEIGHT_DP * scale +
         TIMED_TITLE_ROW_HEIGHT_DP * scale + EVENT_ROW_GAP_DP
-    val fullMonthWeekHeight = monthWidgetGridHeightDp(MONTH_WIDGET_FULL_MONTH_HEIGHT_DP) / monthRows * scale
-    val weekHeight = maxOf(minimumWeekHeight, fullMonthWeekHeight)
-    return (monthWidgetGridHeightDp(widgetHeightDp, scale) / weekHeight)
-        .toInt().coerceIn(1, monthRows)
+    val availableHeight = monthWidgetGridHeightDp(widgetHeightDp, scale)
+    val fullMonthHeight = monthWidgetGridHeightDp(MONTH_WIDGET_FULL_MONTH_HEIGHT_DP) * scale
+    val proportionalRows = (availableHeight / fullMonthHeight * monthRows).toInt()
+    val readableRows = (availableHeight / minimumWeekHeight).toInt()
+    return minOf(proportionalRows, readableRows).coerceIn(1, monthRows)
 }

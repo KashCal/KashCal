@@ -481,13 +481,22 @@ class MonthWidgetContentTest {
                 provideComposable {
                     MonthWidgetContent(
                         monthGrid = MonthGrid.compute(2026, 4, Calendar.SUNDAY),
-                        monthEvents = emptyMap(), monthOffset = 0,
+                        monthEvents = mapOf(20260531 to listOf(createWidgetEvent().copy(
+                            title = "Compact", startDay = 20260531, endDay = 20260531
+                        ))), monthOffset = 0,
                         targetYear = 2026, targetMonth0 = 4, firstDayOfWeek = Calendar.SUNDAY,
                         today = LocalDate.of(2026, 5, 31)
                     )
                 }
                 onAllNodes(hasTextEqualTo("31")).assertCountEquals(1)
+                onAllNodes(hasTextEqualTo("Compact")).assertCountEquals(1)
                 onAllNodes(hasTextEqualTo("24")).assertCountEquals(earlierWeekCount)
+                val headers = getDayOfWeekHeaders(Calendar.SUNDAY)
+                for (label in headers.distinct()) {
+                    onAllNodes(hasTextEqualTo(label)).assertCountEquals(
+                        if (height == 100) 0 else headers.count { it == label }
+                    )
+                }
             }
         }
     }
