@@ -12,7 +12,7 @@ class MonthWidgetSizingTest {
     fun `resizing adds weeks progressively and expanding restores the whole month`() {
         val grid = MonthGrid.compute(2026, 4, Calendar.SUNDAY)
         val today = LocalDate.of(2026, 5, 31)
-        for ((height, count) in listOf(80 to 1, 150 to 1, 180 to 1, 210 to 2, 240 to 3, 270 to 4, 300 to 5, 304 to 6)) {
+        for ((height, count) in listOf(40 to 1, 100 to 1, 180 to 1, 200 to 2, 270 to 2, 300 to 3, 400 to 4, 500 to 5, 600 to 6)) {
             val weeks = visibleWeeks(grid, automaticMonthWidgetWeeks(height.toFloat()), today)
             assertEquals(count, weeks.size)
             assertTrue(weeks.flatten().any { it.position == MonthGrid.DayPosition.MonthDate && it.dayOfMonth == 31 })
@@ -22,11 +22,15 @@ class MonthWidgetSizingTest {
     }
 
     @Test
-    fun `a small reduction from default height removes a week for every month length`() {
-        for (rows in 4..6) {
-            assertEquals(rows, automaticMonthWidgetWeeks(304f, monthWeekCount = rows))
-            assertEquals(rows - 1, automaticMonthWidgetWeeks(300f, monthWeekCount = rows))
-            assertTrue(automaticMonthWidgetWeeks(270f, monthWeekCount = rows) < rows)
+    fun `two week band remains reachable across launcher grid steps`() {
+        for (cellHeight in listOf(60, 70, 80, 90, 100, 110, 120)) {
+            for (monthRows in 4..6) {
+                val counts = (1..6).map { cells ->
+                    automaticMonthWidgetWeeks((cells * cellHeight - 16).toFloat(), monthWeekCount = monthRows)
+                }
+                assertTrue("Missing one week for cell height $cellHeight", 1 in counts)
+                assertTrue("Missing two weeks for cell height $cellHeight", 2 in counts)
+            }
         }
     }
 
