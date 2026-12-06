@@ -104,7 +104,7 @@ class DeviceCalendarAlarmReceiver : BroadcastReceiver() {
         joinUrl: String?,
     ) {
         try {
-            if (scheduler.shouldFireReminder(eventId, calendarId)) {
+            if (scheduler.shouldFireReminder(eventId, calendarId, title)) {
                 notificationManager.showNotification(
                     eventId = eventId,
                     occurrenceTs = occurrenceTs,
