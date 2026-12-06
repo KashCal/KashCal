@@ -1009,9 +1009,14 @@ class AndroidCalendarProviderRepository @Inject constructor(
             val normalizedTime = if (seriesAllDay)
                 DateTimeUtils.normalizeToUtcMidnight(originalInstanceTime) else originalInstanceTime
 
-            // An existing exception (an edited occurrence) is set to CANCELED. An already
-            // cancelled row is reused, so the occurrence never gets a second cancellation; a
-            // deleted row is skipped, since cancelling it would leave the occurrence in place.
+            if (series != null && !series.hasSyncId) {
+                return@withContext excludeOccurrence(masterEventId, series, normalizedTime)
+            }
+
+            // On a synced series, or with the series gone, an existing exception (an edited
+            // occurrence) is set to CANCELED. An already cancelled row is reused, so the
+            // occurrence never gets a second cancellation; a deleted row is skipped, since
+            // cancelling it would leave the occurrence in place.
             val existingExceptionId = findExceptionRowId(
                 masterEventId, originalInstanceTime, seriesAllDay, includeCancelled = true,
             )
@@ -1029,20 +1034,6 @@ class AndroidCalendarProviderRepository @Inject constructor(
                     return@withContext Result.failure(
                         CalendarErrorException(CalendarError.DeviceCalendar.EventNotFound)
                     )
-                }
-                if (!series.hasSyncId) {
-                    // Without a sync id the series excludes the occurrence through its EXDATE
-                    // ([SeriesRow.hasSyncId] says why). One already excluded needs no write.
-                    val exdate = mergedExdate(series.exdate, normalizedTime, seriesAllDay)
-                        ?: return@withContext Result.success(Unit)
-                    val masterUri = ContentUris.withAppendedId(CalendarContract.Events.CONTENT_URI, masterEventId)
-                    if (contentResolver.update(masterUri, series.excludeValues(exdate), null, null) == 0) {
-                        return@withContext Result.failure(
-                            CalendarErrorException(CalendarError.DeviceCalendar.EventNotFound)
-                        )
-                    }
-                    Log.d(TAG, "Excluded occurrence $normalizedTime from master $masterEventId through EXDATE")
-                    return@withContext Result.success(Unit)
                 }
 
                 // Otherwise insert a STATUS_CANCELED exception, which a synced series links by
@@ -1092,6 +1083,74 @@ class AndroidCalendarProviderRepository @Inject constructor(
             Log.e(TAG, "Error deleting occurrence", e)
             Result.failure(CalendarErrorException(CalendarError.DeviceCalendar.WriteFailed(e.message ?: "Unknown error")))
         }
+    }
+
+    /**
+     * Deletes one occurrence of [series], which has no sync id ([SeriesRow.hasSyncId] says why
+     * that rules out an exception row), through its EXDATE. Exception rows an older version or
+     * another app left for the occurrence hide nothing on such a series, so the ones
+     * [unsyncedExceptionRowIds] returns are deleted in the same batch: the occurrence and its
+     * changed version are one instance. An occurrence already excluded with no such row left
+     * needs no write.
+     */
+    private fun excludeOccurrence(
+        masterEventId: Long,
+        series: SeriesRow,
+        normalizedTime: Long,
+    ): Result<Unit> {
+        val leftovers = unsyncedExceptionRowIds(masterEventId, normalizedTime)
+        val exdate = mergedExdate(series.exdate, normalizedTime, series.isAllDay)
+        if (exdate == null && leftovers.isEmpty()) return Result.success(Unit)
+
+        val ops = ArrayList<android.content.ContentProviderOperation>()
+        leftovers.forEach { rowId ->
+            ops.add(
+                android.content.ContentProviderOperation
+                    .newDelete(ContentUris.withAppendedId(CalendarContract.Events.CONTENT_URI, rowId))
+                    .build()
+            )
+        }
+        if (exdate != null) {
+            ops.add(
+                android.content.ContentProviderOperation
+                    .newUpdate(ContentUris.withAppendedId(CalendarContract.Events.CONTENT_URI, masterEventId))
+                    .withValues(series.excludeValues(exdate))
+                    // A series deleted since the read rolls the batch back.
+                    .withExpectedCount(1)
+                    .build()
+            )
+        }
+        try {
+            contentResolver.applyBatch(CalendarContract.AUTHORITY, ops)
+        } catch (e: android.content.OperationApplicationException) {
+            Log.w(TAG, "Series $masterEventId gone before excluding $normalizedTime", e)
+            return Result.failure(CalendarErrorException(CalendarError.DeviceCalendar.EventNotFound))
+        }
+        Log.d(TAG, "Excluded occurrence $normalizedTime from master $masterEventId, removed ${leftovers.size} exception rows")
+        return Result.success(Unit)
+    }
+
+    /**
+     * Returns the exception rows for one occurrence of series [masterEventId] that
+     * [excludeOccurrence] deletes: rows with no sync id (an app delete of a synced row only
+     * marks it DELETED, for its sync adapter to delete on the server) and no RRULE or RDATE (such
+     * a row is a series of its own, and deleting it deletes its exceptions too). A failed read
+     * throws, so the caller writes nothing.
+     */
+    private fun unsyncedExceptionRowIds(masterEventId: Long, originalInstanceTime: Long): List<Long> {
+        val cursor = contentResolver.query(
+            CalendarContract.Events.CONTENT_URI,
+            arrayOf(CalendarContract.Events._ID),
+            "${CalendarContract.Events.ORIGINAL_ID} = ? AND " +
+                "${CalendarContract.Events.ORIGINAL_INSTANCE_TIME} = ? AND " +
+                "${CalendarContract.Events.DELETED} = 0 AND " +
+                "(${CalendarContract.Events._SYNC_ID} IS NULL OR ${CalendarContract.Events._SYNC_ID} = '') AND " +
+                "(${CalendarContract.Events.RRULE} IS NULL OR ${CalendarContract.Events.RRULE} = '') AND " +
+                "(${CalendarContract.Events.RDATE} IS NULL OR ${CalendarContract.Events.RDATE} = '')",
+            arrayOf(masterEventId.toString(), originalInstanceTime.toString()),
+            null,
+        ) ?: throw IllegalStateException("Couldn't read the exceptions of series $masterEventId")
+        return cursor.use { c -> buildList { while (c.moveToNext()) add(c.getLong(0)) } }
     }
 
     override suspend fun deleteThisAndFuture(

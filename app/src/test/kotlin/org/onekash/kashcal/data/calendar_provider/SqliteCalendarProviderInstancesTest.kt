@@ -470,7 +470,9 @@ class SqliteCalendarProviderInstancesTest {
     // (:180, :243, :361). Emulator API 37, 2026-12-01: a LOCAL weekly series went from 9
     // occurrences to none after one such insert, a synced one lost only that occurrence, a
     // later sync id write changed nothing, and an update carrying DTSTART and RRULE brought
-    // the series back.
+    // the series back. Deleting any series or exception row also brings it back: the platform
+    // then clears the whole instance range and the next read re-expands every series from its
+    // stored row (CalendarProvider2.java:3512-3519, MetaData.java:226-240).
 
     private fun insertAppException(masterId: Long) = context.contentResolver.insert(
         Events.CONTENT_URI,
@@ -526,6 +528,65 @@ class SqliteCalendarProviderInstancesTest {
 
         // Fully expanded, the exception without a sync id hides nothing.
         assertEquals(listOf(T0, T0 + WEEK, T0 + 2 * WEEK), occurrencesOf(master))
+    }
+
+    @Test
+    fun `deleting the exception row brings the series back`() {
+        val master = series(syncId = null)
+        val exceptionUri = insertAppException(master)
+
+        context.contentResolver.delete(exceptionUri, null, null)
+
+        assertEquals(listOf(T0, T0 + WEEK, T0 + 2 * WEEK), occurrencesOf(master))
+    }
+
+    @Test
+    fun `deleting another series' exception row brings a dropped series back`() {
+        val dropped = series(syncId = null)
+        insertAppException(dropped)
+        val other = series(rrule = "FREQ=DAILY;COUNT=2", syncId = "other-1")
+        val otherException = exception(other, originalTime = T0 + DAY, originalSyncId = "other-1")
+
+        context.contentResolver.delete(eventUri(otherException), null, null)
+
+        assertEquals(listOf(T0, T0 + WEEK, T0 + 2 * WEEK), occurrencesOf(dropped))
+    }
+
+    @Test
+    fun `deleting another series brings a dropped series back`() {
+        val dropped = series(syncId = null)
+        insertAppException(dropped)
+        val other = series(rrule = "FREQ=DAILY;COUNT=2", syncId = null)
+
+        context.contentResolver.delete(eventUri(other), null, null)
+
+        assertEquals(listOf(T0, T0 + WEEK, T0 + 2 * WEEK), occurrencesOf(dropped))
+    }
+
+    @Test
+    fun `a sync adapter's delete of an exception row brings a dropped series back`() {
+        val dropped = series(syncId = null)
+        insertAppException(dropped)
+        val other = series(rrule = "FREQ=DAILY;COUNT=2", syncId = "other-1")
+        val otherException = exception(other, originalTime = T0 + DAY, originalSyncId = "other-1")
+
+        context.contentResolver.delete(syncAdapterUri(eventUri(otherException)), null, null)
+
+        assertEquals(listOf(T0, T0 + WEEK, T0 + 2 * WEEK), occurrencesOf(dropped))
+    }
+
+    @Test
+    fun `an app's delete of a synced exception row, which only marks it deleted, brings a dropped series back`() {
+        val dropped = series(syncId = null)
+        insertAppException(dropped)
+        val other = series(rrule = "FREQ=DAILY;COUNT=2", syncId = "other-1")
+        val otherException = exception(other, originalTime = T0 + DAY, originalSyncId = "other-1")
+        provider.updateRow(SqliteCalendarProvider.EVENTS, otherException, Events._SYNC_ID to "other-1-exception")
+
+        context.contentResolver.delete(eventUri(otherException), null, null)
+
+        assertEquals("1", provider.rows(SqliteCalendarProvider.EVENTS).single { it[Events._ID] == otherException.toString() }[Events.DELETED])
+        assertEquals(listOf(T0, T0 + WEEK, T0 + 2 * WEEK), occurrencesOf(dropped))
     }
 
     // ---- self attendee status and alarms ----

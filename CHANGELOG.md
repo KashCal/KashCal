@@ -1,3 +1,8 @@
+## [2026.12.06]
+
+- Fixed the app freezing on every launch after an import put thousands of events on one day; the Month view now draws only the cards of that day you can see (#468)
+- Fixed `This event` not deleting an occurrence of a repeating device-calendar event when an older version of KashCal or another calendar app had already changed or cancelled that occurrence (#457)
+
 ## [2026.12.02]
 
 Your year happened one event at a time. Here it is, all at once.

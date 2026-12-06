@@ -280,10 +280,13 @@ interface CalendarProviderRepository {
     ): Result<Long>
 
     /**
-     * Deletes one occurrence of a series: cancels the occurrence's existing exception row, or else
-     * inserts a STATUS_CANCELED exception for a master with a sync id, or adds the occurrence to
-     * the EXDATE of a master without one (see [createException]). An occurrence already in that
-     * EXDATE needs no write.
+     * Deletes one occurrence of a series. For a master with a sync id it cancels the
+     * occurrence's existing exception row, or else inserts a STATUS_CANCELED exception. For a
+     * master without one (see [createException]) it adds the occurrence to the master's EXDATE
+     * and, in the same batch, deletes the occurrence's exception rows that have no sync id and
+     * no RRULE or RDATE of their own; an occurrence already excluded with no such row needs no
+     * write. With the master gone it cancels an existing exception row, or else fails with
+     * EventNotFound.
      *
      * @param isAllDay used only when the master row is gone (a failed read fails the call);
      *   otherwise the master's all-day flag names the occurrence (a changed occurrence can show

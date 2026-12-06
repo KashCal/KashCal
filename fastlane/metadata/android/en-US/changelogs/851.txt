@@ -1,0 +1,2 @@
+• Month view: no longer freezes on a day with thousands of events (#468)
+• Device calendars: "This event" deletes an occurrence another app had already changed (#457)

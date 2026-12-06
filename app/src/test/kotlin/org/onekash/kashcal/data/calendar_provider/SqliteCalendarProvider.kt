@@ -110,8 +110,8 @@ import org.robolectric.Robolectric
  *     is a plain event to the view, so the series keeps its occurrence;
  *   - an app's insert of an exception whose series has no sync id either
  *     drops every occurrence of that series until an update of the series
- *     carries DTSTART with its RRULE or RDATE
- *     ([seriesDroppedByUnsyncedException]);
+ *     carries DTSTART with its RRULE or RDATE, or any series or exception row
+ *     is deleted ([seriesDroppedByUnsyncedException]);
  *   - deleted rows and deleted or cancelled series yield nothing, and so does
  *     a one-off an update set to STATUS_CANCELED (the platform deletes its
  *     instances on that update; a one-off inserted already cancelled keeps its
@@ -292,11 +292,18 @@ class SqliteCalendarProvider : ContentProvider() {
         if (table != EVENTS) return db.delete(table, sel, args)
 
         var count = 0
-        db.query(EVENTS, arrayOf(Events._ID, Events._SYNC_ID, Events.RRULE, Events.RDATE), sel, args, null, null, null).use { c ->
+        db.query(
+            EVENTS, arrayOf(Events._ID, Events._SYNC_ID, Events.RRULE, Events.RDATE, Events.ORIGINAL_ID, Events.ORIGINAL_SYNC_ID),
+            sel, args, null, null, null,
+        ).use { c ->
             while (c.moveToNext()) {
                 val rowId = c.getLong(0)
                 val synced = !c.getString(1).isNullOrEmpty()
                 val recurring = !c.getString(2).isNullOrEmpty() || !c.getString(3).isNullOrEmpty()
+                // The platform clears the whole instance range when it deletes a series or an
+                // exception row, whoever calls and whether or not it was synced
+                // (CalendarProvider2.java:3512-3519), so the next read re-expands every series.
+                if (recurring || !c.isNull(4) || !c.getString(5).isNullOrEmpty()) seriesDroppedByUnsyncedException.clear()
                 if (syncAdapter || !synced) {
                     hardDeleteEvent(rowId)
                     if (recurring && !synced) {
@@ -402,8 +409,9 @@ class SqliteCalendarProvider : ContentProvider() {
      * series' instances by ORIGINAL_ID and its re-expansion links exceptions to series only
      * by sync id, so the series isn't rebuilt (CalendarInstancesHelper.java:769-794, :180,
      * :243, :361). An update of the series that carries DTSTART with its RRULE or RDATE
-     * re-expands it. On a phone the series still shows in windows the platform hadn't
-     * expanded yet; here it shows nowhere until that update.
+     * re-expands it, and so does a delete of any series or exception row, which clears the
+     * whole instance range (see the delete path). On a phone the series still shows in windows
+     * the platform hadn't expanded yet; here it shows nowhere until one of those.
      */
     private val seriesDroppedByUnsyncedException = mutableSetOf<Long>()
 

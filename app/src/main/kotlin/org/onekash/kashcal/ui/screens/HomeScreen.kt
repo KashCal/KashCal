@@ -40,13 +40,11 @@ import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.pager.HorizontalPager
 import androidx.compose.foundation.pager.PagerState
 import androidx.compose.foundation.pager.rememberPagerState
-import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
-import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.filled.Add
@@ -2008,7 +2006,13 @@ private fun ColumnScope.DayEventsPager(
     }
 }
 
-/** Shows one day page of the day pager: a spinner, the empty-day message, or the event cards. */
+/**
+ * Shows one day page of the day pager: a spinner, the empty-day message, or the event cards. The
+ * cards are a lazy list, so a day holding thousands of events composes only the cards near the
+ * viewport (#468). Items are positional, not keyed: a keyed list keeps its first card on top
+ * when an earlier event arrives, hiding the new one above the viewport, and a duplicate key
+ * would throw. `MonthDayListLazyTest` pins both.
+ */
 @Composable
 private fun DayEventsPage(
     dateMs: Long,
@@ -2043,14 +2047,15 @@ private fun DayEventsPage(
             EmptyDayState(epochDay)
         }
         else -> {
-            Column(
-                modifier = Modifier
-                    .fillMaxSize()
-                    .verticalScroll(rememberScrollState())
-                    .padding(16.dp),
+            LazyColumn(
+                modifier = Modifier.fillMaxSize(),
+                contentPadding = PaddingValues(16.dp),
                 verticalArrangement = Arrangement.spacedBy(8.dp)
             ) {
-                events.forEach { displayEvent ->
+                items(
+                    items = events,
+                    contentType = { "day_event_card" }
+                ) { displayEvent ->
                     val isPast = DateTimeUtils.isEventPast(
                         endTs = displayEvent.endTs,
                         endDay = displayEvent.endDay,

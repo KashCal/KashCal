@@ -719,21 +719,174 @@ class DeviceRecurringRoundTripTest {
         assertEquals(listOf("Standup", "Standup (moved)", "Standup", "Standup"), march().map { it.title })
     }
 
+    /**
+     * An exception row for occurrence 1 on a series without a sync id, as an older version of the
+     * app or another calendar app leaves it: seeded directly, so the provider's drop doesn't run.
+     */
+    private fun seedLeftover(
+        id: Long,
+        status: Int = Events.STATUS_CONFIRMED,
+        syncId: String? = null,
+    ): Long = f.provider.insertRow(
+        SqliteCalendarProvider.EVENTS,
+        Events.CALENDAR_ID to SYNCED_CAL, Events.TITLE to "Standup (moved)", Events.DTSTART to occ(1) + 2 * HOUR,
+        Events.DTEND to occ(1) + 3 * HOUR, Events.EVENT_TIMEZONE to EVENT_ZONE, Events.ORIGINAL_ID to id,
+        Events.ORIGINAL_INSTANCE_TIME to occ(1), Events.STATUS to status, Events._SYNC_ID to syncId,
+    )
+
     @Test
-    fun `deleting an occurrence a never-synced series already has an exception row for cancels that row`() = runTest {
+    fun `deleting an occurrence of a never-synced series that has a moved exception row removes both`() = runTest {
         val id = createSeries(synced = false)
-        // An exception row on a series without a sync id, as another app or older data may leave.
-        val leftover = f.provider.insertRow(
+        val leftover = seedLeftover(id)
+
+        f.writer.deleteSingleOccurrence(id, occ(1), isAllDay = false).getOrThrow()
+
+        assertNull(f.eventRow(leftover))
+        assertEquals(occ1Stamp, storedExdate(id))
+        assertEquals(listOf(occ(0), occ(2), occ(3)), march().map { it.startTs })
+    }
+
+    @Test
+    fun `deleting an occurrence of a never-synced series that has a cancelled exception row excludes it`() = runTest {
+        val id = createSeries(synced = false)
+        val leftover = seedLeftover(id, status = Events.STATUS_CANCELED)
+
+        f.writer.deleteSingleOccurrence(id, occ(1), isAllDay = false).getOrThrow()
+
+        assertNull(f.eventRow(leftover))
+        assertEquals(occ1Stamp, storedExdate(id))
+        assertEquals(listOf(occ(0), occ(2), occ(3)), march().map { it.startTs })
+    }
+
+    @Test
+    fun `an occurrence already excluded but with a leftover exception row loses the row and the series isn't rewritten`() = runTest {
+        val id = createSeries(synced = false)
+        f.provider.updateRow(SqliteCalendarProvider.EVENTS, id, Events.EXDATE to occ1Stamp)
+        val leftover = seedLeftover(id, status = Events.STATUS_CANCELED)
+        val updates = f.provider.appEventUpdates.size
+
+        f.writer.deleteSingleOccurrence(id, occ(1), isAllDay = false).getOrThrow()
+
+        assertNull(f.eventRow(leftover))
+        assertEquals(updates, f.provider.appEventUpdates.size)
+        assertEquals(occ1Stamp, storedExdate(id))
+    }
+
+    @Test
+    fun `an exception row with its own sync id is left in place and the occurrence is still excluded`() = runTest {
+        // An app delete of a synced row only marks it deleted for its adapter to send a server
+        // delete, so such a row is not the app's to remove.
+        val id = createSeries(synced = false)
+        val leftover = seedLeftover(id, syncId = "exception-on-server")
+
+        f.writer.deleteSingleOccurrence(id, occ(1), isAllDay = false).getOrThrow()
+
+        assertEquals(Events.STATUS_CONFIRMED.toString(), f.eventRow(leftover)!![Events.STATUS])
+        assertEquals("0", f.eventRow(leftover)!![Events.DELETED])
+        assertEquals(occ1Stamp, storedExdate(id))
+    }
+
+    @Test
+    fun `exception rows of another occurrence or with their own recurrence are left in place`() = runTest {
+        val id = createSeries(synced = false)
+        val otherOccurrence = f.provider.insertRow(
             SqliteCalendarProvider.EVENTS,
-            Events.CALENDAR_ID to SYNCED_CAL, Events.TITLE to "Standup (moved)", Events.DTSTART to occ(1) + 2 * HOUR,
-            Events.DTEND to occ(1) + 3 * HOUR, Events.EVENT_TIMEZONE to EVENT_ZONE, Events.ORIGINAL_ID to id,
-            Events.ORIGINAL_INSTANCE_TIME to occ(1), Events.STATUS to Events.STATUS_CONFIRMED,
+            Events.CALENDAR_ID to SYNCED_CAL, Events.TITLE to "Standup (moved)", Events.DTSTART to occ(2) + 2 * HOUR,
+            Events.DTEND to occ(2) + 3 * HOUR, Events.EVENT_TIMEZONE to EVENT_ZONE, Events.ORIGINAL_ID to id,
+            Events.ORIGINAL_INSTANCE_TIME to occ(2), Events.STATUS to Events.STATUS_CONFIRMED,
+        )
+        // Deleting a row with its own rule would also delete that row's exceptions.
+        val ownRule = f.provider.insertRow(
+            SqliteCalendarProvider.EVENTS,
+            Events.CALENDAR_ID to SYNCED_CAL, Events.TITLE to "Standup (split)", Events.DTSTART to occ(1),
+            Events.DURATION to "PT1H", Events.RRULE to "FREQ=DAILY;COUNT=2", Events.EVENT_TIMEZONE to EVENT_ZONE,
+            Events.ORIGINAL_ID to id, Events.ORIGINAL_INSTANCE_TIME to occ(1),
+        )
+        val ownDates = f.provider.insertRow(
+            SqliteCalendarProvider.EVENTS,
+            Events.CALENDAR_ID to SYNCED_CAL, Events.TITLE to "Standup (dates)", Events.DTSTART to occ(1),
+            Events.DURATION to "PT1H", Events.RDATE to occ1Stamp, Events.EVENT_TIMEZONE to EVENT_ZONE,
+            Events.ORIGINAL_ID to id, Events.ORIGINAL_INSTANCE_TIME to occ(1),
         )
 
         f.writer.deleteSingleOccurrence(id, occ(1), isAllDay = false).getOrThrow()
 
+        assertEquals("0", f.eventRow(otherOccurrence)!![Events.DELETED])
+        assertEquals("0", f.eventRow(ownRule)!![Events.DELETED])
+        assertEquals("0", f.eventRow(ownDates)!![Events.DELETED])
+        assertEquals(occ1Stamp, storedExdate(id))
+    }
+
+    @Test
+    fun `a series deleted while its occurrence is being excluded keeps the leftover row and reports not found`() = runTest {
+        val id = createSeries(synced = false)
+        val leftover = seedLeftover(id, status = Events.STATUS_CANCELED)
+        // Stands in for another app deleting the series between the read and the batch: the
+        // leftover's delete takes the series with it, so the series update matches no row.
+        f.provider.db.execSQL(
+            "CREATE TRIGGER drop_series AFTER DELETE ON ${SqliteCalendarProvider.EVENTS} " +
+                "BEGIN DELETE FROM ${SqliteCalendarProvider.EVENTS} WHERE ${Events._ID} = $id; END",
+        )
+
+        val result = f.writer.deleteSingleOccurrence(id, occ(1), isAllDay = false)
+
+        assertEquals(CalendarError.DeviceCalendar.EventNotFound, (result.exceptionOrNull() as CalendarErrorException).error)
         assertEquals(Events.STATUS_CANCELED.toString(), f.eventRow(leftover)!![Events.STATUS])
         assertNull(storedExdate(id))
+    }
+
+    @Test
+    fun `an occurrence of a never-synced series is not written when its exception rows can't be read`() = runTest {
+        val id = createSeries(synced = false)
+        val leftover = seedLeftover(id, status = Events.STATUS_CANCELED)
+        for (failure in SqliteCalendarProvider.QueryFailure.entries) {
+            f.provider.exactProjectionFailures[setOf(Events._ID)] = failure
+            val updates = f.provider.appEventUpdates.size
+
+            val result = f.writer.deleteSingleOccurrence(id, occ(1), isAllDay = false)
+
+            f.provider.exactProjectionFailures.clear()
+            assertTrue("$failure must fail", result.isFailure)
+            assertEquals("$failure must keep the row", Events.STATUS_CANCELED.toString(), f.eventRow(leftover)!![Events.STATUS])
+            assertEquals("$failure must not update the series", updates, f.provider.appEventUpdates.size)
+            assertNull("$failure must not write EXDATE", storedExdate(id))
+        }
+    }
+
+    @Test
+    fun `an occurrence left by an older version can be deleted after the series shows again`() = runTest {
+        // The older version's write: a cancelled exception row inserted through the provider,
+        // which drops the whole series.
+        val id = createSeries(synced = false)
+        val values = SqliteCalendarProvider.valuesOf(
+            listOf(
+                Events.CALENDAR_ID to SYNCED_CAL, Events.TITLE to "Standup", Events.DTSTART to occ(1),
+                Events.DTEND to occ(1) + HOUR, Events.EVENT_TIMEZONE to EVENT_ZONE, Events.ORIGINAL_ID to id,
+                Events.ORIGINAL_INSTANCE_TIME to occ(1), Events.STATUS to Events.STATUS_CANCELED,
+            ),
+        )
+        f.context.contentResolver.insert(Events.CONTENT_URI, values)
+        assertTrue(march().none { it.eventId == id })
+        // Another occurrence's delete re-expands the series; the old row hides nothing, so
+        // occurrence 1 shows again.
+        f.writer.deleteSingleOccurrence(id, occ(2), isAllDay = false).getOrThrow()
+        assertEquals(listOf(occ(0), occ(1), occ(3)), march().filter { it.eventId == id }.map { it.startTs })
+
+        f.writer.deleteSingleOccurrence(id, occ(1), isAllDay = false).getOrThrow()
+
+        assertEquals(listOf(occ(0), occ(3)), march().map { it.startTs })
+        assertTrue(exceptionRows(id).isEmpty())
+    }
+
+    @Test
+    fun `deleting an occurrence whose series is gone still cancels its exception row`() = runTest {
+        val id = createSeries(synced = false)
+        val leftover = seedLeftover(id)
+        f.provider.db.execSQL("DELETE FROM ${SqliteCalendarProvider.EVENTS} WHERE ${Events._ID} = ?", arrayOf<Any>(id))
+
+        f.writer.deleteSingleOccurrence(id, occ(1), isAllDay = false).getOrThrow()
+
+        assertEquals(Events.STATUS_CANCELED.toString(), f.eventRow(leftover)!![Events.STATUS])
     }
 
     @Test
