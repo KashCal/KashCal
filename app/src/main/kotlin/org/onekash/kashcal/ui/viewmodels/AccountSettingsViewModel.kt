@@ -930,6 +930,7 @@ class AccountSettingsViewModel @Inject constructor(
     fun setShowEventEmojis(show: Boolean) {
         viewModelScope.launch {
             dataStore.setShowEventEmojis(show)
+            widgetUpdateManager.updateAllWidgets("event_emojis_changed")
         }
     }
 
@@ -2359,12 +2360,14 @@ class AccountSettingsViewModel @Inject constructor(
                 calendarProviderManager.onDisabled()
                 _deviceCalendars.value = emptyList()
             }
+            widgetUpdateManager.updateAllWidgets("device_calendars_changed")
         }
     }
 
     fun onToggleShowDeclinedEvents(show: Boolean) {
         viewModelScope.launch {
             dataStore.setShowDeclinedEvents(show)
+            widgetUpdateManager.updateAllWidgets("declined_events_changed")
             // Re-query device events so views refresh with the updated filter
             calendarProviderManager.onDeviceCalendarSettingsChanged()
         }
@@ -2408,6 +2411,7 @@ class AccountSettingsViewModel @Inject constructor(
             // Re-query device events so the calendar views refresh
             calendarProviderManager.onDeviceCalendarSettingsChanged()
             if (!enabled) deviceCalendarReminderScheduler.scheduleNextReminder()
+            widgetUpdateManager.updateAllWidgets("device_calendar_selection_changed")
         }
     }
 
