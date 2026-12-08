@@ -1,6 +1,7 @@
 package org.onekash.kashcal.widget
 
 import org.junit.Assert.assertTrue
+import org.junit.Assert.assertEquals
 import org.junit.Test
 import org.onekash.kashcal.testutil.resolveProjectRoot
 import java.io.File
@@ -33,30 +34,15 @@ class MonthWidgetMetadataTest {
     }
 
     @Test
-    fun `minResizeHeight is 200dp`() {
-        assertContainsAttr("minResizeHeight", "200dp")
+    fun `minResizeHeight is 40dp`() {
+        assertContainsAttr("minResizeHeight", "40dp")
     }
 
-    /**
-     * The month grid splits its height, less the header and day-of-week row, evenly among the
-     * week rows, and each cell needs room for its day number or the number clips on the device.
-     * At the declared minResizeHeight, a six-week month must still give each cell at least
-     * [DAY_NUMBER_BLOCK_HEIGHT_DP]. The test copies the cell-height formula from
-     * `MonthWidgetContent.kt` and compares at font scale 1.0, so a taller header, day-of-week row
-     * or number block fails here.
-     */
     @Test
-    fun `day numbers fit at minResizeHeight in a six-week month`() {
-        val minResize = readDpAttr("minResizeHeight")
-        val cellHeight =
-            (minResize - MONTH_HEADER_HEIGHT_DP - MONTH_DOW_ROW_HEIGHT_DP).toFloat() /
-                MONTH_GRID_WEEK_ROWS
-        assertTrue(
-            "At minResizeHeight ${minResize}dp a $MONTH_GRID_WEEK_ROWS-week month gives each " +
-                "cell only ${cellHeight}dp after chrome, below the ${DAY_NUMBER_BLOCK_HEIGHT_DP}dp " +
-                "day-number block; the numbers will clip. Raise minResizeHeight or shrink the chrome.",
-            cellHeight >= DAY_NUMBER_BLOCK_HEIGHT_DP
-        )
+    fun `smallest host size automatically shows one readable week`() {
+        val height = readDpAttr("minResizeHeight").toFloat()
+        assertEquals(1, automaticMonthWidgetWeeks(height))
+        assertTrue(monthWidgetGridHeightDp(height, showWeekdayHeaders = false, showMonthHeader = false) >= DAY_NUMBER_BLOCK_HEIGHT_DP)
     }
 
     @Test

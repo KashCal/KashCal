@@ -440,15 +440,14 @@ class KashCalDataStore(
     }
 
     /**
-     * Maximum events per day in the Agenda and Week widgets. Default 5; the setter stores any
+     * Maximum events per day in the Agenda, Week and Month widgets. Default 5; the setter stores any
      * value other than 3, 5, 8, 10 or 15 as 5.
      */
     val widgetMaxEventsPerDay: Flow<Int>
-        get() = getPreference(PreferencesKeys.WIDGET_MAX_EVENTS_PER_DAY, 5)
+        get() = getPreference(PreferencesKeys.WIDGET_MAX_EVENTS_PER_DAY, 5).map { normalizeWidgetEventLimit(it) }
 
     suspend fun setWidgetMaxEventsPerDay(count: Int) {
-        val validOptions = setOf(3, 5, 8, 10, 15)
-        val safeCount = if (count in validOptions) count else 5
+        val safeCount = normalizeWidgetEventLimit(count)
         setPreference(PreferencesKeys.WIDGET_MAX_EVENTS_PER_DAY, safeCount)
     }
 
@@ -1011,6 +1010,9 @@ class KashCalDataStore(
     companion object {
         /** How many picks [recentTimeZones] keeps. */
         const val MAX_RECENT_TIME_ZONES = 5
+
+        private fun normalizeWidgetEventLimit(count: Int): Int =
+            count.takeIf { it in setOf(3, 5, 8, 10, 15) } ?: 5
 
         const val REMINDER_OFF = -1  // no reminder set
         const val DEFAULT_REMINDER_MINUTES = 15
