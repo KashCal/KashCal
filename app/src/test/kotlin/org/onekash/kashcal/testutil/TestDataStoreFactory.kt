@@ -62,6 +62,7 @@ object TestDataStoreFactory {
         every { syncPastDays } returns MutableStateFlow(KashCalDataStore.DEFAULT_SYNC_PAST_DAYS)
         every { shownShareCardTooltip } returns MutableStateFlow(true)
         every { showWeekNumbers } returns MutableStateFlow(false)
+        every { showMonthGridLines } returns MutableStateFlow(false)
         every { showMultiDayTimedInAllDayStrip } returns MutableStateFlow(false)
         every { showEventEmojis } returns MutableStateFlow(true)
         every { quickAddEnabled } returns MutableStateFlow(false)

@@ -356,7 +356,7 @@ class AccountSettingsScreenViewModelWiringTest {
         val vm = mockVm(widget = 8, weekNumbers = false)
         setRoute(vm)
 
-        composeTestRule.onNodeWithText("Grid lines in full month view").performClick()
+        composeTestRule.onNodeWithText("Full month grid lines").performClick()
         composeTestRule.waitForIdle()
 
         verify(exactly = 1) { vm.setShowMonthGridLines(true) }

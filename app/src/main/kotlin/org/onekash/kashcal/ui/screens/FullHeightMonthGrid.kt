@@ -245,16 +245,20 @@ private fun WeekRow(
     val lineColor = MaterialTheme.colorScheme.outlineVariant
     val lineWidthPx = with(LocalDensity.current) { GRID_LINE_WIDTH.toPx() }
     // Drawn behind the cells and the events, in real pixels: zoom scales the content, not the lines.
+    // Each line is inset by half its width so it stays inside this row: the next row draws after
+    // this one, and a line on the shared edge would paint over this row's events.
     val linesModifier = if (showGridLines) {
         Modifier.drawBehind {
+            val half = lineWidthPx / 2
             val columns = row.size
             for (i in 0..columns) {
-                val x = size.width * i / columns
+                val x = (size.width * i / columns).coerceIn(half, size.width - half)
                 drawLine(lineColor, Offset(x, 0f), Offset(x, size.height), lineWidthPx)
             }
-            drawLine(lineColor, Offset(0f, 0f), Offset(size.width, 0f), lineWidthPx)
+            drawLine(lineColor, Offset(0f, half), Offset(size.width, half), lineWidthPx)
             if (isLastRow) {
-                drawLine(lineColor, Offset(0f, size.height), Offset(size.width, size.height), lineWidthPx)
+                val y = size.height - half
+                drawLine(lineColor, Offset(0f, y), Offset(size.width, y), lineWidthPx)
             }
         }
     } else {

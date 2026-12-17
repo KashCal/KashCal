@@ -32,6 +32,8 @@ import androidx.compose.ui.test.then
 import androidx.compose.ui.text.TextLayoutResult
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import kotlin.math.abs
+import kotlin.math.roundToInt
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.ImmutableMap
 import kotlinx.collections.immutable.toImmutableList
@@ -125,6 +127,7 @@ class FullHeightMonthGridTest {
         unbounded: Boolean = false,
         holder: MutableState<List<DisplayEvent>>? = null,
         today: LocalDate = LocalDate.of(2026, 10, 16),
+        gridLines: Boolean = false,
     ): MutableList<LocalDate> {
         val opened = mutableListOf<LocalDate>()
         rule.setContent {
@@ -153,6 +156,7 @@ class FullHeightMonthGridTest {
                             nowMs = at(today, 12, zone = zone),
                             todayDayCode = PlannerTestEvents.dayCode(today),
                             zoom = zoom,
+                            showGridLines = gridLines,
                             modifier = if (unbounded) Modifier else Modifier.weight(1f),
                         )
                     }
@@ -396,6 +400,49 @@ class FullHeightMonthGridTest {
         assertTrue("texts drawn", texts.size > 30)
         val shown = texts.filterNot { it.config.contains(SemanticsProperties.HideFromAccessibility) }.map { textOf(it) }
         assertEquals(emptyList<String>(), shown)
+    }
+
+    // -------- Grid lines --------
+
+    private val outlineVariant = androidx.compose.material3.lightColorScheme().outlineVariant
+
+    private fun near(a: androidx.compose.ui.graphics.Color, b: androidx.compose.ui.graphics.Color) =
+        abs(a.red - b.red) < 0.02f && abs(a.green - b.green) < 0.02f && abs(a.blue - b.blue) < 0.02f
+
+    /** Returns the colours across the edge between [left]'s cell and the next, at mid-height. */
+    private fun colorsAcrossEdge(left: LocalDate): List<androidx.compose.ui.graphics.Color> {
+        val edge = cell(left.plusDays(1)).left.roundToInt()
+        val y = cell(left).center.y.toInt()
+        val pixels = rule.onRoot().captureToImage().toPixelMap()
+        return (edge - 2..edge + 1).map { pixels[it, y] }
+    }
+
+    @Test
+    fun `no grid lines are drawn by default`() {
+        show()
+        val inside = LocalDate.of(2026, 10, 21)
+        val pixels = rule.onRoot().captureToImage().toPixelMap()
+        val background = pixels[cell(inside).center.x.toInt(), cell(inside).center.y.toInt()]
+        assertTrue(colorsAcrossEdge(inside).all { it == background })
+    }
+
+    @Test
+    fun `grid lines draw an outline-variant line between two days`() {
+        show(gridLines = true)
+        val colors = colorsAcrossEdge(LocalDate.of(2026, 10, 21))
+        assertTrue("line between Wednesday and Thursday: $colors", colors.any { near(it, outlineVariant) })
+    }
+
+    @Test
+    fun `a week's top line stays inside its own row`() {
+        show(gridLines = true)
+        val secondWeek = cell(LocalDate.of(2026, 10, 7))
+        val x = secondWeek.center.x.toInt()
+        val top = secondWeek.top.roundToInt()
+        val pixels = rule.onRoot().captureToImage().toPixelMap()
+        val background = pixels[x, secondWeek.center.y.toInt()]
+        assertTrue("line on the row's first pixel row: ${pixels[x, top]}", near(pixels[x, top], outlineVariant))
+        assertEquals("the week above keeps its last pixel row", background, pixels[x, top - 1])
     }
 
     // -------- Past fade --------

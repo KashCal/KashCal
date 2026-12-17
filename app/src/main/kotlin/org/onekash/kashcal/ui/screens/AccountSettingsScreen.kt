@@ -19,6 +19,7 @@ import androidx.compose.material.icons.filled.EventBusy
 import androidx.compose.material.icons.filled.FileDownload
 import androidx.compose.material.icons.filled.CloudSync
 import androidx.compose.material.icons.filled.FileUpload
+import androidx.compose.material.icons.filled.GridOn
 import androidx.compose.material.icons.filled.History
 import androidx.compose.material.icons.filled.Link
 import androidx.compose.material.icons.filled.Notifications
@@ -627,7 +628,7 @@ fun AccountSettingsScreen(
 
                         row(label = stringResource(R.string.settings_month_grid_lines), id = "month-grid-lines") {
                             SettingsToggleRow(
-                                icon = Icons.Default.DateRange,
+                                icon = Icons.Default.GridOn,
                                 label = stringResource(R.string.settings_month_grid_lines),
                                 checked = showMonthGridLines,
                                 onCheckedChange = onShowMonthGridLinesChange,
