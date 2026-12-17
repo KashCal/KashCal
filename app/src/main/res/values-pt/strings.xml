@@ -772,6 +772,7 @@
     <string name="settings_suggest_titles">Sugerir títulos de eventos</string>
     <string name="settings_suggest_titles_info">À medida que dás nome a um novo evento, sugere títulos que já usaste, para que os eventos repetidos fiquem a um só toque. Ordenados pela frequência e por quão recentemente os usaste.</string>
     <string name="settings_week_numbers">Números de semana</string>
+    <string name="settings_month_full_grid_lines">Grelha no mês completo</string>
     <string name="settings_multiday_in_allday_strip">Eventos de vários dias na faixa de dia inteiro</string>
     <string name="settings_multiday_in_allday_strip_info">Mostrar eventos com hora que abrangem mais de um dia na faixa de dia inteiro no topo da visualização semanal, em vez da grelha de horários. Desative para os manter na grelha de horários todos os dias.</string>
     <string name="settings_show_declined">Mostrar eventos recusados</string>
