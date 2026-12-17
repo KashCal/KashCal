@@ -1476,8 +1476,8 @@ class HomeViewModel(
             }
         }
         viewModelScope.launch {
-            dataStore.showMonthGridLines.collect { show ->
-                _uiState.update { it.copy(showMonthGridLines = show) }
+            dataStore.showMonthFullGridLines.collect { show ->
+                _uiState.update { it.copy(showMonthFullGridLines = show) }
             }
         }
         viewModelScope.launch {

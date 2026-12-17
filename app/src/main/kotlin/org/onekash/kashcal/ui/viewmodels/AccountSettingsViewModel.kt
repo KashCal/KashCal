@@ -487,8 +487,8 @@ class AccountSettingsViewModel @Inject constructor(
     private val _showWeekNumbers = MutableStateFlow(false)
     val showWeekNumbers: StateFlow<Boolean> = _showWeekNumbers.asStateFlow()
 
-    private val _showMonthGridLines = MutableStateFlow(false)
-    val showMonthGridLines: StateFlow<Boolean> = _showMonthGridLines.asStateFlow()
+    private val _showMonthFullGridLines = MutableStateFlow(false)
+    val showMonthFullGridLines: StateFlow<Boolean> = _showMonthFullGridLines.asStateFlow()
 
     private val _showMultiDayTimedInAllDayStrip =
         MutableStateFlow(PreferencesKeys.DEFAULT_SHOW_MULTIDAY_TIMED_IN_ALLDAY_STRIP)
@@ -881,8 +881,8 @@ class AccountSettingsViewModel @Inject constructor(
             }
         }
         viewModelScope.launch {
-            dataStore.showMonthGridLines.collect { show ->
-                _showMonthGridLines.value = show
+            dataStore.showMonthFullGridLines.collect { show ->
+                _showMonthFullGridLines.value = show
             }
         }
         viewModelScope.launch {
@@ -1108,9 +1108,9 @@ class AccountSettingsViewModel @Inject constructor(
         }
     }
 
-    fun setShowMonthGridLines(show: Boolean) {
+    fun setShowMonthFullGridLines(show: Boolean) {
         viewModelScope.launch {
-            dataStore.setShowMonthGridLines(show)
+            dataStore.setShowMonthFullGridLines(show)
         }
     }
 

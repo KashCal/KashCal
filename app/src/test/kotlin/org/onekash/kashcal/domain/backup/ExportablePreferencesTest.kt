@@ -23,6 +23,12 @@ class ExportablePreferencesTest {
     }
 
     @Test
+    fun `the full month grid lines switch is backed up`() {
+        assertTrue(ExportablePreferences.KEYS.any { it.name == PreferencesKeys.SHOW_MONTH_FULL_GRID_LINES.name })
+        assertFalse(ExportablePreferences.EXCLUDED_KEY_NAMES.contains(PreferencesKeys.SHOW_MONTH_FULL_GRID_LINES.name))
+    }
+
+    @Test
     fun `DAY_WEEK_BAR_EXPANDED is a persistent display choice included in backups`() {
         assertTrue(
             "DAY_WEEK_BAR_EXPANDED must be in the allow-list",

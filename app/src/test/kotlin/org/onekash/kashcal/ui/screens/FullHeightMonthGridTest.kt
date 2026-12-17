@@ -12,6 +12,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Rect
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.toPixelMap
 import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.semantics.SemanticsNode
@@ -404,45 +405,88 @@ class FullHeightMonthGridTest {
 
     // -------- Grid lines --------
 
+    // At xhdpi a 0.5dp line is exactly one pixel, so a line pixel is the line's own colour.
+
     private val outlineVariant = androidx.compose.material3.lightColorScheme().outlineVariant
 
-    private fun near(a: androidx.compose.ui.graphics.Color, b: androidx.compose.ui.graphics.Color) =
+    private fun capture() = rule.onRoot().captureToImage().toPixelMap()
+
+    private fun near(a: Color, b: Color) =
         abs(a.red - b.red) < 0.02f && abs(a.green - b.green) < 0.02f && abs(a.blue - b.blue) < 0.02f
 
-    /** Returns the colours across the edge between [left]'s cell and the next, at mid-height. */
-    private fun colorsAcrossEdge(left: LocalDate): List<androidx.compose.ui.graphics.Color> {
-        val edge = cell(left.plusDays(1)).left.roundToInt()
-        val y = cell(left).center.y.toInt()
-        val pixels = rule.onRoot().captureToImage().toPixelMap()
-        return (edge - 2..edge + 1).map { pixels[it, y] }
-    }
+    private val wednesday = LocalDate.of(2026, 10, 21)
+    private val thursday = LocalDate.of(2026, 10, 22)
 
     @Test
+    @Config(sdk = [34], qualifiers = "w360dp-h720dp-xhdpi")
     fun `no grid lines are drawn by default`() {
         show()
-        val inside = LocalDate.of(2026, 10, 21)
-        val pixels = rule.onRoot().captureToImage().toPixelMap()
-        val background = pixels[cell(inside).center.x.toInt(), cell(inside).center.y.toInt()]
-        assertTrue(colorsAcrossEdge(inside).all { it == background })
+        val map = capture()
+        val y = cell(thursday).center.y.toInt()
+        val background = map[cell(thursday).center.x.toInt(), y]
+        val edge = cell(thursday).left.roundToInt()
+        assertTrue((edge - 2..edge + 1).all { map[it, y] == background })
     }
 
     @Test
-    fun `grid lines draw an outline-variant line between two days`() {
+    @Config(sdk = [34], qualifiers = "w360dp-h720dp-xhdpi")
+    fun `a day's line is its first pixel column, on the edge the cells are laid out at`() {
         show(gridLines = true)
-        val colors = colorsAcrossEdge(LocalDate.of(2026, 10, 21))
-        assertTrue("line between Wednesday and Thursday: $colors", colors.any { near(it, outlineVariant) })
+        val map = capture()
+        val y = cell(thursday).center.y.toInt()
+        val background = map[cell(thursday).center.x.toInt(), y]
+        val edge = cell(thursday).left.roundToInt()
+        assertTrue("line at Thursday's first column: ${map[edge, y]}", near(map[edge, y], outlineVariant))
+        assertEquals("Wednesday keeps its last column", background, map[edge - 1, y])
+        assertEquals("the line is one pixel wide", background, map[edge + 1, y])
     }
 
     @Test
+    @Config(sdk = [34], qualifiers = "w360dp-h720dp-xhdpi")
     fun `a week's top line stays inside its own row`() {
         show(gridLines = true)
         val secondWeek = cell(LocalDate.of(2026, 10, 7))
         val x = secondWeek.center.x.toInt()
         val top = secondWeek.top.roundToInt()
-        val pixels = rule.onRoot().captureToImage().toPixelMap()
-        val background = pixels[x, secondWeek.center.y.toInt()]
-        assertTrue("line on the row's first pixel row: ${pixels[x, top]}", near(pixels[x, top], outlineVariant))
-        assertEquals("the week above keeps its last pixel row", background, pixels[x, top - 1])
+        val map = capture()
+        val background = map[x, secondWeek.center.y.toInt()]
+        assertTrue("line on the row's first pixel row: ${map[x, top]}", near(map[x, top], outlineVariant))
+        assertEquals("the week above keeps its last pixel row", background, map[x, top - 1])
+    }
+
+    @Test
+    @Config(sdk = [34], qualifiers = "w360dp-h720dp-xhdpi")
+    fun `the last week closes the grid with a bottom line`() {
+        show(gridLines = true)
+        val lastWeek = cell(LocalDate.of(2026, 10, 29))
+        val x = lastWeek.center.x.toInt()
+        val bottom = lastWeek.bottom.roundToInt() - 1
+        val map = capture()
+        assertTrue("line on the last pixel row: ${map[x, bottom]}", near(map[x, bottom], outlineVariant))
+        assertEquals(map[x, lastWeek.center.y.toInt()], map[x, bottom - 1])
+    }
+
+    @Test
+    @Config(sdk = [34], qualifiers = "w360dp-h720dp-xhdpi")
+    fun `zoom scales the events but not the lines`() {
+        show(gridLines = true, zoom = 1.5f)
+        val map = capture()
+        val y = cell(thursday).center.y.toInt()
+        val edge = cell(thursday).left.roundToInt()
+        assertTrue(near(map[edge, y], outlineVariant))
+        assertEquals("still one pixel wide", map[cell(thursday).center.x.toInt(), y], map[edge + 1, y])
+    }
+
+    @Test
+    @Config(sdk = [34], qualifiers = "w360dp-h720dp-xhdpi")
+    fun `in right-to-left a day's line is on its right edge`() {
+        show(gridLines = true, rtl = true)
+        val map = capture()
+        val y = cell(thursday).center.y.toInt()
+        val background = map[cell(thursday).center.x.toInt(), y]
+        val edge = cell(thursday).right.roundToInt() - 1
+        assertTrue("line at Thursday's last column: ${map[edge, y]}", near(map[edge, y], outlineVariant))
+        assertEquals(background, map[edge - 1, y])
     }
 
     // -------- Past fade --------
@@ -450,9 +494,9 @@ class FullHeightMonthGridTest {
     /**
      * Returns the colour at the inside start edge of the chip titled [title], clear of its text.
      */
-    private fun chipEdgeColor(title: String): androidx.compose.ui.graphics.Color {
+    private fun chipEdgeColor(title: String): Color {
         val chip = placedTexts().single { textOf(it) == title }.boundsInRoot
-        val pixels = rule.onRoot().captureToImage().toPixelMap()
+        val pixels = capture()
         return pixels[(chip.left - 2).toInt(), chip.center.y.toInt()]
     }
 
@@ -547,7 +591,7 @@ class FullHeightMonthGridTest {
             origin(chip).y + chip.size.height > week.bottom + 4f,
         )
         val below = cell(chipDay.plusDays(7))
-        val pixels = rule.onRoot().captureToImage().toPixelMap()
+        val pixels = capture()
         val dark = mutableListOf<String>()
         for (x in (below.left + 3).toInt()..(below.right - 3).toInt()) {
             for (y in (below.top + 1).toInt()..(below.top + 6).toInt()) {

@@ -287,8 +287,8 @@ fun AccountSettingsScreen(
     onFirstDayOfWeekChange: (Int) -> Unit = {},
     showWeekNumbers: Boolean = false,
     onShowWeekNumbersChange: (Boolean) -> Unit = {},
-    showMonthGridLines: Boolean = false,
-    onShowMonthGridLinesChange: (Boolean) -> Unit = {},
+    showMonthFullGridLines: Boolean = false,
+    onShowMonthFullGridLinesChange: (Boolean) -> Unit = {},
     showMultiDayTimedInAllDayStrip: Boolean = PreferencesKeys.DEFAULT_SHOW_MULTIDAY_TIMED_IN_ALLDAY_STRIP,
     onShowMultiDayTimedInAllDayStripChange: (Boolean) -> Unit = {},
     widgetMaxEventsPerDay: Int = 5,
@@ -626,12 +626,12 @@ fun AccountSettingsScreen(
                             )
                         }
 
-                        row(label = stringResource(R.string.settings_month_grid_lines), id = "month-grid-lines") {
+                        row(label = stringResource(R.string.settings_month_full_grid_lines), id = "month-full-grid-lines") {
                             SettingsToggleRow(
                                 icon = Icons.Default.GridOn,
-                                label = stringResource(R.string.settings_month_grid_lines),
-                                checked = showMonthGridLines,
-                                onCheckedChange = onShowMonthGridLinesChange,
+                                label = stringResource(R.string.settings_month_full_grid_lines),
+                                checked = showMonthFullGridLines,
+                                onCheckedChange = onShowMonthFullGridLinesChange,
                                 showDivider = false,
                                 searchQuery = searchQuery
                             )

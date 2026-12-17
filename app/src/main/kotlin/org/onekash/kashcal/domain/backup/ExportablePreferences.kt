@@ -21,7 +21,7 @@ object ExportablePreferences {
     private val KIND_BY_KEY: Map<String, PrefKind> = mapOf(
         PreferencesKeys.FIRST_DAY_OF_WEEK.name to PrefKind.INT,
         PreferencesKeys.SHOW_WEEK_NUMBERS.name to PrefKind.BOOL,
-        PreferencesKeys.SHOW_MONTH_GRID_LINES.name to PrefKind.BOOL,
+        PreferencesKeys.SHOW_MONTH_FULL_GRID_LINES.name to PrefKind.BOOL,
         PreferencesKeys.AGENDA_WEEK_BAR_EXPANDED.name to PrefKind.BOOL,
         PreferencesKeys.DAY_WEEK_BAR_EXPANDED.name to PrefKind.BOOL,
         PreferencesKeys.ALL_DAY_ROWS_EXPANDED.name to PrefKind.BOOL,
@@ -70,7 +70,7 @@ object ExportablePreferences {
         // Calendar view
         PreferencesKeys.FIRST_DAY_OF_WEEK,
         PreferencesKeys.SHOW_WEEK_NUMBERS,
-        PreferencesKeys.SHOW_MONTH_GRID_LINES,
+        PreferencesKeys.SHOW_MONTH_FULL_GRID_LINES,
         // Agenda week bar expanded/collapsed: a persistent display choice, so it's exported.
         PreferencesKeys.AGENDA_WEEK_BAR_EXPANDED,
         // Day view week-strip date picker expanded/collapsed: a persistent display choice.

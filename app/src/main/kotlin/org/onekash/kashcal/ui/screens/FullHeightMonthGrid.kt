@@ -44,6 +44,7 @@ import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.ImmutableMap
@@ -243,28 +244,9 @@ private fun WeekRow(
 ) {
     val showDayLabel = stringResource(R.string.cd_planner_show_day_events)
     val lineColor = MaterialTheme.colorScheme.outlineVariant
+    // Read before Zoomed, which scales the density: zoom scales the content, not the lines.
     val lineWidthPx = with(LocalDensity.current) { GRID_LINE_WIDTH.toPx() }
-    // Drawn behind the cells and the events, in real pixels: zoom scales the content, not the lines.
-    // Each line is inset by half its width so it stays inside this row: the next row draws after
-    // this one, and a line on the shared edge would paint over this row's events.
-    val linesModifier = if (showGridLines) {
-        Modifier.drawBehind {
-            val half = lineWidthPx / 2
-            val columns = row.size
-            for (i in 0..columns) {
-                val x = (size.width * i / columns).coerceIn(half, size.width - half)
-                drawLine(lineColor, Offset(x, 0f), Offset(x, size.height), lineWidthPx)
-            }
-            drawLine(lineColor, Offset(0f, half), Offset(size.width, half), lineWidthPx)
-            if (isLastRow) {
-                val y = size.height - half
-                drawLine(lineColor, Offset(0f, y), Offset(size.width, y), lineWidthPx)
-            }
-        }
-    } else {
-        Modifier
-    }
-    BoxWithConstraints(modifier = modifier.then(linesModifier)) {
+    BoxWithConstraints(modifier = modifier) {
         // Read before Zoomed: the row's height in real pixels, which zoom doesn't change.
         val rowPx = if (constraints.hasBoundedHeight) constraints.maxHeight else null
 
@@ -293,6 +275,18 @@ private fun WeekRow(
                             .weight(1f)
                             .fillMaxHeight()
                             .testTag("month_cell_${weekDayCodes[col]}")
+                            .then(
+                                if (showGridLines) {
+                                    Modifier.cellGridLines(
+                                        color = lineColor,
+                                        widthPx = lineWidthPx,
+                                        drawEnd = col == row.lastIndex,
+                                        drawBottom = isLastRow,
+                                    )
+                                } else {
+                                    Modifier
+                                }
+                            )
                             .semantics {
                                 contentDescription = descriptions[col]
                                 // Only this month's days can be selected; padding days say nothing.
@@ -701,11 +695,34 @@ private fun tapTimeMsForCell(cell: MonthGrid.DayCell, gridYear: Int, gridMonth: 
     }.timeInMillis
 }
 
+/**
+ * Draws a day cell's start and top edges behind it, plus its end and bottom edges when
+ * [drawEnd] and [drawBottom] say it closes the grid.
+ *
+ * Each cell draws from its own bounds, which layout rounds to whole pixels, so a line sits on
+ * the edge the user sees. Lines are inset by half [widthPx] to stay inside the cell: the next
+ * cell and the next week row draw after this one, and a line centred on the shared edge would
+ * spill into a cell that has already drawn its events.
+ */
+private fun Modifier.cellGridLines(color: Color, widthPx: Float, drawEnd: Boolean, drawBottom: Boolean) =
+    drawBehind {
+        val half = widthPx / 2
+        val startX = if (layoutDirection == LayoutDirection.Ltr) half else size.width - half
+        val endX = size.width - startX
+        drawLine(color, Offset(startX, 0f), Offset(startX, size.height), widthPx)
+        drawLine(color, Offset(0f, half), Offset(size.width, half), widthPx)
+        if (drawEnd) drawLine(color, Offset(endX, 0f), Offset(endX, size.height), widthPx)
+        if (drawBottom) {
+            val y = size.height - half
+            drawLine(color, Offset(0f, y), Offset(size.width, y), widthPx)
+        }
+    }
+
 private val SPAN_CORNER = 4.dp
 private val SPAN_SHAPE = RoundedCornerShape(SPAN_CORNER)
 
-/** Thickness of the optional lines between day cells. */
-private val GRID_LINE_WIDTH = 1.dp
+/** Thickness of the optional grid lines; the week view's lines are this thick too. */
+private val GRID_LINE_WIDTH = 0.5.dp
 private val STRIPE_SHAPE = RoundedCornerShape(1.dp)
 
 // The date strip is labelMedium's line plus this above and below; a slot is labelSmall's line

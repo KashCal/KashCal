@@ -974,7 +974,7 @@ fun HomeScreen(
                                     },
                                     firstDayOfWeek = uiState.firstDayOfWeek,
                                     showWeekNumbers = uiState.showWeekNumbers,
-                                    showGridLines = uiState.showMonthGridLines,
+                                    showGridLines = uiState.showMonthFullGridLines,
                                     showEventEmojis = uiState.showEventEmojis,
                                     nowMs = nowMs,
                                     todayDayCode = todayDayCode,
