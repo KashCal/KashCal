@@ -248,6 +248,48 @@ class CalendarProviderManagerTest {
     }
 
     @Test
+    fun `switching device calendars on refreshes widgets`() = runTest(testDispatcher) {
+        dataStore.setDeviceCalendarsEnabled(true)
+        manager.onEnabled()
+        testDispatcher.scheduler.advanceUntilIdle()
+
+        coVerify(exactly = 1) { widgetUpdateManager.updateAllWidgets("device_calendars_enabled") }
+        manager.onDisabled()
+    }
+
+    @Test
+    fun `switching device calendars off refreshes widgets`() = runTest(testDispatcher) {
+        manager.onDisabled()
+        testDispatcher.scheduler.advanceUntilIdle()
+
+        coVerify(exactly = 1) { widgetUpdateManager.updateAllWidgets("device_calendars_disabled") }
+    }
+
+    @Test
+    fun `a settings change while device calendars are on refreshes widgets once`() = runTest(testDispatcher) {
+        dataStore.setDeviceCalendarsEnabled(true)
+        manager.onDeviceCalendarSettingsChanged()
+        testDispatcher.scheduler.advanceUntilIdle()
+
+        coVerify(exactly = 1) { widgetUpdateManager.updateAllWidgets(any()) }
+        coVerify(exactly = 1) {
+            widgetUpdateManager.updateAllWidgets("device_calendar_settings_changed")
+        }
+        manager.onDisabled()
+    }
+
+    @Test
+    fun `a settings change while device calendars are off refreshes widgets`() = runTest(testDispatcher) {
+        dataStore.setDeviceCalendarsEnabled(false)
+        manager.onDeviceCalendarSettingsChanged()
+        testDispatcher.scheduler.advanceUntilIdle()
+
+        coVerify(exactly = 1) {
+            widgetUpdateManager.updateAllWidgets("device_calendar_settings_changed")
+        }
+    }
+
+    @Test
     fun `applying the stored setting starts observing when on and stops when off`() = runTest(testDispatcher) {
         dataStore.setDeviceCalendarsEnabled(true)
         manager.applyDeviceCalendarsSetting()
@@ -280,10 +322,10 @@ class CalendarProviderManagerTest {
 
         notifyEventChanges()
         advanceDebounce(2999)
-        coVerify(exactly = 0) { widgetUpdateManager.updateAllWidgets(any()) }
+        coVerify(exactly = 0) { widgetUpdateManager.updateAllWidgets("device_calendar_changed") }
 
         advanceDebounce(2)
-        coVerify(exactly = 1) { widgetUpdateManager.updateAllWidgets(any()) }
+        coVerify(exactly = 1) { widgetUpdateManager.updateAllWidgets("device_calendar_changed") }
     }
 
     @Test
@@ -293,7 +335,7 @@ class CalendarProviderManagerTest {
         notifyEventChanges(count = 20)
         advanceDebounce(3001)
 
-        coVerify(exactly = 1) { widgetUpdateManager.updateAllWidgets(any()) }
+        coVerify(exactly = 1) { widgetUpdateManager.updateAllWidgets("device_calendar_changed") }
     }
 
     @Test
@@ -305,7 +347,7 @@ class CalendarProviderManagerTest {
         notifyEventChanges(count = 5)
         advanceDebounce(3001)
 
-        coVerify(exactly = 2) { widgetUpdateManager.updateAllWidgets(any()) }
+        coVerify(exactly = 2) { widgetUpdateManager.updateAllWidgets("device_calendar_changed") }
     }
 
     @Test
@@ -330,7 +372,7 @@ class CalendarProviderManagerTest {
         notifyEventChanges()
         advanceDebounce(3001)
 
-        coVerify(exactly = 1) { widgetUpdateManager.updateAllWidgets(any()) }
+        coVerify(exactly = 1) { widgetUpdateManager.updateAllWidgets("device_calendar_changed") }
         coVerify(exactly = 1) { deviceCalendarReminderScheduler.scheduleNextReminder() }
     }
 
@@ -345,7 +387,7 @@ class CalendarProviderManagerTest {
         advanceDebounce(3001)
 
         coVerify(exactly = 1) { deviceCalendarReminderScheduler.scheduleNextReminder() }
-        coVerify(exactly = 1) { widgetUpdateManager.updateAllWidgets(any()) }
+        coVerify(exactly = 1) { widgetUpdateManager.updateAllWidgets("device_calendar_changed") }
     }
 
     @Test
@@ -357,7 +399,7 @@ class CalendarProviderManagerTest {
         notifyEventChanges()
         advanceDebounce(3001)
 
-        coVerify(exactly = 1) { widgetUpdateManager.updateAllWidgets(any()) }
+        coVerify(exactly = 1) { widgetUpdateManager.updateAllWidgets("device_calendar_changed") }
     }
 
     @Test
@@ -369,7 +411,7 @@ class CalendarProviderManagerTest {
         notifyEventChanges()
         advanceDebounce(3001)
 
-        coVerify(exactly = 0) { widgetUpdateManager.updateAllWidgets(any()) }
+        coVerify(exactly = 0) { widgetUpdateManager.updateAllWidgets("device_calendar_changed") }
     }
 
     @Test
@@ -386,7 +428,7 @@ class CalendarProviderManagerTest {
         notifyEventChanges()
         advanceDebounce(3001)
 
-        coVerify(exactly = 0) { widgetUpdateManager.updateAllWidgets(any()) }
+        coVerify(exactly = 0) { widgetUpdateManager.updateAllWidgets("device_calendar_changed") }
     }
 
     @Test
@@ -397,7 +439,7 @@ class CalendarProviderManagerTest {
         notifyEventChanges()
         advanceDebounce(3001)
 
-        coVerify(exactly = 0) { widgetUpdateManager.updateAllWidgets(any()) }
+        coVerify(exactly = 0) { widgetUpdateManager.updateAllWidgets("device_calendar_changed") }
     }
 
     @Test
@@ -409,7 +451,7 @@ class CalendarProviderManagerTest {
         manager.onDisabled()
         advanceDebounce(3001)
 
-        coVerify(exactly = 0) { widgetUpdateManager.updateAllWidgets(any()) }
+        coVerify(exactly = 0) { widgetUpdateManager.updateAllWidgets("device_calendar_changed") }
     }
 
     // ========== Calendar-change job and app-start re-pick ==========

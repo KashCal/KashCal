@@ -2360,7 +2360,6 @@ class AccountSettingsViewModel @Inject constructor(
                 calendarProviderManager.onDisabled()
                 _deviceCalendars.value = emptyList()
             }
-            widgetUpdateManager.updateAllWidgets("device_calendars_toggled")
         }
     }
 
@@ -2369,7 +2368,6 @@ class AccountSettingsViewModel @Inject constructor(
             dataStore.setShowDeclinedEvents(show)
             // Re-query device events so views refresh with the updated filter
             calendarProviderManager.onDeviceCalendarSettingsChanged()
-            widgetUpdateManager.updateAllWidgets("declined_events_changed")
         }
     }
 
@@ -2411,7 +2409,6 @@ class AccountSettingsViewModel @Inject constructor(
             // Re-query device events so the calendar views refresh
             calendarProviderManager.onDeviceCalendarSettingsChanged()
             if (!enabled) deviceCalendarReminderScheduler.scheduleNextReminder()
-            widgetUpdateManager.updateAllWidgets("device_calendar_selection_changed")
         }
     }
 

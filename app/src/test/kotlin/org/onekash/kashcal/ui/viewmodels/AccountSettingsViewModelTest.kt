@@ -353,7 +353,7 @@ class AccountSettingsViewModelTest {
     }
 
     @Test
-    fun `disabling device calendars refreshes widgets after stopping provider reads`() = runTest {
+    fun `disabling device calendars stores the switch before the manager stops provider reads`() = runTest {
         val vm = createViewModel()
         advanceUntilIdle()
         vm.onToggleDeviceCalendars(false)
@@ -361,12 +361,11 @@ class AccountSettingsViewModelTest {
         coVerifyOrder {
             dataStore.setDeviceCalendarsEnabled(false)
             calendarProviderManager.onDisabled()
-            widgetUpdateManager.updateAllWidgets("device_calendars_toggled")
         }
     }
 
     @Test
-    fun `enabling device calendars refreshes widgets after starting provider reads`() = runTest {
+    fun `enabling device calendars stores the switch before the manager starts provider reads`() = runTest {
         val vm = createViewModel()
         advanceUntilIdle()
         vm.onToggleDeviceCalendars(true)
@@ -374,12 +373,11 @@ class AccountSettingsViewModelTest {
         coVerifyOrder {
             dataStore.setDeviceCalendarsEnabled(true)
             calendarProviderManager.onEnabled()
-            widgetUpdateManager.updateAllWidgets("device_calendars_toggled")
         }
     }
 
     @Test
-    fun `unticking a device calendar refreshes widgets after saving the selection`() = runTest {
+    fun `unticking a device calendar saves the selection before the manager re-queries`() = runTest {
         val vm = createViewModel()
         advanceUntilIdle()
         vm.onToggleDeviceCalendar(calendarId = 42L, enabled = false)
@@ -387,12 +385,11 @@ class AccountSettingsViewModelTest {
         coVerifyOrder {
             dataStore.setEnabledDeviceCalendarIds(any())
             calendarProviderManager.onDeviceCalendarSettingsChanged()
-            widgetUpdateManager.updateAllWidgets("device_calendar_selection_changed")
         }
     }
 
     @Test
-    fun `showing declined events re-queries device events before refreshing widgets`() = runTest {
+    fun `showing declined events saves the filter before the manager re-queries`() = runTest {
         val vm = createViewModel()
         advanceUntilIdle()
         vm.onToggleShowDeclinedEvents(true)
@@ -400,7 +397,6 @@ class AccountSettingsViewModelTest {
         coVerifyOrder {
             dataStore.setShowDeclinedEvents(true)
             calendarProviderManager.onDeviceCalendarSettingsChanged()
-            widgetUpdateManager.updateAllWidgets("declined_events_changed")
         }
     }
 
@@ -3800,7 +3796,6 @@ class AccountSettingsViewModelTest {
         advanceUntilIdle()
 
         coVerify(exactly = 1) { calendarProviderManager.onDeviceCalendarSettingsChanged() }
-        coVerify { widgetUpdateManager.updateAllWidgets("device_calendar_selection_changed") }
         verify(exactly = 0) { calendarProviderManager.onEnabled() }
         verify(exactly = 0) { calendarProviderManager.notifyDeviceCalendarChanged() }
     }
@@ -3814,7 +3809,6 @@ class AccountSettingsViewModelTest {
         advanceUntilIdle()
 
         coVerify(exactly = 1) { calendarProviderManager.onDeviceCalendarSettingsChanged() }
-        coVerify { widgetUpdateManager.updateAllWidgets("declined_events_changed") }
         verify(exactly = 0) { calendarProviderManager.onEnabled() }
         verify(exactly = 0) { calendarProviderManager.notifyDeviceCalendarChanged() }
     }

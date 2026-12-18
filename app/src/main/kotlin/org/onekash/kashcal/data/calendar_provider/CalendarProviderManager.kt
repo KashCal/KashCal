@@ -33,9 +33,11 @@ import javax.inject.Singleton
  * While the process runs, the observer callback is the one place every device-calendar change
  * arrives, whether KashCal wrote it or another app or sync adapter did, so it also reschedules
  * device reminders and refreshes the home-screen widgets. Keep that fan-out here, so no consumer
- * has to register its own observer. Changes made while the process is dead reach device
- * reminders through the job [DeviceCalendarChangeWatcher] keeps scheduled, which this class
- * brings in step with the switches.
+ * has to register its own observer. The device-calendar settings hooks ([onEnabled], [onDisabled],
+ * [onDeviceCalendarSettingsChanged]) refresh the widgets the same way, since the widgets read those
+ * settings and no provider change follows most of them. Changes made while the process is dead
+ * reach device reminders through the job [DeviceCalendarChangeWatcher] keeps scheduled, which this
+ * class brings in step with the switches.
  *
  * Unlike [org.onekash.kashcal.data.contacts.ContactEventManager], it runs no sync worker and
  * writes nothing to Room.
@@ -98,21 +100,33 @@ class CalendarProviderManager @Inject constructor(
     }
 
     /**
-     * Starts observing, re-picks the next device reminder, schedules the calendar-change job and
-     * re-queries once device calendars are switched on. The re-pick re-arms the reminder that
-     * [onDisabled] cancelled. Without READ_CALENDAR it switches the feature back off instead of
-     * observing, and the re-pick arms nothing.
+     * Starts observing, re-picks the next device reminder, schedules the calendar-change job,
+     * re-queries and refreshes the widgets once device calendars are switched on. The re-pick
+     * re-arms the reminder that [onDisabled] cancelled. Without READ_CALENDAR it switches the
+     * feature back off instead of observing, and the re-pick arms nothing.
      *
      * The re-pick and the job reconcile run in that order in one coroutine: a failing re-pick
      * still reconciles the job, a hanging one delays it.
      */
-    fun onEnabled() {
+    fun onEnabled() = enable(widgetReason = "device_calendars_enabled")
+
+    private fun enable(widgetReason: String) {
         registerObserver()
         _changeSignal.value++
         scope.launch {
             repickNextReminder("after enabling")
             changeWatcher.reconcile()
         }
+        refreshWidgets(widgetReason)
+    }
+
+    /**
+     * Refreshes the widgets in [scope], which outlives the screen that changed the setting, so
+     * leaving it doesn't cancel the refresh. A separate launch keeps a slow widget update from
+     * delaying the reminder work.
+     */
+    private fun refreshWidgets(reason: String) {
+        scope.launch { widgetUpdateManager.updateAllWidgets(reason = reason) }
     }
 
     /** Re-picks the next device reminder, logging a failure ([whenText] names the caller). */
@@ -127,17 +141,18 @@ class CalendarProviderManager @Inject constructor(
     }
 
     /**
-     * Stops observing, cancels the pending device reminder alarm and the calendar-change job, and
-     * re-queries once device calendars are switched off, by the user or by a settings restore
-     * ([applyDeviceCalendarsSetting]). The caller stores the switch first: the job is cancelled
-     * because the stored setting reads off. Device events disappear because DisplayEventRepository
-     * checks the enabled preference.
+     * Stops observing, cancels the pending device reminder alarm and the calendar-change job,
+     * re-queries and refreshes the widgets once device calendars are switched off, by the user or
+     * by a settings restore ([applyDeviceCalendarsSetting]). The caller stores the switch first:
+     * the job is cancelled because the stored setting reads off. Device events disappear because
+     * DisplayEventRepository checks the enabled preference.
      */
     fun onDisabled() {
         unregisterObserver()
         deviceCalendarReminderScheduler.cancelPendingAlarm()
         _changeSignal.value++  // Re-query so device events leave the UI
         scope.launch { changeWatcher.reconcile() }
+        refreshWidgets("device_calendars_disabled")
     }
 
     /**
@@ -154,19 +169,22 @@ class CalendarProviderManager @Inject constructor(
     }
 
     /**
-     * Re-queries device events after a KashCal setting changed which are shown (a calendar
-     * ticked or unticked, declined events shown or hidden).
+     * Re-queries device events and refreshes the widgets after a KashCal setting changed which are
+     * shown (a calendar ticked or unticked, declined events shown or hidden). The caller stores the
+     * setting first: the widgets read it when they redraw.
      *
-     * When device calendars are on it goes through [onEnabled], so a stored "on" that isn't
+     * When device calendars are on it runs the [onEnabled] steps, so a stored "on" that isn't
      * observed yet is healed and the next device reminder is re-picked (a newly ticked calendar's
      * reminder is armed without waiting for the provider write to reach the observer). When they
-     * are off it only re-queries: the provider is observed only while the feature is on.
+     * are off it only re-queries and refreshes: the provider is observed only while the feature is
+     * on.
      */
     suspend fun onDeviceCalendarSettingsChanged() {
         if (dataStore.deviceCalendarsEnabled.first()) {
-            onEnabled()
+            enable(widgetReason = "device_calendar_settings_changed")
         } else {
             notifyDeviceCalendarChanged()
+            refreshWidgets("device_calendar_settings_changed")
         }
     }
 

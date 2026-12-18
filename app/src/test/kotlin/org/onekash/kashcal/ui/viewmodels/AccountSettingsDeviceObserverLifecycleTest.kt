@@ -307,7 +307,7 @@ class AccountSettingsDeviceObserverLifecycleTest {
         verify { reminderScheduler.cancelPendingAlarm() }
         notifyProviderChange()
         passDebounce()
-        coVerify(exactly = 0) { widgetUpdateManager.updateAllWidgets(any()) }
+        coVerify(exactly = 0) { widgetUpdateManager.updateAllWidgets("device_calendar_changed") }
     }
 
     @Test
