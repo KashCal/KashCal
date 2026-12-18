@@ -759,7 +759,6 @@ class HomeViewModelTest {
 
     @Test
     fun `device visibility uses coordinator so widgets share the updated filter`() = runTest {
-        coEvery { eventCoordinator.toggleDeviceCalendarVisibility(any()) } returns Unit
         val viewModel = createViewModel()
         advanceUntilIdle()
         viewModel.toggleDeviceCalendarVisibility(42L)

@@ -21,7 +21,8 @@ import javax.inject.Inject
  *
  * The activities theme themselves from the same preferences through their own ViewModels
  * (HomeViewModel, AccountSettingsViewModel), so a change here recolors the running app.
- * [setAccentSeed], [setColorSource] and [setThemeMode] also refresh widgets that follow the app.
+ * [setAccentSeed], [setColorSource] and [setThemeMode] also refresh every widget, DateWidget
+ * included, so the widgets that follow the app recolor.
  *
  * The widget half ([widgetThemeSource], [widgetColorSource], [widgetAccentSeed]) is independent
  * of the app face but can follow it. The app never reads it; the Glance widgets do, through
@@ -41,7 +42,10 @@ class AppearanceViewModel @Inject constructor(
 
     val accentSeed: Flow<Int> = dataStore.accentSeed
 
-    /** Persists the theme face; the activities recolor from the same preference. */
+    /**
+     * Persists the theme face and refreshes every widget; the activities and the widgets that
+     * follow the app recolor from the same preference.
+     */
     fun setThemeMode(mode: ThemeMode) {
         viewModelScope.launch {
             dataStore.setTheme(mode.prefValue)

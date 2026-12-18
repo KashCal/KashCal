@@ -123,35 +123,6 @@ class EventCoordinatorTest {
         syncStatus = SyncStatus.SYNCED
     )
 
-    @Test
-    fun `hiding and showing a calendar refresh widgets only after the visibility write`() = runTest {
-        coordinator.setCalendarVisibility(2L, false)
-        coordinator.setCalendarVisibility(2L, true)
-        coVerifyOrder {
-            eventReader.setCalendarVisibility(2L, false)
-            widgetUpdateManager.updateAllWidgets()
-            eventReader.setCalendarVisibility(2L, true)
-            widgetUpdateManager.updateAllWidgets()
-        }
-    }
-
-    @Test
-    fun `device visibility toggle refreshes widgets after saving hidden calendars`() = runTest {
-        coordinator.toggleDeviceCalendarVisibility(42L)
-        coVerifyOrder {
-            dataStore.toggleDeviceCalendarHidden(42L)
-            widgetUpdateManager.updateAllWidgets()
-        }
-    }
-
-    @Test
-    fun `failed visibility writes do not refresh widgets with uncommitted state`() = runTest {
-        coEvery { eventReader.setCalendarVisibility(any(), any()) } throws IllegalStateException("write failed")
-        val result = runCatching { coordinator.setCalendarVisibility(2L, false) }
-        assertTrue(result.isFailure)
-        coVerify(exactly = 0) { widgetUpdateManager.updateAllWidgets() }
-    }
-
     @Before
     fun setup() {
         eventWriter = mockk(relaxed = true)
@@ -233,6 +204,37 @@ class EventCoordinatorTest {
     fun `isLocalCalendar correctly identifies local calendar`() = runTest {
         assertTrue(coordinator.isLocalCalendar(localCalendar))
         assertFalse(coordinator.isLocalCalendar(iCloudCalendar))
+    }
+
+    // ==================== Calendar Visibility Tests ====================
+
+    @Test
+    fun `hiding and showing a calendar refresh widgets only after the visibility write`() = runTest {
+        coordinator.setCalendarVisibility(2L, false)
+        coordinator.setCalendarVisibility(2L, true)
+        coVerifyOrder {
+            eventReader.setCalendarVisibility(2L, false)
+            widgetUpdateManager.updateAllWidgets("calendar_visibility_changed")
+            eventReader.setCalendarVisibility(2L, true)
+            widgetUpdateManager.updateAllWidgets("calendar_visibility_changed")
+        }
+    }
+
+    @Test
+    fun `device visibility toggle refreshes widgets after saving hidden calendars`() = runTest {
+        coordinator.toggleDeviceCalendarVisibility(42L)
+        coVerifyOrder {
+            dataStore.toggleDeviceCalendarHidden(42L)
+            widgetUpdateManager.updateAllWidgets("device_calendar_hidden_changed")
+        }
+    }
+
+    @Test
+    fun `failed visibility writes do not refresh widgets with uncommitted state`() = runTest {
+        coEvery { eventReader.setCalendarVisibility(any(), any()) } throws IllegalStateException("write failed")
+        val result = runCatching { coordinator.setCalendarVisibility(2L, false) }
+        assertTrue(result.isFailure)
+        coVerify(exactly = 0) { widgetUpdateManager.updateAllWidgets(any()) }
     }
 
     // ==================== Create Event Tests ====================
