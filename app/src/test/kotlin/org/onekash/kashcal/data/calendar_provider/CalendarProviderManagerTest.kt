@@ -237,14 +237,28 @@ class CalendarProviderManagerTest {
     }
 
     @Test
-    fun `a settings change while device calendars are off only re-queries`() = runTest(testDispatcher) {
+    fun `a settings change while device calendars are off re-queries without observing`() = runTest(testDispatcher) {
         dataStore.setDeviceCalendarsEnabled(false)
         val before = manager.changeSignal.value
 
         manager.onDeviceCalendarSettingsChanged()
+        testDispatcher.scheduler.advanceUntilIdle()
 
         assertEquals(before + 1, manager.changeSignal.value)
         assertEquals(0, eventsObserverCount(context))
+        coVerify(exactly = 1) {
+            widgetUpdateManager.updateAllWidgets("device_calendar_settings_changed")
+        }
+    }
+
+    @Test
+    fun `starting the app refreshes no widget`() = runTest(testDispatcher) {
+        dataStore.setDeviceCalendarsEnabled(true)
+        manager.initialize()
+        testDispatcher.scheduler.advanceUntilIdle()
+
+        coVerify(exactly = 0) { widgetUpdateManager.updateAllWidgets(any()) }
+        manager.onDisabled()
     }
 
     @Test
@@ -253,6 +267,7 @@ class CalendarProviderManagerTest {
         manager.onEnabled()
         testDispatcher.scheduler.advanceUntilIdle()
 
+        coVerify(exactly = 1) { widgetUpdateManager.updateAllWidgets(any()) }
         coVerify(exactly = 1) { widgetUpdateManager.updateAllWidgets("device_calendars_enabled") }
         manager.onDisabled()
     }
@@ -276,17 +291,6 @@ class CalendarProviderManagerTest {
             widgetUpdateManager.updateAllWidgets("device_calendar_settings_changed")
         }
         manager.onDisabled()
-    }
-
-    @Test
-    fun `a settings change while device calendars are off refreshes widgets`() = runTest(testDispatcher) {
-        dataStore.setDeviceCalendarsEnabled(false)
-        manager.onDeviceCalendarSettingsChanged()
-        testDispatcher.scheduler.advanceUntilIdle()
-
-        coVerify(exactly = 1) {
-            widgetUpdateManager.updateAllWidgets("device_calendar_settings_changed")
-        }
     }
 
     @Test

@@ -42,10 +42,7 @@ class AppearanceViewModel @Inject constructor(
 
     val accentSeed: Flow<Int> = dataStore.accentSeed
 
-    /**
-     * Persists the theme face and refreshes every widget; the activities and the widgets that
-     * follow the app recolor from the same preference.
-     */
+    /** Persists the theme face and refreshes every widget. */
     fun setThemeMode(mode: ThemeMode) {
         viewModelScope.launch {
             dataStore.setTheme(mode.prefValue)

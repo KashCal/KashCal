@@ -34,10 +34,10 @@ import javax.inject.Singleton
  * arrives, whether KashCal wrote it or another app or sync adapter did, so it also reschedules
  * device reminders and refreshes the home-screen widgets. Keep that fan-out here, so no consumer
  * has to register its own observer. The device-calendar settings hooks ([onEnabled], [onDisabled],
- * [onDeviceCalendarSettingsChanged]) refresh the widgets the same way, since the widgets read those
- * settings and no provider change follows most of them. Changes made while the process is dead
- * reach device reminders through the job [DeviceCalendarChangeWatcher] keeps scheduled, which this
- * class brings in step with the switches.
+ * [onDeviceCalendarSettingsChanged]) also refresh the widgets, at once, since the widgets read
+ * those settings and no provider change follows most of them. Changes made while the process is
+ * dead reach device reminders through the job [DeviceCalendarChangeWatcher] keeps scheduled, which
+ * this class brings in step with the switches.
  *
  * Unlike [org.onekash.kashcal.data.contacts.ContactEventManager], it runs no sync worker and
  * writes nothing to Room.
@@ -108,21 +108,23 @@ class CalendarProviderManager @Inject constructor(
      * The re-pick and the job reconcile run in that order in one coroutine: a failing re-pick
      * still reconciles the job, a hanging one delays it.
      */
-    fun onEnabled() = enable(widgetReason = "device_calendars_enabled")
+    fun onEnabled() {
+        startObserving()
+        refreshWidgets("device_calendars_enabled")
+    }
 
-    private fun enable(widgetReason: String) {
+    private fun startObserving() {
         registerObserver()
         _changeSignal.value++
         scope.launch {
             repickNextReminder("after enabling")
             changeWatcher.reconcile()
         }
-        refreshWidgets(widgetReason)
     }
 
     /**
-     * Refreshes the widgets in [scope], which outlives the screen that changed the setting, so
-     * leaving it doesn't cancel the refresh. A separate launch keeps a slow widget update from
+     * Refreshes the widgets in [scope], which outlives any screen, so leaving the one that changed
+     * a setting doesn't cancel the refresh. A separate launch keeps a slow widget update from
      * delaying the reminder work.
      */
     private fun refreshWidgets(reason: String) {
@@ -181,11 +183,11 @@ class CalendarProviderManager @Inject constructor(
      */
     suspend fun onDeviceCalendarSettingsChanged() {
         if (dataStore.deviceCalendarsEnabled.first()) {
-            enable(widgetReason = "device_calendar_settings_changed")
+            startObserving()
         } else {
             notifyDeviceCalendarChanged()
-            refreshWidgets("device_calendar_settings_changed")
         }
+        refreshWidgets("device_calendar_settings_changed")
     }
 
     /**
@@ -241,12 +243,9 @@ class CalendarProviderManager @Inject constructor(
             scope.launch {
                 deviceCalendarReminderScheduler.scheduleNextReminder()
             }
-            // Widgets show device events too. A separate launch keeps a slow widget update from
-            // delaying the reminder reschedule; the debounce keeps a sync adapter's burst of
-            // writes down to one refresh.
-            scope.launch {
-                widgetUpdateManager.updateAllWidgets(reason = "device_calendar_changed")
-            }
+            // Widgets show device events too. The debounce keeps a sync adapter's burst of writes
+            // down to one refresh.
+            refreshWidgets("device_calendar_changed")
         }
 
         try {

@@ -2366,7 +2366,7 @@ class AccountSettingsViewModel @Inject constructor(
     fun onToggleShowDeclinedEvents(show: Boolean) {
         viewModelScope.launch {
             dataStore.setShowDeclinedEvents(show)
-            // Re-query device events so views refresh with the updated filter
+            // Re-query device events and refresh the widgets with the updated filter
             calendarProviderManager.onDeviceCalendarSettingsChanged()
         }
     }
@@ -2406,7 +2406,7 @@ class AccountSettingsViewModel @Inject constructor(
                 dataStore.removeFromHiddenDeviceCalendarIds(calendarId)
                 dataStore.setDeviceCalendarMuted(calendarId, false)
             }
-            // Re-query device events so the calendar views refresh
+            // Re-query device events and refresh the widgets
             calendarProviderManager.onDeviceCalendarSettingsChanged()
             if (!enabled) deviceCalendarReminderScheduler.scheduleNextReminder()
         }
