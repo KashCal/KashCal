@@ -48,10 +48,10 @@ class SubscriptionDialogsTest {
 
     @Test
     fun `FetchCalendarState types are distinct`() {
-        val idle = FetchCalendarState.Idle
-        val loading = FetchCalendarState.Loading
-        val success = FetchCalendarState.Success("Test", 10)
-        val error = FetchCalendarState.Error(
+        val idle: FetchCalendarState = FetchCalendarState.Idle
+        val loading: FetchCalendarState = FetchCalendarState.Loading
+        val success: FetchCalendarState = FetchCalendarState.Success("Test", 10)
+        val error: FetchCalendarState = FetchCalendarState.Error(
             org.onekash.kashcal.ui.util.UiMessage.Literal("Error"))
 
         assertTrue(idle is FetchCalendarState.Idle)

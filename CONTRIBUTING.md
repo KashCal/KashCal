@@ -131,6 +131,12 @@ New behavior is driven by a test: write the failing test first. When a test fail
 
 The integration suite (`-Pintegration`) runs against the maintainers' test accounts and local server containers, so maintainers run it for sync and ICS changes. For those changes, test by hand against at least one CalDAV server you use.
 
+### Startup and baseline profiles
+
+The `:baselineprofile` module records the classes and methods the app uses at launch and when switching between the week and month views. Its output in `app/src/main/generated/baselineProfiles/` is committed, and release builds use it on every supported Android version. Contributors don't need to run it; maintainers regenerate it before a Google Play release when the launch path, the home screen, or the week or month view changed.
+
+To regenerate, you need one device or emulator on Android 14 or later, with an English locale. The run installs its own build and wipes KashCal's data, so uninstall any copy from Google Play or F-Droid first. Before running, turn App lock off, set the default view to Month, and open the app once to close any sheet. Then run `./gradlew :app:generateBaselineProfile` and commit both files.
+
 ## Pull Request Checklist
 
 The checklist is in the [pull request template](.github/PULL_REQUEST_TEMPLATE.md), which fills in the description when you open a pull request.

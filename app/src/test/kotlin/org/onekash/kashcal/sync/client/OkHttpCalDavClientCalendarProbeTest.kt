@@ -193,11 +193,14 @@ class OkHttpCalDavClientCalendarProbeTest {
     }
 
     @Test
-    fun `reserved inbox collection answers false because the listing would not include it`() = runTest {
+    fun `calendar collection at an inbox path answers true because the listing includes it`() = runTest {
+        // OpenTodo serves its Inbox list at <home>/inbox/ as an ordinary calendar (#473). A
+        // scheduling Inbox lacks the calendar resourcetype and answers false
+        // (`plain collection without calendar resourcetype answers false`).
         val inbox = "/calendars/user/inbox/"
         enqueue207(multistatus(response(href = inbox)))
 
-        assertEquals(CalDavResult.Success(false), client.probeCalendarCollection(url(inbox)))
+        assertEquals(CalDavResult.Success(true), client.probeCalendarCollection(url(inbox)))
     }
 
     @Test

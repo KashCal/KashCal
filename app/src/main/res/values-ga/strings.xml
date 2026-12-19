@@ -201,8 +201,8 @@
     <string name="force_sync_confirm">Ath-íoslódáil %1$s ó %2$s. Coinníonn sé athruithe nach bhfuil sioncronaithe fós.</string>
     <string name="action_start">Tosaigh</string>
     <string name="settings_sync_history">Stair sioncronúithe</string>
-    <string name="settings_sync_history_subtitle">Féach ar sheisiúin sioncronúithe (48 uair an chloig siar)</string>
-    <string name="settings_import_subtitle">Cuir imeachtaí ó chomhad ICS le haon fhéilire</string>
+    <string name="settings_sync_history_subtitle">48 uair an chloig seo caite</string>
+    <string name="settings_import_subtitle">Ó chomhad ICS, isteach in aon fhéilire</string>
     <string name="settings_birthday_reminder">Meabhrúchán Lá Breithe</string>
     <string name="settings_section_calendars">Féilirí agus cuntais</string>
     <string name="settings_section_appearance">Cuma</string>
@@ -244,9 +244,9 @@
 
     <!-- ==================== Backup &amp; Restore Settings ==================== -->
     <string name="backup_settings_label">Déan cúltaca de na socruithe</string>
-    <string name="backup_settings_subtitle">Sábháil cumraíocht KashCal chuig comhad JSON</string>
+    <string name="backup_settings_subtitle">Mar chomhad JSON</string>
     <string name="restore_settings_label">Athchóirigh socruithe</string>
-    <string name="restore_settings_subtitle">Athchóirigh cumraíocht KashCal ó chomhad cúltaca</string>
+    <string name="restore_settings_subtitle">Ó chomhad cúltaca JSON</string>
     <string name="restore_confirm_title">Athchóirigh an cúltaca?</string>
     <string name="restore_confirm_from">Cúltaca ó KashCal %1$s, %2$s</string>
     <string name="restore_confirm_message_prefs_only">Iompórtálfar do shainroghanna.</string>
@@ -506,7 +506,6 @@
     <!-- ==================== Settings (Additional) ==================== -->
     <string name="settings_default_calendar">Féilire Réamhshocrú</string>
     <string name="settings_default_event_length">Fad Réamhshocrú Imeachta</string>
-    <string name="settings_default_event_length_hint">Fad réamhshocraithe d\'imeachtaí nua</string>
     <string name="settings_timed_event_alert">Foláireamh imeachta ama</string>
     <string name="settings_all_day_event_alert">Foláireamh imeachta lae iomláin</string>
     <string name="settings_custom_alert_value">Saincheaptha (%1$s)</string>
@@ -534,7 +533,7 @@
     <string name="action_fetch_calendar">Fáil Féilire</string>
     <string name="action_import_from_file">Iompórtáil imeachtaí ó chomhad</string>
     <string name="settings_export_calendars">Easpórtáil féilirí</string>
-    <string name="settings_export_calendars_subtitle">Sábháil féilire mar chomhad ICS</string>
+    <string name="settings_export_calendars_subtitle">Mar chomhad ICS</string>
     <string name="export_calendar_no_events">Gan imeachtaí</string>
     <string name="export_calendar_preparing">Ag ullmhú…</string>
     <string name="cd_export_calendar">Easpórtáil %1$s</string>
@@ -610,9 +609,9 @@
     <string name="birthdays_section_title">Láethanta Breithe</string>
     <string name="anniversaries_section_title">Comóradh</string>
     <string name="settings_contact_birthdays">Láethanta Breithe Teagmhálaí</string>
-    <string name="settings_contact_birthdays_description">Taispeáin láethanta breithe ó do theagmhálaí ffóin mar imeachtaí féilire lá iomláin.</string>
+    <string name="settings_contact_birthdays_description">Taispeántar mar imeachtaí lá iomláin.</string>
     <string name="settings_contact_anniversaries">Comóradh Teagmhálaí</string>
-    <string name="settings_contact_anniversaries_description">Taispeáin comóradh ó do theagmhálaí ffóin mar imeachtaí féilire lá iomláin.</string>
+    <string name="settings_contact_anniversaries_description">Taispeántar mar imeachtaí lá iomláin.</string>
     <string name="settings_anniversary_reminder">Meabhrúchán Comórtha</string>
     <string name="settings_calendar_color">Dath Féilire</string>
     <string name="settings_default_reminder">Meabhrúchán Réamhshocrú</string>
@@ -629,12 +628,8 @@
     <string name="account_detail_section_sync">SIONCRONÚ</string>
     <string name="account_detail_section_calendars">FÉILIRÍ</string>
     <string name="account_detail_section_account">CUNTAS</string>
-    <string name="account_detail_enabled">Cumasaithe</string>
-    <string name="account_detail_enabled_subtitle">Sioncronaigh an cuntas seo go huathoibríoch</string>
     <string name="account_detail_sync_calendar">Féilire</string>
-    <string name="account_detail_sync_calendar_subtitle">Sioncronaigh féilirí an chuntais seo</string>
     <string name="account_detail_sync_contacts">Teagmhálacha</string>
-    <string name="account_detail_sync_contacts_subtitle">Sioncronaigh teagmhálacha an chuntais seo</string>
     <string name="account_detail_contacts_permission_needed">Tá cead teagmhálacha múchta. Tabhair rochtain chun leanúint le sioncronú teagmhálacha.</string>
     <string name="account_detail_contacts_grant">Tabhair rochtain</string>
     <string name="contact_sync_enabled_for">Teagmhálaithe %1$s á sioncronú</string>
@@ -809,11 +804,9 @@
     <string name="settings_multiday_in_allday_strip_info">Taispeáin imeachtaí ama a mhaireann níos mó ná lá amháin sa stiall lá iomlán ag barr an amhairc seachtainiúil, in ionad an eangach ama. Múch é chun iad a choinneáil san eangach ama gach lá.</string>
     <string name="settings_show_declined">Taispeáin imeachtaí diúltaithe</string>
     <string name="settings_widget_event_limit">Teorainn Imeachtaí Giuirléide</string>
-    <string name="settings_widget_event_limit_hint">Uaslíon imeachtaí a thaispeántar in aghaidh an lae i ngiuirléidí</string>
     <string name="settings_detailed_widget_rows">Sraitheanna giuirléide mionsonraithe</string>
-    <string name="settings_detailed_widget_rows_info">Líne shingil dhlúth, nó dhá líne mhionsonraithe le ham deiridh.</string>
+    <string name="settings_detailed_widget_rows_info">Nuair atá sé ar siúl, tógann gach sraith sa ghiuirléid dhá líne le ham deiridh. Nuair atá sé múchta, líne dhlúth amháin.</string>
     <string name="settings_sync_lookback">Féachaint Siar Sioncronúithe</string>
-    <string name="settings_sync_lookback_hint">Cé chomh fada siar is a shioncronaítear imeachtaí</string>
     <string name="settings_change_notifications">Fógraí athruithe</string>
     <string name="settings_change_notifications_info">Seolann sé fógra nuair a aimsíonn sioncronú cúlra athruithe ar d\'imeachtaí. Oibríonn sé le féilirí iCloud agus CalDAV.</string>
     <string name="settings_calendar_notifications">Fógraí féilire</string>
@@ -898,7 +891,7 @@
     <string name="label_tomorrow">Amárach</string>
     <string name="label_yesterday">Inné</string>
     <string name="label_device_calendars">Féilirí na Gléine</string>
-    <string name="label_default_calendar_hint">Cruthófar imeachtaí nua san fhéilire seo</string>
+    <string name="label_default_calendar_hint">Le haghaidh imeachtaí nua</string>
     <string name="label_reminders_truncated">%1$d gan taispeáint (%2$d san iomlán, uasmhéid %3$d ineagarthóireachta)</string>
     <string name="label_found_events">Aimsíodh: %1$d imeacht</string>
     <string name="settings_search_placeholder">Cuardaigh socruithe…</string>
@@ -911,15 +904,16 @@
     <string name="status_hours_ago">%1$d uair ó shin</string>
 
     <!-- ==================== i18n: Device Calendars Sheet ==================== -->
-    <string name="device_calendars_intro">Taispeáin féilirí ó Google, Outlook agus aipeanna sioncronaithe ar an ngléas seo.</string>
-    <string name="device_calendars_show_switch">Taispeáin féilirí na gléine</string>
+    <string name="device_calendars_intro">Ó Google, Outlook agus aipeanna sioncronaithe eile ar an ngléas seo.</string>
+    <string name="device_calendars_show_switch">Cumasaigh</string>
+    <string name="cd_device_calendars_switch">Cumasaigh féilirí na gléine</string>
     <string name="device_calendars_access_off">Tá rochtain ar an bhféilire as do KashCal.</string>
     <string name="device_calendars_pick_hint">Roghnaigh féilirí le taispeáint.</string>
     <string name="device_calendars_empty">Níor aimsíodh aon fhéilire.</string>
     <string name="device_calendars_local">Áitiúil</string>
     <string name="device_calendars_read_only_calendar">Léitheoireacht amháin (féilire léitheoireachta amháin)</string>
     <string name="settings_sync_frequency">Minicíocht Sioncronúithe</string>
-    <string name="settings_sync_frequency_hint">Cé chomh minic is a shioncronaítear sa chúlra</string>
+    <string name="settings_sync_frequency_hint">Sa chúlra</string>
 
     <!-- ==================== i18n: Drawer ==================== -->
     <string name="drawer_calendars">Féilirí</string>

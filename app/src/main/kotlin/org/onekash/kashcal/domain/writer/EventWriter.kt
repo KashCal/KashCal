@@ -1326,7 +1326,7 @@ class EventWriter @Inject constructor(
 
             val sourceIsLocal = LocalCalendarInitializer.isLocalAccount(sourceAccount)
             val targetIsLocal = LocalCalendarInitializer.isLocalAccount(targetAccount)
-            val isSameAccount = sourceAccountId == targetAccountId && sourceAccountId != null
+            val isSameAccount = sourceAccountId == targetAccountId
 
             // A cross-account move of an event with attendees would carry the source
             // account's ORGANIZER onto a CREATE in the target account. Scheduling servers

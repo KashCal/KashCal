@@ -203,7 +203,7 @@ fun DayColumn(
                         // The block reports the press inside itself; move it to the column's
                         // coordinates by the block's place in the column and its margin.
                         val blockStartPx = with(density) { (eventLeft + BLOCK_MARGIN).toPx() }
-                        onEventDragStart?.invoke(event, offset + Offset(blockStartPx, 0f))
+                        onEventDragStart(event, offset + Offset(blockStartPx, 0f))
                     } else null,
                     onDrag = onEventDrag,
                     onDragEnd = onEventDragEnd,

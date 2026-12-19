@@ -1257,7 +1257,7 @@ class EventCoordinator @Inject constructor(
                 c.event.reminders
             }
 
-        if (linked && master != null) {
+        if (linked) {
             val uid = if (action.freshUid) "${UUID.randomUUID()}@kashcal.onekash.org" else group.uid
             // The group's copy names the file's UID; a fresh UID is written into it too, so the
             // copy's changed occurrences still match the series.

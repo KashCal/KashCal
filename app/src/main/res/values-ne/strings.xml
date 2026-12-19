@@ -201,8 +201,8 @@
     <string name="force_sync_confirm">%2$s बाट %1$s पुन: डाउनलोड गर्नुहोस्। अझै सिंक नगरिएका परिवर्तनहरू राखिन्छन्।</string>
     <string name="action_start">सुरु गर्नुहोस्</string>
     <string name="settings_sync_history">सिंक इतिहास</string>
-    <string name="settings_sync_history_subtitle">सिंक सत्रहरू हेर्नुहोस् (पछिल्लो ४८ घण्टा)</string>
-    <string name="settings_import_subtitle">ICS फाइलबाट कुनै पनि क्यालेन्डरमा कार्यक्रम थप्नुहोस्</string>
+    <string name="settings_sync_history_subtitle">पछिल्लो ४८ घण्टा</string>
+    <string name="settings_import_subtitle">ICS फाइलबाट, कुनै पनि क्यालेन्डरमा</string>
     <string name="settings_birthday_reminder">जन्मदिन सम्झना</string>
     <string name="settings_section_calendars">पात्राहरू &amp; खाताहरू</string>
     <string name="settings_section_appearance">रूप</string>
@@ -244,9 +244,9 @@
 
     <!-- ==================== Backup &amp; Restore Settings ==================== -->
     <string name="backup_settings_label">सेटिङ ब्याकअप गर्नुहोस्</string>
-    <string name="backup_settings_subtitle">KashCal कन्फिगरेसनलाई JSON फाइलमा सुरक्षित गर्नुहोस्</string>
+    <string name="backup_settings_subtitle">JSON फाइलको रूपमा</string>
     <string name="restore_settings_label">सेटिङ रिस्टोर गर्नुहोस्</string>
-    <string name="restore_settings_subtitle">ब्याकअप फाइलबाट KashCal कन्फिगरेसन रिस्टोर गर्नुहोस्</string>
+    <string name="restore_settings_subtitle">JSON ब्याकअप फाइलबाट</string>
     <string name="restore_confirm_title">ब्याकअप रिस्टोर गर्ने?</string>
     <string name="restore_confirm_from">KashCal %1$s, %2$s बाट ब्याकअप</string>
     <string name="restore_confirm_message_prefs_only">तपाईंका प्राथमिकताहरू आयात गरिनेछ।</string>
@@ -503,7 +503,6 @@
     <!-- ==================== Settings (Additional) ==================== -->
     <string name="settings_default_calendar">पूर्वनिर्धारित क्यालेन्डर</string>
     <string name="settings_default_event_length">पूर्वनिर्धारित कार्यक्रम अवधि</string>
-    <string name="settings_default_event_length_hint">नयाँ घटनाहरूको लागि पूर्वनिर्धारित अवधि</string>
     <string name="settings_timed_event_alert">समयबद्ध घटना अलर्ट</string>
     <string name="settings_all_day_event_alert">दिनभरको घटना अलर्ट</string>
     <string name="settings_custom_alert_value">अनुकूलन (%1$s)</string>
@@ -531,7 +530,7 @@
     <string name="action_fetch_calendar">क्यालेन्डर ल्याउनुहोस्</string>
     <string name="action_import_from_file">फाइलबाट कार्यक्रम आयात</string>
     <string name="settings_export_calendars">क्यालेन्डरहरू निर्यात गर्नुहोस्</string>
-    <string name="settings_export_calendars_subtitle">क्यालेन्डरलाई ICS फाइलको रूपमा सुरक्षित गर्नुहोस्</string>
+    <string name="settings_export_calendars_subtitle">ICS फाइलको रूपमा</string>
     <string name="export_calendar_no_events">कुनै कार्यक्रम छैन</string>
     <string name="export_calendar_preparing">तयार गर्दै…</string>
     <string name="cd_export_calendar">%1$s निर्यात गर्नुहोस्</string>
@@ -594,7 +593,7 @@
     <string name="holiday_catalog_validate_error">यो क्यालेन्डरमा पुग्न सकिएन। आफ्नो जडान जाँच गर्नुहोस् र फेरि प्रयास गर्नुहोस्।</string>
     <string name="holiday_catalog_attribution">Mozilla Thunderbird बाट बिदा क्यालेन्डरहरू, %1$s अन्तर्गत इजाजतपत्र प्राप्त।</string>
     <string name="account_feeds_add">खाताबाट थप्नुहोस्</string>
-    <string name="account_feeds_note">तपाईंका iCloud र CalDAV खाताहरूमा सुरक्षित गरिएका क्यालेन्डर फिडहरू देखाउँछ। क्यालेन्डर फिडहरू मा थप्न अन गर्नुहोस्।</string>
+    <string name="account_feeds_note">तपाईंका iCloud र CalDAV खाताहरूमा सुरक्षित गरिएका क्यालेन्डर फिडहरू देखाउँछ। क्यालेन्डर फिडहरू मा थप्न एउटा अन गर्नुहोस्।</string>
     <string name="account_feeds_checking">जाँच गर्दै…</string>
     <string name="account_feeds_none">कुनै क्यालेन्डर फिड फेला परेन</string>
     <string name="account_feeds_failed">क्यालेन्डर फिडहरू लोड गर्न सकिएन</string>
@@ -607,9 +606,9 @@
     <string name="birthdays_section_title">जन्मदिनहरू</string>
     <string name="anniversaries_section_title">वार्षिकोत्सवहरू</string>
     <string name="settings_contact_birthdays">सम्पर्क जन्मदिनहरू</string>
-    <string name="settings_contact_birthdays_description">फोन सम्पर्कबाट जन्मदिनहरू दिनभरको कार्यक्रमको रूपमा देखाउनुहोस्।</string>
+    <string name="settings_contact_birthdays_description">दिनभरको कार्यक्रमको रूपमा देखाइन्छ।</string>
     <string name="settings_contact_anniversaries">सम्पर्क वार्षिकोत्सवहरू</string>
-    <string name="settings_contact_anniversaries_description">फोन सम्पर्कबाट वार्षिकोत्सवहरू दिनभरको कार्यक्रमको रूपमा देखाउनुहोस्।</string>
+    <string name="settings_contact_anniversaries_description">दिनभरको कार्यक्रमको रूपमा देखाइन्छ।</string>
     <string name="settings_anniversary_reminder">वार्षिकोत्सव सम्झना</string>
     <string name="settings_calendar_color">क्यालेन्डर रंग</string>
     <string name="settings_default_reminder">पूर्वनिर्धारित सम्झना</string>
@@ -626,12 +625,8 @@
     <string name="account_detail_section_sync">सिंक</string>
     <string name="account_detail_section_calendars">क्यालेन्डरहरू</string>
     <string name="account_detail_section_account">खाता</string>
-    <string name="account_detail_enabled">सक्षम</string>
-    <string name="account_detail_enabled_subtitle">यो खाता स्वचालित रूपमा सिंक गर्नुहोस्</string>
     <string name="account_detail_sync_calendar">पात्रो</string>
-    <string name="account_detail_sync_calendar_subtitle">यो खाताका पात्रोहरू सिंक गर्नुहोस्</string>
     <string name="account_detail_sync_contacts">सम्पर्कहरू</string>
-    <string name="account_detail_sync_contacts_subtitle">यो खाताका सम्पर्कहरू सिंक गर्नुहोस्</string>
     <string name="account_detail_contacts_permission_needed">सम्पर्क अनुमति बन्द छ। सम्पर्कहरू सिंक भइरहन पहुँच दिनुहोस्।</string>
     <string name="account_detail_contacts_grant">पहुँच दिनुहोस्</string>
     <string name="contact_sync_enabled_for">%1$s का लागि सम्पर्कहरू सिंक गर्दै</string>
@@ -779,11 +774,9 @@
     <string name="settings_multiday_in_allday_strip_info">एक दिनभन्दा बढी अवधिका समय-निर्धारित घटनाहरूलाई समय ग्रिडको सट्टा साप्ताहिक दृश्यको माथिल्लो भागमा रहेको पूरे दिनको स्ट्रिपमा देखाउनुहोस्। हरेक दिन तिनीहरूलाई समय ग्रिडमा राख्न बन्द गर्नुहोस्।</string>
     <string name="settings_show_declined">अस्वीकार गरिएका कार्यक्रमहरू देखाउनुहोस्</string>
     <string name="settings_widget_event_limit">विजेट कार्यक्रम सीमा</string>
-    <string name="settings_widget_event_limit_hint">विजेटमा प्रति दिन देखाइने अधिकतम घटनाहरू</string>
     <string name="settings_detailed_widget_rows">विस्तृत विजेट पङ्क्तिहरू</string>
-    <string name="settings_detailed_widget_rows_info">संक्षिप्त एकल पङ्क्ति, वा समाप्ति समयसहित विस्तृत दुई पङ्क्ति।</string>
+    <string name="settings_detailed_widget_rows_info">सक्रिय हुँदा विजेटको हरेक प्रविष्टि समाप्ति समयसहित दुई लाइनमा देखिन्छ। निष्क्रिय हुँदा एउटा संक्षिप्त लाइनमा।</string>
     <string name="settings_sync_lookback">सिंक लुकब्याक</string>
-    <string name="settings_sync_lookback_hint">घटनाहरू कति पछाडिसम्म सिंक गर्ने</string>
     <string name="settings_change_notifications">परिवर्तन सूचनाहरू</string>
     <string name="settings_change_notifications_info">पृष्ठभूमि सिंकले तपाईंका कार्यक्रमहरूमा परिवर्तन फेला पार्दा सूचना पठाउँछ। iCloud र CalDAV क्यालेन्डरहरूमा काम गर्छ।</string>
     <string name="settings_calendar_notifications">क्यालेन्डर सूचनाहरू</string>
@@ -865,7 +858,7 @@
     <string name="label_tomorrow">भोलि</string>
     <string name="label_yesterday">हिजो</string>
     <string name="label_device_calendars">उपकरण क्यालेन्डरहरू</string>
-    <string name="label_default_calendar_hint">नयाँ कार्यक्रमहरू यो क्यालेन्डरमा बनाइनेछ</string>
+    <string name="label_default_calendar_hint">नयाँ कार्यक्रमहरूका लागि</string>
     <string name="label_reminders_truncated">%1$d देखाइएको छैन (%2$d जम्मा, अधिकतम %3$d सम्पादनयोग्य)</string>
     <string name="label_found_events">भेटियो: %1$d कार्यक्रम</string>
     <string name="settings_search_placeholder">सेटिङ खोज्नुहोस्…</string>
@@ -878,15 +871,16 @@
     <string name="status_hours_ago">%1$d घण्टा अघि</string>
 
     <!-- ==================== i18n: Device Calendars Sheet ==================== -->
-    <string name="device_calendars_intro">यो उपकरणमा भएका Google, Outlook र सिंक एपहरूका क्यालेन्डरहरू देखाउनुहोस्।</string>
-    <string name="device_calendars_show_switch">उपकरण क्यालेन्डरहरू देखाउनुहोस्</string>
+    <string name="device_calendars_intro">यो उपकरणमा भएका Google, Outlook र अन्य सिंक एपहरूबाट।</string>
+    <string name="device_calendars_show_switch">सक्षम गर्नुहोस्</string>
+    <string name="cd_device_calendars_switch">उपकरण क्यालेन्डरहरू सक्षम गर्नुहोस्</string>
     <string name="device_calendars_access_off">KashCal का लागि क्यालेन्डर पहुँच बन्द छ।</string>
     <string name="device_calendars_pick_hint">देखाउन क्यालेन्डरहरू छान्नुहोस्।</string>
     <string name="device_calendars_empty">कुनै क्यालेन्डर फेला परेन।</string>
     <string name="device_calendars_local">स्थानीय</string>
     <string name="device_calendars_read_only_calendar">पढ्ने मात्र (पढ्ने-मात्र क्यालेन्डर)</string>
     <string name="settings_sync_frequency">सिंक आवृत्ति</string>
-    <string name="settings_sync_frequency_hint">पृष्ठभूमिमा कति पटक सिंक गर्ने</string>
+    <string name="settings_sync_frequency_hint">पृष्ठभूमिमा</string>
 
     <!-- ==================== i18n: Drawer ==================== -->
     <string name="drawer_calendars">क्यालेन्डरहरू</string>

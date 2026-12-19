@@ -201,8 +201,8 @@
     <string name="force_sync_confirm">Tornar a baixar %1$s de %2$s. Es conserven els canvis sense sincronitzar.</string>
     <string name="action_start">Iniciar</string>
     <string name="settings_sync_history">Historial de sincronització</string>
-    <string name="settings_sync_history_subtitle">Veure sessions de sincronització (últimes 48 hores)</string>
-    <string name="settings_import_subtitle">Afegeix esdeveniments d\'un fitxer ICS a qualsevol calendari</string>
+    <string name="settings_sync_history_subtitle">Últimes 48 hores</string>
+    <string name="settings_import_subtitle">D\'un fitxer ICS, a qualsevol calendari</string>
     <string name="settings_birthday_reminder">Recordatori d\'aniversari</string>
     <string name="settings_section_calendars">Calendaris i comptes</string>
     <string name="settings_section_appearance">Aparença</string>
@@ -244,9 +244,9 @@
 
     <!-- ==================== Backup &amp; Restore Settings ==================== -->
     <string name="backup_settings_label">Fes una còpia de seguretat de la configuració</string>
-    <string name="backup_settings_subtitle">Desa la configuració de KashCal en un fitxer JSON</string>
+    <string name="backup_settings_subtitle">Com a fitxer JSON</string>
     <string name="restore_settings_label">Restaura la configuració</string>
-    <string name="restore_settings_subtitle">Restaura la configuració de KashCal des d\'un fitxer de còpia de seguretat</string>
+    <string name="restore_settings_subtitle">D\'un fitxer de còpia de seguretat JSON</string>
     <string name="restore_confirm_title">Vols restaurar la còpia de seguretat?</string>
     <string name="restore_confirm_from">Còpia de seguretat de KashCal %1$s, %2$s</string>
     <string name="restore_confirm_message_prefs_only">Les teves preferències s\'importaran.</string>
@@ -503,7 +503,6 @@
     <!-- ==================== Settings (Additional) ==================== -->
     <string name="settings_default_calendar">Calendari predeterminat</string>
     <string name="settings_default_event_length">Durada predeterminada</string>
-    <string name="settings_default_event_length_hint">Durada predeterminada per als nous esdeveniments</string>
     <string name="settings_timed_event_alert">Alerta d\'esdeveniment amb hora</string>
     <string name="settings_all_day_event_alert">Alerta d\'esdeveniment de tot el dia</string>
     <string name="settings_custom_alert_value">Personalitzat (%1$s)</string>
@@ -531,7 +530,7 @@
     <string name="action_fetch_calendar">Obtenir calendari</string>
     <string name="action_import_from_file">Importa esdeveniments d\'un fitxer</string>
     <string name="settings_export_calendars">Exporta calendaris</string>
-    <string name="settings_export_calendars_subtitle">Desa un calendari com a fitxer ICS</string>
+    <string name="settings_export_calendars_subtitle">Com a fitxer ICS</string>
     <string name="export_calendar_no_events">Cap esdeveniment</string>
     <string name="export_calendar_preparing">Preparant…</string>
     <string name="cd_export_calendar">Exporta %1$s</string>
@@ -607,9 +606,9 @@
     <string name="birthdays_section_title">Aniversaris</string>
     <string name="anniversaries_section_title">Efemèrides</string>
     <string name="settings_contact_birthdays">Aniversaris de contactes</string>
-    <string name="settings_contact_birthdays_description">Mostra els aniversaris dels contactes del telèfon com a esdeveniments de tot el dia.</string>
+    <string name="settings_contact_birthdays_description">Es mostren com a esdeveniments de tot el dia.</string>
     <string name="settings_contact_anniversaries">Efemèrides de contactes</string>
-    <string name="settings_contact_anniversaries_description">Mostra les efemèrides dels contactes del telèfon com a esdeveniments de tot el dia.</string>
+    <string name="settings_contact_anniversaries_description">Es mostren com a esdeveniments de tot el dia.</string>
     <string name="settings_anniversary_reminder">Recordatori d\'efemèride</string>
     <string name="settings_calendar_color">Color del calendari</string>
     <string name="settings_default_reminder">Recordatori predeterminat</string>
@@ -626,12 +625,8 @@
     <string name="account_detail_section_sync">SINCRONITZACIÓ</string>
     <string name="account_detail_section_calendars">CALENDARIS</string>
     <string name="account_detail_section_account">COMPTE</string>
-    <string name="account_detail_enabled">Activat</string>
-    <string name="account_detail_enabled_subtitle">Sincronitzar aquest compte automàticament</string>
     <string name="account_detail_sync_calendar">Calendari</string>
-    <string name="account_detail_sync_calendar_subtitle">Sincronitza els calendaris d\'aquest compte</string>
     <string name="account_detail_sync_contacts">Contactes</string>
-    <string name="account_detail_sync_contacts_subtitle">Sincronitza els contactes d\'aquest compte</string>
     <string name="account_detail_contacts_permission_needed">El permís de contactes està desactivat. Concedeix accés per continuar sincronitzant els contactes.</string>
     <string name="account_detail_contacts_grant">Concedeix accés</string>
     <string name="contact_sync_enabled_for">S\'estan sincronitzant els contactes de %1$s</string>
@@ -779,11 +774,9 @@
     <string name="settings_multiday_in_allday_strip_info">Mostra els esdeveniments amb hora que s\'estenen més d\'un dia a la franja de tot el dia a la part superior de la vista setmanal, en lloc de la graella horària. Desactiva-ho per mantenir-los a la graella horària cada dia.</string>
     <string name="settings_show_declined">Mostra els esdeveniments rebutjats</string>
     <string name="settings_widget_event_limit">Límit d\'esdeveniments del widget</string>
-    <string name="settings_widget_event_limit_hint">Màxim d\'esdeveniments mostrats per dia als widgets</string>
     <string name="settings_detailed_widget_rows">Files detallades del widget</string>
-    <string name="settings_detailed_widget_rows_info">Una sola línia compacta, o dues línies detallades amb l\'hora de finalització.</string>
+    <string name="settings_detailed_widget_rows_info">Activat, cada fila del widget ocupa dues línies amb l\'hora de finalització. Desactivat, una sola línia compacta.</string>
     <string name="settings_sync_lookback">Sincronitzar retrospectivament</string>
-    <string name="settings_sync_lookback_hint">Fins a quan enrere sincronitzar els esdeveniments</string>
     <string name="settings_change_notifications">Notificacions de canvis</string>
     <string name="settings_change_notifications_info">Envia una notificació quan una sincronització en segon pla troba canvis als teus esdeveniments. Funciona amb calendaris iCloud i CalDAV.</string>
     <string name="settings_calendar_notifications">Notificacions del calendari</string>
@@ -865,7 +858,7 @@
     <string name="label_tomorrow">Demà</string>
     <string name="label_yesterday">Ahir</string>
     <string name="label_device_calendars">Calendaris del dispositiu</string>
-    <string name="label_default_calendar_hint">Els nous esdeveniments es crearan en aquest calendari</string>
+    <string name="label_default_calendar_hint">Per a esdeveniments nous</string>
     <string name="label_reminders_truncated">%1$d no mostrats (%2$d en total, màxim %3$d editables)</string>
     <string name="label_found_events">Trobats: %1$d esdeveniments</string>
     <string name="settings_search_placeholder">Cerca a la configuració…</string>
@@ -878,15 +871,16 @@
     <string name="status_hours_ago">Fa %1$dh</string>
 
     <!-- ==================== i18n: Device Calendars Sheet ==================== -->
-    <string name="device_calendars_intro">Mostra els calendaris de Google, Outlook i aplicacions de sincronització en aquest dispositiu.</string>
-    <string name="device_calendars_show_switch">Mostra els calendaris del dispositiu</string>
+    <string name="device_calendars_intro">De Google, Outlook i altres aplicacions de sincronització d\'aquest dispositiu.</string>
+    <string name="device_calendars_show_switch">Activar</string>
+    <string name="cd_device_calendars_switch">Activar els calendaris del dispositiu</string>
     <string name="device_calendars_access_off">L\'accés al calendari de KashCal està desactivat.</string>
     <string name="device_calendars_pick_hint">Tria els calendaris que vols mostrar.</string>
     <string name="device_calendars_empty">No s\'ha trobat cap calendari.</string>
     <string name="device_calendars_local">Local</string>
     <string name="device_calendars_read_only_calendar">Només lectura (el calendari és de només lectura)</string>
     <string name="settings_sync_frequency">Freqüència de sincronització</string>
-    <string name="settings_sync_frequency_hint">Cada quan sincronitzar en segon pla</string>
+    <string name="settings_sync_frequency_hint">En segon pla</string>
 
     <!-- ==================== i18n: Drawer ==================== -->
     <string name="drawer_calendars">Calendaris</string>

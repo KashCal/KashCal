@@ -36,7 +36,6 @@ fun selectInitialFrequencyOption(parsed: ParsedRecurrence): FrequencyOption {
         RecurrenceFrequency.WEEKLY -> FrequencyOption.WEEKLY
         RecurrenceFrequency.MONTHLY -> FrequencyOption.MONTHLY
         RecurrenceFrequency.YEARLY -> FrequencyOption.YEARLY
-        else -> FrequencyOption.NEVER
     }
 }
 

@@ -367,7 +367,7 @@ private fun HubAppLockRow(
         )
         SettingsInfoButton(
             SettingsRowInfo(
-                title = label,
+                label = label,
                 text = stringResource(R.string.settings_app_lock_info),
             ),
         )

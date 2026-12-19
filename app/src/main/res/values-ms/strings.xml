@@ -201,8 +201,8 @@
     <string name="force_sync_confirm">Muat turun semula %1$s daripada %2$s. Perubahan yang belum disegerakkan akan dikekalkan.</string>
     <string name="action_start">Mula</string>
     <string name="settings_sync_history">Sejarah segerak</string>
-    <string name="settings_sync_history_subtitle">Lihat sesi segerak (48 jam lepas)</string>
-    <string name="settings_import_subtitle">Tambah acara daripada fail ICS ke mana-mana kalendar</string>
+    <string name="settings_sync_history_subtitle">48 jam lepas</string>
+    <string name="settings_import_subtitle">Daripada fail ICS, ke mana-mana kalendar</string>
     <string name="settings_birthday_reminder">Peringatan Hari Lahir</string>
     <string name="settings_section_calendars">Kalendar dan akaun</string>
     <string name="settings_section_appearance">Penampilan</string>
@@ -244,9 +244,9 @@
 
     <!-- ==================== Backup &amp; Restore Settings ==================== -->
     <string name="backup_settings_label">Sandarkan tetapan</string>
-    <string name="backup_settings_subtitle">Simpan konfigurasi KashCal ke fail JSON</string>
+    <string name="backup_settings_subtitle">Sebagai fail JSON</string>
     <string name="restore_settings_label">Pulihkan tetapan</string>
-    <string name="restore_settings_subtitle">Pulihkan konfigurasi KashCal daripada fail sandaran</string>
+    <string name="restore_settings_subtitle">Daripada fail sandaran JSON</string>
     <string name="restore_confirm_title">Pulihkan sandaran?</string>
     <string name="restore_confirm_from">Sandaran dari KashCal %1$s, %2$s</string>
     <string name="restore_confirm_message_prefs_only">Pilihan anda akan diimport.</string>
@@ -502,7 +502,6 @@
     <!-- ==================== Settings (Additional) ==================== -->
     <string name="settings_default_calendar">Kalendar Lalai</string>
     <string name="settings_default_event_length">Tempoh Acara Lalai</string>
-    <string name="settings_default_event_length_hint">Tempoh lalai untuk acara baharu</string>
     <string name="settings_timed_event_alert">Peringatan acara berjadual masa</string>
     <string name="settings_all_day_event_alert">Peringatan acara sepanjang hari</string>
     <string name="settings_custom_alert_value">Tersuai (%1$s)</string>
@@ -530,7 +529,7 @@
     <string name="action_fetch_calendar">Ambil Kalendar</string>
     <string name="action_import_from_file">Import acara dari fail</string>
     <string name="settings_export_calendars">Eksport kalendar</string>
-    <string name="settings_export_calendars_subtitle">Simpan kalendar sebagai fail ICS</string>
+    <string name="settings_export_calendars_subtitle">Sebagai fail ICS</string>
     <string name="export_calendar_no_events">Tiada acara</string>
     <string name="export_calendar_preparing">Bersedia…</string>
     <string name="cd_export_calendar">Eksport %1$s</string>
@@ -606,9 +605,9 @@
     <string name="birthdays_section_title">Hari Lahir</string>
     <string name="anniversaries_section_title">Ulang Tahun</string>
     <string name="settings_contact_birthdays">Hari Lahir Kenalan</string>
-    <string name="settings_contact_birthdays_description">Papar hari lahir daripada kenalan telefon sebagai acara sepanjang hari.</string>
+    <string name="settings_contact_birthdays_description">Dipaparkan sebagai acara sepanjang hari.</string>
     <string name="settings_contact_anniversaries">Ulang Tahun Kenalan</string>
-    <string name="settings_contact_anniversaries_description">Papar ulang tahun daripada kenalan telefon sebagai acara sepanjang hari.</string>
+    <string name="settings_contact_anniversaries_description">Dipaparkan sebagai acara sepanjang hari.</string>
     <string name="settings_anniversary_reminder">Peringatan Ulang Tahun</string>
     <string name="settings_calendar_color">Warna Kalendar</string>
     <string name="settings_default_reminder">Peringatan Lalai</string>
@@ -625,12 +624,8 @@
     <string name="account_detail_section_sync">SEGERAK</string>
     <string name="account_detail_section_calendars">KALENDAR</string>
     <string name="account_detail_section_account">AKAUN</string>
-    <string name="account_detail_enabled">Didayakan</string>
-    <string name="account_detail_enabled_subtitle">Segerakkan akaun ini secara automatik</string>
     <string name="account_detail_sync_calendar">Kalendar</string>
-    <string name="account_detail_sync_calendar_subtitle">Segerakkan kalendar akaun ini</string>
     <string name="account_detail_sync_contacts">Kenalan</string>
-    <string name="account_detail_sync_contacts_subtitle">Segerakkan kenalan akaun ini</string>
     <string name="account_detail_contacts_permission_needed">Kebenaran Kenalan dimatikan. Berikan akses untuk terus menyegerakkan kenalan.</string>
     <string name="account_detail_contacts_grant">Berikan akses</string>
     <string name="contact_sync_enabled_for">Menyegerakkan kenalan untuk %1$s</string>
@@ -769,11 +764,9 @@
     <string name="settings_multiday_in_allday_strip_info">Tunjukkan acara berwaktu yang berlangsung lebih daripada satu hari dalam jalur sepanjang hari di bahagian atas paparan minggu, dan bukannya dalam grid masa. Matikan untuk mengekalkannya dalam grid masa pada setiap hari.</string>
     <string name="settings_show_declined">Tunjukkan acara ditolak</string>
     <string name="settings_widget_event_limit">Had Acara Widget</string>
-    <string name="settings_widget_event_limit_hint">Bilangan acara maksimum dipaparkan sehari dalam widget</string>
     <string name="settings_detailed_widget_rows">Baris widget terperinci</string>
-    <string name="settings_detailed_widget_rows_info">Satu baris ringkas, atau dua baris terperinci dengan masa tamat.</string>
+    <string name="settings_detailed_widget_rows_info">Apabila dihidupkan, setiap entri widget menggunakan dua baris dengan masa tamat. Apabila dimatikan, satu baris ringkas.</string>
     <string name="settings_sync_lookback">Lihat Balik Segerak</string>
-    <string name="settings_sync_lookback_hint">Berapa lama ke belakang untuk menyegerakkan acara</string>
     <string name="settings_change_notifications">Pemberitahuan Perubahan</string>
     <string name="settings_change_notifications_info">Menghantar pemberitahuan apabila penyegerakan latar belakang menemui perubahan pada acara anda. Berfungsi untuk kalendar iCloud dan CalDAV.</string>
     <string name="settings_calendar_notifications">Pemberitahuan Kalendar</string>
@@ -854,7 +847,7 @@
     <string name="label_tomorrow">Esok</string>
     <string name="label_yesterday">Semalam</string>
     <string name="label_device_calendars">Kalendar Peranti</string>
-    <string name="label_default_calendar_hint">Acara baharu akan dicipta dalam kalendar ini</string>
+    <string name="label_default_calendar_hint">Untuk acara baharu</string>
     <string name="label_reminders_truncated">%1$d tidak dipaparkan (jumlah %2$d, maksimum boleh edit %3$d)</string>
     <string name="label_found_events">Dijumpai: %1$d acara</string>
     <string name="settings_search_placeholder">Cari tetapan…</string>
@@ -867,15 +860,16 @@
     <string name="status_hours_ago">%1$d jam lalu</string>
 
     <!-- ==================== i18n: Device Calendars Sheet ==================== -->
-    <string name="device_calendars_intro">Tunjukkan kalendar daripada Google, Outlook dan aplikasi penyegerakan pada peranti ini.</string>
-    <string name="device_calendars_show_switch">Tunjukkan kalendar peranti</string>
+    <string name="device_calendars_intro">Daripada Google, Outlook dan aplikasi penyegerakan lain pada peranti ini.</string>
+    <string name="device_calendars_show_switch">Dayakan</string>
+    <string name="cd_device_calendars_switch">Dayakan kalendar peranti</string>
     <string name="device_calendars_access_off">Akses kalendar dimatikan untuk KashCal.</string>
     <string name="device_calendars_pick_hint">Pilih kalendar untuk ditunjukkan.</string>
     <string name="device_calendars_empty">Tiada kalendar ditemui.</string>
     <string name="device_calendars_local">Tempatan</string>
     <string name="device_calendars_read_only_calendar">Baca sahaja (kalendar baca sahaja)</string>
     <string name="settings_sync_frequency">Kekerapan Segerak</string>
-    <string name="settings_sync_frequency_hint">Kekerapan penyegerakan di latar belakang</string>
+    <string name="settings_sync_frequency_hint">Di latar belakang</string>
 
     <!-- ==================== i18n: Drawer ==================== -->
     <string name="drawer_calendars">Kalendar</string>

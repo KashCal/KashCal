@@ -279,7 +279,10 @@ object ZoneCatalog {
 
         /** The country locale's names: abbreviations a country uses but its language doesn't. */
         fun regionNames(region: String): TimeZoneNames? = regionNames.getOrPut(region) {
-            runCatching { TimeZoneNames.getInstance(Locale(locale.language, region)) }.getOrNull()
+            runCatching {
+                val countryLocale = Locale.Builder().setLanguage(locale.language).setRegion(region).build()
+                TimeZoneNames.getInstance(countryLocale)
+            }.getOrNull()
         }
 
         /**
@@ -328,7 +331,7 @@ object ZoneCatalog {
             null
         }
         val country = region?.takeIf { it != "001" }
-            ?.let { Locale("", it).getDisplayCountry(text.locale) }
+            ?.let { Locale.Builder().setRegion(it).build().getDisplayCountry(text.locale) }
             ?.takeIf { it.isNotBlank() && it != region }
 
         val shortType = if (daylight) TimeZoneNames.NameType.SHORT_DAYLIGHT else TimeZoneNames.NameType.SHORT_STANDARD

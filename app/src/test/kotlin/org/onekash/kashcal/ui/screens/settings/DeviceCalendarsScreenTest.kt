@@ -4,8 +4,10 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.test.assertContentDescriptionEquals
 import androidx.compose.ui.test.assertIsOff
 import androidx.compose.ui.test.assertIsOn
+import androidx.compose.ui.test.assertTextEquals
 import androidx.compose.ui.test.getBoundsInRoot
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithTag
@@ -92,15 +94,15 @@ class DeviceCalendarsScreenTest {
     }
 
     @Test
-    fun `the screen names the sources and the switch says what it shows`() {
+    fun `the screen names the sources and screen readers hear the switch's full name`() {
         show()
 
         composeTestRule.onNodeWithText("Device calendars").assertExists()
-        composeTestRule.onNodeWithText(
-            "Show calendars from Google, Outlook, and sync apps on this device."
-        ).assertExists()
-        composeTestRule.onNodeWithText("Show device calendars").assertExists()
-        composeTestRule.onNodeWithTag(DEVICE_CALENDARS_SWITCH_TAG).assertIsOn()
+        composeTestRule.onNodeWithText(INTRO).assertExists()
+        composeTestRule.onNodeWithTag(DEVICE_CALENDARS_SWITCH_TAG)
+            .assertTextEquals("Enable")
+            .assertContentDescriptionEquals("Enable device calendars")
+            .assertIsOn()
     }
 
     @Test
@@ -235,6 +237,6 @@ class DeviceCalendarsScreenTest {
     private companion object {
         const val ACCESS_NOTE = "Calendar access is off for KashCal."
         const val ALLOW = "Allow"
-        const val INTRO = "Show calendars from Google, Outlook, and sync apps on this device."
+        const val INTRO = "From Google, Outlook, and other sync apps on this device."
     }
 }

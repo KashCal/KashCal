@@ -936,7 +936,7 @@ class MainActivity : FragmentActivity() {
                             val isRecurringMaster = event.rrule != null && !isException
                             when {
                                 isException -> {
-                                    val masterId = event.originalEventId!!
+                                    val masterId = event.originalEventId
                                     val occTs = event.originalInstanceTime
                                         ?: quickViewOccurrenceTs
                                         ?: event.startTs
@@ -1324,7 +1324,7 @@ class MainActivity : FragmentActivity() {
                             val isRecurringMaster = event.instance.hasRrule && !isException
                             when {
                                 isException -> {
-                                    val masterEventId = event.instance.originalId!!
+                                    val masterEventId = event.instance.originalId
                                     val occTs = event.instance.originalInstanceTime ?: event.startTs
                                     coroutineScope.launch {
                                         val result = homeViewModel.deleteDeviceSingleOccurrence(

@@ -201,8 +201,8 @@
     <string name="force_sync_confirm">Laadi uuesti alla %1$s %2$s. Sünkroonimata muudatused jäävad alles.</string>
     <string name="action_start">Alusta</string>
     <string name="settings_sync_history">Sünkroonimise ajalugu</string>
-    <string name="settings_sync_history_subtitle">Vaata sünkroonimise seansse (viimased 48 tundi)</string>
-    <string name="settings_import_subtitle">Lisa sündmusi ICS-failist mis tahes kalendrisse</string>
+    <string name="settings_sync_history_subtitle">Viimased 48 tundi</string>
+    <string name="settings_import_subtitle">ICS-failist, mis tahes kalendrisse</string>
     <string name="settings_birthday_reminder">Sünnipäeva meeldetuletus</string>
     <string name="settings_section_calendars">Kalendrid ja kontod</string>
     <string name="settings_section_appearance">Välimus</string>
@@ -244,9 +244,9 @@
 
     <!-- ==================== Backup &amp; Restore Settings ==================== -->
     <string name="backup_settings_label">Varunda sätted</string>
-    <string name="backup_settings_subtitle">Salvesta KashCali seadistus JSON-faili</string>
+    <string name="backup_settings_subtitle">JSON-failina</string>
     <string name="restore_settings_label">Taasta sätted</string>
-    <string name="restore_settings_subtitle">Taasta KashCali seadistus varundusfailist</string>
+    <string name="restore_settings_subtitle">JSON-varundusfailist</string>
     <string name="restore_confirm_title">Kas taastada varukoopia?</string>
     <string name="restore_confirm_from">KashCali %1$s varukoopia, %2$s</string>
     <string name="restore_confirm_message_prefs_only">Sinu eelistused imporditakse.</string>
@@ -503,7 +503,6 @@
     <!-- ==================== Settings (Additional) ==================== -->
     <string name="settings_default_calendar">Vaikekalender</string>
     <string name="settings_default_event_length">Sündmuse vaikepikkus</string>
-    <string name="settings_default_event_length_hint">Uute sündmuste vaikepikkus</string>
     <string name="settings_timed_event_alert">Kellaajaga sündmuse märguanne</string>
     <string name="settings_all_day_event_alert">Kogu päeva sündmuse märguanne</string>
     <string name="settings_custom_alert_value">Kohandatud (%1$s)</string>
@@ -531,7 +530,7 @@
     <string name="action_fetch_calendar">Laadi kalender</string>
     <string name="action_import_from_file">Impordi sündmused failist</string>
     <string name="settings_export_calendars">Ekspordi kalendreid</string>
-    <string name="settings_export_calendars_subtitle">Salvesta kalender ICS-failina</string>
+    <string name="settings_export_calendars_subtitle">ICS-failina</string>
     <string name="export_calendar_no_events">Sündmusi pole</string>
     <string name="export_calendar_preparing">Ettevalmistamine…</string>
     <string name="cd_export_calendar">Ekspordi %1$s</string>
@@ -607,9 +606,9 @@
     <string name="birthdays_section_title">Sünnipäevad</string>
     <string name="anniversaries_section_title">Aastapäevad</string>
     <string name="settings_contact_birthdays">Kontaktide sünnipäevad</string>
-    <string name="settings_contact_birthdays_description">Kuva kontaktide sünnipäevi kogu päeva kalendrisündmustena.</string>
+    <string name="settings_contact_birthdays_description">Kuvatakse kogu päeva sündmustena.</string>
     <string name="settings_contact_anniversaries">Kontaktide aastapäevad</string>
-    <string name="settings_contact_anniversaries_description">Kuva kontaktide aastapäevi kogu päeva kalendrisündmustena.</string>
+    <string name="settings_contact_anniversaries_description">Kuvatakse kogu päeva sündmustena.</string>
     <string name="settings_anniversary_reminder">Aastapäeva meeldetuletus</string>
     <string name="settings_calendar_color">Kalendri värv</string>
     <string name="settings_default_reminder">Vaikemeeldetuletus</string>
@@ -626,12 +625,8 @@
     <string name="account_detail_section_sync">SÜNKROONIMINE</string>
     <string name="account_detail_section_calendars">KALENDRID</string>
     <string name="account_detail_section_account">KONTO</string>
-    <string name="account_detail_enabled">Lubatud</string>
-    <string name="account_detail_enabled_subtitle">Sünkrooni seda kontot automaatselt</string>
     <string name="account_detail_sync_calendar">Kalender</string>
-    <string name="account_detail_sync_calendar_subtitle">Sünkrooni selle konto kalendrid</string>
     <string name="account_detail_sync_contacts">Kontaktid</string>
-    <string name="account_detail_sync_contacts_subtitle">Sünkrooni selle konto kontaktid</string>
     <string name="account_detail_contacts_permission_needed">Kontaktide luba on välja lülitatud. Anna juurdepääs, et kontaktid jätkaksid sünkroonimist.</string>
     <string name="account_detail_contacts_grant">Anna juurdepääs</string>
     <string name="contact_sync_enabled_for">Kontaktide sünkroonimine kontole %1$s</string>
@@ -779,11 +774,9 @@
     <string name="settings_multiday_in_allday_strip_info">Kuva ajaga sündmused, mis kestavad üle ühe päeva, kogu päeva ribal nädalavaate ülaosas, mitte ajagraafikus. Lülita välja, et hoida neid iga päev ajagraafikus.</string>
     <string name="settings_show_declined">Kuva tagasi lükatud sündmused</string>
     <string name="settings_widget_event_limit">Vidina sündmuste limiit</string>
-    <string name="settings_widget_event_limit_hint">Sündmuste maksimum päevas vidinates</string>
     <string name="settings_detailed_widget_rows">Vidina üksikasjalikud read</string>
-    <string name="settings_detailed_widget_rows_info">Kompaktne üks rida või üksikasjalikud kaks rida lõpuajaga.</string>
+    <string name="settings_detailed_widget_rows_info">Sisse lülitatult võtab iga vidina kirje kaks rida koos lõpuajaga. Välja lülitatult ühe kompaktse rea.</string>
     <string name="settings_sync_lookback">Sünkroonimise tagasivaade</string>
-    <string name="settings_sync_lookback_hint">Kui kaugele tagasi sündmusi sünkroonida</string>
     <string name="settings_change_notifications">Muudatuste teavitused</string>
     <string name="settings_change_notifications_info">Saadab teavituse, kui taustasünkroonimine leiab sinu sündmustes muudatusi. Töötab iCloudi ja CalDAV kalendritega.</string>
     <string name="settings_calendar_notifications">Kalendrite teavitused</string>
@@ -865,7 +858,7 @@
     <string name="label_tomorrow">Homme</string>
     <string name="label_yesterday">Eile</string>
     <string name="label_device_calendars">Seadme kalendrid</string>
-    <string name="label_default_calendar_hint">Uued sündmused luuakse sellesse kalendrisse</string>
+    <string name="label_default_calendar_hint">Uute sündmuste jaoks</string>
     <string name="label_reminders_truncated">%1$d pole kuvatud (%2$d kokku, maks %3$d muudetav)</string>
     <string name="label_found_events">Leitud: %1$d sündmust</string>
     <string name="settings_search_placeholder">Otsi seadetest…</string>
@@ -878,15 +871,16 @@
     <string name="status_hours_ago">%1$d t tagasi</string>
 
     <!-- ==================== i18n: Device Calendars Sheet ==================== -->
-    <string name="device_calendars_intro">Näita selles seadmes olevaid kalendreid: Google, Outlook ja sünkroonimisrakendused.</string>
-    <string name="device_calendars_show_switch">Näita seadme kalendreid</string>
+    <string name="device_calendars_intro">Google\'ist, Outlookist ja teistest sünkroonimisrakendustest selles seadmes.</string>
+    <string name="device_calendars_show_switch">Luba</string>
+    <string name="cd_device_calendars_switch">Luba seadme kalendrid</string>
     <string name="device_calendars_access_off">Rakenduse KashCal kalendriligipääs on välja lülitatud.</string>
     <string name="device_calendars_pick_hint">Vali kalendrid, mida näidata.</string>
     <string name="device_calendars_empty">Kalendreid ei leitud.</string>
     <string name="device_calendars_local">Kohalik</string>
     <string name="device_calendars_read_only_calendar">Ainult lugemine (kalender on kirjutuskaitstud)</string>
     <string name="settings_sync_frequency">Sünkroonimise sagedus</string>
-    <string name="settings_sync_frequency_hint">Kui sageli taustal sünkroonida</string>
+    <string name="settings_sync_frequency_hint">Taustal</string>
 
     <!-- ==================== i18n: Drawer ==================== -->
     <string name="drawer_calendars">Kalendrid</string>

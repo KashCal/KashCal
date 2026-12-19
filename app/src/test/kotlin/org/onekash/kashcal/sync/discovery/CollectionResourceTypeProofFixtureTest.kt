@@ -5,12 +5,14 @@ import io.mockk.every
 import io.mockk.mockkStatic
 import io.mockk.unmockkAll
 import org.junit.After
+import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.onekash.kashcal.sync.integration.multiserver.CollectionResourceTypeProof
+import org.onekash.kashcal.sync.quirks.DefaultQuirks
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
 
@@ -23,16 +25,19 @@ import org.robolectric.annotation.Config
  * `resources/{caldav,carddav}/resourcetype_proof/`, so the proof runs in the ordinary suite
  * with no network and an edit to the discovery or quirks filtering can't silently break it.
  *
- * The guarantee, per fixture: every collection the production name filter skips is one the
- * app wouldn't surface anyway, because it lacks the `<calendar>` or `<addressbook>`
- * resourcetype or, for a VTODO-only calendar like iCloud's `tasks`, fails the VEVENT
- * component gate. The name filter is then safe redundancy that can only add false drops if
- * it widens back to substring matching.
+ * The guarantees, per fixture: the production listing shows no scheduling or notification
+ * collection, not even one that also claims `<calendar>`
+ * ([CollectionResourceTypeProof.scheduledRowsListed]); and every collection a name filter skips
+ * is one the app wouldn't surface anyway (it lacks the `<calendar>` or `<addressbook>`
+ * resourcetype or, for a VTODO-only calendar like iCloud's `tasks`, fails the VEVENT component
+ * gate). Generic CalDAV has no name filter ([DefaultQuirks.shouldSkipCalendar]); the OpenTodo
+ * fixture holds a real calendar at `.../inbox/` (#473).
  *
- * The test calls the shipped predicates (`DefaultQuirks.shouldSkipCalendar`,
- * `ICloudQuirks.shouldSkipCalendar`, `DefaultCardDavQuirks.shouldSkipAddressBook`) through
- * [CollectionResourceTypeProof], never a copy, so the proof can't drift from the production
- * filter.
+ * The test calls the shipped listings and predicates (`DefaultQuirks.extractCalendars`,
+ * `ICloudQuirks.extractCalendars`, `DefaultQuirks.shouldSkipCalendar`, which always answers
+ * false, `ICloudQuirks.shouldSkipCalendar`, `DefaultCardDavQuirks.shouldSkipAddressBook`)
+ * through [CollectionResourceTypeProof], never a copy, so the proof can't drift from
+ * production.
  *
  * Two captured server behaviours are pinned as named cases because a naive gate gets them
  * wrong:
@@ -109,55 +114,44 @@ class CollectionResourceTypeProofFixtureTest {
     }
 
     @Test
-    fun `production name filter still drops every scheduling collection each fixture exposes`() {
-        // Positive coverage: the redundancy must fire. Every standalone scheduling or
-        // notification collection a fixture exposes must be skipped by the production name
-        // filter; otherwise a broken filter that skips nothing would still pass the
-        // "only skips non-surfaced" invariant above.
-        val caldav = fixtures("caldav")
+    fun `production listing drops every scheduling collection each fixture exposes`() {
         var schedulingSeen = 0
-        caldav.forEach { (server, xml) ->
-            val isICloud = server.equals("icloud", ignoreCase = true)
-            CollectionResourceTypeProof.parseCollections(xml)
-                .filter { row ->
-                    // Standalone scheduling collections only. A scheduling resourcetype
-                    // folded onto a real calendar (SOGo puts schedule-outbox on its
-                    // primary calendar) must not be name-skipped; its own test below
-                    // covers that fold.
-                    !row.isCalendar &&
-                        row.resourceTypes.any { it.startsWith("schedule-") || it == "notification" }
-                }
-                .forEach { row ->
-                    schedulingSeen++
-                    assertTrue(
-                        "$server: production name filter FAILED to skip scheduling collection ${row.href}",
-                        CollectionResourceTypeProof.calDavNameFilterSkips(row, isICloud),
-                    )
-                }
+        fixtures("caldav").forEach { (server, xml) ->
+            val rows = CollectionResourceTypeProof.parseCollections(xml)
+            val listings = CollectionResourceTypeProof.listingsFor(server, xml)
+            // Pinning the generic listing to the gated rows also proves both sides spell hrefs
+            // alike, so the membership checks in scheduledRowsListed can't pass vacuously.
+            assertEquals(
+                "$server: generic listing differs from the resourcetype + VEVENT gates",
+                rows.filter { it.appSurfacesAsCalendar }.map { it.href }.toSet(),
+                listings.getValue("generic"),
+            )
+            schedulingSeen += rows.count { it.isStandaloneScheduling }
+            val shown = CollectionResourceTypeProof.scheduledRowsListed(rows, listings)
+            assertTrue("$server: the production listing shows scheduling collections $shown", shown.isEmpty())
         }
         assertTrue("no scheduling collections found in any fixture — coverage is hollow", schedulingSeen > 0)
     }
 
     @Test
     fun `SOGo folds schedule-outbox onto its real calendar so the gate must be positive`() {
-        val rows = CollectionResourceTypeProof.parseCollections(load("caldav/resourcetype_proof/sogo.xml"))
+        val xml = load("caldav/resourcetype_proof/sogo.xml")
+        val rows = CollectionResourceTypeProof.parseCollections(xml)
+        val listed = CollectionResourceTypeProof.genericListingHrefs(xml)
         val folded = rows.filter { it.foldsSchedulingResourceType }
         assertTrue("SOGo fixture no longer shows the schedule-outbox fold", folded.isNotEmpty())
         folded.forEach {
             // Real calendar despite the folded scheduling resourcetype...
             assertTrue("SOGo folded collection should still be a real calendar: ${it.href}", it.isCalendar)
-            // ...and the production name filter must not skip it (segment 'personal' isn't
-            // reserved).
-            assertFalse(
-                "SOGo folded real calendar must not be name-skipped: ${it.href}",
-                CollectionResourceTypeProof.calDavNameFilterSkips(it, isICloud = false),
-            )
+            // ...and the production listing must show it.
+            assertTrue("SOGo folded real calendar must be listed: ${it.href}", it.href in listed)
         }
     }
 
     @Test
     fun `Cyrus advertises full component set on scheduling collections so component-set is not a discriminator`() {
-        val rows = CollectionResourceTypeProof.parseCollections(load("caldav/resourcetype_proof/cyrus.xml"))
+        val xml = load("caldav/resourcetype_proof/cyrus.xml")
+        val rows = CollectionResourceTypeProof.parseCollections(xml)
         val schedulingWithComps = rows.filter {
             !it.isCalendar && it.supportedComponents.contains("VEVENT")
         }
@@ -165,26 +159,25 @@ class CollectionResourceTypeProofFixtureTest {
             "Cyrus fixture no longer shows a scheduling collection advertising VEVENT",
             schedulingWithComps.isNotEmpty(),
         )
-        // The resourcetype gate must exclude these even though their component set looks
-        // calendar-like, and the production name filter skips them too (the redundancy).
+        // The resourcetype gate alone must exclude these even though their component set
+        // looks calendar-like ([DefaultQuirks.shouldSkipCalendar] skips nothing behind it).
+        val listed = CollectionResourceTypeProof.genericListingHrefs(xml)
         schedulingWithComps.forEach {
             assertFalse("Cyrus scheduling collection must not surface: ${it.href}", it.appSurfacesAsCalendar)
-            assertTrue(
-                "expected the name filter to skip scheduling collection ${it.href}",
-                CollectionResourceTypeProof.calDavNameFilterSkips(it, isICloud = false),
-            )
+            assertFalse("generic listing shows Cyrus scheduling collection ${it.href}", it.href in listed)
         }
     }
 
     companion object {
         // Fixture basenames per protocol, matching the lowercased server names
-        // `CollectionResourceTypeProof.writeFixture` writes. Only listed names are replayed;
-        // an absent file is skipped (mapNotNull), so a server unreachable at capture time
-        // never fails this offline test.
+        // `CollectionResourceTypeProof.writeFixture` writes, plus `opentodo`, captured by hand
+        // from a local OpenTodo with an Events app password (no live run writes it). Only
+        // listed names are replayed; an absent file is skipped (mapNotNull), so a server
+        // unreachable at capture time never fails this offline test.
         private val SERVERS = mapOf(
             "caldav" to listOf(
                 "icloud", "baikal", "baikaldigest", "radicale",
-                "nextcloud", "zoho", "sogo", "cyrus", "stalwart", "xandikos",
+                "nextcloud", "zoho", "sogo", "cyrus", "stalwart", "xandikos", "opentodo",
             ),
             "carddav" to listOf("icloud", "radicale", "baikal", "nextcloud", "cyrus", "xandikos"),
         )

@@ -8,6 +8,7 @@ import org.onekash.icaldav.model.ParseResult
 import kotlin.test.assertEquals
 import kotlin.test.assertIs
 import kotlin.test.assertNotNull
+import kotlin.test.assertNull
 import kotlin.test.assertTrue
 
 /**
@@ -17,7 +18,7 @@ import kotlin.test.assertTrue
  * 2. Outlook quirks need no extra ical4j flags (no tests).
  * 3. A VEVENT without UID gets a random UUID instead of being dropped.
  * 4. Repairs after parsing: DTEND stands in for a missing DTSTART, a DTEND before DTSTART is
- *    swapped with it, and an exception's RRULE is dropped.
+ *    dropped, and an exception's RRULE is dropped.
  * 5. Text repairs before parsing: a 3-digit UTC offset is padded, and `-PT2D` becomes `-P2D`.
  */
 @DisplayName("Parsing Gaps Pre-Tests")
@@ -239,14 +240,13 @@ class ICalParserParsingGapsPreTest {
         }
 
         @Test
-        fun `event with DTEND before DTSTART gets times swapped`() {
-            // A DTEND before DTSTART is swapped with it.
+        fun `event with DTEND before DTSTART keeps its start and loses the end`() {
             val ical = """
                 BEGIN:VCALENDAR
                 VERSION:2.0
                 PRODID:-//Test//EN
                 BEGIN:VEVENT
-                UID:swapped-times
+                UID:end-before-start
                 DTSTART:20231215T150000Z
                 DTEND:20231215T100000Z
                 SUMMARY:End Before Start
@@ -254,17 +254,56 @@ class ICalParserParsingGapsPreTest {
                 END:VCALENDAR
             """.trimIndent()
 
-            val result = parser.parseAllEvents(ical)
-            assertIs<ParseResult.Success<*>>(result)
-            val events = result.getOrNull()
-            assertNotNull(events)
-            assertEquals(1, events.size)
+            val event = parser.parseAllEvents(ical).getOrNull()!!.single()
 
-            val event = events[0]
-            assertTrue(
-                event.dtEnd == null || event.dtEnd!!.timestamp >= event.dtStart.timestamp,
-                "After repair, dtEnd (${event.dtEnd?.timestamp}) should be >= dtStart (${event.dtStart.timestamp})"
-            )
+            assertEquals(1702652400000L, event.dtStart.timestamp, "DTSTART is kept")
+            assertNull(event.dtEnd)
+            assertEquals(event.dtStart.timestamp, event.effectiveEnd().timestamp)
+        }
+
+        @Test
+        fun `series whose DTEND is the epoch keeps its DTSTART as the first instance`() {
+            // A phone calendar export (#468) writes DTEND as epoch 0 in local time for a series,
+            // which the phone stores with DURATION and no DTEND.
+            val ical = """
+                BEGIN:VCALENDAR
+                VERSION:2.0
+                PRODID:-//Test//EN
+                BEGIN:VEVENT
+                UID:epoch-end-series
+                DTSTART:20211220T110000Z
+                DTEND:19691231T190000
+                RRULE:FREQ=WEEKLY;BYDAY=MO
+                SUMMARY:Weekly
+                END:VEVENT
+                END:VCALENDAR
+            """.trimIndent()
+
+            val event = parser.parseAllEvents(ical).getOrNull()!!.single()
+
+            assertEquals(1639998000000L, event.dtStart.timestamp, "DTSTART is kept")
+            assertNull(event.dtEnd)
+        }
+
+        @Test
+        fun `all-day event with DTEND before DTSTART lasts one day`() {
+            val ical = """
+                BEGIN:VCALENDAR
+                VERSION:2.0
+                PRODID:-//Test//EN
+                BEGIN:VEVENT
+                UID:all-day-end-before-start
+                DTSTART;VALUE=DATE:20231215
+                DTEND;VALUE=DATE:20231210
+                SUMMARY:All day
+                END:VEVENT
+                END:VCALENDAR
+            """.trimIndent()
+
+            val event = parser.parseAllEvents(ical).getOrNull()!!.single()
+
+            assertNull(event.dtEnd)
+            assertEquals(event.dtStart.timestamp + 86_400_000L, event.effectiveEnd().timestamp)
         }
 
         @Test

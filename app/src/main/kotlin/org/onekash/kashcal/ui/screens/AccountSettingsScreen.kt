@@ -600,7 +600,7 @@ fun AccountSettingsScreen(
                         }
 
                         val detailedRowsInfo = SettingsRowInfo(
-                            title = stringResource(R.string.settings_detailed_widget_rows),
+                            label = stringResource(R.string.settings_detailed_widget_rows),
                             text = stringResource(R.string.settings_detailed_widget_rows_info)
                         )
                         row(label = stringResource(R.string.settings_detailed_widget_rows), id = "widget-detailed-rows") {
@@ -638,7 +638,7 @@ fun AccountSettingsScreen(
                         }
 
                         val multiDayInAllDayStripInfo = SettingsRowInfo(
-                            title = stringResource(R.string.settings_multiday_in_allday_strip),
+                            label = stringResource(R.string.settings_multiday_in_allday_strip),
                             text = stringResource(R.string.settings_multiday_in_allday_strip_info)
                         )
                         row(label = stringResource(R.string.settings_multiday_in_allday_strip), id = "multiday-in-allday-strip") {
@@ -665,7 +665,7 @@ fun AccountSettingsScreen(
                         }
 
                         val emojisInfo = SettingsRowInfo(
-                            title = stringResource(R.string.settings_event_emojis),
+                            label = stringResource(R.string.settings_event_emojis),
                             text = stringResource(R.string.settings_event_emojis_info)
                         )
                         row(label = stringResource(R.string.settings_event_emojis), id = "emojis") {
@@ -746,7 +746,7 @@ fun AccountSettingsScreen(
                         }
 
                         val quickAddInfo = SettingsRowInfo(
-                            title = stringResource(R.string.settings_quick_event_add),
+                            label = stringResource(R.string.settings_quick_event_add),
                             text = stringResource(R.string.settings_quick_event_add_info)
                         )
                         row(label = stringResource(R.string.settings_quick_event_add), id = "quick-add") {
@@ -762,7 +762,7 @@ fun AccountSettingsScreen(
                         }
 
                         val suggestTitlesInfo = SettingsRowInfo(
-                            title = stringResource(R.string.settings_suggest_titles),
+                            label = stringResource(R.string.settings_suggest_titles),
                             text = stringResource(R.string.settings_suggest_titles_info)
                         )
                         row(label = stringResource(R.string.settings_suggest_titles), id = "suggest-titles") {
@@ -811,7 +811,7 @@ fun AccountSettingsScreen(
                         }
 
                         val changeNotificationsInfo = SettingsRowInfo(
-                            title = stringResource(R.string.settings_change_notifications),
+                            label = stringResource(R.string.settings_change_notifications),
                             text = stringResource(R.string.settings_change_notifications_info)
                         )
                         row(label = stringResource(R.string.settings_change_notifications), id = "change-notifications") {

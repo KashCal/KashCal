@@ -58,13 +58,7 @@ fun EventDurationSheet(
             Text(
                 stringResource(R.string.settings_default_event_length),
                 style = MaterialTheme.typography.titleLarge,
-                modifier = Modifier.padding(start = 24.dp, end = 24.dp, top = 16.dp)
-            )
-            Text(
-                stringResource(R.string.settings_default_event_length_hint),
-                style = MaterialTheme.typography.bodySmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                modifier = Modifier.padding(start = 24.dp, end = 24.dp, top = 4.dp, bottom = 12.dp)
+                modifier = Modifier.padding(horizontal = 24.dp, vertical = 16.dp)
             )
             HorizontalDivider(
                 color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.5f)
@@ -113,13 +107,7 @@ fun WidgetEventLimitSheet(
             Text(
                 stringResource(R.string.settings_widget_event_limit),
                 style = MaterialTheme.typography.titleLarge,
-                modifier = Modifier.padding(start = 24.dp, end = 24.dp, top = 16.dp)
-            )
-            Text(
-                stringResource(R.string.settings_widget_event_limit_hint),
-                style = MaterialTheme.typography.bodySmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                modifier = Modifier.padding(start = 24.dp, end = 24.dp, top = 4.dp, bottom = 12.dp)
+                modifier = Modifier.padding(horizontal = 24.dp, vertical = 16.dp)
             )
             HorizontalDivider(
                 color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.5f)

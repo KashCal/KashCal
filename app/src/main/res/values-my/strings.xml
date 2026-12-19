@@ -201,8 +201,8 @@
     <string name="force_sync_confirm">%2$s မှ %1$s ကို ပြန်ဒေါင်းလုပ်။ မချိန်ကိုက်ရသေးသော ပြောင်းလဲမှုများ ထိန်းသိမ်းထားသည်။</string>
     <string name="action_start">စတင်</string>
     <string name="settings_sync_history">ချိန်ကိုက်မှတ်တမ်း</string>
-    <string name="settings_sync_history_subtitle">ချိန်ကိုက်စက်ရှင်များ ကြည့်ရန် (နောက်ဆုံး ၄၈ နာရီ)</string>
-    <string name="settings_import_subtitle">မည်သည့် ပြက္ခဒိန်သို့မဆို ICS ဖိုင်မှ ပွဲများ ထည့်ပါ</string>
+    <string name="settings_sync_history_subtitle">နောက်ဆုံး ၄၈ နာရီ</string>
+    <string name="settings_import_subtitle">ICS ဖိုင်မှ မည်သည့်ပြက္ခဒိန်သို့မဆို</string>
     <string name="settings_birthday_reminder">မွေးနေ့ သတိပေးချက်</string>
     <string name="settings_section_calendars">ပြက္ခဒိန်များ &amp; အကောင့်များ</string>
     <string name="settings_section_appearance">အသွင်အပြင်</string>
@@ -244,9 +244,9 @@
 
     <!-- ==================== Backup &amp; Restore Settings ==================== -->
     <string name="backup_settings_label">ဆက်တင်များ အရန်ကူးပါ</string>
-    <string name="backup_settings_subtitle">KashCal ဆက်တင်များကို JSON ဖိုင်သို့ သိမ်းပါ</string>
+    <string name="backup_settings_subtitle">JSON ဖိုင်အဖြစ်</string>
     <string name="restore_settings_label">ဆက်တင်များ ပြန်ယူပါ</string>
-    <string name="restore_settings_subtitle">အရန်ကူးဖိုင်မှ KashCal ဆက်တင်များ ပြန်ယူပါ</string>
+    <string name="restore_settings_subtitle">JSON အရန်ကူးဖိုင်မှ</string>
     <string name="restore_confirm_title">အရန်ဖိုင် ပြန်ယူမလား?</string>
     <string name="restore_confirm_from">KashCal %1$s, %2$s မှ အရန်ဖိုင်</string>
     <string name="restore_confirm_message_prefs_only">သင့်ရှေးချယ်မှုများကို တင်သွင်းပါမည်။</string>
@@ -502,7 +502,6 @@
     <!-- ==================== Settings (Additional) ==================== -->
     <string name="settings_default_calendar">မူရင်း ပြက္ခဒိန်</string>
     <string name="settings_default_event_length">မူရင်း ပွဲကြာချိန်</string>
-    <string name="settings_default_event_length_hint">ပွဲအသစ်များအတွက် မူရင်းကြာချိန်</string>
     <string name="settings_timed_event_alert">အချိန်သတ်မှတ်ပွဲ သတိပေးချက်</string>
     <string name="settings_all_day_event_alert">တစ်နေ့တာပွဲ သတိပေးချက်</string>
     <string name="settings_custom_alert_value">စိတ်ကြိုက် (%1$s)</string>
@@ -530,7 +529,7 @@
     <string name="action_fetch_calendar">ပြက္ခဒိန် ရယူ</string>
     <string name="action_import_from_file">ဖိုင်မှ ပွဲများ တင်သွင်း</string>
     <string name="settings_export_calendars">ပြက္ခဒိန်များ ထုတ်ယူ</string>
-    <string name="settings_export_calendars_subtitle">ပြက္ခဒိန်ကို ICS ဖိုင်အဖြစ် သိမ်းဆည်း</string>
+    <string name="settings_export_calendars_subtitle">ICS ဖိုင်အဖြစ်</string>
     <string name="export_calendar_no_events">ပွဲများ မရှိပါ</string>
     <string name="export_calendar_preparing">ပြင်ဆင်နေသည်…</string>
     <string name="cd_export_calendar">%1$s ထုတ်ယူ</string>
@@ -593,7 +592,7 @@
     <string name="holiday_catalog_validate_error">ဤပြက္ခဒိန်ကို မရောက်ရှိနိုင်ပါ။ သင့်ချိတ်ဆက်မှုကို စစ်ဆေးပြီး ထပ်စမ်းကြည့်ပါ။</string>
     <string name="holiday_catalog_attribution">Mozilla Thunderbird မှ အားလပ်ရက် ပြက္ခဒိန်များ၊ %1$s အောက်တွင် လိုင်စင်ရထားသည်။</string>
     <string name="account_feeds_add">အကောင့်မှ ထည့်ပါ</string>
-    <string name="account_feeds_note">သင့် iCloud နှင့် CalDAV အကောင့်များတွင် သိမ်းထားသော ပြက္ခဒိန် ဖိဒ်များကို ပြသည်။ ပြက္ခဒိန် ဖိဒ်များ သို့ ထည့်ရန် ဖွင့်ပါ။</string>
+    <string name="account_feeds_note">သင့် iCloud နှင့် CalDAV အကောင့်များတွင် သိမ်းထားသော ပြက္ခဒိန် ဖိဒ်များကို ပြသည်။ ပြက္ခဒိန် ဖိဒ်များ သို့ ထည့်ရန် တစ်ခုကို ဖွင့်ပါ။</string>
     <string name="account_feeds_checking">စစ်ဆေးနေသည်…</string>
     <string name="account_feeds_none">ပြက္ခဒိန် ဖိဒ် မတွေ့ပါ</string>
     <string name="account_feeds_failed">ပြက္ခဒိန် ဖိဒ်များကို တင်၍မရပါ</string>
@@ -606,9 +605,9 @@
     <string name="birthdays_section_title">မွေးနေ့များ</string>
     <string name="anniversaries_section_title">နှစ်ပတ်လည်များ</string>
     <string name="settings_contact_birthdays">အဆက်အသွယ် မွေးနေ့များ</string>
-    <string name="settings_contact_birthdays_description">ဖုန်း အဆက်အသွယ်များမှ မွေးနေ့များကို တစ်နေ့တာ ပွဲများအဖြစ် ပြပါ။</string>
+    <string name="settings_contact_birthdays_description">တစ်နေ့တာ ပွဲများအဖြစ် ပြသည်။</string>
     <string name="settings_contact_anniversaries">အဆက်အသွယ် နှစ်ပတ်လည်များ</string>
-    <string name="settings_contact_anniversaries_description">ဖုန်း အဆက်အသွယ်များမှ နှစ်ပတ်လည်များကို တစ်နေ့တာ ပွဲများအဖြစ် ပြပါ။</string>
+    <string name="settings_contact_anniversaries_description">တစ်နေ့တာ ပွဲများအဖြစ် ပြသည်။</string>
     <string name="settings_anniversary_reminder">နှစ်ပတ်လည် သတိပေးချက်</string>
     <string name="settings_calendar_color">ပြက္ခဒိန် အရောင်</string>
     <string name="settings_default_reminder">မူရင်း သတိပေးချက်</string>
@@ -625,12 +624,8 @@
     <string name="account_detail_section_sync">ချိန်ကိုက်</string>
     <string name="account_detail_section_calendars">ပြက္ခဒိန်များ</string>
     <string name="account_detail_section_account">အကောင့်</string>
-    <string name="account_detail_enabled">ဖွင့်ထား</string>
-    <string name="account_detail_enabled_subtitle">ဤအကောင့်ကို အလိုအလျောက် ချိန်ကိုက်</string>
     <string name="account_detail_sync_calendar">ပြက္ခဒိန်</string>
-    <string name="account_detail_sync_calendar_subtitle">ဤအကောင့်၏ ပြက္ခဒိန်များကို ချိန်ကိုက်ပါ</string>
     <string name="account_detail_sync_contacts">အဆက်အသွယ်များ</string>
-    <string name="account_detail_sync_contacts_subtitle">ဤအကောင့်၏ အဆက်အသွယ်များကို ချိန်ကိုက်ပါ</string>
     <string name="account_detail_contacts_permission_needed">အဆက်အသွယ် ခွင့်ပြုချက် ပိတ်ထားသည်။ အဆက်အသွယ်များ ဆက်လက်ချိန်ကိုက်ရန် ဝင်ရောက်ခွင့် ပေးပါ။</string>
     <string name="account_detail_contacts_grant">ဝင်ရောက်ခွင့်ပေးပါ</string>
     <string name="contact_sync_enabled_for">%1$s အတွက် အဆက်အသွယ်များ ချိန်ကိုက်နေသည်</string>
@@ -769,11 +764,9 @@
     <string name="settings_multiday_in_allday_strip_info">တစ်ရက်ထက်ပိုကြာသော အချိန်သတ်မှတ်ဖြစ်ရပ်များကို အချိန်ဇယားအစား ရက်သတ္တပတ်မြင်ကွင်း၏ ထိပ်ရှိ တစ်နေ့လုံးဇုန်တွင် ပြပါ။ နေ့စဉ် အချိန်ဇယားတွင်ထားရှိရန် ပိတ်ထားပါ။</string>
     <string name="settings_show_declined">ငြင်းပယ်ထားသော ပွဲများကို ပြပါ</string>
     <string name="settings_widget_event_limit">ဝစ်ဂျက် ပွဲ ကန့်သတ်ချက်</string>
-    <string name="settings_widget_event_limit_hint">ဝိဂျက်များတွင် တစ်ရက်လျှင် ပြသမည့် အများဆုံးဖြစ်ရပ်များ</string>
     <string name="settings_detailed_widget_rows">အသေးစိတ် ဝိဂျက် အတန်းများ</string>
-    <string name="settings_detailed_widget_rows_info">တစ်ကြောင်းတည်း ကျစ်လစ်စွာ၊ သို့မဟုတ် ပြီးဆုံးချိန်ဖြင့် နှစ်ကြောင်း အသေးစိတ်။</string>
+    <string name="settings_detailed_widget_rows_info">ဖွင့်ထားလျှင် ဝစ်ဂျက်ရှိ အရာတစ်ခုစီကို ပြီးဆုံးချိန်နှင့်အတူ နှစ်ကြောင်းဖြင့် ပြသည်။ ပိတ်ထားလျှင် တစ်ကြောင်းတည်း ကျစ်လစ်စွာ ပြသည်။</string>
     <string name="settings_sync_lookback">ချိန်ကိုက် ပြန်ကြည့်ရာကာလ</string>
-    <string name="settings_sync_lookback_hint">ဖြစ်ရပ်များကို မည်မျှ နောက်ပြန်ချိန်ကိုက်မည်</string>
     <string name="settings_change_notifications">ပြောင်းလဲမှု အကြောင်းကြားချက်များ</string>
     <string name="settings_change_notifications_info">နောက်ခံ ချိန်ကိုက်မှုက သင့်ပွဲများတွင် ပြောင်းလဲမှုများကို တွေ့ရှိသည့်အခါ အကြောင်းကြားချက် ပို့ပေးသည်။ iCloud နှင့် CalDAV ပြက္ခဒိန်များအတွက် အလုပ်လုပ်သည်။</string>
     <string name="settings_calendar_notifications">ပြက္ခဒိန် အကြောင်းကြားချက်များ</string>
@@ -854,7 +847,7 @@
     <string name="label_tomorrow">မနက်ဖြန်</string>
     <string name="label_yesterday">မနေ့က</string>
     <string name="label_device_calendars">စက် ပြက္ခဒိန်များ</string>
-    <string name="label_default_calendar_hint">ပွဲအသစ်များကို ဤပြက္ခဒိန်တွင် ဖန်တီးပါမည်</string>
+    <string name="label_default_calendar_hint">ပွဲအသစ်များအတွက်</string>
     <string name="label_reminders_truncated">%1$d ခု မပြထား (%2$d ခု စုစုပေါင်း, အများဆုံး %3$d ခု ပြင်ဆင်နိုင်)</string>
     <string name="label_found_events">တွေ့ရှိ: ပွဲ %1$d ခု</string>
     <string name="settings_search_placeholder">ဆက်တင်များ ရှာရန်…</string>
@@ -867,15 +860,16 @@
     <string name="status_hours_ago">%1$d နာရီက</string>
 
     <!-- ==================== i18n: Device Calendars Sheet ==================== -->
-    <string name="device_calendars_intro">ဤစက်ပေါ်ရှိ Google၊ Outlook နှင့် ချိန်ကိုက်အက်ပ်များမှ ပြက္ခဒိန်များကို ပြပါ။</string>
-    <string name="device_calendars_show_switch">စက် ပြက္ခဒိန်များ ပြ</string>
+    <string name="device_calendars_intro">ဤစက်ပေါ်ရှိ Google၊ Outlook နှင့် အခြား ချိန်ကိုက်အက်ပ်များမှ။</string>
+    <string name="device_calendars_show_switch">ဖွင့်</string>
+    <string name="cd_device_calendars_switch">စက် ပြက္ခဒိန်များကို ဖွင့်</string>
     <string name="device_calendars_access_off">KashCal အတွက် ပြက္ခဒိန် ဝင်ရောက်ခွင့် ပိတ်ထားသည်။</string>
     <string name="device_calendars_pick_hint">ပြရန် ပြက္ခဒိန်များ ရွေးပါ။</string>
     <string name="device_calendars_empty">ပြက္ခဒိန် မတွေ့ပါ။</string>
     <string name="device_calendars_local">ဒေသဆိုင်ရာ</string>
     <string name="device_calendars_read_only_calendar">ဖတ်ရုံ (ပြက္ခဒိန်သည် ဖတ်ရုံသာ)</string>
     <string name="settings_sync_frequency">ချိန်ကိုက် အကြိမ်နှုန်း</string>
-    <string name="settings_sync_frequency_hint">နောက်ခံတွင် မည်မျှ မကြာခဏ ချိန်ကိုက်မည်</string>
+    <string name="settings_sync_frequency_hint">နောက်ခံတွင်</string>
 
     <!-- ==================== i18n: Drawer ==================== -->
     <string name="drawer_calendars">ပြက္ခဒိန်များ</string>

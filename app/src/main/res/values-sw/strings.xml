@@ -201,8 +201,8 @@
     <string name="force_sync_confirm">Pakua upya %1$s kutoka %2$s. Mabadiliko ambayo hayajasawazishwa yanawekwa.</string>
     <string name="action_start">Anza</string>
     <string name="settings_sync_history">Historia ya kusawazisha</string>
-    <string name="settings_sync_history_subtitle">Tazama vipindi vya kusawazisha (saa 48 zilizopita)</string>
-    <string name="settings_import_subtitle">Ongeza matukio kutoka faili ya ICS kwenye kalenda yoyote</string>
+    <string name="settings_sync_history_subtitle">Saa 48 zilizopita</string>
+    <string name="settings_import_subtitle">Kutoka faili ya ICS, hadi kalenda yoyote</string>
     <string name="settings_birthday_reminder">Ukumbusho wa Siku ya Kuzaliwa</string>
     <string name="settings_section_calendars">Kalenda &amp; akaunti</string>
     <string name="settings_section_appearance">Mwonekano</string>
@@ -244,9 +244,9 @@
 
     <!-- ==================== Backup &amp; Restore Settings ==================== -->
     <string name="backup_settings_label">Hifadhi nakala ya mipangilio</string>
-    <string name="backup_settings_subtitle">Hifadhi usanidi wa KashCal kwenye faili ya JSON</string>
+    <string name="backup_settings_subtitle">Kama faili ya JSON</string>
     <string name="restore_settings_label">Rejesha mipangilio</string>
-    <string name="restore_settings_subtitle">Rejesha usanidi wa KashCal kutoka faili ya nakala rudufu</string>
+    <string name="restore_settings_subtitle">Kutoka faili ya nakala rudufu ya JSON</string>
     <string name="restore_confirm_title">Rejesha nakala rudufu?</string>
     <string name="restore_confirm_from">Nakala rudufu kutoka KashCal %1$s, %2$s</string>
     <string name="restore_confirm_message_prefs_only">Mapendeleo yako yataingizwa.</string>
@@ -503,7 +503,6 @@
     <!-- ==================== Settings (Additional) ==================== -->
     <string name="settings_default_calendar">Kalenda Chaguomsingi</string>
     <string name="settings_default_event_length">Urefu wa Tukio Chaguomsingi</string>
-    <string name="settings_default_event_length_hint">Muda chaguo-msingi kwa matukio mapya</string>
     <string name="settings_timed_event_alert">Arifa ya tukio lenye muda</string>
     <string name="settings_all_day_event_alert">Arifa ya tukio la siku nzima</string>
     <string name="settings_custom_alert_value">Maalum (%1$s)</string>
@@ -531,7 +530,7 @@
     <string name="action_fetch_calendar">Pakua Kalenda</string>
     <string name="action_import_from_file">Ingiza matukio kutoka faili</string>
     <string name="settings_export_calendars">Hamisha kalenda</string>
-    <string name="settings_export_calendars_subtitle">Hifadhi kalenda kama faili la ICS</string>
+    <string name="settings_export_calendars_subtitle">Kama faili ya ICS</string>
     <string name="export_calendar_no_events">Hakuna matukio</string>
     <string name="export_calendar_preparing">Inaandaa…</string>
     <string name="cd_export_calendar">Hamisha %1$s</string>
@@ -594,7 +593,7 @@
     <string name="holiday_catalog_validate_error">Imeshindwa kufikia kalenda hii. Angalia muunganisho wako kisha ujaribu tena.</string>
     <string name="holiday_catalog_attribution">Kalenda za likizo kutoka Mozilla Thunderbird, zenye leseni chini ya %1$s.</string>
     <string name="account_feeds_add">Ongeza kutoka kwa akaunti</string>
-    <string name="account_feeds_note">Huorodhesha milisho ya kalenda iliyohifadhiwa kwenye akaunti zako za iCloud na CalDAV. Washa ili kuuongeza kwenye Milisho ya Kalenda.</string>
+    <string name="account_feeds_note">Huorodhesha milisho ya kalenda iliyohifadhiwa kwenye akaunti zako za iCloud na CalDAV. Washa mmoja ili kuuongeza kwenye Milisho ya Kalenda.</string>
     <string name="account_feeds_checking">Inakagua…</string>
     <string name="account_feeds_none">Hakuna milisho ya kalenda iliyopatikana</string>
     <string name="account_feeds_failed">Imeshindwa kupakia milisho ya kalenda</string>
@@ -607,9 +606,9 @@
     <string name="birthdays_section_title">Siku za Kuzaliwa</string>
     <string name="anniversaries_section_title">Kumbukumbu</string>
     <string name="settings_contact_birthdays">Siku za Kuzaliwa za Anwani</string>
-    <string name="settings_contact_birthdays_description">Onyesha siku za kuzaliwa kutoka kwa anwani za simu kama matukio ya siku nzima kwenye kalenda.</string>
+    <string name="settings_contact_birthdays_description">Huonyeshwa kama matukio ya siku nzima.</string>
     <string name="settings_contact_anniversaries">Kumbukumbu za Anwani</string>
-    <string name="settings_contact_anniversaries_description">Onyesha kumbukumbu kutoka kwa anwani za simu kama matukio ya siku nzima kwenye kalenda.</string>
+    <string name="settings_contact_anniversaries_description">Huonyeshwa kama matukio ya siku nzima.</string>
     <string name="settings_anniversary_reminder">Ukumbusho wa Kumbukumbu</string>
     <string name="settings_calendar_color">Rangi ya Kalenda</string>
     <string name="settings_default_reminder">Ukumbusho Chaguomsingi</string>
@@ -626,12 +625,8 @@
     <string name="account_detail_section_sync">KUSAWAZISHA</string>
     <string name="account_detail_section_calendars">KALENDA</string>
     <string name="account_detail_section_account">AKAUNTI</string>
-    <string name="account_detail_enabled">Imewashwa</string>
-    <string name="account_detail_enabled_subtitle">Sawazisha akaunti hii kiotomatiki</string>
     <string name="account_detail_sync_calendar">Kalenda</string>
-    <string name="account_detail_sync_calendar_subtitle">Sawazisha kalenda za akaunti hii</string>
     <string name="account_detail_sync_contacts">Anwani</string>
-    <string name="account_detail_sync_contacts_subtitle">Sawazisha anwani za akaunti hii</string>
     <string name="account_detail_contacts_permission_needed">Ruhusa ya Anwani imezimwa. Toa ufikiaji ili anwani ziendelee kusawazishwa.</string>
     <string name="account_detail_contacts_grant">Toa ufikiaji</string>
     <string name="contact_sync_enabled_for">Inasawazisha anwani za %1$s</string>
@@ -779,11 +774,9 @@
     <string name="settings_multiday_in_allday_strip_info">Onyesha matukio yenye muda yanayodumu zaidi ya siku moja kwenye ukanda wa siku nzima juu ya mwonekano wa wiki, badala ya gridi ya muda. Zima ili kuyaweka kwenye gridi ya muda kila siku.</string>
     <string name="settings_show_declined">Onyesha matukio yaliyokataliwa</string>
     <string name="settings_widget_event_limit">Kikomo cha Matukio ya Wijeti</string>
-    <string name="settings_widget_event_limit_hint">Idadi kubwa ya matukio yanayoonyeshwa kwa siku katika wijeti</string>
     <string name="settings_detailed_widget_rows">Safu za kina za wijeti</string>
-    <string name="settings_detailed_widget_rows_info">Mstari mmoja mfupi, au mistari miwili ya kina yenye saa ya kumalizika.</string>
+    <string name="settings_detailed_widget_rows_info">Ikiwashwa, kila kipengee cha wijeti kinatumia mistari miwili yenye saa ya kumalizika. Ikizimwa, mstari mmoja mfupi.</string>
     <string name="settings_sync_lookback">Muda wa Kusawazisha Nyuma</string>
-    <string name="settings_sync_lookback_hint">Kiasi cha nyuma cha kusawazisha matukio</string>
     <string name="settings_change_notifications">Arifa za mabadiliko</string>
     <string name="settings_change_notifications_info">Hutuma arifa usawazishaji wa chinichini unapopata mabadiliko kwenye matukio yako. Inafanya kazi kwa kalenda za iCloud na CalDAV.</string>
     <string name="settings_calendar_notifications">Arifa za kalenda</string>
@@ -865,7 +858,7 @@
     <string name="label_tomorrow">Kesho</string>
     <string name="label_yesterday">Jana</string>
     <string name="label_device_calendars">Kalenda za Kifaa</string>
-    <string name="label_default_calendar_hint">Matukio mapya yataundwa katika kalenda hii</string>
+    <string name="label_default_calendar_hint">Kwa matukio mapya</string>
     <string name="label_reminders_truncated">%1$d hazikuonyeshwa (jumla %2$d, upeo %3$d zinazoweza kuhaririwa)</string>
     <string name="label_found_events">Zimepatikana: matukio %1$d</string>
     <string name="settings_search_placeholder">Tafuta mipangilio…</string>
@@ -878,15 +871,16 @@
     <string name="status_hours_ago">saa %1$d zilizopita</string>
 
     <!-- ==================== i18n: Device Calendars Sheet ==================== -->
-    <string name="device_calendars_intro">Onyesha kalenda kutoka Google, Outlook na programu za kusawazisha kwenye kifaa hiki.</string>
-    <string name="device_calendars_show_switch">Onyesha kalenda za kifaa</string>
+    <string name="device_calendars_intro">Kutoka Google, Outlook na programu zingine za kusawazisha kwenye kifaa hiki.</string>
+    <string name="device_calendars_show_switch">Washa</string>
+    <string name="cd_device_calendars_switch">Washa kalenda za kifaa</string>
     <string name="device_calendars_access_off">Ufikiaji wa kalenda umezimwa kwa KashCal.</string>
     <string name="device_calendars_pick_hint">Chagua kalenda za kuonyesha.</string>
     <string name="device_calendars_empty">Hakuna kalenda zilizopatikana.</string>
     <string name="device_calendars_local">Ndani</string>
     <string name="device_calendars_read_only_calendar">Kusoma tu (kalenda ya kusoma tu)</string>
     <string name="settings_sync_frequency">Mzunguko wa Kusawazisha</string>
-    <string name="settings_sync_frequency_hint">Mara ngapi kusawazisha chinichini</string>
+    <string name="settings_sync_frequency_hint">Chinichini</string>
 
     <!-- ==================== i18n: Drawer ==================== -->
     <string name="drawer_calendars">Kalenda</string>

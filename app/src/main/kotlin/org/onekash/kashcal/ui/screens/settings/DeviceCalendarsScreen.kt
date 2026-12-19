@@ -36,13 +36,15 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import org.onekash.kashcal.R
 import org.onekash.kashcal.data.calendar_provider.DeviceCalendar
 import org.onekash.kashcal.ui.components.InlineNote
 import org.onekash.kashcal.ui.components.SettingsTopAppBar
 
-/** Test tag of the "Show device calendars" switch. */
+/** Test tag of the switch that turns device calendars on or off. */
 const val DEVICE_CALENDARS_SWITCH_TAG = "device_calendars_switch"
 
 /**
@@ -133,8 +135,9 @@ fun DeviceCalendarsScreen(
                 )
             }
 
-            // The label and switch form one control, so a tap on either toggles it and TalkBack
-            // reads them together.
+            val switchName = stringResource(R.string.cd_device_calendars_switch)
+            // The label and switch form one control, so a tap on either toggles it. The short label
+            // leans on the heading above; screen readers hear the full name instead.
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
@@ -144,6 +147,7 @@ fun DeviceCalendarsScreen(
                         role = Role.Switch
                     )
                     .testTag(DEVICE_CALENDARS_SWITCH_TAG)
+                    .semantics { contentDescription = switchName }
                     .padding(vertical = 8.dp),
                 horizontalArrangement = Arrangement.SpaceBetween,
                 verticalAlignment = Alignment.CenterVertically

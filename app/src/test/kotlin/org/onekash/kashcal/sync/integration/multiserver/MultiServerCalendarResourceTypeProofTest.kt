@@ -12,18 +12,15 @@ import org.robolectric.ParameterizedRobolectricTestRunner
 import org.robolectric.annotation.Config
 
 /**
- * Proves live, across every configured server, that the CalDAV collection name filter is
- * redundant with the resourcetype and component gates.
+ * Proves live, across every configured server, that the production calendar listing shows no
+ * scheduling or notification collection.
  *
- * The generic and iCloud quirks drop scheduling and notification collections (inbox, outbox,
- * notification) with a reserved-word filter matched on whole path segments
- * ([org.onekash.kashcal.sync.quirks.DefaultQuirks.shouldSkipCalendar],
- * [org.onekash.kashcal.sync.provider.icloud.ICloudQuirks.shouldSkipCalendar]). A substring match
- * silently hides a real collection whose path merely contains the letters ("my-inbox-friends", or
- * any account whose username contains "inbox"). This test pins the invariant that makes the strict
- * filter safe: every collection the production name filter skips is one the app wouldn't surface
- * anyway, because it lacks the `<calendar>` resourcetype or fails the VEVENT component gate. So the
- * name filter can only add false drops, never prevent a real one.
+ * Generic CalDAV lists by the resourcetype and VEVENT gates alone
+ * ([org.onekash.kashcal.sync.quirks.DefaultQuirks.shouldSkipCalendar]). On each server this
+ * test checks that the generic listing, and for iCloud the iCloud listing too, shows no
+ * scheduling Inbox/Outbox or notification collection, including one that also claims
+ * `<calendar>` ([CollectionResourceTypeProof.scheduledRowsListed]). It also checks that a name
+ * filter only skips collections the app wouldn't surface anyway.
  *
  * The proof reads the raw home-set PROPFIND (via [CollectionResourceTypeProof]), not the
  * parser's filtered output, so the inbox and outbox the parser drops are visible and their
@@ -114,9 +111,8 @@ class MultiServerCalendarResourceTypeProofTest(
         println("\n=== CalDAV resourcetype proof: ${config.name} (${rows.size} collections) ===")
         rows.forEach { println("  " + CollectionResourceTypeProof.matrixRow(config.name, it, "caldav")) }
 
-        // The invariant, through the production predicate: every collection the name filter
-        // skips is one the app wouldn't surface anyway (lacks <calendar>, or fails the VEVENT
-        // gate).
+        // Every collection a name filter skips is one the app wouldn't surface anyway (lacks
+        // <calendar>, or fails the VEVENT gate). Only iCloud has such a filter.
         val isICloud = config.name.equals("icloud", ignoreCase = true)
         val disagreements = rows.filter {
             CollectionResourceTypeProof.calDavNameFilterSkips(it, isICloud) && it.appSurfacesAsCalendar
@@ -127,6 +123,10 @@ class MultiServerCalendarResourceTypeProofTest(
                 disagreements.map { CollectionResourceTypeProof.redactPii(it.href) },
             disagreements.isEmpty(),
         )
+
+        val listings = CollectionResourceTypeProof.listingsFor(config.name, raw)
+        val shown = CollectionResourceTypeProof.scheduledRowsListed(rows, listings)
+        assertTrue("${config.name}: the production listing shows scheduling collections $shown", shown.isEmpty())
 
         // At least one app-visible calendar, so the walk reached live data and not an empty or
         // misdiscovered home.

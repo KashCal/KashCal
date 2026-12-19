@@ -40,7 +40,8 @@ import java.util.Locale
  * gives TalkBack no selection cue. Covered: [TimeFormatSheet], [FirstDayOfWeekSheet], [ThemeSheet]
  * (its [SelectableOptionSheet] body is shared with [WidgetThemeSheet]), [AppIconSheet],
  * [SyncFrequencySheet], [SyncLookbackSheet], both sheets of DisplayOptionsSheet.kt and both of
- * AlertsSheet.kt. Each test also taps an option and checks the value callback.
+ * AlertsSheet.kt. Each of those tests also taps an option and checks the value callback. The
+ * heading tests pin that a sheet's heading has no second line repeating it.
  *
  * Runs under Robolectric; run the class in isolation given the repo's multi-class native-crash
  * flake. Each @Test renders one sheet (fresh compose rule per method) to keep within-class
@@ -309,6 +310,66 @@ class PickerSheetSelectableSemanticsTest {
         assertRadioGroupSemantics(selectedLabel = "5 per day", unselectedLabel = "8 per day", radioCount = 5)
         composeTestRule.onNodeWithText("8 per day").performClick()
         assertEquals(8, picked)
+    }
+
+    // ==================== Sheet headings without a repeating hint ====================
+
+    @OptIn(ExperimentalMaterial3Api::class)
+    @Test
+    fun `sync lookback sheet shows its heading without a hint that repeats it`() {
+        composeTestRule.setContent {
+            MaterialTheme {
+                SyncLookbackSheet(sheetState = rememberModalBottomSheetState(), currentDays = 90, onSelect = {}, onDismiss = {})
+            }
+        }
+        composeTestRule.onNodeWithText("Sync lookback").assertExists()
+        composeTestRule.onNodeWithText("How far back to sync events").assertDoesNotExist()
+    }
+
+    @OptIn(ExperimentalMaterial3Api::class)
+    @Test
+    fun `event duration sheet shows its heading without a hint that repeats it`() {
+        composeTestRule.setContent {
+            MaterialTheme {
+                EventDurationSheet(
+                    sheetState = rememberModalBottomSheetState(),
+                    defaultEventDuration = 15,
+                    onEventDurationChange = {},
+                    onDismiss = {},
+                )
+            }
+        }
+        composeTestRule.onNodeWithText("Default event length").assertExists()
+        composeTestRule.onNodeWithText("Default length for new events").assertDoesNotExist()
+    }
+
+    @OptIn(ExperimentalMaterial3Api::class)
+    @Test
+    fun `widget event limit sheet shows its heading without a hint that repeats it`() {
+        composeTestRule.setContent {
+            MaterialTheme {
+                WidgetEventLimitSheet(sheetState = rememberModalBottomSheetState(), currentLimit = 5, onLimitChange = {}, onDismiss = {})
+            }
+        }
+        composeTestRule.onNodeWithText("Widget event limit").assertExists()
+        composeTestRule.onNodeWithText("Most events shown per day in widgets").assertDoesNotExist()
+    }
+
+    @OptIn(ExperimentalMaterial3Api::class)
+    @Test
+    fun `sync frequency sheet's second line says only that it runs in the background`() {
+        composeTestRule.setContent {
+            MaterialTheme {
+                SyncFrequencySheet(
+                    sheetState = rememberModalBottomSheetState(),
+                    currentIntervalMs = 15 * 60 * 1000L,
+                    onSelect = {},
+                    onDismiss = {},
+                )
+            }
+        }
+        composeTestRule.onNodeWithText("Sync frequency").assertExists()
+        composeTestRule.onNodeWithText("In the background").assertExists()
     }
 
     // ==================== Default alert: AlertPickerSheet ====================

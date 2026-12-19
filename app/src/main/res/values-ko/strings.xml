@@ -201,8 +201,8 @@
     <string name="force_sync_confirm">%2$s에서 %1$s을(를) 다시 다운로드해요. 아직 동기화되지 않은 변경 사항은 유지돼요.</string>
     <string name="action_start">시작</string>
     <string name="settings_sync_history">동기화 기록</string>
-    <string name="settings_sync_history_subtitle">동기화 세션 보기 (최근 48시간)</string>
-    <string name="settings_import_subtitle">ICS 파일의 일정을 원하는 캘린더에 추가해요</string>
+    <string name="settings_sync_history_subtitle">최근 48시간</string>
+    <string name="settings_import_subtitle">ICS 파일에서, 원하는 캘린더로</string>
     <string name="settings_birthday_reminder">생일 알림</string>
     <string name="settings_section_calendars">캘린더 및 계정</string>
     <string name="settings_section_appearance">표시</string>
@@ -244,9 +244,9 @@
 
     <!-- ==================== Backup &amp; Restore Settings ==================== -->
     <string name="backup_settings_label">설정 백업</string>
-    <string name="backup_settings_subtitle">KashCal 설정을 JSON 파일로 저장해요</string>
+    <string name="backup_settings_subtitle">JSON 파일로</string>
     <string name="restore_settings_label">설정 복원</string>
-    <string name="restore_settings_subtitle">백업 파일에서 KashCal 설정을 복원해요</string>
+    <string name="restore_settings_subtitle">JSON 백업 파일에서</string>
     <string name="restore_confirm_title">백업을 복원할까요?</string>
     <string name="restore_confirm_from">KashCal %1$s 의 백업, %2$s</string>
     <string name="restore_confirm_message_prefs_only">설정을 가져옵니다.</string>
@@ -502,7 +502,6 @@
     <!-- ==================== Settings (Additional) ==================== -->
     <string name="settings_default_calendar">기본 캘린더</string>
     <string name="settings_default_event_length">기본 일정 길이</string>
-    <string name="settings_default_event_length_hint">새 일정의 기본 길이</string>
     <string name="settings_timed_event_alert">시간 지정 일정 알림</string>
     <string name="settings_all_day_event_alert">종일 일정 알림</string>
     <string name="settings_custom_alert_value">사용자 지정 (%1$s)</string>
@@ -530,7 +529,7 @@
     <string name="action_fetch_calendar">캘린더 가져오기</string>
     <string name="action_import_from_file">파일에서 일정 가져오기</string>
     <string name="settings_export_calendars">캘린더 내보내기</string>
-    <string name="settings_export_calendars_subtitle">캘린더를 ICS 파일로 저장</string>
+    <string name="settings_export_calendars_subtitle">ICS 파일로</string>
     <string name="export_calendar_no_events">일정 없음</string>
     <string name="export_calendar_preparing">준비 중…</string>
     <string name="cd_export_calendar">%1$s 내보내기</string>
@@ -606,9 +605,9 @@
     <string name="birthdays_section_title">생일</string>
     <string name="anniversaries_section_title">기념일</string>
     <string name="settings_contact_birthdays">연락처 생일</string>
-    <string name="settings_contact_birthdays_description">연락처의 생일을 종일 캘린더 일정으로 표시해요.</string>
+    <string name="settings_contact_birthdays_description">종일 일정으로 표시해요.</string>
     <string name="settings_contact_anniversaries">연락처 기념일</string>
-    <string name="settings_contact_anniversaries_description">연락처의 기념일을 종일 캘린더 일정으로 표시해요.</string>
+    <string name="settings_contact_anniversaries_description">종일 일정으로 표시해요.</string>
     <string name="settings_anniversary_reminder">기념일 알림</string>
     <string name="settings_calendar_color">캘린더 색상</string>
     <string name="settings_default_reminder">기본 알림</string>
@@ -625,12 +624,8 @@
     <string name="account_detail_section_sync">동기화</string>
     <string name="account_detail_section_calendars">캘린더</string>
     <string name="account_detail_section_account">계정</string>
-    <string name="account_detail_enabled">활성화</string>
-    <string name="account_detail_enabled_subtitle">이 계정을 자동 동기화</string>
     <string name="account_detail_sync_calendar">캘린더</string>
-    <string name="account_detail_sync_calendar_subtitle">이 계정의 캘린더를 동기화해요</string>
     <string name="account_detail_sync_contacts">연락처</string>
-    <string name="account_detail_sync_contacts_subtitle">이 계정의 연락처를 동기화해요</string>
     <string name="account_detail_contacts_permission_needed">연락처 권한이 꺼져 있어요. 연락처 동기화를 계속하려면 접근을 허용해 주세요.</string>
     <string name="account_detail_contacts_grant">접근 허용</string>
     <string name="contact_sync_enabled_for">%1$s의 연락처를 동기화하는 중</string>
@@ -769,11 +764,9 @@
     <string name="settings_multiday_in_allday_strip_info">하루를 초과하는 시간 지정 일정을 시간 그리드 대신 주간 보기 상단의 종일 스트립에 표시합니다. 매일 시간 그리드에 유지하려면 끄세요.</string>
     <string name="settings_show_declined">거절한 이벤트 표시</string>
     <string name="settings_widget_event_limit">위젯 일정 제한</string>
-    <string name="settings_widget_event_limit_hint">위젯에서 하루에 표시할 최대 일정 수</string>
     <string name="settings_detailed_widget_rows">위젯 상세 행</string>
-    <string name="settings_detailed_widget_rows_info">한 줄로 간단하게, 또는 종료 시간이 포함된 두 줄로 자세하게 표시해요.</string>
+    <string name="settings_detailed_widget_rows_info">켜면 위젯의 각 항목이 종료 시간과 함께 두 줄로 표시돼요. 끄면 간단한 한 줄로 표시돼요.</string>
     <string name="settings_sync_lookback">동기화 조회 기간</string>
-    <string name="settings_sync_lookback_hint">일정을 동기화할 기간</string>
     <string name="settings_change_notifications">변경 알림</string>
     <string name="settings_change_notifications_info">백그라운드 동기화에서 일정 변경 사항이 발견되면 알림을 보내요. iCloud 및 CalDAV 캘린더에서 작동해요.</string>
     <string name="settings_calendar_notifications">캘린더 알림</string>
@@ -854,7 +847,7 @@
     <string name="label_tomorrow">내일</string>
     <string name="label_yesterday">어제</string>
     <string name="label_device_calendars">기기 캘린더</string>
-    <string name="label_default_calendar_hint">새 일정이 이 캘린더에 만들어져요</string>
+    <string name="label_default_calendar_hint">새 일정용</string>
     <string name="label_reminders_truncated">%1$d개 미표시 (전체 %2$d개, 최대 %3$d개 편집 가능)</string>
     <string name="label_found_events">발견: 일정 %1$d개</string>
     <string name="settings_search_placeholder">설정 검색…</string>
@@ -867,15 +860,16 @@
     <string name="status_hours_ago">%1$d시간 전</string>
 
     <!-- ==================== i18n: Device Calendars Sheet ==================== -->
-    <string name="device_calendars_intro">이 기기의 Google, Outlook 및 동기화 앱 캘린더를 표시합니다.</string>
-    <string name="device_calendars_show_switch">기기 캘린더 표시</string>
+    <string name="device_calendars_intro">이 기기의 Google, Outlook 및 기타 동기화 앱에서 가져와요.</string>
+    <string name="device_calendars_show_switch">활성화</string>
+    <string name="cd_device_calendars_switch">기기 캘린더 활성화</string>
     <string name="device_calendars_access_off">KashCal의 캘린더 접근 권한이 꺼져 있어요.</string>
     <string name="device_calendars_pick_hint">표시할 캘린더를 선택하세요.</string>
     <string name="device_calendars_empty">캘린더를 찾지 못했어요.</string>
     <string name="device_calendars_local">로컬</string>
     <string name="device_calendars_read_only_calendar">읽기 전용 (읽기 전용 캘린더)</string>
     <string name="settings_sync_frequency">동기화 주기</string>
-    <string name="settings_sync_frequency_hint">백그라운드에서 동기화하는 주기</string>
+    <string name="settings_sync_frequency_hint">백그라운드에서</string>
 
     <!-- ==================== i18n: Drawer ==================== -->
     <string name="drawer_calendars">캘린더</string>

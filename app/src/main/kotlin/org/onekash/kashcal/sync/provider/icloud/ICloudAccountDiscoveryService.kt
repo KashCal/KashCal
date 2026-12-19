@@ -106,9 +106,8 @@ class ICloudAccountDiscoveryService @Inject constructor(
                 )
             }
 
-            val principalUrl = ICloudUrlNormalizer.normalize(
-                (principalResult as CalDavResult.Success).data
-            ) ?: (principalResult as CalDavResult.Success).data
+            val principalData = (principalResult as CalDavResult.Success).data
+            val principalUrl = ICloudUrlNormalizer.normalize(principalData) ?: principalData
             Log.d(TAG, "Principal URL: $principalUrl")
 
             // Step 2: Discover calendar home

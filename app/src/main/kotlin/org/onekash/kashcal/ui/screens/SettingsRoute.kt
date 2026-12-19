@@ -417,7 +417,7 @@ fun SettingsRoute(
         LaunchedEffect(calendarBackupSheetRequested) {
             if (calendarBackupSheetRequested) {
                 showCalendarBackupSheet = true
-                calendarBackupViewModel?.consumeSheetRequest()
+                calendarBackupViewModel.consumeSheetRequest()
             }
         }
         // Search's Sync settings link; the Root screen opens the sheet and clears the request.

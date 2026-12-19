@@ -22,6 +22,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.RichTooltip
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
+import androidx.compose.material3.TooltipAnchorPosition
 import androidx.compose.material3.TooltipBox
 import androidx.compose.material3.TooltipDefaults
 import androidx.compose.material3.rememberTooltipState
@@ -203,12 +204,11 @@ fun SettingsRow(
  * the touch target, so the [Switch] drops the 48dp minimum and the row keeps the single-line
  * height of neighbouring [SettingsRow]s.
  *
- * @param subtitle omit for single-line height
  * @param iconEmoji emoji shown when [icon] is null
  * @param info explanation shown by a trailing ⓘ button ([SettingsInfoButton]); tapping ⓘ
  *   doesn't toggle the row
  * @param badge rendered inline after the label, for example [BetaBadge]
- * @param searchQuery when not blank, its matches in the label and subtitle are highlighted
+ * @param searchQuery when not blank, its matches in the label are highlighted
  */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -217,7 +217,6 @@ fun SettingsToggleRow(
     checked: Boolean,
     onCheckedChange: (Boolean) -> Unit,
     modifier: Modifier = Modifier,
-    subtitle: String? = null,
     icon: ImageVector? = null,
     iconEmoji: String? = null,
     info: SettingsRowInfo? = null,
@@ -271,21 +270,6 @@ fun SettingsToggleRow(
                         }
                         badge?.invoke()
                     }
-                    if (subtitle != null) {
-                        if (searchQuery.isBlank()) {
-                            Text(
-                                subtitle,
-                                style = MaterialTheme.typography.bodySmall,
-                                color = MaterialTheme.colorScheme.onSurfaceVariant
-                            )
-                        } else {
-                            Text(
-                                highlighted(subtitle, searchQuery, settingsSearchHighlightStyle()),
-                                style = MaterialTheme.typography.bodySmall,
-                                color = MaterialTheme.colorScheme.onSurfaceVariant
-                            )
-                        }
-                    }
                 }
             }
 
@@ -317,11 +301,12 @@ fun SettingsToggleRow(
 /**
  * Holds the content of a settings row's ⓘ tooltip.
  *
- * @param title tooltip title, also used in the ⓘ button's content description
+ * @param label the row's label; names the ⓘ button for screen readers and isn't shown in the
+ *   tooltip
  * @param text explanation shown inside the rich tooltip
  */
 data class SettingsRowInfo(
-    val title: String,
+    val label: String,
     val text: String
 )
 
@@ -339,12 +324,9 @@ internal fun SettingsInfoButton(info: SettingsRowInfo, compact: Boolean = true) 
     val tooltipState = rememberTooltipState(isPersistent = true)
     val scope = rememberCoroutineScope()
     TooltipBox(
-        positionProvider = TooltipDefaults.rememberRichTooltipPositionProvider(),
+        positionProvider = TooltipDefaults.rememberTooltipPositionProvider(TooltipAnchorPosition.Above),
         tooltip = {
-            RichTooltip(
-                title = { Text(info.title) },
-                text = { Text(info.text) }
-            )
+            RichTooltip(text = { Text(info.text) })
         },
         state = tooltipState
     ) {
@@ -355,7 +337,7 @@ internal fun SettingsInfoButton(info: SettingsRowInfo, compact: Boolean = true) 
             ) {
                 Icon(
                     Icons.Outlined.Info,
-                    contentDescription = stringResource(R.string.cd_about_setting, info.title),
+                    contentDescription = stringResource(R.string.cd_about_setting, info.label),
                     tint = MaterialTheme.colorScheme.onSurfaceVariant,
                     modifier = Modifier.size(20.dp)
                 )

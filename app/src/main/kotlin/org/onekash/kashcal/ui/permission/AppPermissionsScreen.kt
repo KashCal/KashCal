@@ -252,7 +252,7 @@ private fun AppPermissionRowItem(
         )
         // The info button keeps its full 48dp touch target on this taller row, not the compact
         // settings-row variant.
-        SettingsInfoButton(SettingsRowInfo(title = name, text = why), compact = false)
+        SettingsInfoButton(SettingsRowInfo(label = name, text = why), compact = false)
         Spacer(Modifier.width(8.dp))
         when (row.trailing) {
             PermissionTrailing.ALLOWED -> Row(

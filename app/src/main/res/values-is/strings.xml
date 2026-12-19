@@ -201,8 +201,8 @@
     <string name="force_sync_confirm">Hlaða niður %1$s aftur frá %2$s. Breytingar sem ekki hafa verið samstilltar eru varðveittar.</string>
     <string name="action_start">Byrja</string>
     <string name="settings_sync_history">Samstillingarsaga</string>
-    <string name="settings_sync_history_subtitle">Skoða samstillingarlotur (síðustu 48 klukkustundir)</string>
-    <string name="settings_import_subtitle">Bæta viðburðum úr ICS-skrá við hvaða dagatal sem er</string>
+    <string name="settings_sync_history_subtitle">Síðustu 48 klukkustundir</string>
+    <string name="settings_import_subtitle">Úr ICS-skrá, í hvaða dagatal sem er</string>
     <string name="settings_birthday_reminder">Afmælisáminning</string>
     <string name="settings_section_calendars">Dagatöl &amp; reikningar</string>
     <string name="settings_section_appearance">Útlit</string>
@@ -244,9 +244,9 @@
 
     <!-- ==================== Backup &amp; Restore Settings ==================== -->
     <string name="backup_settings_label">Taka öryggisafrit af stillingum</string>
-    <string name="backup_settings_subtitle">Vista KashCal-stillingar í JSON-skrá</string>
+    <string name="backup_settings_subtitle">Sem JSON-skrá</string>
     <string name="restore_settings_label">Endurheimta stillingar</string>
-    <string name="restore_settings_subtitle">Endurheimta KashCal-stillingar úr öryggisafritaskrá</string>
+    <string name="restore_settings_subtitle">Úr JSON-öryggisafritaskrá</string>
     <string name="restore_confirm_title">Endurheimta öryggisafrit?</string>
     <string name="restore_confirm_from">Öryggisafrit úr KashCal %1$s, %2$s</string>
     <string name="restore_confirm_message_prefs_only">Stillingarnar þínar verða fluttar inn.</string>
@@ -503,7 +503,6 @@
     <!-- ==================== Settings (Additional) ==================== -->
     <string name="settings_default_calendar">Sjálfgefið dagatal</string>
     <string name="settings_default_event_length">Sjálfgefin viðburðarlengd</string>
-    <string name="settings_default_event_length_hint">Sjálfgefin lengd fyrir nýja viðburði</string>
     <string name="settings_timed_event_alert">Áminning fyrir viðburð með tíma</string>
     <string name="settings_all_day_event_alert">Áminning fyrir heilsdagsviðburð</string>
     <string name="settings_custom_alert_value">Sérsniðið (%1$s)</string>
@@ -530,7 +529,7 @@
     <string name="action_fetch_calendar">Sækja dagatal</string>
     <string name="action_import_from_file">Flytja viðburði inn úr skrá</string>
     <string name="settings_export_calendars">Flytja dagatöl út</string>
-    <string name="settings_export_calendars_subtitle">Vista dagatal sem ICS-skrá</string>
+    <string name="settings_export_calendars_subtitle">Sem ICS-skrá</string>
     <string name="export_calendar_no_events">Engir viðburðir</string>
     <string name="export_calendar_preparing">Undirbý…</string>
     <string name="cd_export_calendar">Flytja %1$s út</string>
@@ -606,9 +605,9 @@
     <string name="birthdays_section_title">Afmæli</string>
     <string name="anniversaries_section_title">Árdagar</string>
     <string name="settings_contact_birthdays">Afmæli tengiliða</string>
-    <string name="settings_contact_birthdays_description">Sýna afmæli frá tengiliðum sem heildagsviðburði í dagatalinu.</string>
+    <string name="settings_contact_birthdays_description">Birt sem heildagsviðburðir.</string>
     <string name="settings_contact_anniversaries">Árdagar tengiliða</string>
-    <string name="settings_contact_anniversaries_description">Sýna árdaga frá tengiliðum sem heildagsviðburði í dagatalinu.</string>
+    <string name="settings_contact_anniversaries_description">Birt sem heildagsviðburðir.</string>
     <string name="settings_anniversary_reminder">Árdagsáminning</string>
     <string name="settings_calendar_color">Litur dagatals</string>
     <string name="settings_default_reminder">Sjálfgefin áminning</string>
@@ -625,12 +624,8 @@
     <string name="account_detail_section_sync">SAMSTILLING</string>
     <string name="account_detail_section_calendars">DAGATÖL</string>
     <string name="account_detail_section_account">REIKNINGUR</string>
-    <string name="account_detail_enabled">Virkt</string>
-    <string name="account_detail_enabled_subtitle">Samstilla þennan reikning sjálfvirkt</string>
     <string name="account_detail_sync_calendar">Dagatal</string>
-    <string name="account_detail_sync_calendar_subtitle">Samstilla dagatöl þessa reiknings</string>
     <string name="account_detail_sync_contacts">Tengiliðir</string>
-    <string name="account_detail_sync_contacts_subtitle">Samstilla tengiliði þessa reiknings</string>
     <string name="account_detail_contacts_permission_needed">Heimild fyrir tengiliði er slökkt. Veittu aðgang til að halda áfram að samstilla tengiliði.</string>
     <string name="account_detail_contacts_grant">Veita aðgang</string>
     <string name="contact_sync_enabled_for">Samstilli tengiliði fyrir %1$s</string>
@@ -778,11 +773,9 @@
     <string name="settings_multiday_in_allday_strip_info">Sýna tímasetta viðburði sem ná yfir meira en einn dag í heilsdagsrönd efst í vikuyfirliti, í stað tímatöflu. Slökktu til að halda þeim í tímatöflu hvern dag.</string>
     <string name="settings_show_declined">Sýna höfnuð atvik</string>
     <string name="settings_widget_event_limit">Viðburðahámark græju</string>
-    <string name="settings_widget_event_limit_hint">Flestir viðburðir sýndir á dag í græjum</string>
     <string name="settings_detailed_widget_rows">Ítarlegar græjuraðir</string>
-    <string name="settings_detailed_widget_rows_info">Þjappað á einni línu, eða ítarlegt á tveimur línum með lokatíma.</string>
+    <string name="settings_detailed_widget_rows_info">Þegar kveikt er tekur hver færsla í græjunni tvær línur með lokatíma. Þegar slökkt er, eina þjappaða línu.</string>
     <string name="settings_sync_lookback">Samstillingarsvið aftur í tíma</string>
-    <string name="settings_sync_lookback_hint">Hversu langt aftur viðburðir eru samstilltir</string>
     <string name="settings_change_notifications">Tilkynningar um breytingar</string>
     <string name="settings_change_notifications_info">Sendir tilkynningu þegar samstilling í bakgrunni finnur breytingar á viðburðunum þínum. Virkar fyrir iCloud- og CalDAV-dagatöl.</string>
     <string name="settings_calendar_notifications">Dagatalstilkynningar</string>
@@ -864,7 +857,7 @@
     <string name="label_tomorrow">Á morgun</string>
     <string name="label_yesterday">Í gær</string>
     <string name="label_device_calendars">Dagatöl tækis</string>
-    <string name="label_default_calendar_hint">Nýir viðburðir verða búnir til í þessu dagatali</string>
+    <string name="label_default_calendar_hint">Fyrir nýja viðburði</string>
     <string name="label_reminders_truncated">%1$d ekki sýndar (%2$d alls, hámark %3$d breytanlegar)</string>
     <string name="label_found_events">Fundust: %1$d viðburðir</string>
     <string name="settings_search_placeholder">Leita í stillingum…</string>
@@ -877,15 +870,16 @@
     <string name="status_hours_ago">%1$d klst síðan</string>
 
     <!-- ==================== i18n: Device Calendars Sheet ==================== -->
-    <string name="device_calendars_intro">Sýna dagatöl tækisins: Google, Outlook og samstillingarforrit.</string>
-    <string name="device_calendars_show_switch">Sýna dagatöl tækis</string>
+    <string name="device_calendars_intro">Frá Google, Outlook og öðrum samstillingarforritum á þessu tæki.</string>
+    <string name="device_calendars_show_switch">Virkja</string>
+    <string name="cd_device_calendars_switch">Virkja dagatöl tækis</string>
     <string name="device_calendars_access_off">Slökkt er á aðgangi KashCal að dagatali.</string>
     <string name="device_calendars_pick_hint">Veldu dagatöl til að sýna.</string>
     <string name="device_calendars_empty">Engin dagatöl fundust.</string>
     <string name="device_calendars_local">Staðbundið</string>
     <string name="device_calendars_read_only_calendar">Skrifvarið (dagatalið er skrifvarið)</string>
     <string name="settings_sync_frequency">Samstillingartíðni</string>
-    <string name="settings_sync_frequency_hint">Hversu oft er samstillt í bakgrunni</string>
+    <string name="settings_sync_frequency_hint">Í bakgrunni</string>
 
     <!-- ==================== i18n: Drawer ==================== -->
     <string name="drawer_calendars">Dagatöl</string>

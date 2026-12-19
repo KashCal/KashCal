@@ -201,8 +201,8 @@
     <string name="force_sync_confirm">Re-elŝuti %1$s de %2$s. Ankoraŭ ne sinkronigitaj ŝanĝoj estas konservataj.</string>
     <string name="action_start">Komenci</string>
     <string name="settings_sync_history">Sinkroniga historio</string>
-    <string name="settings_sync_history_subtitle">Vidi sinkronigajn seancojn (lastaj 48 horoj)</string>
-    <string name="settings_import_subtitle">Aldoni eventojn el ICS-dosiero al iu ajn kalendaro</string>
+    <string name="settings_sync_history_subtitle">Lastaj 48 horoj</string>
+    <string name="settings_import_subtitle">El ICS-dosiero, al iu ajn kalendaro</string>
     <string name="settings_birthday_reminder">Naskig̉taga rememorigo</string>
     <string name="settings_section_calendars">Kalendaroj kaj kontoj</string>
     <string name="settings_section_appearance">Aspekto</string>
@@ -244,9 +244,9 @@
 
     <!-- ==================== Backup &amp; Restore Settings ==================== -->
     <string name="backup_settings_label">Sekurkopii agordojn</string>
-    <string name="backup_settings_subtitle">Konservi KashCal-agordojn al JSON-dosiero</string>
+    <string name="backup_settings_subtitle">Kiel JSON-dosiero</string>
     <string name="restore_settings_label">Restarigi agordojn</string>
-    <string name="restore_settings_subtitle">Restarigi KashCal-agordojn el sekurkopia dosiero</string>
+    <string name="restore_settings_subtitle">El JSON-sekurkopia dosiero</string>
     <string name="restore_confirm_title">Ĉu restarigi sekurkopion?</string>
     <string name="restore_confirm_from">Sekurkopio el KashCal %1$s, %2$s</string>
     <string name="restore_confirm_message_prefs_only">Viaj preferoj estos importitaj.</string>
@@ -503,7 +503,6 @@
     <!-- ==================== Settings (Additional) ==================== -->
     <string name="settings_default_calendar">Defaŭlta kalendaro</string>
     <string name="settings_default_event_length">Defaŭlta eventa daŭro</string>
-    <string name="settings_default_event_length_hint">Norma daŭro por novaj eventoj</string>
     <string name="settings_timed_event_alert">Alerto pri tempohava evento</string>
     <string name="settings_all_day_event_alert">Alerto pri tuttaga evento</string>
     <string name="settings_custom_alert_value">Propra (%1$s)</string>
@@ -531,7 +530,7 @@
     <string name="action_fetch_calendar">Alporti kalendaron</string>
     <string name="action_import_from_file">Importi eventojn el dosiero</string>
     <string name="settings_export_calendars">Eksporti kalendarojn</string>
-    <string name="settings_export_calendars_subtitle">Konservi kalendaron kiel ICS-dosiero</string>
+    <string name="settings_export_calendars_subtitle">Kiel ICS-dosiero</string>
     <string name="export_calendar_no_events">Neniuj eventoj</string>
     <string name="export_calendar_preparing">Preparante…</string>
     <string name="cd_export_calendar">Eksporti %1$s</string>
@@ -607,9 +606,9 @@
     <string name="birthdays_section_title">Naskig̉tagoj</string>
     <string name="anniversaries_section_title">Datrevenoj</string>
     <string name="settings_contact_birthdays">Kontaktaj naskig̉tagoj</string>
-    <string name="settings_contact_birthdays_description">Montru naskig̉tagojn de viaj telefonaj kontaktoj kiel tuttagajn eventojn.</string>
+    <string name="settings_contact_birthdays_description">Montritaj kiel tuttagaj eventoj.</string>
     <string name="settings_contact_anniversaries">Kontaktaj datrevenoj</string>
-    <string name="settings_contact_anniversaries_description">Montru datrevenojn de viaj telefonaj kontaktoj kiel tuttagajn eventojn.</string>
+    <string name="settings_contact_anniversaries_description">Montritaj kiel tuttagaj eventoj.</string>
     <string name="settings_anniversary_reminder">Datrevena rememorigo</string>
     <string name="settings_calendar_color">Kalendara koloro</string>
     <string name="settings_default_reminder">Defaŭlta rememorigo</string>
@@ -626,12 +625,8 @@
     <string name="account_detail_section_sync">SINKRONIGO</string>
     <string name="account_detail_section_calendars">KALENDAROJ</string>
     <string name="account_detail_section_account">KONTO</string>
-    <string name="account_detail_enabled">Ŝaltita</string>
-    <string name="account_detail_enabled_subtitle">Aŭtomate sinkronigi ĉi tiun konton</string>
     <string name="account_detail_sync_calendar">Kalendaro</string>
-    <string name="account_detail_sync_calendar_subtitle">Sinkronigi la kalendarojn de ĉi tiu konto</string>
     <string name="account_detail_sync_contacts">Kontaktoj</string>
-    <string name="account_detail_sync_contacts_subtitle">Sinkronigi la kontaktojn de ĉi tiu konto</string>
     <string name="account_detail_contacts_permission_needed">La permeso por kontaktoj estas malŝaltita. Donu aliron por daŭrigi sinkronigadon de kontaktoj.</string>
     <string name="account_detail_contacts_grant">Doni aliron</string>
     <string name="contact_sync_enabled_for">Sinkronigado de kontaktoj por %1$s</string>
@@ -779,11 +774,9 @@
     <string name="settings_multiday_in_allday_strip_info">Montru tempigitajn eventojn kiuj daŭras pli ol unu tagon en la tuttaga strio supre de la semajna vido, anstataŭ en la tempa krado. Malŝaltu por teni ilin en la tempa krado ĉiutage.</string>
     <string name="settings_show_declined">Montri malakceptitajn eventojn</string>
     <string name="settings_widget_event_limit">Fenestraĵa eventlimo</string>
-    <string name="settings_widget_event_limit_hint">Plej multaj eventoj montrataj tage en fenestraĵoj</string>
     <string name="settings_detailed_widget_rows">Detalaj vicoj de fenestraĵo</string>
-    <string name="settings_detailed_widget_rows_info">Kompakta unuopa linio, aŭ detalaj du linioj kun fintempo.</string>
+    <string name="settings_detailed_widget_rows_info">Kiam ŝaltita, ĉiu vico de la fenestraĵo okupas du liniojn kun la fintempo. Kiam malŝaltita, unu kompaktan linion.</string>
     <string name="settings_sync_lookback">Sinkroniga retrorigardo</string>
-    <string name="settings_sync_lookback_hint">Ĝis kiom retro sinkronigi eventojn</string>
     <string name="settings_change_notifications">Sciigoj pri ŝanĝoj</string>
     <string name="settings_change_notifications_info">Sendas sciigon kiam fona sinkronigo trovas ŝanĝojn en viaj eventoj. Funkcias por iCloud- kaj CalDAV-kalendaroj.</string>
     <string name="settings_calendar_notifications">Kalendaraj sciigoj</string>
@@ -865,7 +858,7 @@
     <string name="label_tomorrow">Morgaŭ</string>
     <string name="label_yesterday">Hieraŭ</string>
     <string name="label_device_calendars">Aparataj kalendaroj</string>
-    <string name="label_default_calendar_hint">Novaj eventoj estos kreataj en ĉi tiu kalendaro</string>
+    <string name="label_default_calendar_hint">Por novaj eventoj</string>
     <string name="label_reminders_truncated">%1$d ne montritaj (%2$d totale, maks. %3$d redakteblaj)</string>
     <string name="label_found_events">Trovitaj: %1$d eventoj</string>
     <string name="settings_search_placeholder">Serĉi en agordoj…</string>
@@ -878,15 +871,16 @@
     <string name="status_hours_ago">Antaŭ %1$dh</string>
 
     <!-- ==================== i18n: Device Calendars Sheet ==================== -->
-    <string name="device_calendars_intro">Montri kalendarojn de Google, Outlook kaj sinkronigaj aplikaĵoj en ĉi tiu aparato.</string>
-    <string name="device_calendars_show_switch">Montri aparatajn kalendarojn</string>
+    <string name="device_calendars_intro">El Google, Outlook kaj aliaj sinkronigaj aplikaĵoj en ĉi tiu aparato.</string>
+    <string name="device_calendars_show_switch">Ŝalti</string>
+    <string name="cd_device_calendars_switch">Ŝalti aparatajn kalendarojn</string>
     <string name="device_calendars_access_off">Aliro al kalendaro estas malŝaltita por KashCal.</string>
     <string name="device_calendars_pick_hint">Elektu kalendarojn por montri.</string>
     <string name="device_calendars_empty">Neniu kalendaro troviĝis.</string>
     <string name="device_calendars_local">Loka</string>
     <string name="device_calendars_read_only_calendar">Nurlega (kalendaro estas nurlega)</string>
     <string name="settings_sync_frequency">Sinkroniga ofteco</string>
-    <string name="settings_sync_frequency_hint">Kiom ofte sinkronigi en la fono</string>
+    <string name="settings_sync_frequency_hint">En la fono</string>
 
     <!-- ==================== i18n: Drawer ==================== -->
     <string name="drawer_calendars">Kalendaroj</string>

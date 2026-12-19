@@ -1,3 +1,11 @@
+## [2026.12.19]
+
+- Added `Full month grid lines` in Settings > Appearance, for lines between days in the full-height Month view
+- Fixed widgets not refreshing after a calendar is hidden, shown or restyled (#458, thanks to the contributor of #464)
+- Fixed a repeating event whose end came before its start jumping back to 1970 (#468)
+- Fixed an `Other CalDAV` calendar at an `inbox` path, such as OpenTodo's Inbox, not being listed (#473)
+- Improved Settings and color pickers: tooltips stay on screen without repeating the row label, rows drop second lines that restate it, and screen readers name each color
+
 ## [2026.12.06]
 
 - Fixed the app freezing on every launch after an import put thousands of events on one day; the Month view now draws only the cards of that day you can see (#468)

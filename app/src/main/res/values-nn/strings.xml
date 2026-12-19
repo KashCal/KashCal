@@ -201,8 +201,8 @@
     <string name="force_sync_confirm">Last ned %1$s frå %2$s på nytt. Endringar som ikkje er synkroniserte enno, blir behaldne.</string>
     <string name="action_start">Start</string>
     <string name="settings_sync_history">Synkroniseringshistorikk</string>
-    <string name="settings_sync_history_subtitle">Vis synkroniseringsøkter (siste 48 timar)</string>
-    <string name="settings_import_subtitle">Legg til hendingar frå ei ICS-fil i ein valfri kalender</string>
+    <string name="settings_sync_history_subtitle">Siste 48 timar</string>
+    <string name="settings_import_subtitle">Frå ei ICS-fil, til ein valfri kalender</string>
     <string name="settings_birthday_reminder">Bursdagspåminning</string>
     <string name="settings_section_calendars">Kalendarar &amp; kontoar</string>
     <string name="settings_section_appearance">Utsjånad</string>
@@ -244,9 +244,9 @@
 
     <!-- ==================== Backup &amp; Restore Settings ==================== -->
     <string name="backup_settings_label">Sikkerheitskopier innstillingar</string>
-    <string name="backup_settings_subtitle">Lagre KashCal-konfigurasjon i ei JSON-fil</string>
+    <string name="backup_settings_subtitle">Som ei JSON-fil</string>
     <string name="restore_settings_label">Gjenopprett innstillingar</string>
-    <string name="restore_settings_subtitle">Gjenopprett KashCal-konfigurasjon frå ei sikkerheitskopi</string>
+    <string name="restore_settings_subtitle">Frå ei JSON-sikkerheitskopi</string>
     <string name="restore_confirm_title">Gjenopprette sikkerheitskopi?</string>
     <string name="restore_confirm_from">Sikkerheitskopi frå KashCal %1$s, %2$s</string>
     <string name="restore_confirm_message_prefs_only">Innstillingane dine vert importerte.</string>
@@ -503,7 +503,6 @@
     <!-- ==================== Settings (Additional) ==================== -->
     <string name="settings_default_calendar">Standardkalender</string>
     <string name="settings_default_event_length">Standard hendingslengd</string>
-    <string name="settings_default_event_length_hint">Standardlengd for nye hendingar</string>
     <string name="settings_timed_event_alert">Påminning for hending med tidspunkt</string>
     <string name="settings_all_day_event_alert">Påminning for heildagshending</string>
     <string name="settings_custom_alert_value">Eigendefinert (%1$s)</string>
@@ -530,7 +529,7 @@
     <string name="action_fetch_calendar">Hent kalender</string>
     <string name="action_import_from_file">Importer hendingar frå fil</string>
     <string name="settings_export_calendars">Eksporter kalendrar</string>
-    <string name="settings_export_calendars_subtitle">Lagre ein kalender som ei ICS-fil</string>
+    <string name="settings_export_calendars_subtitle">Som ei ICS-fil</string>
     <string name="export_calendar_no_events">Ingen hendingar</string>
     <string name="export_calendar_preparing">Førebur…</string>
     <string name="cd_export_calendar">Eksporter %1$s</string>
@@ -606,9 +605,9 @@
     <string name="birthdays_section_title">Bursdagar</string>
     <string name="anniversaries_section_title">Jubileum</string>
     <string name="settings_contact_birthdays">Bursdagar til kontaktar</string>
-    <string name="settings_contact_birthdays_description">Vis bursdagar frå kontaktane dine som heldagshendingar i kalenderen.</string>
+    <string name="settings_contact_birthdays_description">Vert vist som heldagshendingar.</string>
     <string name="settings_contact_anniversaries">Jubileum til kontaktar</string>
-    <string name="settings_contact_anniversaries_description">Vis jubileum frå kontaktane dine som heldagshendingar i kalenderen.</string>
+    <string name="settings_contact_anniversaries_description">Vert vist som heldagshendingar.</string>
     <string name="settings_anniversary_reminder">Jubileumspåminning</string>
     <string name="settings_calendar_color">Kalenderfarge</string>
     <string name="settings_default_reminder">Standardpåminning</string>
@@ -625,12 +624,8 @@
     <string name="account_detail_section_sync">SYNK</string>
     <string name="account_detail_section_calendars">KALENDRAR</string>
     <string name="account_detail_section_account">KONTO</string>
-    <string name="account_detail_enabled">Aktivert</string>
-    <string name="account_detail_enabled_subtitle">Synkroniser denne kontoen automatisk</string>
     <string name="account_detail_sync_calendar">Kalender</string>
-    <string name="account_detail_sync_calendar_subtitle">Synkroniser kalendrane til denne kontoen</string>
     <string name="account_detail_sync_contacts">Kontakter</string>
-    <string name="account_detail_sync_contacts_subtitle">Synkroniser kontaktane til denne kontoen</string>
     <string name="account_detail_contacts_permission_needed">Løyve for kontakter er av. Gi tilgang for å halde fram med å synkronisere kontakter.</string>
     <string name="account_detail_contacts_grant">Gi tilgang</string>
     <string name="contact_sync_enabled_for">Synkroniserer kontakter for %1$s</string>
@@ -778,11 +773,9 @@
     <string name="settings_multiday_in_allday_strip_info">Vis hendingar med klokkeslett som strekker seg over meir enn éin dag i heildagsfeltet øvst i vekevisinga, i staden for i tidsrutenettet. Slå av for å halde dei i tidsrutenettet kvar dag.</string>
     <string name="settings_show_declined">Vis avslåtte hendingar</string>
     <string name="settings_widget_event_limit">Widget-hendingsgrense</string>
-    <string name="settings_widget_event_limit_hint">Flest hendingar vist per dag i modular</string>
     <string name="settings_detailed_widget_rows">Detaljerte modulrader</string>
-    <string name="settings_detailed_widget_rows_info">Kompakt på éi linje, eller detaljert på to linjer med sluttid.</string>
+    <string name="settings_detailed_widget_rows_info">Når på, tek kvar rad i widgeten to linjer med sluttid. Når av, éi kompakt linje.</string>
     <string name="settings_sync_lookback">Synkroniseringsperiode bakover</string>
-    <string name="settings_sync_lookback_hint">Kor langt tilbake hendingar vert synkroniserte</string>
     <string name="settings_change_notifications">Endringsvarsel</string>
     <string name="settings_change_notifications_info">Sender eit varsel når ei bakgrunnssynkronisering finn endringar i hendingane dine. Fungerer for iCloud- og CalDAV-kalendrar.</string>
     <string name="settings_calendar_notifications">Kalendervarsel</string>
@@ -864,7 +857,7 @@
     <string name="label_tomorrow">I morgon</string>
     <string name="label_yesterday">I går</string>
     <string name="label_device_calendars">Einingskalendrar</string>
-    <string name="label_default_calendar_hint">Nye hendingar vert oppretta i denne kalenderen</string>
+    <string name="label_default_calendar_hint">For nye hendingar</string>
     <string name="label_reminders_truncated">%1$d ikkje viste (%2$d totalt, maks %3$d redigerbare)</string>
     <string name="label_found_events">Funne: %1$d hendingar</string>
     <string name="settings_search_placeholder">Søk i innstillingar…</string>
@@ -877,15 +870,16 @@
     <string name="status_hours_ago">%1$d t sidan</string>
 
     <!-- ==================== i18n: Device Calendars Sheet ==================== -->
-    <string name="device_calendars_intro">Vis kalendrar frå Google, Outlook og synkroniseringsappar på denne eininga.</string>
-    <string name="device_calendars_show_switch">Vis einingskalendrar</string>
+    <string name="device_calendars_intro">Frå Google, Outlook og andre synkroniseringsappar på denne eininga.</string>
+    <string name="device_calendars_show_switch">Aktiver</string>
+    <string name="cd_device_calendars_switch">Aktiver einingskalendrar</string>
     <string name="device_calendars_access_off">Kalendertilgang er slått av for KashCal.</string>
     <string name="device_calendars_pick_hint">Vel kalendrar som skal visast.</string>
     <string name="device_calendars_empty">Fann ingen kalendrar.</string>
     <string name="device_calendars_local">Lokal</string>
     <string name="device_calendars_read_only_calendar">Skriveverna (kalenderen er skriveverna)</string>
     <string name="settings_sync_frequency">Synkroniseringsfrekvens</string>
-    <string name="settings_sync_frequency_hint">Kor ofte det vert synkronisert i bakgrunnen</string>
+    <string name="settings_sync_frequency_hint">I bakgrunnen</string>
 
     <!-- ==================== i18n: Drawer ==================== -->
     <string name="drawer_calendars">Kalendrar</string>

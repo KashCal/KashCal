@@ -201,8 +201,8 @@
     <string name="force_sync_confirm">%2$s থেকে %1$s পুনরায় ডাউনলোড করুন। যে পরিবর্তনগুলো এখনো সিংক হয়নি সেগুলো সংরক্ষিত থাকবে।</string>
     <string name="action_start">শুরু</string>
     <string name="settings_sync_history">সিংক ইতিহাস</string>
-    <string name="settings_sync_history_subtitle">সিংক সেশন দেখুন (গত ৪৮ ঘণ্টা)</string>
-    <string name="settings_import_subtitle">যেকোনো ক্যালেন্ডারে ICS ফাইল থেকে ইভেন্ট যোগ করুন</string>
+    <string name="settings_sync_history_subtitle">গত ৪৮ ঘণ্টা</string>
+    <string name="settings_import_subtitle">ICS ফাইল থেকে, যেকোনো ক্যালেন্ডারে</string>
     <string name="settings_birthday_reminder">জন্মদিনের রিমাইন্ডার</string>
     <string name="settings_section_calendars">ক্যালেন্ডার ও অ্যাকাউন্ট</string>
     <string name="settings_section_appearance">চেহারা</string>
@@ -244,9 +244,9 @@
 
     <!-- ==================== Backup &amp; Restore Settings ==================== -->
     <string name="backup_settings_label">সেটিংস ব্যাকআপ করুন</string>
-    <string name="backup_settings_subtitle">KashCal কনফিগারেশন JSON ফাইলে সংরক্ষণ করুন</string>
+    <string name="backup_settings_subtitle">JSON ফাইল হিসেবে</string>
     <string name="restore_settings_label">সেটিংস রিস্টোর করুন</string>
-    <string name="restore_settings_subtitle">ব্যাকআপ ফাইল থেকে KashCal কনফিগারেশন রিস্টোর করুন</string>
+    <string name="restore_settings_subtitle">JSON ব্যাকআপ ফাইল থেকে</string>
     <string name="restore_confirm_title">ব্যাকআপ রিস্টোর করবেন?</string>
     <string name="restore_confirm_from">KashCal %1$s থেকে ব্যাকআপ, %2$s</string>
     <string name="restore_confirm_message_prefs_only">আপনার পছন্দগুলি আমদানি করা হবে।</string>
@@ -503,7 +503,6 @@
     <!-- ==================== Settings (Additional) ==================== -->
     <string name="settings_default_calendar">ডিফল্ট ক্যালেন্ডার</string>
     <string name="settings_default_event_length">ডিফল্ট ইভেন্ট সময়কাল</string>
-    <string name="settings_default_event_length_hint">নতুন ইভেন্টের জন্য ডিফল্ট সময়কাল</string>
     <string name="settings_timed_event_alert">সময়নির্ধারিত ইভেন্ট সতর্কতা</string>
     <string name="settings_all_day_event_alert">সারাদিনের ইভেন্ট সতর্কতা</string>
     <string name="settings_custom_alert_value">কাস্টম (%1$s)</string>
@@ -531,7 +530,7 @@
     <string name="action_fetch_calendar">ক্যালেন্ডার আনুন</string>
     <string name="action_import_from_file">ফাইল থেকে ইভেন্ট ইমপোর্ট</string>
     <string name="settings_export_calendars">ক্যালেন্ডার এক্সপোর্ট</string>
-    <string name="settings_export_calendars_subtitle">ক্যালেন্ডার ICS ফাইল হিসেবে সংরক্ষণ করুন</string>
+    <string name="settings_export_calendars_subtitle">ICS ফাইল হিসেবে</string>
     <string name="export_calendar_no_events">কোনো ইভেন্ট নেই</string>
     <string name="export_calendar_preparing">প্রস্তুত হচ্ছে…</string>
     <string name="cd_export_calendar">%1$s এক্সপোর্ট</string>
@@ -607,9 +606,9 @@
     <string name="birthdays_section_title">জন্মদিন</string>
     <string name="anniversaries_section_title">বার্ষিকী</string>
     <string name="settings_contact_birthdays">যোগাযোগের জন্মদিন</string>
-    <string name="settings_contact_birthdays_description">ফোনের যোগাযোগ থেকে জন্মদিন সারাদিনের ক্যালেন্ডার ইভেন্ট হিসেবে দেখান।</string>
+    <string name="settings_contact_birthdays_description">সারাদিনের ইভেন্ট হিসেবে দেখানো হয়।</string>
     <string name="settings_contact_anniversaries">যোগাযোগের বার্ষিকী</string>
-    <string name="settings_contact_anniversaries_description">ফোনের যোগাযোগ থেকে বার্ষিকী সারাদিনের ক্যালেন্ডার ইভেন্ট হিসেবে দেখান।</string>
+    <string name="settings_contact_anniversaries_description">সারাদিনের ইভেন্ট হিসেবে দেখানো হয়।</string>
     <string name="settings_anniversary_reminder">বার্ষিকী রিমাইন্ডার</string>
     <string name="settings_calendar_color">ক্যালেন্ডারের রঙ</string>
     <string name="settings_default_reminder">ডিফল্ট রিমাইন্ডার</string>
@@ -626,12 +625,8 @@
     <string name="account_detail_section_sync">সিংক</string>
     <string name="account_detail_section_calendars">ক্যালেন্ডার</string>
     <string name="account_detail_section_account">অ্যাকাউন্ট</string>
-    <string name="account_detail_enabled">সক্রিয়</string>
-    <string name="account_detail_enabled_subtitle">এই অ্যাকাউন্ট স্বয়ংক্রিয়ভাবে সিংক করুন</string>
     <string name="account_detail_sync_calendar">ক্যালেন্ডার</string>
-    <string name="account_detail_sync_calendar_subtitle">এই অ্যাকাউন্টের ক্যালেন্ডার সিংক করুন</string>
     <string name="account_detail_sync_contacts">পরিচিতি</string>
-    <string name="account_detail_sync_contacts_subtitle">এই অ্যাকাউন্টের পরিচিতি সিংক করুন</string>
     <string name="account_detail_contacts_permission_needed">পরিচিতির অনুমতি বন্ধ আছে। পরিচিতি সিংক চালু রাখতে অ্যাক্সেস দিন।</string>
     <string name="account_detail_contacts_grant">অ্যাক্সেস দিন</string>
     <string name="contact_sync_enabled_for">%1$s-এর পরিচিতি সিংক করা হচ্ছে</string>
@@ -779,11 +774,9 @@
     <string name="settings_multiday_in_allday_strip_info">একাধিক দিন ধরে চলা সময়-নির্ধারিত ইভেন্টগুলি সাপ্তাহিক দৃশ্যের শীর্ষে সর্বদিন স্ট্রিপে দেখান, সময় গ্রিডের পরিবর্তে। প্রতিদিন সেগুলিকে সময় গ্রিডে রাখতে বন্ধ করুন।</string>
     <string name="settings_show_declined">প্রত্যাখ্যাত ইভেন্ট দেখান</string>
     <string name="settings_widget_event_limit">উইজেট ইভেন্ট সীমা</string>
-    <string name="settings_widget_event_limit_hint">উইজেটে প্রতিদিন দেখানো সর্বাধিক ইভেন্ট</string>
     <string name="settings_detailed_widget_rows">বিস্তারিত উইজেট সারি</string>
-    <string name="settings_detailed_widget_rows_info">সংক্ষিপ্ত একটি লাইন, বা শেষ সময় সহ বিস্তারিত দুটি লাইন।</string>
+    <string name="settings_detailed_widget_rows_info">চালু থাকলে উইজেটের প্রতিটি সারি শেষ সময় সহ দুটি লাইনে দেখায়। বন্ধ থাকলে একটি সংক্ষিপ্ত লাইনে।</string>
     <string name="settings_sync_lookback">সিংক লুকব্যাক</string>
-    <string name="settings_sync_lookback_hint">কত আগের ইভেন্ট সিংক করা হবে</string>
     <string name="settings_change_notifications">পরিবর্তনের বিজ্ঞপ্তি</string>
     <string name="settings_change_notifications_info">ব্যাকগ্রাউন্ড সিংক আপনার ইভেন্টে পরিবর্তন খুঁজে পেলে একটি বিজ্ঞপ্তি পাঠায়। iCloud এবং CalDAV ক্যালেন্ডারের জন্য কাজ করে।</string>
     <string name="settings_calendar_notifications">ক্যালেন্ডার বিজ্ঞপ্তি</string>
@@ -865,7 +858,7 @@
     <string name="label_tomorrow">আগামীকাল</string>
     <string name="label_yesterday">গতকাল</string>
     <string name="label_device_calendars">ডিভাইস ক্যালেন্ডার</string>
-    <string name="label_default_calendar_hint">নতুন ইভেন্ট এই ক্যালেন্ডারে তৈরি হবে</string>
+    <string name="label_default_calendar_hint">নতুন ইভেন্টের জন্য</string>
     <string name="label_reminders_truncated">%1$d দেখানো হয়নি (%2$d মোট, সর্বোচ্চ %3$d সম্পাদনযোগ্য)</string>
     <string name="label_found_events">পাওয়া গেছে: %1$d ইভেন্ট</string>
     <string name="settings_search_placeholder">সেটিংস অনুসন্ধান করুন…</string>
@@ -878,15 +871,16 @@
     <string name="status_hours_ago">%1$d ঘ. আগে</string>
 
     <!-- ==================== i18n: Device Calendars Sheet ==================== -->
-    <string name="device_calendars_intro">এই ডিভাইসে Google, Outlook ও সিঙ্ক অ্যাপের ক্যালেন্ডার দেখান।</string>
-    <string name="device_calendars_show_switch">ডিভাইস ক্যালেন্ডার দেখান</string>
+    <string name="device_calendars_intro">Google, Outlook ও এই ডিভাইসের অন্য সিঙ্ক অ্যাপ থেকে।</string>
+    <string name="device_calendars_show_switch">সক্রিয় করুন</string>
+    <string name="cd_device_calendars_switch">ডিভাইস ক্যালেন্ডার সক্রিয় করুন</string>
     <string name="device_calendars_access_off">KashCal-এর ক্যালেন্ডার অ্যাক্সেস বন্ধ আছে।</string>
     <string name="device_calendars_pick_hint">দেখানোর জন্য ক্যালেন্ডার বেছে নিন।</string>
     <string name="device_calendars_empty">কোনো ক্যালেন্ডার পাওয়া যায়নি।</string>
     <string name="device_calendars_local">স্থানীয়</string>
     <string name="device_calendars_read_only_calendar">শুধু পড়ার (ক্যালেন্ডার শুধুমাত্র পড়ার)</string>
     <string name="settings_sync_frequency">সিংক ফ্রিকোয়েন্সি</string>
-    <string name="settings_sync_frequency_hint">ব্যাকগ্রাউন্ডে কত ঘন ঘন সিংক করা হবে</string>
+    <string name="settings_sync_frequency_hint">ব্যাকগ্রাউন্ডে</string>
 
     <!-- ==================== i18n: Drawer ==================== -->
     <string name="drawer_calendars">ক্যালেন্ডার</string>

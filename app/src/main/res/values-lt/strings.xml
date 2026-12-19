@@ -201,8 +201,8 @@
     <string name="force_sync_confirm">Iš naujo atsisiųsti %1$s iš %2$s. Nesinchronizuoti pakeitimai išliks.</string>
     <string name="action_start">Pradėti</string>
     <string name="settings_sync_history">Sinchronizavimo istorija</string>
-    <string name="settings_sync_history_subtitle">Peržiūrėti sinchronizavimo seansus (per 48 val.)</string>
-    <string name="settings_import_subtitle">Pridėti įvykius iš ICS failo į bet kurį kalendorių</string>
+    <string name="settings_sync_history_subtitle">Paskutinės 48 valandos</string>
+    <string name="settings_import_subtitle">Iš ICS failo, į bet kurį kalendorių</string>
     <string name="settings_birthday_reminder">Gimtadienio priminimas</string>
     <string name="settings_section_calendars">Kalendoriai ir paskyros</string>
     <string name="settings_section_appearance">Išvaizda</string>
@@ -244,9 +244,9 @@
 
     <!-- ==================== Backup &amp; Restore Settings ==================== -->
     <string name="backup_settings_label">Sukurti atsarginę kopiją</string>
-    <string name="backup_settings_subtitle">Išsaugoti KashCal konfigūraciją į JSON failą</string>
+    <string name="backup_settings_subtitle">Kaip JSON failas</string>
     <string name="restore_settings_label">Atkurti nustatymus</string>
-    <string name="restore_settings_subtitle">Atkurti KashCal konfigūraciją iš atsarginės kopijos failo</string>
+    <string name="restore_settings_subtitle">Iš JSON atsarginės kopijos failo</string>
     <string name="restore_confirm_title">Atkurti atsarginę kopiją?</string>
     <string name="restore_confirm_from">KashCal atsarginė kopija %1$s, %2$s</string>
     <string name="restore_confirm_message_prefs_only">Jūsų nuostatos bus importuotos.</string>
@@ -505,7 +505,6 @@
     <!-- ==================== Settings (Additional) ==================== -->
     <string name="settings_default_calendar">Numatytasis kalendorius</string>
     <string name="settings_default_event_length">Numatytoji įvykio trukmė</string>
-    <string name="settings_default_event_length_hint">Numatytoji naujų įvykių trukmė</string>
     <string name="settings_timed_event_alert">Įvykio su laiku priminimas</string>
     <string name="settings_all_day_event_alert">Visos dienos įvykio priminimas</string>
     <string name="settings_custom_alert_value">Pasirinktinis (%1$s)</string>
@@ -533,7 +532,7 @@
     <string name="action_fetch_calendar">Gauti kalendorių</string>
     <string name="action_import_from_file">Importuoti įvykius iš failo</string>
     <string name="settings_export_calendars">Eksportuoti kalendorius</string>
-    <string name="settings_export_calendars_subtitle">Išsaugoti kalendorių kaip ICS failą</string>
+    <string name="settings_export_calendars_subtitle">Kaip ICS failas</string>
     <string name="export_calendar_no_events">Įvykių nėra</string>
     <string name="export_calendar_preparing">Ruošiamasi…</string>
     <string name="cd_export_calendar">Eksportuoti %1$s</string>
@@ -609,9 +608,9 @@
     <string name="birthdays_section_title">Gimtadieniai</string>
     <string name="anniversaries_section_title">Sukaktys</string>
     <string name="settings_contact_birthdays">Kontaktų gimtadieniai</string>
-    <string name="settings_contact_birthdays_description">Rodyti gimtadienius iš kontaktų kaip visos dienos įvykius.</string>
+    <string name="settings_contact_birthdays_description">Rodomi kaip visos dienos įvykiai.</string>
     <string name="settings_contact_anniversaries">Kontaktų sukaktys</string>
-    <string name="settings_contact_anniversaries_description">Rodyti sukaktis iš kontaktų kaip visos dienos įvykius.</string>
+    <string name="settings_contact_anniversaries_description">Rodomi kaip visos dienos įvykiai.</string>
     <string name="settings_anniversary_reminder">Sukakties priminimas</string>
     <string name="settings_calendar_color">Kalendoriaus spalva</string>
     <string name="settings_default_reminder">Numatytasis priminimas</string>
@@ -628,12 +627,8 @@
     <string name="account_detail_section_sync">SINCHRONIZAVIMAS</string>
     <string name="account_detail_section_calendars">KALENDORIAI</string>
     <string name="account_detail_section_account">PASKYRA</string>
-    <string name="account_detail_enabled">Įjungta</string>
-    <string name="account_detail_enabled_subtitle">Automatinis sinchronizavimas</string>
     <string name="account_detail_sync_calendar">Kalendorius</string>
-    <string name="account_detail_sync_calendar_subtitle">Sinchronizuoti šios paskyros kalendorius</string>
     <string name="account_detail_sync_contacts">Kontaktai</string>
-    <string name="account_detail_sync_contacts_subtitle">Sinchronizuoti šios paskyros kontaktus</string>
     <string name="account_detail_contacts_permission_needed">Prieiga prie kontaktų išjungta. Suteik prieigą, kad kontaktai būtų toliau sinchronizuojami.</string>
     <string name="account_detail_contacts_grant">Suteikti prieigą</string>
     <string name="contact_sync_enabled_for">Sinchronizuojami %1$s kontaktai</string>
@@ -799,11 +794,9 @@
     <string name="settings_multiday_in_allday_strip_info">Rodyti daugiau nei vieną dieną trunkančius įvykius su laiku visos dienos juostoje savaitės rodinio viršuje, o ne laiko tinklelyje. Išjunkite, kad jie liktų laiko tinklelyje kiekvieną dieną.</string>
     <string name="settings_show_declined">Rodyti atmestus įvykius</string>
     <string name="settings_widget_event_limit">Valdiklio įvykių limitas</string>
-    <string name="settings_widget_event_limit_hint">Daugiausiai įvykių per dieną valdikliuose</string>
     <string name="settings_detailed_widget_rows">Išsamios valdiklio eilutės</string>
-    <string name="settings_detailed_widget_rows_info">Kompaktiška viena eilutė arba išsamios dvi eilutės su pabaigos laiku.</string>
+    <string name="settings_detailed_widget_rows_info">Įjungus kiekvienas valdiklio įrašas užima dvi eilutes su pabaigos laiku. Išjungus, vieną kompaktišką eilutę.</string>
     <string name="settings_sync_lookback">Sinchronizavimo gylis</string>
-    <string name="settings_sync_lookback_hint">Kiek atgal sinchronizuoti įvykius</string>
     <string name="settings_change_notifications">Pranešimai apie pakeitimus</string>
     <string name="settings_change_notifications_info">Siunčia pranešimą, kai foninis sinchronizavimas randa tavo įvykių pakeitimų. Veikia su iCloud ir CalDAV kalendoriais.</string>
     <string name="settings_calendar_notifications">Kalendorių pranešimai</string>
@@ -887,7 +880,7 @@
     <string name="label_tomorrow">Rytoj</string>
     <string name="label_yesterday">Vakar</string>
     <string name="label_device_calendars">Įrenginio kalendoriai</string>
-    <string name="label_default_calendar_hint">Nauji įvykiai kuriami šiame kalendoriuje</string>
+    <string name="label_default_calendar_hint">Naujiems įvykiams</string>
     <string name="label_reminders_truncated">%1$d nerodomi (%2$d iš viso, maks. %3$d redaguojamų)</string>
     <string name="label_found_events">Rasta: %1$d įvykių</string>
     <string name="settings_search_placeholder">Ieškoti nustatymuose…</string>
@@ -900,15 +893,16 @@
     <string name="status_hours_ago">prieš %1$d val.</string>
 
     <!-- ==================== i18n: Device Calendars Sheet ==================== -->
-    <string name="device_calendars_intro">Rodyk Google, Outlook ir sinchronizavimo programų kalendorius šiame įrenginyje.</string>
-    <string name="device_calendars_show_switch">Rodyti įrenginio kalendorius</string>
+    <string name="device_calendars_intro">Iš Google, Outlook ir kitų sinchronizavimo programų šiame įrenginyje.</string>
+    <string name="device_calendars_show_switch">Įjungti</string>
+    <string name="cd_device_calendars_switch">Įjungti įrenginio kalendorius</string>
     <string name="device_calendars_access_off">KashCal prieiga prie kalendoriaus išjungta.</string>
     <string name="device_calendars_pick_hint">Pasirink, kuriuos kalendorius rodyti.</string>
     <string name="device_calendars_empty">Kalendorių nerasta.</string>
     <string name="device_calendars_local">Vietinis</string>
     <string name="device_calendars_read_only_calendar">Tik skaitymas (kalendorius tik skaitomas)</string>
     <string name="settings_sync_frequency">Sinchronizavimo dažnumas</string>
-    <string name="settings_sync_frequency_hint">Kaip dažnai sinchronizuoti fone</string>
+    <string name="settings_sync_frequency_hint">Fone</string>
 
     <!-- ==================== i18n: Drawer ==================== -->
     <string name="drawer_calendars">Kalendoriai</string>

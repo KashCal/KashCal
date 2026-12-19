@@ -201,8 +201,8 @@
     <string name="force_sync_confirm">%1$s، %2$s-دان یئنی‌دن یوکلنه‌جک. هله همزمانلاشمامیش دَییشیکلیکلر ساخلانیر.</string>
     <string name="action_start">باشلا</string>
     <string name="settings_sync_history">همزمانلاشدیرما تاریخی</string>
-    <string name="settings_sync_history_subtitle">همزمانلاشدیرما سئشنلرینه باخ (سون ۴۸ ساعت)</string>
-    <string name="settings_import_subtitle">ICS فایلین‌دان هرتقویمه حادیثه‌لر آرتیر</string>
+    <string name="settings_sync_history_subtitle">سون ۴۸ ساعت</string>
+    <string name="settings_import_subtitle">ICS فایلین‌دان، هر تقویمه</string>
     <string name="settings_birthday_reminder">آد گونو خاطیرلاتماسی</string>
     <string name="settings_section_calendars">تقویم‌لر و حساب‌لار</string>
     <string name="settings_section_appearance">گؤرونوش</string>
@@ -244,9 +244,9 @@
 
     <!-- ==================== Backup &amp; Restore Settings ==================== -->
     <string name="backup_settings_label">تنظیماتلاری یِدکله</string>
-    <string name="backup_settings_subtitle">KashCal کونفیقوراسیونونو JSON فایلینه ساخلا</string>
+    <string name="backup_settings_subtitle">JSON فایلی کیمی</string>
     <string name="restore_settings_label">تنظیماتلاری برپا ائت</string>
-    <string name="restore_settings_subtitle">KashCal کونفیقوراسیونونو یِدک فایلین‌دان برپا ائت</string>
+    <string name="restore_settings_subtitle">JSON یِدک فایلین‌دان</string>
     <string name="restore_confirm_title">یِدک برپا ائدیلسین؟</string>
     <string name="restore_confirm_from">KashCal %1$s، %2$s دن یِدک</string>
     <string name="restore_confirm_message_prefs_only">بو ترجیحلرینیزینو ایمپورت ائده‌جک.</string>
@@ -503,7 +503,6 @@
     <!-- ==================== Settings (Additional) ==================== -->
     <string name="settings_default_calendar">پیش‌فرض تقویم</string>
     <string name="settings_default_event_length">پیش‌فرض حادیثه اوزونلوغو</string>
-    <string name="settings_default_event_length_hint">یئنی حادیثه‌لر اوچون پیش‌فرض اوزونلوق</string>
     <string name="settings_timed_event_alert">واختلی حادیثه خاطیرلاتماسی</string>
     <string name="settings_all_day_event_alert">بوتون گون حادیثه خاطیرلاتماسی</string>
     <string name="settings_custom_alert_value">خاص (%1$s)</string>
@@ -531,7 +530,7 @@
     <string name="action_fetch_calendar">تقویمی گتیر</string>
     <string name="action_import_from_file">فایل‌دان حادیثه‌لری ایمپورت ائت</string>
     <string name="settings_export_calendars">تقویم‌لری ائکسپورت ائت</string>
-    <string name="settings_export_calendars_subtitle">بیر تقویمی ICS فایلی کیمی ساخلا</string>
+    <string name="settings_export_calendars_subtitle">ICS فایلی کیمی</string>
     <string name="export_calendar_no_events">حادیثه یوخدور</string>
     <string name="export_calendar_preparing">حاضیرلانیر…</string>
     <string name="cd_export_calendar">%1$s ائکسپورت ائت</string>
@@ -594,7 +593,7 @@
     <string name="holiday_catalog_validate_error">بو تقویمه چاتا بیلمدی. باغلانتینیزین یوخ‌لایین و یئنی‌دن جهد ائدین.</string>
     <string name="holiday_catalog_attribution">Mozilla Thunderbird-دان تعطیلات تقویم‌لری، %1$s آلتیندا لیسانس‌لانمیش.</string>
     <string name="account_feeds_add">حسابدان آرتیر</string>
-    <string name="account_feeds_note">iCloud و CalDAV حسابلارینیزدا ساخلانان تقویم فیدلرینی گؤستریر. تقویم فیدلرینه آرتیرماق اوچون یاندیرین.</string>
+    <string name="account_feeds_note">iCloud و CalDAV حسابلارینیزدا ساخلانان تقویم فیدلرینی گؤستریر. بیرینی یاندیرسانیز، تقویم فیدلرینه آرتیریلیر.</string>
     <string name="account_feeds_checking">یوخلانیر…</string>
     <string name="account_feeds_none">تقویم فیدی تاپیلمادی</string>
     <string name="account_feeds_failed">تقویم فیدلری یوکلنه بیلمدی</string>
@@ -607,9 +606,9 @@
     <string name="birthdays_section_title">آد گونلری</string>
     <string name="anniversaries_section_title">ایل‌دؤنوملری</string>
     <string name="settings_contact_birthdays">کونٹاکت آد گونلری</string>
-    <string name="settings_contact_birthdays_description">تلفون کونٹاکتلارینیزدان آد گونلرینی بوتون گون تقویم حادیثه‌لری کیمی گؤستر.</string>
+    <string name="settings_contact_birthdays_description">بوتون گون حادیثه‌لری کیمی گؤستریلیر.</string>
     <string name="settings_contact_anniversaries">کونٹاکت ایل‌دؤنوملری</string>
-    <string name="settings_contact_anniversaries_description">تلفون کونٹاکتلارینیزدان ایل‌دؤنوملرینی بوتون گون تقویم حادیثه‌لری کیمی گؤستر.</string>
+    <string name="settings_contact_anniversaries_description">بوتون گون حادیثه‌لری کیمی گؤستریلیر.</string>
     <string name="settings_anniversary_reminder">ایل‌دؤنومو خاطیرلاتماسی</string>
     <string name="settings_calendar_color">تقویم رنگی</string>
     <string name="settings_default_reminder">پیش‌فرض خاطیرلاتما</string>
@@ -626,12 +625,8 @@
     <string name="account_detail_section_sync">همزمانلاشدیرما</string>
     <string name="account_detail_section_calendars">تقویم‌لر</string>
     <string name="account_detail_section_account">حساب</string>
-    <string name="account_detail_enabled">فعال</string>
-    <string name="account_detail_enabled_subtitle">بو حسابی اوتوماتیک همزمانلاشدیر</string>
     <string name="account_detail_sync_calendar">تقویم</string>
-    <string name="account_detail_sync_calendar_subtitle">بو حسابین تقویم‌لرینی همزمانلاشدیر</string>
     <string name="account_detail_sync_contacts">کونٹاکتلار</string>
-    <string name="account_detail_sync_contacts_subtitle">بو حسابین کونٹاکتلارینی همزمانلاشدیر</string>
     <string name="account_detail_contacts_permission_needed">کونٹاکت ایجازه‌سی سؤنولو. کونٹاکتلارین همزمانلاشدیریلماسینا دوام ائتمک اوچون گیریش وئرین.</string>
     <string name="account_detail_contacts_grant">گیریش وئر</string>
     <string name="contact_sync_enabled_for">%1$s اوچون کونٹاکتلار همزمانلاشدیریلیر</string>
@@ -779,11 +774,9 @@
     <string name="settings_multiday_in_allday_strip_info">بیر گوندان چوخ چکن واختلی حادیثه‌لری هفته گؤرونوشونون اوستونده‌کی بوتون گون زولاغیندا گؤستر، واختلی شبکه‌ده اولماسین‌دان. هر گون واختلی شبکه‌ده ساخلانمالاری اوچون سؤندورون.</string>
     <string name="settings_show_declined">ردد ائدیلمیش حادیثه‌لری گؤستر</string>
     <string name="settings_widget_event_limit">ویجت حادیثه محدودیتی</string>
-    <string name="settings_widget_event_limit_hint">ویجت‌لرده گونده ان چوخ گؤستریله‌ن حادیثه‌لر</string>
     <string name="settings_detailed_widget_rows">تفصیللی ویجت سیرالاری</string>
-    <string name="settings_detailed_widget_rows_info">ییغجام تک سیرا، یا سون واختی ایله تفصیللی ایکی سیرا.</string>
+    <string name="settings_detailed_widget_rows_info">آچیق اولاندا، ویجت سیرالاری سون واختی ایله ایکی سیرا گؤستریر. باغلی اولاندا، بیر ییغجام سیرا.</string>
     <string name="settings_sync_lookback">همزمانلاشدیرما گئری باخیشی</string>
-    <string name="settings_sync_lookback_hint">حادیثه‌لرین نه قدر گئرییه همزمانلاشدیریلماسی</string>
     <string name="settings_change_notifications">دَییشیکلیک بیلدیریشلری</string>
     <string name="settings_change_notifications_info">آرخا پلان همزمانلاشدیرما حادیثه‌لرینیزده دَییشیکلیک تاپدیغیندا بیلدیریش گؤندریر. iCloud و CalDAV تقویم‌لری اوچون ایشله‌ییر.</string>
     <string name="settings_calendar_notifications">تقویم بیلدیریشلری</string>
@@ -865,7 +858,7 @@
     <string name="label_tomorrow">صاباح</string>
     <string name="label_yesterday">دونن</string>
     <string name="label_device_calendars">جیهاز تقویم‌لری</string>
-    <string name="label_default_calendar_hint">یئنی حادیثه‌لر بو تقویمده یارادیلاجاق</string>
+    <string name="label_default_calendar_hint">یئنی حادیثه‌لر اوچون</string>
     <string name="label_reminders_truncated">%1$d گؤستریلمیر (جمعی %2$d، اَن چوخ %3$d دَییشدیریله بیلر)</string>
     <string name="label_found_events">تاپیلدی: %1$d حادیثه</string>
     <string name="settings_search_placeholder">تنظیماتلاری آختار…</string>
@@ -878,15 +871,16 @@
     <string name="status_hours_ago">%1$d س اؤنجه</string>
 
     <!-- ==================== i18n: Device Calendars Sheet ==================== -->
-    <string name="device_calendars_intro">بو جیهازداکی Google، Outlook و همزمانلاشدیرما تطبیق‌لرینین تقویم‌لرینی گؤستر.</string>
-    <string name="device_calendars_show_switch">جیهاز تقویم‌لرینی گؤستر</string>
+    <string name="device_calendars_intro">بو جیهازداکی Google، Outlook و باشقا همزمانلاشدیرما تطبیق‌لریندن.</string>
+    <string name="device_calendars_show_switch">فعال ائت</string>
+    <string name="cd_device_calendars_switch">جیهاز تقویم‌لرینی فعال ائت</string>
     <string name="device_calendars_access_off">KashCal اوچون تقویم گیریشی سؤنولودور.</string>
     <string name="device_calendars_pick_hint">گؤستریله‌جک تقویم‌لری سئچین.</string>
     <string name="device_calendars_empty">تقویم تاپیلمادی.</string>
     <string name="device_calendars_local">یئرلی</string>
     <string name="device_calendars_read_only_calendar">یالنیز اوخوما (تقویم یالنیز اوخونا بیله‌ن‌دیر)</string>
     <string name="settings_sync_frequency">همزمانلاشدیرما تئزلیگی</string>
-    <string name="settings_sync_frequency_hint">آرخا پلاندا نه قدر تئز-تئز همزمانلاشدیریلماسی</string>
+    <string name="settings_sync_frequency_hint">آرخا پلاندا</string>
 
     <!-- ==================== i18n: Drawer ==================== -->
     <string name="drawer_calendars">تقویم‌لر</string>

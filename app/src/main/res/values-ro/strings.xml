@@ -201,8 +201,8 @@
     <string name="force_sync_confirm">Redescarcă %1$s de la %2$s. Modificările nesincronizate încă sunt păstrate.</string>
     <string name="action_start">Începe</string>
     <string name="settings_sync_history">Istoric sincronizări</string>
-    <string name="settings_sync_history_subtitle">Vizualizează sesiunile de sincronizare (ultimele 48 de ore)</string>
-    <string name="settings_import_subtitle">Adaugă evenimente dintr-un fișier ICS în orice calendar</string>
+    <string name="settings_sync_history_subtitle">Ultimele 48 de ore</string>
+    <string name="settings_import_subtitle">Dintr-un fișier ICS, în orice calendar</string>
     <string name="settings_birthday_reminder">Memento zi de naștere</string>
     <string name="settings_section_calendars">Calendare și conturi</string>
     <string name="settings_section_appearance">Aspect</string>
@@ -244,9 +244,9 @@
 
     <!-- ==================== Backup &amp; Restore Settings ==================== -->
     <string name="backup_settings_label">Salvează setările</string>
-    <string name="backup_settings_subtitle">Salvează configurația KashCal într-un fișier JSON</string>
+    <string name="backup_settings_subtitle">Ca fișier JSON</string>
     <string name="restore_settings_label">Restaurează setările</string>
-    <string name="restore_settings_subtitle">Restaurează configurația KashCal dintr-un fișier de rezervă</string>
+    <string name="restore_settings_subtitle">Dintr-un fișier de rezervă JSON</string>
     <string name="restore_confirm_title">Restaurezi copia de rezervă?</string>
     <string name="restore_confirm_from">Copie de rezervă din KashCal %1$s, %2$s</string>
     <string name="restore_confirm_message_prefs_only">Preferințele tale vor fi importate.</string>
@@ -504,7 +504,6 @@
     <!-- ==================== Settings (Additional) ==================== -->
     <string name="settings_default_calendar">Calendar implicit</string>
     <string name="settings_default_event_length">Durata implicită a evenimentului</string>
-    <string name="settings_default_event_length_hint">Durata implicită pentru evenimente noi</string>
     <string name="settings_timed_event_alert">Alertă pentru eveniment cu oră fixă</string>
     <string name="settings_all_day_event_alert">Alertă pentru eveniment de o zi întreagă</string>
     <string name="settings_custom_alert_value">Personalizat (%1$s)</string>
@@ -532,7 +531,7 @@
     <string name="action_fetch_calendar">Descarcă calendarul</string>
     <string name="action_import_from_file">Importă evenimente din fișier</string>
     <string name="settings_export_calendars">Exportă calendarele</string>
-    <string name="settings_export_calendars_subtitle">Salvează un calendar ca fișier ICS</string>
+    <string name="settings_export_calendars_subtitle">Ca fișier ICS</string>
     <string name="export_calendar_no_events">Niciun eveniment</string>
     <string name="export_calendar_preparing">Se pregătește…</string>
     <string name="cd_export_calendar">Exportă %1$s</string>
@@ -608,9 +607,9 @@
     <string name="birthdays_section_title">Zile de naștere</string>
     <string name="anniversaries_section_title">Aniversări</string>
     <string name="settings_contact_birthdays">Zile de naștere contacte</string>
-    <string name="settings_contact_birthdays_description">Afișează zilele de naștere din contactele telefonului ca evenimente pe toată ziua.</string>
+    <string name="settings_contact_birthdays_description">Afișate ca evenimente pe toată ziua.</string>
     <string name="settings_contact_anniversaries">Aniversări contacte</string>
-    <string name="settings_contact_anniversaries_description">Afișează aniversările din contactele telefonului ca evenimente pe toată ziua.</string>
+    <string name="settings_contact_anniversaries_description">Afișate ca evenimente pe toată ziua.</string>
     <string name="settings_anniversary_reminder">Memento aniversare</string>
     <string name="settings_calendar_color">Culoare calendar</string>
     <string name="settings_default_reminder">Memento implicit</string>
@@ -627,12 +626,8 @@
     <string name="account_detail_section_sync">SINCRONIZARE</string>
     <string name="account_detail_section_calendars">CALENDARE</string>
     <string name="account_detail_section_account">CONT</string>
-    <string name="account_detail_enabled">Activat</string>
-    <string name="account_detail_enabled_subtitle">Sincronizează automat acest cont</string>
     <string name="account_detail_sync_calendar">Calendar</string>
-    <string name="account_detail_sync_calendar_subtitle">Sincronizează calendarele acestui cont</string>
     <string name="account_detail_sync_contacts">Contacte</string>
-    <string name="account_detail_sync_contacts_subtitle">Sincronizează contactele acestui cont</string>
     <string name="account_detail_contacts_permission_needed">Permisiunea pentru Contacte este dezactivată. Acordă accesul pentru a menține sincronizarea contactelor.</string>
     <string name="account_detail_contacts_grant">Acordă acces</string>
     <string name="contact_sync_enabled_for">Se sincronizează contactele pentru %1$s</string>
@@ -789,11 +784,9 @@
     <string name="settings_multiday_in_allday_strip_info">Afișează evenimentele cu oră care se întind pe mai mult de o zi în banda de toată ziua din partea de sus a vizualizării săptămânale, în loc de grila orară. Dezactivează pentru a le păstra în grila orară în fiecare zi.</string>
     <string name="settings_show_declined">Afișează evenimentele refuzate</string>
     <string name="settings_widget_event_limit">Limită evenimente widget</string>
-    <string name="settings_widget_event_limit_hint">Numărul maxim de evenimente afișate pe zi în widgeturi</string>
     <string name="settings_detailed_widget_rows">Rânduri detaliate în widget</string>
-    <string name="settings_detailed_widget_rows_info">O linie compactă sau două linii detaliate cu ora de sfârșit.</string>
+    <string name="settings_detailed_widget_rows_info">Activat, fiecare intrare din widget ocupă două linii cu ora de sfârșit. Dezactivat, o singură linie compactă.</string>
     <string name="settings_sync_lookback">Perioada de retrospectivă sincronizare</string>
-    <string name="settings_sync_lookback_hint">Cât de mult în urmă se sincronizează evenimentele</string>
     <string name="settings_change_notifications">Notificări despre modificări</string>
     <string name="settings_change_notifications_info">Trimite o notificare când sincronizarea din fundal găsește modificări la evenimentele tale. Funcționează pentru calendarele iCloud și CalDAV.</string>
     <string name="settings_calendar_notifications">Notificări pentru calendare</string>
@@ -876,7 +869,7 @@
     <string name="label_tomorrow">Mâine</string>
     <string name="label_yesterday">Ieri</string>
     <string name="label_device_calendars">Calendare dispozitiv</string>
-    <string name="label_default_calendar_hint">Evenimentele noi vor fi create în acest calendar</string>
+    <string name="label_default_calendar_hint">Pentru evenimente noi</string>
     <string name="label_reminders_truncated">%1$d neafișate (%2$d total, max %3$d editabile)</string>
     <string name="label_found_events">Găsite: %1$d evenimente</string>
     <string name="settings_search_placeholder">Caută în setări…</string>
@@ -889,15 +882,16 @@
     <string name="status_hours_ago">acum %1$d h</string>
 
     <!-- ==================== i18n: Device Calendars Sheet ==================== -->
-    <string name="device_calendars_intro">Afișează calendarele din Google, Outlook și aplicațiile de sincronizare de pe acest dispozitiv.</string>
-    <string name="device_calendars_show_switch">Afișează calendarele dispozitivului</string>
+    <string name="device_calendars_intro">Din Google, Outlook și alte aplicații de sincronizare de pe acest dispozitiv.</string>
+    <string name="device_calendars_show_switch">Activează</string>
+    <string name="cd_device_calendars_switch">Activează calendarele dispozitivului</string>
     <string name="device_calendars_access_off">Accesul la calendar este oprit pentru KashCal.</string>
     <string name="device_calendars_pick_hint">Alege calendarele de afișat.</string>
     <string name="device_calendars_empty">Nu s-au găsit calendare.</string>
     <string name="device_calendars_local">Local</string>
     <string name="device_calendars_read_only_calendar">Doar citire (calendar doar pentru citire)</string>
     <string name="settings_sync_frequency">Frecvență sincronizare</string>
-    <string name="settings_sync_frequency_hint">Cât de des să se sincronizeze în fundal</string>
+    <string name="settings_sync_frequency_hint">În fundal</string>
 
     <!-- ==================== i18n: Drawer ==================== -->
     <string name="drawer_calendars">Calendare</string>

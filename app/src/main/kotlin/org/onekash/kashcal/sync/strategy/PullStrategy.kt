@@ -1517,7 +1517,7 @@ class PullStrategy @Inject constructor(
                 // Self-heal: an earlier pull may have committed the exception row and crashed
                 // before linking, leaving the master's occurrence at this instance time without
                 // exception_event_id. Both etags match now, so nothing else would touch it.
-                val recurrenceIdTime = existingException?.originalInstanceTime
+                val recurrenceIdTime = existingException.originalInstanceTime
                 if (recurrenceIdTime != null) {
                     val occ = database.occurrencesDao()
                         .getByEventIdAndStartTs(masterEvent.id, recurrenceIdTime)
@@ -1538,7 +1538,7 @@ class PullStrategy @Inject constructor(
                 // The exception row is unchanged but its master was regenerated. linkException
                 // matches the re-inserted master occurrence by `ABS(start_ts - recurrenceIdTime)
                 // < 60s` and moves it to the exception's time with exception_event_id set.
-                val recurrenceIdTime = existingException!!.originalInstanceTime
+                val recurrenceIdTime = existingException.originalInstanceTime
                 if (recurrenceIdTime != null) {
                     occurrenceGenerator.linkException(
                         masterEvent.id,

@@ -57,13 +57,7 @@ fun SyncLookbackSheet(
             Text(
                 text = stringResource(R.string.settings_sync_lookback),
                 style = MaterialTheme.typography.titleLarge,
-                modifier = Modifier.padding(start = 24.dp, end = 24.dp, top = 16.dp)
-            )
-            Text(
-                text = stringResource(R.string.settings_sync_lookback_hint),
-                style = MaterialTheme.typography.bodySmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                modifier = Modifier.padding(start = 24.dp, end = 24.dp, top = 4.dp, bottom = 12.dp)
+                modifier = Modifier.padding(horizontal = 24.dp, vertical = 16.dp)
             )
 
             HorizontalDivider(

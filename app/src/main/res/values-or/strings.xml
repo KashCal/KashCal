@@ -201,8 +201,8 @@
     <string name="force_sync_confirm">%2$s ରୁ %1$s ପୁନର୍ବାର ଡାଉନଲୋଡ କରନ୍ତୁ। ଏପର୍ଯ୍ୟନ୍ତ ସିଙ୍କ ହୋଇନଥିବା ପରିବର୍ତ୍ତନ ସୁରକ୍ଷିତ ରହିବ।</string>
     <string name="action_start">ଆରମ୍ଭ କରନ୍ତୁ</string>
     <string name="settings_sync_history">ସିଙ୍କ ଇତିହାସ</string>
-    <string name="settings_sync_history_subtitle">ସିଙ୍କ ସେସନଗୁଡ଼ିକ ଦେଖନ୍ତୁ (ଶେଷ 48 ଘଣ୍ଟା)</string>
-    <string name="settings_import_subtitle">ICS ଫାଇଲରୁ ଇଭେଣ୍ଟଗୁଡ଼ିକୁ ଯେକୌଣସି କ୍ୟାଲେଣ୍ଡରରେ ଯୋଡ଼ନ୍ତୁ</string>
+    <string name="settings_sync_history_subtitle">ଶେଷ 48 ଘଣ୍ଟା</string>
+    <string name="settings_import_subtitle">ICS ଫାଇଲରୁ, ଯେକୌଣସି କ୍ୟାଲେଣ୍ଡରରେ</string>
     <string name="settings_birthday_reminder">ଜନ୍ମଦିନ ରିମାଇଣ୍ଡର</string>
     <string name="settings_section_calendars">କ୍ୟାଲେଣ୍ଡର ଓ ଆକାଉଣ୍ଟ</string>
     <string name="settings_section_appearance">ଚେହେରା</string>
@@ -244,9 +244,9 @@
 
     <!-- ==================== Backup &amp; Restore Settings ==================== -->
     <string name="backup_settings_label">ସେଟିଂସ ବ୍ୟାକଅପ କରନ୍ତୁ</string>
-    <string name="backup_settings_subtitle">KashCal କନଫିଗରେସନ JSON ଫାଇଲରେ ସଞ୍ଚୟ କରନ୍ତୁ</string>
+    <string name="backup_settings_subtitle">JSON ଫାଇଲ ଭାବେ</string>
     <string name="restore_settings_label">ସେଟିଂସ ପୁନରୁଦ୍ଧାର କରନ୍ତୁ</string>
-    <string name="restore_settings_subtitle">ବ୍ୟାକଅପ ଫାଇଲରୁ KashCal କନଫିଗରେସନ ପୁନରୁଦ୍ଧାର କରନ୍ତୁ</string>
+    <string name="restore_settings_subtitle">JSON ବ୍ୟାକଅପ ଫାଇଲରୁ</string>
     <string name="restore_confirm_title">ବ୍ୟାକଅପ ପୁନରୁଦ୍ଧାର କରିବେ?</string>
     <string name="restore_confirm_from">KashCal %1$s ରୁ ବ୍ୟାକଅପ, %2$s</string>
     <string name="restore_confirm_message_prefs_only">ଆପଣଙ୍କ ପସନ୍ଦଗୁଡ଼ିକ ଆମଦାନୀ କରାଯିବ।</string>
@@ -503,7 +503,6 @@
     <!-- ==================== Settings (Additional) ==================== -->
     <string name="settings_default_calendar">ଡିଫଲ୍ଟ କ୍ୟାଲେଣ୍ଡର</string>
     <string name="settings_default_event_length">ଡିଫଲ୍ଟ ଇଭେଣ୍ଟ ଅବଧି</string>
-    <string name="settings_default_event_length_hint">ନୂଆ ଇଭେଣ୍ଟ ପାଇଁ ଡିଫଲ୍ଟ ଅବଧି</string>
     <string name="settings_timed_event_alert">ସମୟ ନିର୍ଦ୍ଧାରିତ ଇଭେଣ୍ଟ ସତର୍କତା</string>
     <string name="settings_all_day_event_alert">ସାରାଦିନର ଇଭେଣ୍ଟ ସତର୍କତା</string>
     <string name="settings_custom_alert_value">କଷ୍ଟମ (%1$s)</string>
@@ -531,7 +530,7 @@
     <string name="action_fetch_calendar">କ୍ୟାଲେଣ୍ଡର ଆଣନ୍ତୁ</string>
     <string name="action_import_from_file">ଫାଇଲରୁ ଇଭେଣ୍ଟ ଆମଦାନୀ କରନ୍ତୁ</string>
     <string name="settings_export_calendars">କ୍ୟାଲେଣ୍ଡର ରପ୍ତାନୀ କରନ୍ତୁ</string>
-    <string name="settings_export_calendars_subtitle">କ୍ୟାଲେଣ୍ଡରକୁ ICS ଫାଇଲ ଭାବେ ସେଭ କରନ୍ତୁ</string>
+    <string name="settings_export_calendars_subtitle">ICS ଫାଇଲ ଭାବେ</string>
     <string name="export_calendar_no_events">ଇଭେଣ୍ଟ ନାହିଁ</string>
     <string name="export_calendar_preparing">ପ୍ରସ୍ତୁତ ହେଉଛି…</string>
     <string name="cd_export_calendar">%1$s ରପ୍ତାନୀ କରନ୍ତୁ</string>
@@ -607,9 +606,9 @@
     <string name="birthdays_section_title">ଜନ୍ମଦିନ</string>
     <string name="anniversaries_section_title">ବାର୍ଷିକୀ</string>
     <string name="settings_contact_birthdays">ସମ୍ପର୍କ ଜନ୍ମଦିନ</string>
-    <string name="settings_contact_birthdays_description">ଫୋନ ସମ୍ପର୍କରୁ ଜନ୍ମଦିନକୁ ସାରାଦିନ କ୍ୟାଲେଣ୍ଡର ଇଭେଣ୍ଟ ଭାବରେ ଦେଖାନ୍ତୁ।</string>
+    <string name="settings_contact_birthdays_description">ସାରାଦିନ ଇଭେଣ୍ଟ ଭାବରେ ଦେଖାଯାଏ।</string>
     <string name="settings_contact_anniversaries">ସମ୍ପର୍କ ବାର୍ଷିକୀ</string>
-    <string name="settings_contact_anniversaries_description">ଫୋନ ସମ୍ପର୍କରୁ ବାର୍ଷିକୀକୁ ସାରାଦିନ କ୍ୟାଲେଣ୍ଡର ଇଭେଣ୍ଟ ଭାବରେ ଦେଖାନ୍ତୁ।</string>
+    <string name="settings_contact_anniversaries_description">ସାରାଦିନ ଇଭେଣ୍ଟ ଭାବରେ ଦେଖାଯାଏ।</string>
     <string name="settings_anniversary_reminder">ବାର୍ଷିକୀ ରିମାଇଣ୍ଡର</string>
     <string name="settings_calendar_color">କ୍ୟାଲେଣ୍ଡର ରଙ୍ଗ</string>
     <string name="settings_default_reminder">ଡିଫଲ୍ଟ ରିମାଇଣ୍ଡର</string>
@@ -626,12 +625,8 @@
     <string name="account_detail_section_sync">ସିଙ୍କ</string>
     <string name="account_detail_section_calendars">କ୍ୟାଲେଣ୍ଡର</string>
     <string name="account_detail_section_account">ଆକାଉଣ୍ଟ</string>
-    <string name="account_detail_enabled">ଚାଲୁ</string>
-    <string name="account_detail_enabled_subtitle">ଏହି ଆକାଉଣ୍ଟକୁ ସ୍ୱୟଂଚାଳିତ ସିଙ୍କ କରନ୍ତୁ</string>
     <string name="account_detail_sync_calendar">କ୍ୟାଲେଣ୍ଡର</string>
-    <string name="account_detail_sync_calendar_subtitle">ଏହି ଆକାଉଣ୍ଟର କ୍ୟାଲେଣ୍ଡରଗୁଡ଼ିକ ସିଙ୍କ କରନ୍ତୁ</string>
     <string name="account_detail_sync_contacts">ଯୋଗାଯୋଗ</string>
-    <string name="account_detail_sync_contacts_subtitle">ଏହି ଆକାଉଣ୍ଟର ଯୋଗାଯୋଗ ସିଙ୍କ କରନ୍ତୁ</string>
     <string name="account_detail_contacts_permission_needed">ଯୋଗାଯୋଗ ଅନୁମତି ବନ୍ଦ ଅଛି। ଯୋଗାଯୋଗ ସିଙ୍କ ଜାରି ରଖିବାକୁ ଆକ୍ସେସ ଦିଅନ୍ତୁ।</string>
     <string name="account_detail_contacts_grant">ଆକ୍ସେସ ଦିଅନ୍ତୁ</string>
     <string name="contact_sync_enabled_for">%1$s ପାଇଁ ଯୋଗାଯୋଗ ସିଙ୍କ ହେଉଛି</string>
@@ -779,11 +774,9 @@
     <string name="settings_multiday_in_allday_strip_info">ଏକ ଦିନରୁ ଅଧିକ ସମୟ ଧରି ଚାଲୁଥିବା ସମୟ-ନିର୍ଦ୍ଧାରିତ ଘଟଣାଗୁଡ଼ିକୁ ସମୟ ଗ୍ରିଡ଼ ପରିବର୍ତ୍ତେ ସାପ୍ତାହିକ ଦୃଶ୍ୟର ଉପର ଭାଗରେ ଥିବା ପୂର୍ଣ୍ଣ ଦିନ ପଟିରେ ଦେଖାନ୍ତୁ। ପ୍ରତିଦିନ ସେଗୁଡ଼ିକୁ ସମୟ ଗ୍ରିଡ଼ରେ ରଖିବାକୁ ବନ୍ଦ କରନ୍ତୁ।</string>
     <string name="settings_show_declined">ପ୍ରତ୍ୟାଖ୍ୟାନ କରାଯାଇଥିବା ଇଭେଣ୍ଟ ଦେଖାନ୍ତୁ</string>
     <string name="settings_widget_event_limit">ୱିଜେଟ ଇଭେଣ୍ଟ ସୀମା</string>
-    <string name="settings_widget_event_limit_hint">ୱିଜେଟରେ ଦିନକୁ ଦେଖାଯାଉଥିବା ସର୍ବାଧିକ ଇଭେଣ୍ଟ</string>
     <string name="settings_detailed_widget_rows">ବିସ୍ତୃତ ୱିଜେଟ ଧାଡ଼ି</string>
-    <string name="settings_detailed_widget_rows_info">ସଂକ୍ଷିପ୍ତ ଏକ ଧାଡ଼ି, କିମ୍ବା ସମାପ୍ତି ସମୟ ସହିତ ବିସ୍ତୃତ ଦୁଇ ଧାଡ଼ି।</string>
+    <string name="settings_detailed_widget_rows_info">ଅନ୍ ଥିଲେ, ୱିଜେଟର ପ୍ରତ୍ୟେକ ଏଣ୍ଟ୍ରି ସମାପ୍ତି ସମୟ ସହିତ ଦୁଇ ଧାଡ଼ିରେ ଦେଖାଯାଏ। ଅଫ୍ ଥିଲେ, ଏକ ସଂକ୍ଷିପ୍ତ ଧାଡ଼ିରେ।</string>
     <string name="settings_sync_lookback">ସିଙ୍କ ଲୁକବ୍ୟାକ</string>
-    <string name="settings_sync_lookback_hint">କେତେ ପଛକୁ ଇଭେଣ୍ଟ ସିଙ୍କ କରିବେ</string>
     <string name="settings_change_notifications">ପରିବର୍ତ୍ତନ ବିଜ୍ଞପ୍ତି</string>
     <string name="settings_change_notifications_info">ପୃଷ୍ଠଭୂମି ସିଙ୍କ ଆପଣଙ୍କ ଇଭେଣ୍ଟରେ ପରିବର୍ତ୍ତନ ପାଇଲେ ଏକ ବିଜ୍ଞପ୍ତି ପଠାଏ। iCloud ଏବଂ CalDAV କ୍ୟାଲେଣ୍ଡର ପାଇଁ କାମ କରେ।</string>
     <string name="settings_calendar_notifications">କ୍ୟାଲେଣ୍ଡର ବିଜ୍ଞପ୍ତି</string>
@@ -865,7 +858,7 @@
     <string name="label_tomorrow">ଆସନ୍ତାକାଲି</string>
     <string name="label_yesterday">ଗତକାଲି</string>
     <string name="label_device_calendars">ଡିଭାଇସ କ୍ୟାଲେଣ୍ଡର</string>
-    <string name="label_default_calendar_hint">ନୂଆ ଇଭେଣ୍ଟ ଏହି କ୍ୟାଲେଣ୍ଡରରେ ତିଆରି ହେବ</string>
+    <string name="label_default_calendar_hint">ନୂଆ ଇଭେଣ୍ଟ ପାଇଁ</string>
     <string name="label_reminders_truncated">%1$d ଦେଖାଯାଉନାହିଁ (%2$d ମୋଟ, ସର୍ବାଧିକ %3$d ସମ୍ପାଦନାଯୋଗ୍ୟ)</string>
     <string name="label_found_events">ମିଳିଲା: %1$d ଇଭେଣ୍ଟ</string>
     <string name="settings_search_placeholder">ସେଟିଂସ ଖୋଜନ୍ତୁ…</string>
@@ -878,15 +871,16 @@
     <string name="status_hours_ago">%1$d ଘ. ପୂର୍ବେ</string>
 
     <!-- ==================== i18n: Device Calendars Sheet ==================== -->
-    <string name="device_calendars_intro">ଏହି ଡିଭାଇସରେ ଥିବା Google, Outlook ଏବଂ ସିଙ୍କ ଆପରୁ କ୍ୟାଲେଣ୍ଡର ଦେଖାନ୍ତୁ।</string>
-    <string name="device_calendars_show_switch">ଡିଭାଇସ କ୍ୟାଲେଣ୍ଡର ଦେଖାନ୍ତୁ</string>
+    <string name="device_calendars_intro">Google, Outlook ଏବଂ ଏହି ଡିଭାଇସର ଅନ୍ୟ ସିଙ୍କ ଆପରୁ।</string>
+    <string name="device_calendars_show_switch">ଚାଲୁ କରନ୍ତୁ</string>
+    <string name="cd_device_calendars_switch">ଡିଭାଇସ କ୍ୟାଲେଣ୍ଡର ଚାଲୁ କରନ୍ତୁ</string>
     <string name="device_calendars_access_off">KashCal ପାଇଁ କ୍ୟାଲେଣ୍ଡର ଆକ୍ସେସ ବନ୍ଦ ଅଛି।</string>
     <string name="device_calendars_pick_hint">ଦେଖାଇବାକୁ କ୍ୟାଲେଣ୍ଡର ବାଛନ୍ତୁ।</string>
     <string name="device_calendars_empty">କୌଣସି କ୍ୟାଲେଣ୍ଡର ମିଳିଲା ନାହିଁ।</string>
     <string name="device_calendars_local">ସ୍ଥାନୀୟ</string>
     <string name="device_calendars_read_only_calendar">କେବଳ ପଢ଼ିବା (କ୍ୟାଲେଣ୍ଡର କେବଳ ପଢ଼ିବା)</string>
     <string name="settings_sync_frequency">ସିଙ୍କ ଫ୍ରିକ୍ୱେନ୍ସି</string>
-    <string name="settings_sync_frequency_hint">ପୃଷ୍ଠଭୂମିରେ କେତେ ଥର ସିଙ୍କ କରିବେ</string>
+    <string name="settings_sync_frequency_hint">ପୃଷ୍ଠଭୂମିରେ</string>
 
     <!-- ==================== i18n: Drawer ==================== -->
     <string name="drawer_calendars">କ୍ୟାଲେଣ୍ଡର</string>

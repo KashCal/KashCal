@@ -205,7 +205,7 @@ private suspend fun createOnDevice(
     val master = group.masters.singleOrNull()
     val linked = master != null && (group.exceptions.isEmpty() || master.event.rrule != null)
     var result = IcsImportResult()
-    val standalone = if (linked && master != null) {
+    val standalone = if (linked) {
         val uid = if (action.freshUid) null else group.uid
         val created = if (file.isInvitation && uid != null && master.event.organizerEmail != null) {
             createInvitation(context, master, uid, repo, defaults)

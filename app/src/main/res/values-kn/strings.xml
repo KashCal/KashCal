@@ -201,8 +201,8 @@
     <string name="force_sync_confirm">%2$s ನಿಂದ %1$s ಮರು-ಡೌನ್‌ಲೋಡ್ ಮಾಡಿ. ಇನ್ನೂ ಸಿಂಕ್ ಆಗದ ಬದಲಾವಣೆಗಳು ಸುರಕ್ಷಿತವಾಗಿರುತ್ತವೆ.</string>
     <string name="action_start">ಪ್ರಾರಂಭಿಸಿ</string>
     <string name="settings_sync_history">ಸಿಂಕ್ ಇತಿಹಾಸ</string>
-    <string name="settings_sync_history_subtitle">ಸಿಂಕ್ ಸೆಷನ್‌ಗಳನ್ನು ನೋಡಿ (ಕೊನೆಯ 48 ಗಂಟೆಗಳು)</string>
-    <string name="settings_import_subtitle">ICS ಫೈಲ್‌ನಿಂದ ಈವೆಂಟ್‌ಗಳನ್ನು ಯಾವುದೇ ಕ್ಯಾಲೆಂಡರ್‌ಗೆ ಸೇರಿಸಿ</string>
+    <string name="settings_sync_history_subtitle">ಕೊನೆಯ 48 ಗಂಟೆಗಳು</string>
+    <string name="settings_import_subtitle">ICS ಫೈಲ್‌ನಿಂದ, ಯಾವುದೇ ಕ್ಯಾಲೆಂಡರ್‌ಗೆ</string>
     <string name="settings_birthday_reminder">ಹುಟ್ಟುಹಬ್ಬ ರಿಮೈಂಡರ್</string>
     <string name="settings_section_calendars">ಕ್ಯಾಲೆಂಡರ್‌ಗಳು &amp; ಖಾತೆಗಳು</string>
     <string name="settings_section_appearance">ಗೋಚರಿಕೆ</string>
@@ -244,9 +244,9 @@
 
     <!-- ==================== Backup &amp; Restore Settings ==================== -->
     <string name="backup_settings_label">ಸೆಟ್ಟಿಂಗ್‌ಗಳನ್ನು ಬ್ಯಾಕಪ್ ಮಾಡಿ</string>
-    <string name="backup_settings_subtitle">KashCal ಸಂರಚನೆಯನ್ನು JSON ಫೈಲ್‌ಗೆ ಉಳಿಸಿ</string>
+    <string name="backup_settings_subtitle">JSON ಫೈಲ್ ಆಗಿ</string>
     <string name="restore_settings_label">ಸೆಟ್ಟಿಂಗ್‌ಗಳನ್ನು ಮರುಸ್ಥಾಪಿಸಿ</string>
-    <string name="restore_settings_subtitle">ಬ್ಯಾಕಪ್ ಫೈಲ್‌ನಿಂದ KashCal ಸಂರಚನೆಯನ್ನು ಮರುಸ್ಥಾಪಿಸಿ</string>
+    <string name="restore_settings_subtitle">JSON ಬ್ಯಾಕಪ್ ಫೈಲ್‌ನಿಂದ</string>
     <string name="restore_confirm_title">ಬ್ಯಾಕಪ್ ಮರುಸ್ಥಾಪಿಸಬೇಕೆ?</string>
     <string name="restore_confirm_from">KashCal %1$s ನಿಂದ ಬ್ಯಾಕಪ್, %2$s</string>
     <string name="restore_confirm_message_prefs_only">ನಿಮ್ಮ ಆದ್ಯತೆಗಳನ್ನು ಆಮದು ಮಾಡಲಾಗುತ್ತದೆ.</string>
@@ -503,7 +503,6 @@
     <!-- ==================== Settings (Additional) ==================== -->
     <string name="settings_default_calendar">ಡೀಫಾಲ್ಟ್ ಕ್ಯಾಲೆಂಡರ್</string>
     <string name="settings_default_event_length">ಡೀಫಾಲ್ಟ್ ಈವೆಂಟ್ ಅವಧಿ</string>
-    <string name="settings_default_event_length_hint">ಹೊಸ ಈವೆಂಟ್‌ಗಳಿಗೆ ಡೀಫಾಲ್ಟ್ ಅವಧಿ</string>
     <string name="settings_timed_event_alert">ಸಮಯ ನಿಗದಿತ ಈವೆಂಟ್ ಎಚ್ಚರಿಕೆ</string>
     <string name="settings_all_day_event_alert">ದಿನವಿಡೀ ಈವೆಂಟ್ ಎಚ್ಚರಿಕೆ</string>
     <string name="settings_custom_alert_value">ಕಸ್ಟಮ್ (%1$s)</string>
@@ -531,7 +530,7 @@
     <string name="action_fetch_calendar">ಕ್ಯಾಲೆಂಡರ್ ಪಡೆಯಿರಿ</string>
     <string name="action_import_from_file">ಫೈಲ್‌ನಿಂದ ಈವೆಂಟ್‌ಗಳನ್ನು ಆಮದು ಮಾಡಿ</string>
     <string name="settings_export_calendars">ಕ್ಯಾಲೆಂಡರ್‌ಗಳನ್ನು ರಫ್ತು ಮಾಡಿ</string>
-    <string name="settings_export_calendars_subtitle">ಕ್ಯಾಲೆಂಡರ್ ಅನ್ನು ICS ಫೈಲ್ ಆಗಿ ಉಳಿಸಿ</string>
+    <string name="settings_export_calendars_subtitle">ICS ಫೈಲ್ ಆಗಿ</string>
     <string name="export_calendar_no_events">ಈವೆಂಟ್‌ಗಳಿಲ್ಲ</string>
     <string name="export_calendar_preparing">ತಯಾರಿ ನಡೆಯುತ್ತಿದೆ…</string>
     <string name="cd_export_calendar">%1$s ರಫ್ತು ಮಾಡಿ</string>
@@ -607,9 +606,9 @@
     <string name="birthdays_section_title">ಹುಟ್ಟುಹಬ್ಬಗಳು</string>
     <string name="anniversaries_section_title">ವಾರ್ಷಿಕೋತ್ಸವಗಳು</string>
     <string name="settings_contact_birthdays">ಸಂಪರ್ಕ ಹುಟ್ಟುಹಬ್ಬಗಳು</string>
-    <string name="settings_contact_birthdays_description">ಫೋನ್ ಸಂಪರ್ಕಗಳಿಂದ ಹುಟ್ಟುಹಬ್ಬಗಳನ್ನು ದಿನವಿಡೀ ಕ್ಯಾಲೆಂಡರ್ ಈವೆಂಟ್‌ಗಳಾಗಿ ತೋರಿಸಿ.</string>
+    <string name="settings_contact_birthdays_description">ದಿನವಿಡೀ ಈವೆಂಟ್‌ಗಳಾಗಿ ತೋರಿಸಲಾಗುತ್ತದೆ.</string>
     <string name="settings_contact_anniversaries">ಸಂಪರ್ಕ ವಾರ್ಷಿಕೋತ್ಸವಗಳು</string>
-    <string name="settings_contact_anniversaries_description">ಫೋನ್ ಸಂಪರ್ಕಗಳಿಂದ ವಾರ್ಷಿಕೋತ್ಸವಗಳನ್ನು ದಿನವಿಡೀ ಕ್ಯಾಲೆಂಡರ್ ಈವೆಂಟ್‌ಗಳಾಗಿ ತೋರಿಸಿ.</string>
+    <string name="settings_contact_anniversaries_description">ದಿನವಿಡೀ ಈವೆಂಟ್‌ಗಳಾಗಿ ತೋರಿಸಲಾಗುತ್ತದೆ.</string>
     <string name="settings_anniversary_reminder">ವಾರ್ಷಿಕೋತ್ಸವ ರಿಮೈಂಡರ್</string>
     <string name="settings_calendar_color">ಕ್ಯಾಲೆಂಡರ್ ಬಣ್ಣ</string>
     <string name="settings_default_reminder">ಡೀಫಾಲ್ಟ್ ರಿಮೈಂಡರ್</string>
@@ -626,12 +625,8 @@
     <string name="account_detail_section_sync">ಸಿಂಕ್</string>
     <string name="account_detail_section_calendars">ಕ್ಯಾಲೆಂಡರ್‌ಗಳು</string>
     <string name="account_detail_section_account">ಖಾತೆ</string>
-    <string name="account_detail_enabled">ಆನ್</string>
-    <string name="account_detail_enabled_subtitle">ಈ ಖಾತೆಯನ್ನು ಸ್ವಯಂಚಾಲಿತವಾಗಿ ಸಿಂಕ್ ಮಾಡಿ</string>
     <string name="account_detail_sync_calendar">ಕ್ಯಾಲೆಂಡರ್</string>
-    <string name="account_detail_sync_calendar_subtitle">ಈ ಖಾತೆಯ ಕ್ಯಾಲೆಂಡರ್‌ಗಳನ್ನು ಸಿಂಕ್ ಮಾಡಿ</string>
     <string name="account_detail_sync_contacts">ಸಂಪರ್ಕಗಳು</string>
-    <string name="account_detail_sync_contacts_subtitle">ಈ ಖಾತೆಯ ಸಂಪರ್ಕಗಳನ್ನು ಸಿಂಕ್ ಮಾಡಿ</string>
     <string name="account_detail_contacts_permission_needed">ಸಂಪರ್ಕ ಅನುಮತಿ ಆಫ್ ಆಗಿದೆ. ಸಂಪರ್ಕ ಸಿಂಕ್ ಮುಂದುವರಿಸಲು ಪ್ರವೇಶ ನೀಡಿ.</string>
     <string name="account_detail_contacts_grant">ಪ್ರವೇಶ ನೀಡಿ</string>
     <string name="contact_sync_enabled_for">%1$s ಗಾಗಿ ಸಂಪರ್ಕಗಳನ್ನು ಸಿಂಕ್ ಮಾಡಲಾಗುತ್ತಿದೆ</string>
@@ -779,11 +774,9 @@
     <string name="settings_multiday_in_allday_strip_info">ಒಂದು ದಿನಕ್ಕಿಂತ ಹೆಚ್ಚು ಕಾಲ ಇರುವ ಸಮಯ-ನಿಗದಿತ ಈವೆಂಟ್\'ಗಳನ್ನು ಸಮಯ ಗ್ರಿಡ್\'ನ ಬದಲು ವಾರದ ವೀಕ್ಷಣೆಯ ಮೇಲ್ಭಾಗದಲ್ಲಿರುವ ಪೂರ್ಣ ದಿನದ ಪಟ್ಟಿಯಲ್ಲಿ ತೋರಿಸಿ. ಪ್ರತಿ ದಿನ ಅವುಗಳನ್ನು ಸಮಯ ಗ್ರಿಡ್\'ನಲ್ಲಿ ಇರಿಸಲು ಆಫ್ ಮಾಡಿ.</string>
     <string name="settings_show_declined">ತಿರಸ್ಕರಿಸಿದ ಈವೆಂಟ್‌ಗಳನ್ನು ತೋರಿಸಿ</string>
     <string name="settings_widget_event_limit">ವಿಜೆಟ್ ಈವೆಂಟ್ ಮಿತಿ</string>
-    <string name="settings_widget_event_limit_hint">ವಿಜೆಟ್‌ಗಳಲ್ಲಿ ದಿನಕ್ಕೆ ತೋರಿಸುವ ಗರಿಷ್ಠ ಈವೆಂಟ್‌ಗಳು</string>
     <string name="settings_detailed_widget_rows">ವಿವರವಾದ ವಿಜೆಟ್ ಸಾಲುಗಳು</string>
-    <string name="settings_detailed_widget_rows_info">ಸಂಕ್ಷಿಪ್ತ ಒಂದೇ ಸಾಲು, ಅಥವಾ ಅಂತ್ಯ ಸಮಯದೊಂದಿಗೆ ವಿವರವಾದ ಎರಡು ಸಾಲುಗಳು.</string>
+    <string name="settings_detailed_widget_rows_info">ಆನ್ ಆಗಿದ್ದಾಗ, ವಿಜೆಟ್‌ನ ಪ್ರತಿ ನಮೂದು ಅಂತ್ಯ ಸಮಯದೊಂದಿಗೆ ಎರಡು ಸಾಲುಗಳಲ್ಲಿ ಕಾಣುತ್ತದೆ. ಆಫ್ ಆಗಿದ್ದಾಗ, ಒಂದೇ ಸಂಕ್ಷಿಪ್ತ ಸಾಲಿನಲ್ಲಿ.</string>
     <string name="settings_sync_lookback">ಸಿಂಕ್ ಲುಕ್‌ಬ್ಯಾಕ್</string>
-    <string name="settings_sync_lookback_hint">ಎಷ್ಟು ಹಿಂದಿನವರೆಗೆ ಈವೆಂಟ್‌ಗಳನ್ನು ಸಿಂಕ್ ಮಾಡಬೇಕು</string>
     <string name="settings_change_notifications">ಬದಲಾವಣೆ ಅಧಿಸೂಚನೆಗಳು</string>
     <string name="settings_change_notifications_info">ಹಿನ್ನೆಲೆ ಸಿಂಕ್ ನಿಮ್ಮ ಈವೆಂಟ್‌ಗಳಲ್ಲಿ ಬದಲಾವಣೆಗಳನ್ನು ಕಂಡುಕೊಂಡಾಗ ಅಧಿಸೂಚನೆಯನ್ನು ಕಳುಹಿಸುತ್ತದೆ. iCloud ಮತ್ತು CalDAV ಕ್ಯಾಲೆಂಡರ್‌ಗಳಿಗೆ ಕಾರ್ಯನಿರ್ವಹಿಸುತ್ತದೆ.</string>
     <string name="settings_calendar_notifications">ಕ್ಯಾಲೆಂಡರ್ ಅಧಿಸೂಚನೆಗಳು</string>
@@ -865,7 +858,7 @@
     <string name="label_tomorrow">ನಾಳೆ</string>
     <string name="label_yesterday">ನಿನ್ನೆ</string>
     <string name="label_device_calendars">ಸಾಧನ ಕ್ಯಾಲೆಂಡರ್‌ಗಳು</string>
-    <string name="label_default_calendar_hint">ಹೊಸ ಈವೆಂಟ್‌ಗಳನ್ನು ಈ ಕ್ಯಾಲೆಂಡರ್‌ನಲ್ಲಿ ರಚಿಸಲಾಗುತ್ತದೆ</string>
+    <string name="label_default_calendar_hint">ಹೊಸ ಈವೆಂಟ್‌ಗಳಿಗಾಗಿ</string>
     <string name="label_reminders_truncated">%1$d ತೋರಿಸಿಲ್ಲ (%2$d ಒಟ್ಟು, ಗರಿಷ್ಠ %3$d ಬದಲಾಯಿಸಬಹುದು)</string>
     <string name="label_found_events">ಕಂಡುಬಂದವು: %1$d ಈವೆಂಟ್‌ಗಳು</string>
     <string name="settings_search_placeholder">ಸೆಟ್ಟಿಂಗ್‌ಗಳನ್ನು ಹುಡುಕಿ…</string>
@@ -878,15 +871,16 @@
     <string name="status_hours_ago">%1$d ಗಂ. ಹಿಂದೆ</string>
 
     <!-- ==================== i18n: Device Calendars Sheet ==================== -->
-    <string name="device_calendars_intro">ಈ ಸಾಧನದಲ್ಲಿರುವ Google, Outlook ಮತ್ತು ಸಿಂಕ್ ಆ್ಯಪ್‌ಗಳ ಕ್ಯಾಲೆಂಡರ್‌ಗಳನ್ನು ತೋರಿಸಿ.</string>
-    <string name="device_calendars_show_switch">ಸಾಧನ ಕ್ಯಾಲೆಂಡರ್‌ಗಳನ್ನು ತೋರಿಸಿ</string>
+    <string name="device_calendars_intro">Google, Outlook ಮತ್ತು ಈ ಸಾಧನದಲ್ಲಿನ ಇತರ ಸಿಂಕ್ ಆ್ಯಪ್‌ಗಳಿಂದ.</string>
+    <string name="device_calendars_show_switch">ಆನ್ ಮಾಡಿ</string>
+    <string name="cd_device_calendars_switch">ಸಾಧನ ಕ್ಯಾಲೆಂಡರ್‌ಗಳನ್ನು ಆನ್ ಮಾಡಿ</string>
     <string name="device_calendars_access_off">KashCal ಗಾಗಿ ಕ್ಯಾಲೆಂಡರ್ ಪ್ರವೇಶ ಆಫ್ ಆಗಿದೆ.</string>
     <string name="device_calendars_pick_hint">ತೋರಿಸಬೇಕಾದ ಕ್ಯಾಲೆಂಡರ್‌ಗಳನ್ನು ಆಯ್ಕೆಮಾಡಿ.</string>
     <string name="device_calendars_empty">ಯಾವುದೇ ಕ್ಯಾಲೆಂಡರ್‌ಗಳು ಕಂಡುಬಂದಿಲ್ಲ.</string>
     <string name="device_calendars_local">ಸ್ಥಳೀಯ</string>
     <string name="device_calendars_read_only_calendar">ಓದಲು ಮಾತ್ರ (ಕ್ಯಾಲೆಂಡರ್ ಓದಲು-ಮಾತ್ರ)</string>
     <string name="settings_sync_frequency">ಸಿಂಕ್ ಆವರ್ತನ</string>
-    <string name="settings_sync_frequency_hint">ಹಿನ್ನೆಲೆಯಲ್ಲಿ ಎಷ್ಟು ಬಾರಿ ಸಿಂಕ್ ಮಾಡಬೇಕು</string>
+    <string name="settings_sync_frequency_hint">ಹಿನ್ನೆಲೆಯಲ್ಲಿ</string>
 
     <!-- ==================== i18n: Drawer ==================== -->
     <string name="drawer_calendars">ಕ್ಯಾಲೆಂಡರ್‌ಗಳು</string>

@@ -1108,7 +1108,7 @@ class OkHttpCalDavClient : CalDavClient {
                         // event. Servers (iCloud) also 403 a body they dislike; the body then
                         // usually holds a precondition or error element with details.
                         val existingUrl = response.header("Location")
-                        val body = response.body?.string().orEmpty().take(2000)
+                        val body = response.body.string().take(2000)
                         if (existingUrl != null) {
                             Log.w(TAG, "createEvent 403 UID conflict at $existingUrl; body=$body")
                             CalDavResult.error(403, "UID conflict: event already exists at $existingUrl")

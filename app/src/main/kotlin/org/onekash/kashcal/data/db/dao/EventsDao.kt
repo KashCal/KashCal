@@ -121,25 +121,6 @@ interface EventsDao {
     @Query("SELECT * FROM events WHERE uid = :uid")
     suspend fun getByUid(uid: String): List<Event>
 
-    /**
-     * Finds an event by import_id (`{uid}` for a master, `{uid}:RECID:{datetime}` for an
-     * exception) within a calendar.
-     *
-     * @deprecated Look exceptions up with [getExceptionByUidAndInstanceTime]: UID plus
-     * RECURRENCE-ID is how RFC 5545 identifies them. Nothing in the app calls this.
-     */
-    @Deprecated(
-        message = "Use getExceptionByUidAndInstanceTime for exception lookup",
-        replaceWith = ReplaceWith("getExceptionByUidAndInstanceTime(uid, calendarId, originalInstanceTime)")
-    )
-    @Query("""
-        SELECT * FROM events
-        WHERE import_id = :importId
-        AND calendar_id = :calendarId
-        LIMIT 1
-    """)
-    suspend fun findByImportId(importId: String, calendarId: Long): Event?
-
     /** Returns a series in [calendarId]: the master first, then its exceptions by instance time. */
     @Query("""
         SELECT * FROM events

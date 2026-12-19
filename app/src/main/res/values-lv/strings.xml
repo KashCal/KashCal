@@ -201,8 +201,8 @@
     <string name="force_sync_confirm">Lejupielādēt no jauna %1$s no %2$s. Nesinhronizētās izmaiņas paliek.</string>
     <string name="action_start">Sākt</string>
     <string name="settings_sync_history">Sinhronizācijas vēsture</string>
-    <string name="settings_sync_history_subtitle">Skatīt sinhronizācijas sesijas (pēdējās 48 stundas)</string>
-    <string name="settings_import_subtitle">Pievienot notikumus no ICS faila jebkuram kalendāram</string>
+    <string name="settings_sync_history_subtitle">Pēdējās 48 stundas</string>
+    <string name="settings_import_subtitle">No ICS faila, jebkuram kalendāram</string>
     <string name="settings_birthday_reminder">Dzimšanas dienas atgādinājums</string>
     <string name="settings_section_calendars">Kalendāri un konti</string>
     <string name="settings_section_appearance">Izskats</string>
@@ -244,9 +244,9 @@
 
     <!-- ==================== Backup &amp; Restore Settings ==================== -->
     <string name="backup_settings_label">Dublēt iestatījumus</string>
-    <string name="backup_settings_subtitle">Saglabāt KashCal konfigurāciju JSON failā</string>
+    <string name="backup_settings_subtitle">Kā JSON fails</string>
     <string name="restore_settings_label">Atjaunot iestatījumus</string>
-    <string name="restore_settings_subtitle">Atjaunot KashCal konfigurāciju no dublējuma faila</string>
+    <string name="restore_settings_subtitle">No JSON dublējuma faila</string>
     <string name="restore_confirm_title">Atjaunot dublējumu?</string>
     <string name="restore_confirm_from">KashCal %1$s dublējums, %2$s</string>
     <string name="restore_confirm_message_prefs_only">Jūsu iestatījumi tiks importēti.</string>
@@ -504,7 +504,6 @@
     <!-- ==================== Settings (Additional) ==================== -->
     <string name="settings_default_calendar">Noklusējuma kalendārs</string>
     <string name="settings_default_event_length">Noklusējuma notikuma garums</string>
-    <string name="settings_default_event_length_hint">Noklusējuma ilgums jauniem notikumiem</string>
     <string name="settings_timed_event_alert">Notikuma ar laiku brīdinājums</string>
     <string name="settings_all_day_event_alert">Visas dienas notikuma brīdinājums</string>
     <string name="settings_custom_alert_value">Pielāgots (%1$s)</string>
@@ -532,7 +531,7 @@
     <string name="action_fetch_calendar">Ielādēt kalendāru</string>
     <string name="action_import_from_file">Importēt notikumus no faila</string>
     <string name="settings_export_calendars">Eksportēt kalendārus</string>
-    <string name="settings_export_calendars_subtitle">Saglabāt kalendāru kā ICS failu</string>
+    <string name="settings_export_calendars_subtitle">Kā ICS fails</string>
     <string name="export_calendar_no_events">Nav notikumu</string>
     <string name="export_calendar_preparing">Gatavo…</string>
     <string name="cd_export_calendar">Eksportēt %1$s</string>
@@ -608,9 +607,9 @@
     <string name="birthdays_section_title">Dzimšanas dienas</string>
     <string name="anniversaries_section_title">Jubilejas</string>
     <string name="settings_contact_birthdays">Kontaktu dzimšanas dienas</string>
-    <string name="settings_contact_birthdays_description">Rādīt dzimšanas dienas no tālruņa kontaktiem kā visas dienas kalendāra notikumus.</string>
+    <string name="settings_contact_birthdays_description">Tiek rādīti kā visas dienas notikumi.</string>
     <string name="settings_contact_anniversaries">Kontaktu jubilejas</string>
-    <string name="settings_contact_anniversaries_description">Rādīt jubilejas no tālruņa kontaktiem kā visas dienas kalendāra notikumus.</string>
+    <string name="settings_contact_anniversaries_description">Tiek rādīti kā visas dienas notikumi.</string>
     <string name="settings_anniversary_reminder">Jubilejas atgādinājums</string>
     <string name="settings_calendar_color">Kalendāra krāsa</string>
     <string name="settings_default_reminder">Noklusējuma atgādinājums</string>
@@ -627,12 +626,8 @@
     <string name="account_detail_section_sync">SINHRONIZĀCIJA</string>
     <string name="account_detail_section_calendars">KALENDĀRI</string>
     <string name="account_detail_section_account">KONTS</string>
-    <string name="account_detail_enabled">Iespējots</string>
-    <string name="account_detail_enabled_subtitle">Automātiski sinhronizēt šo kontu</string>
     <string name="account_detail_sync_calendar">Kalendārs</string>
-    <string name="account_detail_sync_calendar_subtitle">Sinhronizēt šī konta kalendārus</string>
     <string name="account_detail_sync_contacts">Kontakti</string>
-    <string name="account_detail_sync_contacts_subtitle">Sinhronizēt šī konta kontaktus</string>
     <string name="account_detail_contacts_permission_needed">Piekļuve kontaktiem ir izslēgta. Piešķir piekļuvi, lai kontakti turpinātu sinhronizēties.</string>
     <string name="account_detail_contacts_grant">Piešķirt piekļuvi</string>
     <string name="contact_sync_enabled_for">Tiek sinhronizēti %1$s kontakti</string>
@@ -789,11 +784,9 @@
     <string name="settings_multiday_in_allday_strip_info">Rādīt notikumus ar laiku, kas ilgst vairāk par vienu dienu, visas dienas joslā nedēļas skata augšdaļā, nevis laika režģī. Izslēdziet, lai tie paliktu laika režģī katru dienu.</string>
     <string name="settings_show_declined">Rādīt noraidītos notikumus</string>
     <string name="settings_widget_event_limit">Logrīka notikumu limits</string>
-    <string name="settings_widget_event_limit_hint">Maksimālais notikumu skaits dienā logrīkos</string>
     <string name="settings_detailed_widget_rows">Detalizētas logrīka rindas</string>
-    <string name="settings_detailed_widget_rows_info">Kompakta viena rinda vai detalizētas divas rindas ar beigu laiku.</string>
+    <string name="settings_detailed_widget_rows_info">Kad ieslēgts, katrs logrīka ieraksts aizņem divas rindas ar beigu laiku. Kad izslēgts, vienu kompaktu rindu.</string>
     <string name="settings_sync_lookback">Sinhronizācijas atskats</string>
-    <string name="settings_sync_lookback_hint">Cik senus notikumus sinhronizēt</string>
     <string name="settings_change_notifications">Paziņojumi par izmaiņām</string>
     <string name="settings_change_notifications_info">Nosūta paziņojumu, kad fona sinhronizācija atrod izmaiņas tavos notikumos. Darbojas ar iCloud un CalDAV kalendāriem.</string>
     <string name="settings_calendar_notifications">Kalendāru paziņojumi</string>
@@ -876,7 +869,7 @@
     <string name="label_tomorrow">Rīt</string>
     <string name="label_yesterday">Vakar</string>
     <string name="label_device_calendars">Ierīces kalendāri</string>
-    <string name="label_default_calendar_hint">Jauni notikumi tiks veidoti šajā kalendārā</string>
+    <string name="label_default_calendar_hint">Jauniem notikumiem</string>
     <string name="label_reminders_truncated">%1$d nav rādīti (%2$d kopā, maks. %3$d rediģējami)</string>
     <string name="label_found_events">Atrasti: %1$d notikumi</string>
     <string name="settings_search_placeholder">Meklēt iestatījumos…</string>
@@ -889,15 +882,16 @@
     <string name="status_hours_ago">pirms %1$d st</string>
 
     <!-- ==================== i18n: Device Calendars Sheet ==================== -->
-    <string name="device_calendars_intro">Rādi Google, Outlook un sinhronizācijas lietotņu kalendārus šajā ierīcē.</string>
-    <string name="device_calendars_show_switch">Rādīt ierīces kalendārus</string>
+    <string name="device_calendars_intro">No Google, Outlook un citām sinhronizācijas lietotnēm šajā ierīcē.</string>
+    <string name="device_calendars_show_switch">Iespējot</string>
+    <string name="cd_device_calendars_switch">Iespējot ierīces kalendārus</string>
     <string name="device_calendars_access_off">KashCal piekļuve kalendāram ir izslēgta.</string>
     <string name="device_calendars_pick_hint">Izvēlies, kurus kalendārus rādīt.</string>
     <string name="device_calendars_empty">Kalendāri netika atrasti.</string>
     <string name="device_calendars_local">Lokāls</string>
     <string name="device_calendars_read_only_calendar">Tikai lasāms (kalendārs ir tikai lasāms)</string>
     <string name="settings_sync_frequency">Sinhronizācijas biežums</string>
-    <string name="settings_sync_frequency_hint">Cik bieži sinhronizēt fonā</string>
+    <string name="settings_sync_frequency_hint">Fonā</string>
 
     <!-- ==================== i18n: Drawer ==================== -->
     <string name="drawer_calendars">Kalendāri</string>

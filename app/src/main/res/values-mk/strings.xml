@@ -201,8 +201,8 @@
     <string name="force_sync_confirm">Повторно преземање на %1$s од %2$s. Промените што сè уште не се синхронизирани се чуваат.</string>
     <string name="action_start">Започни</string>
     <string name="settings_sync_history">Историја на синхронизација</string>
-    <string name="settings_sync_history_subtitle">Преглед на сесии за синхронизација (последни 48 часа)</string>
-    <string name="settings_import_subtitle">Додај настани од ICS датотека во кој било календар</string>
+    <string name="settings_sync_history_subtitle">Последни 48 часа</string>
+    <string name="settings_import_subtitle">Од ICS датотека, во кој било календар</string>
     <string name="settings_birthday_reminder">Потсетник за роденден</string>
     <string name="settings_section_calendars">Календари и сметки</string>
     <string name="settings_section_appearance">Изглед</string>
@@ -244,9 +244,9 @@
 
     <!-- ==================== Backup &amp; Restore Settings ==================== -->
     <string name="backup_settings_label">Направи резервна копија на поставките</string>
-    <string name="backup_settings_subtitle">Зачувај ја конфигурацијата на KashCal во JSON датотека</string>
+    <string name="backup_settings_subtitle">Како JSON датотека</string>
     <string name="restore_settings_label">Врати поставки</string>
-    <string name="restore_settings_subtitle">Врати ја конфигурацијата на KashCal од резервна копија</string>
+    <string name="restore_settings_subtitle">Од резервна JSON датотека</string>
     <string name="restore_confirm_title">Да се врати резервната копија?</string>
     <string name="restore_confirm_from">Резервна копија од KashCal %1$s, %2$s</string>
     <string name="restore_confirm_message_prefs_only">Вашите поставки ќе бидат увезени.</string>
@@ -503,7 +503,6 @@
     <!-- ==================== Settings (Additional) ==================== -->
     <string name="settings_default_calendar">Стандарден календар</string>
     <string name="settings_default_event_length">Стандардно траење на настан</string>
-    <string name="settings_default_event_length_hint">Стандардно траење за нови настани</string>
     <string name="settings_timed_event_alert">Предупредување за настан со време</string>
     <string name="settings_all_day_event_alert">Предупредување за целодневен настан</string>
     <string name="settings_custom_alert_value">Прилагодено (%1$s)</string>
@@ -531,7 +530,7 @@
     <string name="action_fetch_calendar">Преземи календар</string>
     <string name="action_import_from_file">Увези настани од датотека</string>
     <string name="settings_export_calendars">Извези календари</string>
-    <string name="settings_export_calendars_subtitle">Зачувај календар како ICS датотека</string>
+    <string name="settings_export_calendars_subtitle">Како ICS датотека</string>
     <string name="export_calendar_no_events">Нема настани</string>
     <string name="export_calendar_preparing">Подготовка…</string>
     <string name="cd_export_calendar">Извези %1$s</string>
@@ -607,9 +606,9 @@
     <string name="birthdays_section_title">Родендени</string>
     <string name="anniversaries_section_title">Годишнини</string>
     <string name="settings_contact_birthdays">Родендени на контакти</string>
-    <string name="settings_contact_birthdays_description">Прикажи родендени од телефонски контакти како целодневни настани.</string>
+    <string name="settings_contact_birthdays_description">Се прикажуваат како целодневни настани.</string>
     <string name="settings_contact_anniversaries">Годишнини на контакти</string>
-    <string name="settings_contact_anniversaries_description">Прикажи годишнини од телефонски контакти како целодневни настани.</string>
+    <string name="settings_contact_anniversaries_description">Се прикажуваат како целодневни настани.</string>
     <string name="settings_anniversary_reminder">Потсетник за годишнина</string>
     <string name="settings_calendar_color">Боја на календарот</string>
     <string name="settings_default_reminder">Стандарден потсетник</string>
@@ -626,12 +625,8 @@
     <string name="account_detail_section_sync">СИНХРОНИЗАЦИЈА</string>
     <string name="account_detail_section_calendars">КАЛЕНДАРИ</string>
     <string name="account_detail_section_account">СМЕТКА</string>
-    <string name="account_detail_enabled">Овозможено</string>
-    <string name="account_detail_enabled_subtitle">Автоматска синхронизација на оваа сметка</string>
     <string name="account_detail_sync_calendar">Календар</string>
-    <string name="account_detail_sync_calendar_subtitle">Синхронизирајте ги календарите на оваа сметка</string>
     <string name="account_detail_sync_contacts">Контакти</string>
-    <string name="account_detail_sync_contacts_subtitle">Синхронизирајте ги контактите на оваа сметка</string>
     <string name="account_detail_contacts_permission_needed">Дозволата за Контакти е исклучена. Дозволете пристап за да продолжи синхронизацијата на контактите.</string>
     <string name="account_detail_contacts_grant">Дозволи пристап</string>
     <string name="contact_sync_enabled_for">Контактите за %1$s се синхронизираат</string>
@@ -779,11 +774,9 @@
     <string name="settings_multiday_in_allday_strip_info">Прикажи настани со време што траат подолго од еден ден во лентата за цел ден на врвот на неделниот приказ, наместо во временската мрежа. Исклучете за да ги задржите во временската мрежа секој ден.</string>
     <string name="settings_show_declined">Прикажи одбиени настани</string>
     <string name="settings_widget_event_limit">Ограничување на настани за виџет</string>
-    <string name="settings_widget_event_limit_hint">Најмногу настани прикажани дневно во виџетите</string>
     <string name="settings_detailed_widget_rows">Детални редови во виџетот</string>
-    <string name="settings_detailed_widget_rows_info">Компактен единечен ред или детални два реда со времето на завршување.</string>
+    <string name="settings_detailed_widget_rows_info">Кога е вклучено, секој запис во виџетот зафаќа два реда со времето на завршување. Кога е исклучено, еден компактен ред.</string>
     <string name="settings_sync_lookback">Период за синхронизација наназад</string>
-    <string name="settings_sync_lookback_hint">Колку наназад да се синхронизираат настаните</string>
     <string name="settings_change_notifications">Известувања за промени</string>
     <string name="settings_change_notifications_info">Испраќа известување кога синхронизацијата во позадина ќе пронајде промени во вашите настани. Работи за календари на iCloud и CalDAV.</string>
     <string name="settings_calendar_notifications">Известувања за календари</string>
@@ -865,7 +858,7 @@
     <string name="label_tomorrow">Утре</string>
     <string name="label_yesterday">Вчера</string>
     <string name="label_device_calendars">Календари на уредот</string>
-    <string name="label_default_calendar_hint">Новите настани ќе се создаваат во овој календар</string>
+    <string name="label_default_calendar_hint">За нови настани</string>
     <string name="label_reminders_truncated">%1$d не се прикажани (%2$d вкупно, макс. %3$d уредливи)</string>
     <string name="label_found_events">Пронајдени: %1$d настани</string>
     <string name="settings_search_placeholder">Пребарај поставки…</string>
@@ -878,15 +871,16 @@
     <string name="status_hours_ago">пред %1$d ч</string>
 
     <!-- ==================== i18n: Device Calendars Sheet ==================== -->
-    <string name="device_calendars_intro">Прикажете ги календарите од Google, Outlook и апликациите за синхронизација на овој уред.</string>
-    <string name="device_calendars_show_switch">Прикажување на календарите на уредот</string>
+    <string name="device_calendars_intro">Од Google, Outlook и други апликации за синхронизација на овој уред.</string>
+    <string name="device_calendars_show_switch">Овозможи</string>
+    <string name="cd_device_calendars_switch">Овозможи ги календарите на уредот</string>
     <string name="device_calendars_access_off">Пристапот до календарот за KashCal е исклучен.</string>
     <string name="device_calendars_pick_hint">Изберете календари за прикажување.</string>
     <string name="device_calendars_empty">Не се пронајдени календари.</string>
     <string name="device_calendars_local">Локален</string>
     <string name="device_calendars_read_only_calendar">Само за читање (календарот е само за читање)</string>
     <string name="settings_sync_frequency">Честота на синхронизација</string>
-    <string name="settings_sync_frequency_hint">Колку често да се синхронизира во заднина</string>
+    <string name="settings_sync_frequency_hint">Во заднина</string>
 
     <!-- ==================== i18n: Drawer ==================== -->
     <string name="drawer_calendars">Календари</string>

@@ -201,8 +201,8 @@
     <string name="force_sync_confirm">Volver a descargar %1$s de %2$s. Se conservan los cambios aún no sincronizados.</string>
     <string name="action_start">Iniciar</string>
     <string name="settings_sync_history">Historial de sincronización</string>
-    <string name="settings_sync_history_subtitle">Ver sesiones de sincronización (últimas 48 horas)</string>
-    <string name="settings_import_subtitle">Añade eventos desde un archivo ICS a cualquier calendario</string>
+    <string name="settings_sync_history_subtitle">Últimas 48 horas</string>
+    <string name="settings_import_subtitle">Desde un archivo ICS, a cualquier calendario</string>
     <string name="settings_birthday_reminder">Recordatorio de cumpleaños</string>
     <string name="settings_section_calendars">Calendarios y cuentas</string>
     <string name="settings_section_appearance">Apariencia</string>
@@ -244,9 +244,9 @@
 
     <!-- ==================== Backup &amp; Restore Settings ==================== -->
     <string name="backup_settings_label">Hacer copia de seguridad de los ajustes</string>
-    <string name="backup_settings_subtitle">Guarda la configuración de KashCal en un archivo JSON</string>
+    <string name="backup_settings_subtitle">Como archivo JSON</string>
     <string name="restore_settings_label">Restaurar ajustes</string>
-    <string name="restore_settings_subtitle">Restaura la configuración de KashCal desde un archivo de copia de seguridad</string>
+    <string name="restore_settings_subtitle">Desde un archivo JSON de copia de seguridad</string>
     <string name="restore_confirm_title">¿Restaurar copia de seguridad?</string>
     <string name="restore_confirm_from">Copia de seguridad de KashCal %1$s, %2$s</string>
     <string name="restore_confirm_message_prefs_only">Se importarán tus preferencias.</string>
@@ -504,7 +504,6 @@
     <!-- ==================== Settings (Additional) ==================== -->
     <string name="settings_default_calendar">Calendario predeterminado</string>
     <string name="settings_default_event_length">Duración predeterminada del evento</string>
-    <string name="settings_default_event_length_hint">Duración predeterminada de los nuevos eventos</string>
     <string name="settings_timed_event_alert">Alerta de evento con hora</string>
     <string name="settings_all_day_event_alert">Alerta de evento de todo el día</string>
     <string name="settings_custom_alert_value">Personalizado (%1$s)</string>
@@ -532,7 +531,7 @@
     <string name="action_fetch_calendar">Obtener calendario</string>
     <string name="action_import_from_file">Importar eventos desde archivo</string>
     <string name="settings_export_calendars">Exportar calendarios</string>
-    <string name="settings_export_calendars_subtitle">Guarda un calendario como archivo ICS</string>
+    <string name="settings_export_calendars_subtitle">Como archivo ICS</string>
     <string name="export_calendar_no_events">Sin eventos</string>
     <string name="export_calendar_preparing">Preparando…</string>
     <string name="cd_export_calendar">Exportar %1$s</string>
@@ -608,9 +607,9 @@
     <string name="birthdays_section_title">Cumpleaños</string>
     <string name="anniversaries_section_title">Aniversarios</string>
     <string name="settings_contact_birthdays">Cumpleaños de contactos</string>
-    <string name="settings_contact_birthdays_description">Muestra los cumpleaños de tus contactos del teléfono como eventos de todo el día.</string>
+    <string name="settings_contact_birthdays_description">Se muestran como eventos de todo el día.</string>
     <string name="settings_contact_anniversaries">Aniversarios de contactos</string>
-    <string name="settings_contact_anniversaries_description">Muestra los aniversarios de tus contactos del teléfono como eventos de todo el día.</string>
+    <string name="settings_contact_anniversaries_description">Se muestran como eventos de todo el día.</string>
     <string name="settings_anniversary_reminder">Recordatorio de aniversario</string>
     <string name="settings_calendar_color">Color del calendario</string>
     <string name="settings_default_reminder">Recordatorio predeterminado</string>
@@ -627,12 +626,8 @@
     <string name="account_detail_section_sync">SINCRONIZACIÓN</string>
     <string name="account_detail_section_calendars">CALENDARIOS</string>
     <string name="account_detail_section_account">CUENTA</string>
-    <string name="account_detail_enabled">Activado</string>
-    <string name="account_detail_enabled_subtitle">Sincronizar esta cuenta automáticamente</string>
     <string name="account_detail_sync_calendar">Calendario</string>
-    <string name="account_detail_sync_calendar_subtitle">Sincronizar los calendarios de esta cuenta</string>
     <string name="account_detail_sync_contacts">Contactos</string>
-    <string name="account_detail_sync_contacts_subtitle">Sincronizar los contactos de esta cuenta</string>
     <string name="account_detail_contacts_permission_needed">El permiso de Contactos está desactivado. Concede el acceso para seguir sincronizando los contactos.</string>
     <string name="account_detail_contacts_grant">Conceder acceso</string>
     <string name="contact_sync_enabled_for">Sincronizando contactos para %1$s</string>
@@ -782,11 +777,9 @@
     <string name="settings_multiday_in_allday_strip_info">Muestra los eventos con hora que abarcan más de un día en la franja de todo el día en la parte superior de la vista semanal, en lugar de en la cuadrícula horaria. Desactívalo para mantenerlos en la cuadrícula horaria cada día.</string>
     <string name="settings_show_declined">Mostrar eventos rechazados</string>
     <string name="settings_widget_event_limit">Límite de eventos del widget</string>
-    <string name="settings_widget_event_limit_hint">Máximo de eventos mostrados por día en los widgets</string>
     <string name="settings_detailed_widget_rows">Filas detalladas del widget</string>
-    <string name="settings_detailed_widget_rows_info">Una línea compacta o dos líneas detalladas con la hora de fin.</string>
+    <string name="settings_detailed_widget_rows_info">Activado, cada fila del widget ocupa dos líneas con la hora de fin. Desactivado, una línea compacta.</string>
     <string name="settings_sync_lookback">Periodo de sincronización hacia atrás</string>
-    <string name="settings_sync_lookback_hint">Hasta cuándo sincronizar eventos anteriores</string>
     <string name="settings_change_notifications">Notificaciones de cambios</string>
     <string name="settings_change_notifications_info">Envía una notificación cuando una sincronización en segundo plano encuentra cambios en tus eventos. Funciona con calendarios de iCloud y CalDAV.</string>
     <string name="settings_calendar_notifications">Notificaciones de calendarios</string>
@@ -868,7 +861,7 @@
     <string name="label_tomorrow">Mañana</string>
     <string name="label_yesterday">Ayer</string>
     <string name="label_device_calendars">Calendarios del dispositivo</string>
-    <string name="label_default_calendar_hint">Los nuevos eventos se crearán en este calendario</string>
+    <string name="label_default_calendar_hint">Para eventos nuevos</string>
     <string name="label_reminders_truncated">%1$d no mostrados (%2$d total, máx %3$d editables)</string>
     <string name="label_found_events">Encontrados: %1$d eventos</string>
     <string name="settings_search_placeholder">Buscar ajustes…</string>
@@ -881,15 +874,16 @@
     <string name="status_hours_ago">Hace %1$dh</string>
 
     <!-- ==================== i18n: Device Calendars Sheet ==================== -->
-    <string name="device_calendars_intro">Mostrar calendarios de Google, Outlook y apps de sincronización en este dispositivo.</string>
-    <string name="device_calendars_show_switch">Mostrar calendarios del dispositivo</string>
+    <string name="device_calendars_intro">De Google, Outlook y otras apps de sincronización de este dispositivo.</string>
+    <string name="device_calendars_show_switch">Activar</string>
+    <string name="cd_device_calendars_switch">Activar calendarios del dispositivo</string>
     <string name="device_calendars_access_off">El acceso al calendario está desactivado para KashCal.</string>
     <string name="device_calendars_pick_hint">Elige qué calendarios mostrar.</string>
     <string name="device_calendars_empty">No se han encontrado calendarios.</string>
     <string name="device_calendars_local">Local</string>
     <string name="device_calendars_read_only_calendar">Solo lectura (el calendario es de solo lectura)</string>
     <string name="settings_sync_frequency">Frecuencia de sincronización</string>
-    <string name="settings_sync_frequency_hint">Con qué frecuencia sincronizar en segundo plano</string>
+    <string name="settings_sync_frequency_hint">En segundo plano</string>
 
     <!-- ==================== i18n: Drawer ==================== -->
     <string name="drawer_calendars">Calendarios</string>

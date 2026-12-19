@@ -201,8 +201,8 @@
     <string name="force_sync_confirm">從%2$s重新下載%1$s。尚未同步的變更將保留。</string>
     <string name="action_start">開始</string>
     <string name="settings_sync_history">同步紀錄</string>
-    <string name="settings_sync_history_subtitle">查看同步工作階段（過去48小時）</string>
-    <string name="settings_import_subtitle">從 ICS 檔案將事件加入任一行事曆</string>
+    <string name="settings_sync_history_subtitle">過去 48 小時</string>
+    <string name="settings_import_subtitle">來自 ICS 檔案，可匯入任一行事曆</string>
     <string name="settings_birthday_reminder">生日提醒</string>
     <string name="settings_section_calendars">日曆與帳戶</string>
     <string name="settings_section_appearance">外觀</string>
@@ -244,9 +244,9 @@
 
     <!-- ==================== Backup &amp; Restore Settings ==================== -->
     <string name="backup_settings_label">備份設定</string>
-    <string name="backup_settings_subtitle">將開序曆設定儲存為 JSON 檔案</string>
+    <string name="backup_settings_subtitle">JSON 檔案</string>
     <string name="restore_settings_label">還原設定</string>
-    <string name="restore_settings_subtitle">從備份檔案還原開序曆設定</string>
+    <string name="restore_settings_subtitle">來自 JSON 備份檔案</string>
     <string name="restore_confirm_title">要還原備份嗎？</string>
     <string name="restore_confirm_from">來自 KashCal %1$s 的備份，%2$s</string>
     <string name="restore_confirm_message_prefs_only">將匯入您的偏好設定。</string>
@@ -502,7 +502,6 @@
     <!-- ==================== Settings (Additional) ==================== -->
     <string name="settings_default_calendar">預設行事曆</string>
     <string name="settings_default_event_length">預設事件時長</string>
-    <string name="settings_default_event_length_hint">新活動的預設時長</string>
     <string name="settings_timed_event_alert">定時活動提醒</string>
     <string name="settings_all_day_event_alert">全天活動提醒</string>
     <string name="settings_custom_alert_value">自訂 (%1$s)</string>
@@ -530,7 +529,7 @@
     <string name="action_fetch_calendar">取得行事曆</string>
     <string name="action_import_from_file">從檔案匯入事件</string>
     <string name="settings_export_calendars">匯出行事曆</string>
-    <string name="settings_export_calendars_subtitle">將行事曆儲存為 ICS 檔案</string>
+    <string name="settings_export_calendars_subtitle">ICS 檔案</string>
     <string name="export_calendar_no_events">沒有事件</string>
     <string name="export_calendar_preparing">準備中…</string>
     <string name="cd_export_calendar">匯出%1$s</string>
@@ -606,9 +605,9 @@
     <string name="birthdays_section_title">生日</string>
     <string name="anniversaries_section_title">紀念日</string>
     <string name="settings_contact_birthdays">聯絡人生日</string>
-    <string name="settings_contact_birthdays_description">將聯絡人的生日顯示為整天行事曆事件。</string>
+    <string name="settings_contact_birthdays_description">顯示為整天事件。</string>
     <string name="settings_contact_anniversaries">聯絡人紀念日</string>
-    <string name="settings_contact_anniversaries_description">將聯絡人的紀念日顯示為整天行事曆事件。</string>
+    <string name="settings_contact_anniversaries_description">顯示為整天事件。</string>
     <string name="settings_anniversary_reminder">紀念日提醒</string>
     <string name="settings_calendar_color">行事曆顏色</string>
     <string name="settings_default_reminder">預設提醒</string>
@@ -625,12 +624,8 @@
     <string name="account_detail_section_sync">同步</string>
     <string name="account_detail_section_calendars">行事曆</string>
     <string name="account_detail_section_account">帳號</string>
-    <string name="account_detail_enabled">已啟用</string>
-    <string name="account_detail_enabled_subtitle">自動同步此帳號</string>
     <string name="account_detail_sync_calendar">行事曆</string>
-    <string name="account_detail_sync_calendar_subtitle">同步此帳號的行事曆</string>
     <string name="account_detail_sync_contacts">聯絡人</string>
-    <string name="account_detail_sync_contacts_subtitle">同步此帳號的聯絡人</string>
     <string name="account_detail_contacts_permission_needed">聯絡人權限已關閉。請授予存取權限以繼續同步聯絡人。</string>
     <string name="account_detail_contacts_grant">授予存取權限</string>
     <string name="contact_sync_enabled_for">正在同步 %1$s 的聯絡人</string>
@@ -769,11 +764,9 @@
     <string name="settings_multiday_in_allday_strip_info">在週檢視頂部的全天列中顯示跨越多天的定時事件，而不是顯示在時間格線中。關閉此選項可讓它們每天保留在時間格線中。</string>
     <string name="settings_show_declined">顯示已拒絕的活動</string>
     <string name="settings_widget_event_limit">小工具事件上限</string>
-    <string name="settings_widget_event_limit_hint">小工具中每天顯示的最多事件數</string>
     <string name="settings_detailed_widget_rows">小工具詳細列</string>
-    <string name="settings_detailed_widget_rows_info">精簡單行顯示，或包含結束時間的詳細兩行顯示。</string>
+    <string name="settings_detailed_widget_rows_info">開啟後，小工具中的每個項目以兩行顯示並包含結束時間；關閉後，以精簡的單行顯示。</string>
     <string name="settings_sync_lookback">同步回溯範圍</string>
-    <string name="settings_sync_lookback_hint">同步事件的回溯時長</string>
     <string name="settings_change_notifications">變更通知</string>
     <string name="settings_change_notifications_info">背景同步偵測到事件有變更時傳送通知。適用於 iCloud 和 CalDAV 行事曆。</string>
     <string name="settings_calendar_notifications">行事曆通知</string>
@@ -854,7 +847,7 @@
     <string name="label_tomorrow">明天</string>
     <string name="label_yesterday">昨天</string>
     <string name="label_device_calendars">裝置行事曆</string>
-    <string name="label_default_calendar_hint">新事件將在此行事曆中建立</string>
+    <string name="label_default_calendar_hint">用於新事件</string>
     <string name="label_reminders_truncated">%1$d 個未顯示（共 %2$d 個，最多可編輯 %3$d 個）</string>
     <string name="label_found_events">找到：%1$d 個事件</string>
     <string name="settings_search_placeholder">搜尋設定…</string>
@@ -867,15 +860,16 @@
     <string name="status_hours_ago">%1$d 小時前</string>
 
     <!-- ==================== i18n: Device Calendars Sheet ==================== -->
-    <string name="device_calendars_intro">顯示此裝置上來自 Google、Outlook 和同步應用程式的行事曆。</string>
-    <string name="device_calendars_show_switch">顯示裝置行事曆</string>
+    <string name="device_calendars_intro">來自此裝置上的 Google、Outlook 和其他同步應用程式。</string>
+    <string name="device_calendars_show_switch">啟用</string>
+    <string name="cd_device_calendars_switch">啟用裝置行事曆</string>
     <string name="device_calendars_access_off">開序曆的行事曆存取權已關閉。</string>
     <string name="device_calendars_pick_hint">選擇要顯示的行事曆。</string>
     <string name="device_calendars_empty">找不到行事曆。</string>
     <string name="device_calendars_local">本機</string>
     <string name="device_calendars_read_only_calendar">唯讀（行事曆為唯讀）</string>
     <string name="settings_sync_frequency">同步頻率</string>
-    <string name="settings_sync_frequency_hint">背景同步的頻率</string>
+    <string name="settings_sync_frequency_hint">在背景</string>
 
     <!-- ==================== i18n: Drawer ==================== -->
     <string name="drawer_calendars">行事曆</string>

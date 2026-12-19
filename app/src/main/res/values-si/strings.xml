@@ -201,8 +201,8 @@
     <string name="force_sync_confirm">%2$s වෙතින් %1$s නැවත බාගන්න. තවමත් සමමුහුර්ත නොකළ වෙනස්කම් තබා ගනී.</string>
     <string name="action_start">ආරම්භ කරන්න</string>
     <string name="settings_sync_history">සමමුහුර්ත ඉතිහාසය</string>
-    <string name="settings_sync_history_subtitle">සමමුහුර්ත සැසි බලන්න (පසුගිය පැය 48)</string>
-    <string name="settings_import_subtitle">ICS ගොනුවකින් ඕනෑම දින දර්ශනයකට සිදුවීම් එකතු කරන්න</string>
+    <string name="settings_sync_history_subtitle">පසුගිය පැය 48</string>
+    <string name="settings_import_subtitle">ICS ගොනුවකින්, ඕනෑම දින දර්ශනයකට</string>
     <string name="settings_birthday_reminder">උපන්දින මතක්කිරීම</string>
     <string name="settings_section_calendars">දින දර්ශන &amp; ගිණුම්</string>
     <string name="settings_section_appearance">පෙනුම</string>
@@ -244,9 +244,9 @@
 
     <!-- ==================== Backup &amp; Restore Settings ==================== -->
     <string name="backup_settings_label">සැකසුම් උපස්ථ කරන්න</string>
-    <string name="backup_settings_subtitle">KashCal වින්‍යාසය JSON ගොනුවකට සුරකින්න</string>
+    <string name="backup_settings_subtitle">JSON ගොනුවක් ලෙස</string>
     <string name="restore_settings_label">සැකසුම් ප්‍රතිසාධනය කරන්න</string>
-    <string name="restore_settings_subtitle">උපස්ථ ගොනුවෙන් KashCal වින්‍යාසය ප්‍රතිසාධනය කරන්න</string>
+    <string name="restore_settings_subtitle">JSON උපස්ථ ගොනුවකින්</string>
     <string name="restore_confirm_title">උපස්ථය ප්‍රතිසාධනය කරන්නද?</string>
     <string name="restore_confirm_from">KashCal %1$s, %2$s වෙතින් උපස්ථය</string>
     <string name="restore_confirm_message_prefs_only">ඔබගේ මනාපයන් ආයාත කරනු ලැබේ.</string>
@@ -503,7 +503,6 @@
     <!-- ==================== Settings (Additional) ==================== -->
     <string name="settings_default_calendar">පෙරනිමි දින දර්ශනය</string>
     <string name="settings_default_event_length">පෙරනිමි සිදුවීම් කාලය</string>
-    <string name="settings_default_event_length_hint">නව සිදුවීම් සඳහා පෙරනිමි කාලසීමාව</string>
     <string name="settings_timed_event_alert">වේලාවකට නියමිත සිදුවීම් ඇඟවීම</string>
     <string name="settings_all_day_event_alert">මුළු දින සිදුවීම් ඇඟවීම</string>
     <string name="settings_custom_alert_value">අභිරුචි (%1$s)</string>
@@ -531,7 +530,7 @@
     <string name="action_fetch_calendar">දින දර්ශනය ලබාගන්න</string>
     <string name="action_import_from_file">ගොනුවෙන් සිදුවීම් ආයාත</string>
     <string name="settings_export_calendars">දින දර්ශන නිර්යාත කරන්න</string>
-    <string name="settings_export_calendars_subtitle">දින දර්ශනය ICS ගොනුවක් ලෙස සුරකින්න</string>
+    <string name="settings_export_calendars_subtitle">ICS ගොනුවක් ලෙස</string>
     <string name="export_calendar_no_events">සිදුවීම් නැත</string>
     <string name="export_calendar_preparing">සූදානම් වෙමින්…</string>
     <string name="cd_export_calendar">%1$s නිර්යාත කරන්න</string>
@@ -594,7 +593,7 @@
     <string name="holiday_catalog_validate_error">මෙම දින දර්ශනයට ළඟා විය නොහැකි විය. ඔබේ සම්බන්ධතාවය පරීක්ෂා කර නැවත උත්සාහ කරන්න.</string>
     <string name="holiday_catalog_attribution">Mozilla Thunderbird වෙතින් නිවාඩු දින දර්ශන, %1$s යටතේ බලපත්‍ර ලබා ඇත.</string>
     <string name="account_feeds_add">ගිණුමෙන් එකතු කරන්න</string>
-    <string name="account_feeds_note">ඔබේ iCloud සහ CalDAV ගිණුම්වල සුරකින ලද දින දර්ශන පෝෂණ ලැයිස්තුගත කරයි. දින දර්ශන පෝෂණ වෙත එකතු කිරීමට සක්‍රිය කරන්න.</string>
+    <string name="account_feeds_note">ඔබේ iCloud සහ CalDAV ගිණුම්වල සුරකින ලද දින දර්ශන පෝෂණ ලැයිස්තුගත කරයි. දින දර්ශන පෝෂණ වෙත එකතු කිරීමට එකක් සක්‍රිය කරන්න.</string>
     <string name="account_feeds_checking">පරීක්ෂා කරමින්…</string>
     <string name="account_feeds_none">දින දර්ශන පෝෂණ හමු නොවීය</string>
     <string name="account_feeds_failed">දින දර්ශන පෝෂණ පූරණය කළ නොහැකි විය</string>
@@ -607,9 +606,9 @@
     <string name="birthdays_section_title">උපන්දින</string>
     <string name="anniversaries_section_title">සංවත්සර</string>
     <string name="settings_contact_birthdays">සම්බන්ධතා උපන්දින</string>
-    <string name="settings_contact_birthdays_description">දුරකථන සම්බන්ධතාවලින් උපන්දින මුළු දින සිදුවීම් ලෙස පෙන්වන්න.</string>
+    <string name="settings_contact_birthdays_description">මුළු දින සිදුවීම් ලෙස පෙන්වයි.</string>
     <string name="settings_contact_anniversaries">සම්බන්ධතා සංවත්සර</string>
-    <string name="settings_contact_anniversaries_description">දුරකථන සම්බන්ධතාවලින් සංවත්සර මුළු දින සිදුවීම් ලෙස පෙන්වන්න.</string>
+    <string name="settings_contact_anniversaries_description">මුළු දින සිදුවීම් ලෙස පෙන්වයි.</string>
     <string name="settings_anniversary_reminder">සංවත්සර මතක්කිරීම</string>
     <string name="settings_calendar_color">දින දර්ශන වර්ණය</string>
     <string name="settings_default_reminder">පෙරනිමි මතක්කිරීම</string>
@@ -626,12 +625,8 @@
     <string name="account_detail_section_sync">සමමුහුර්තය</string>
     <string name="account_detail_section_calendars">දින දර්ශන</string>
     <string name="account_detail_section_account">ගිණුම</string>
-    <string name="account_detail_enabled">සක්‍රියයි</string>
-    <string name="account_detail_enabled_subtitle">මෙම ගිණුම ස්වයංක්‍රීයව සමමුහුර්ත කරන්න</string>
     <string name="account_detail_sync_calendar">දින දර්ශනය</string>
-    <string name="account_detail_sync_calendar_subtitle">මෙම ගිණුමේ දින දර්ශන සමමුහුර්ත කරන්න</string>
     <string name="account_detail_sync_contacts">සම්බන්ධතා</string>
-    <string name="account_detail_sync_contacts_subtitle">මෙම ගිණුමේ සම්බන්ධතා සමමුහුර්ත කරන්න</string>
     <string name="account_detail_contacts_permission_needed">සම්බන්ධතා අවසරය අක්‍රියයි. සම්බන්ධතා සමමුහුර්ත වෙමින් තබා ගැනීමට ප්‍රවේශය දෙන්න.</string>
     <string name="account_detail_contacts_grant">ප්‍රවේශය දෙන්න</string>
     <string name="contact_sync_enabled_for">%1$s සඳහා සම්බන්ධතා සමමුහුර්ත කරමින්</string>
@@ -779,11 +774,9 @@
     <string name="settings_multiday_in_allday_strip_info">එක් දිනකට වඩා පවතින කාල සටහන් සිදුවීම් කාල පැනලයට වඩා සතිපතා දර්ශනයේ ඉහළින් ඇති මුළු දින තීරුවේ පෙන්වන්න. ඒවා සෑම දිනකම කාල පැනලයේ තබා ගැනීමට අක්‍රිය කරන්න.</string>
     <string name="settings_show_declined">ප්‍රතික්ෂේප කළ සිදුවීම් පෙන්වන්න</string>
     <string name="settings_widget_event_limit">විජට් සිදුවීම් සීමාව</string>
-    <string name="settings_widget_event_limit_hint">විජට්වල දිනකට පෙන්වන උපරිම සිදුවීම් ගණන</string>
     <string name="settings_detailed_widget_rows">විස්තරාත්මක විජට් පේළි</string>
-    <string name="settings_detailed_widget_rows_info">සංයුක්ත තනි පේළියක්, හෝ අවසන් වේලාව සහිත විස්තරාත්මක පේළි දෙකක්.</string>
+    <string name="settings_detailed_widget_rows_info">සක්‍රිය විට, විජට්හි සෑම ඇතුළත් කිරීමක්ම අවසන් වේලාව සමඟ පේළි දෙකකින් පෙන්වයි. අක්‍රිය විට, එක් සංයුක්ත පේළියකින්.</string>
     <string name="settings_sync_lookback">සමමුහුර්ත ආපසු බැලීම</string>
-    <string name="settings_sync_lookback_hint">සිදුවීම් කොපමණ පසුපසට සමමුහුර්ත කරනවාද</string>
     <string name="settings_change_notifications">වෙනස්කම් දැනුම්දීම්</string>
     <string name="settings_change_notifications_info">පසුබිම් සමමුහුර්තයක් ඔබේ සිදුවීම්වල වෙනස්කම් සොයාගත් විට දැනුම්දීමක් යවයි. iCloud සහ CalDAV දිනදර්ශන සඳහා ක්‍රියා කරයි.</string>
     <string name="settings_calendar_notifications">දින දර්ශන දැනුම්දීම්</string>
@@ -865,7 +858,7 @@
     <string name="label_tomorrow">හෙට</string>
     <string name="label_yesterday">ඊයේ</string>
     <string name="label_device_calendars">උපාංග දින දර්ශන</string>
-    <string name="label_default_calendar_hint">නව සිදුවීම් මෙම දින දර්ශනයේ සාදනු ඇත</string>
+    <string name="label_default_calendar_hint">නව සිදුවීම් සඳහා</string>
     <string name="label_reminders_truncated">%1$d නොපෙන්වයි (%2$d මුළු, උපරිම %3$d සංස්කරණය කළ හැකි)</string>
     <string name="label_found_events">හමු විය: සිදුවීම් %1$d</string>
     <string name="settings_search_placeholder">සැකසීම් සොයන්න…</string>
@@ -878,15 +871,16 @@
     <string name="status_hours_ago">පැය %1$d කට පෙර</string>
 
     <!-- ==================== i18n: Device Calendars Sheet ==================== -->
-    <string name="device_calendars_intro">මෙම උපාංගයේ ඇති Google, Outlook සහ සමමුහුර්ත යෙදුම් වලින් දින දර්ශන පෙන්වන්න.</string>
-    <string name="device_calendars_show_switch">උපාංග දින දර්ශන පෙන්වන්න</string>
+    <string name="device_calendars_intro">මෙම උපාංගයේ ඇති Google, Outlook සහ වෙනත් සමමුහුර්ත යෙදුම් වලින්.</string>
+    <string name="device_calendars_show_switch">සක්‍රිය කරන්න</string>
+    <string name="cd_device_calendars_switch">උපාංග දින දර්ශන සක්‍රිය කරන්න</string>
     <string name="device_calendars_access_off">KashCal සඳහා දින දර්ශන ප්‍රවේශය අක්‍රියයි.</string>
     <string name="device_calendars_pick_hint">පෙන්වීමට දින දර්ශන තෝරන්න.</string>
     <string name="device_calendars_empty">දින දර්ශන හමු නොවීය.</string>
     <string name="device_calendars_local">දේශීය</string>
     <string name="device_calendars_read_only_calendar">කියවීමට පමණයි (කියවීමට පමණක් දින දර්ශනය)</string>
     <string name="settings_sync_frequency">සමමුහුර්ත වාරිකතාව</string>
-    <string name="settings_sync_frequency_hint">පසුබිමින් කොපමණ වාර ගණනක් සමමුහුර්ත කරනවාද</string>
+    <string name="settings_sync_frequency_hint">පසුබිමින්</string>
 
     <!-- ==================== i18n: Drawer ==================== -->
     <string name="drawer_calendars">දින දර්ශන</string>

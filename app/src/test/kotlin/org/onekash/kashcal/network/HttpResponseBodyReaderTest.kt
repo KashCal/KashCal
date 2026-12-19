@@ -154,7 +154,7 @@ class HttpResponseBodyReaderTest {
     }
 
     @Test
-    fun `readBoundedBytes returns empty array for a null body`() {
+    fun `readBoundedBytes returns empty array for an empty 204 body`() {
         // A 204 No Content has no body; must decode to an empty array, not throw.
         server.enqueue(MockResponse().setResponseCode(204))
         assertArrayEquals(ByteArray(0), get().readBoundedBytes(maxBytes = 1024))

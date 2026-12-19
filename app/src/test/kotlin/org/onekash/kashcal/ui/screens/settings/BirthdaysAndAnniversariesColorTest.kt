@@ -7,6 +7,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.test.assertCountEquals
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertWidthIsEqualTo
 import androidx.compose.ui.test.isToggleable
@@ -85,6 +86,12 @@ class BirthdaysAndAnniversariesColorTest {
         // The row is the first node with the color's name; an open grid repeats it in its footer.
         composeTestRule.onAllNodesWithText("Hot Pink")[0].performClick()
         composeTestRule.waitForIdle()
+    }
+
+    @Test
+    fun `birthdays and anniversaries each say they show as all-day events`() {
+        render()
+        composeTestRule.onAllNodesWithText("Shown as all-day events.").assertCountEquals(2)
     }
 
     @Test

@@ -201,8 +201,8 @@
     <string name="force_sync_confirm">Berriro jaitsi %1$s %2$s. Sinkronizatu gabeko aldaketak gordetzen dira.</string>
     <string name="action_start">Hasi</string>
     <string name="settings_sync_history">Sinkronizazio-historia</string>
-    <string name="settings_sync_history_subtitle">Sinkronizazio-saioak ikusi (azken 48 orduak)</string>
-    <string name="settings_import_subtitle">Gehitu ICS fitxategi bateko ekitaldiak edozein egutegitara</string>
+    <string name="settings_sync_history_subtitle">Azken 48 orduak</string>
+    <string name="settings_import_subtitle">ICS fitxategi batetik, edozein egutegitara</string>
     <string name="settings_birthday_reminder">Urtebetetze-gogorarazlea</string>
     <string name="settings_section_calendars">Egutegiak eta kontuak</string>
     <string name="settings_section_appearance">Itxura</string>
@@ -244,9 +244,9 @@
 
     <!-- ==================== Backup &amp; Restore Settings ==================== -->
     <string name="backup_settings_label">Egin ezarpenen babeskopia</string>
-    <string name="backup_settings_subtitle">Gorde KashCal-en konfigurazioa JSON fitxategi batean</string>
+    <string name="backup_settings_subtitle">JSON fitxategi gisa</string>
     <string name="restore_settings_label">Leheneratu ezarpenak</string>
-    <string name="restore_settings_subtitle">Leheneratu KashCal-en konfigurazioa babeskopia-fitxategi batetik</string>
+    <string name="restore_settings_subtitle">JSON babeskopia-fitxategi batetik</string>
     <string name="restore_confirm_title">Babeskopia leheneratu?</string>
     <string name="restore_confirm_from">KashCal %1$s-ren babeskopia, %2$s</string>
     <string name="restore_confirm_message_prefs_only">Zure hobespenak inportatuko dira.</string>
@@ -503,7 +503,6 @@
     <!-- ==================== Settings (Additional) ==================== -->
     <string name="settings_default_calendar">Egutegi lehenetsia</string>
     <string name="settings_default_event_length">Gertaeraren iraupena lehenetsia</string>
-    <string name="settings_default_event_length_hint">Gertaera berrien iraupen lehenetsia</string>
     <string name="settings_timed_event_alert">Orduduneko gertaeraren alerta</string>
     <string name="settings_all_day_event_alert">Egun osoko gertaeraren alerta</string>
     <string name="settings_custom_alert_value">Pertsonalizatua (%1$s)</string>
@@ -531,7 +530,7 @@
     <string name="action_fetch_calendar">Egutegia eskuratu</string>
     <string name="action_import_from_file">Inportatu ekitaldiak fitxategitik</string>
     <string name="settings_export_calendars">Esportatu egutegiak</string>
-    <string name="settings_export_calendars_subtitle">Gorde egutegia ICS fitxategi gisa</string>
+    <string name="settings_export_calendars_subtitle">ICS fitxategi gisa</string>
     <string name="export_calendar_no_events">Gertaerarik ez</string>
     <string name="export_calendar_preparing">Prestatzen…</string>
     <string name="cd_export_calendar">Esportatu %1$s</string>
@@ -607,9 +606,9 @@
     <string name="birthdays_section_title">Urtebetetzeak</string>
     <string name="anniversaries_section_title">Urteurrenak</string>
     <string name="settings_contact_birthdays">Kontaktuen urtebetetzeak</string>
-    <string name="settings_contact_birthdays_description">Erakutsi telefonoko kontaktuen urtebetetzeak egun osoko gertaera gisa.</string>
+    <string name="settings_contact_birthdays_description">Egun osoko gertaera gisa erakusten dira.</string>
     <string name="settings_contact_anniversaries">Kontaktuen urteurrenak</string>
-    <string name="settings_contact_anniversaries_description">Erakutsi telefonoko kontaktuen urteurrenak egun osoko gertaera gisa.</string>
+    <string name="settings_contact_anniversaries_description">Egun osoko gertaera gisa erakusten dira.</string>
     <string name="settings_anniversary_reminder">Urteurrenen gogorarazlea</string>
     <string name="settings_calendar_color">Egutegiaren kolorea</string>
     <string name="settings_default_reminder">Gogorarazle lehenetsia</string>
@@ -626,12 +625,8 @@
     <string name="account_detail_section_sync">SINKRONIZAZIOA</string>
     <string name="account_detail_section_calendars">EGUTEGIAK</string>
     <string name="account_detail_section_account">KONTUA</string>
-    <string name="account_detail_enabled">Gaituta</string>
-    <string name="account_detail_enabled_subtitle">Kontu hau automatikoki sinkronizatu</string>
     <string name="account_detail_sync_calendar">Egutegia</string>
-    <string name="account_detail_sync_calendar_subtitle">Sinkronizatu kontu honen egutegiak</string>
     <string name="account_detail_sync_contacts">Kontaktuak</string>
-    <string name="account_detail_sync_contacts_subtitle">Sinkronizatu kontu honen kontaktuak</string>
     <string name="account_detail_contacts_permission_needed">Kontaktuen baimena desaktibatuta dago. Eman sarbidea kontaktuak sinkronizatzen jarraitzeko.</string>
     <string name="account_detail_contacts_grant">Eman sarbidea</string>
     <string name="contact_sync_enabled_for">%1$s kontuaren kontaktuak sinkronizatzen</string>
@@ -779,11 +774,9 @@
     <string name="settings_multiday_in_allday_strip_info">Erakutsi egun bat baino gehiago irauten duten ordu-ekitaldiak asteko ikuspegiaren goiko aldeko egun osoko zerrendan, ordu-saretan erakutsi beharrean. Desaktibatu egunero ordu-saretan mantentzeko.</string>
     <string name="settings_show_declined">Erakutsi ezetsitako gertaerak</string>
     <string name="settings_widget_event_limit">Widget-eko gertaera-muga</string>
-    <string name="settings_widget_event_limit_hint">Widgetetan eguneko gehienez erakusten diren gertaerak</string>
     <string name="settings_detailed_widget_rows">Widget errenkada xehatuak</string>
-    <string name="settings_detailed_widget_rows_info">Lerro bakar trinkoa, edo bi lerro xehatu amaiera-orduarekin.</string>
+    <string name="settings_detailed_widget_rows_info">Aktibatuta, widgetaren errenkada bakoitzak bi lerro hartzen ditu amaiera-orduarekin. Desaktibatuta, lerro bakar trinkoa.</string>
     <string name="settings_sync_lookback">Sinkronizazio atzera-begirada</string>
-    <string name="settings_sync_lookback_hint">Zenbateraino atzera sinkronizatu gertaerak</string>
     <string name="settings_change_notifications">Aldaketen jakinarazpenak</string>
     <string name="settings_change_notifications_info">Atzeko planoko sinkronizazio batek zure gertaeretan aldaketak aurkitzen dituenean jakinarazpen bat bidaltzen du. iCloud eta CalDAV egutegiekin funtzionatzen du.</string>
     <string name="settings_calendar_notifications">Egutegiko jakinarazpenak</string>
@@ -865,7 +858,7 @@
     <string name="label_tomorrow">Bihar</string>
     <string name="label_yesterday">Atzo</string>
     <string name="label_device_calendars">Gailuko egutegiak</string>
-    <string name="label_default_calendar_hint">Gertaera berriak egutegi honetan sortuko dira</string>
+    <string name="label_default_calendar_hint">Gertaera berrientzat</string>
     <string name="label_reminders_truncated">%1$d erakutsi gabe (%2$d guztira, gehienez %3$d editagarri)</string>
     <string name="label_found_events">Aurkitutakoak: %1$d gertaera</string>
     <string name="settings_search_placeholder">Bilatu ezarpenetan…</string>
@@ -878,15 +871,16 @@
     <string name="status_hours_ago">Duela %1$dh</string>
 
     <!-- ==================== i18n: Device Calendars Sheet ==================== -->
-    <string name="device_calendars_intro">Erakutsi gailu honetako egutegiak: Google, Outlook eta sinkronizazio-aplikazioak.</string>
-    <string name="device_calendars_show_switch">Erakutsi gailuko egutegiak</string>
+    <string name="device_calendars_intro">Google, Outlook eta gailu honetako beste sinkronizazio-aplikazioetatik.</string>
+    <string name="device_calendars_show_switch">Gaitu</string>
+    <string name="cd_device_calendars_switch">Gailuko egutegiak gaitu</string>
     <string name="device_calendars_access_off">KashCal-en egutegirako sarbidea desaktibatuta dago.</string>
     <string name="device_calendars_pick_hint">Aukeratu erakutsi nahi dituzun egutegiak.</string>
     <string name="device_calendars_empty">Ez da egutegirik aurkitu.</string>
     <string name="device_calendars_local">Lokala</string>
     <string name="device_calendars_read_only_calendar">Irakurtzeko soilik (egutegia irakurtzeko soilik da)</string>
     <string name="settings_sync_frequency">Sinkronizazio-maiztasuna</string>
-    <string name="settings_sync_frequency_hint">Zenbatero sinkronizatu bigarren planoan</string>
+    <string name="settings_sync_frequency_hint">Bigarren planoan</string>
 
     <!-- ==================== i18n: Drawer ==================== -->
     <string name="drawer_calendars">Egutegiak</string>

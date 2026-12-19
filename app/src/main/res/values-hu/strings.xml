@@ -201,8 +201,8 @@
     <string name="force_sync_confirm">%1$s újratöltése %2$s. A még nem szinkronizált változtatások megmaradnak.</string>
     <string name="action_start">Indítás</string>
     <string name="settings_sync_history">Szinkronizálási előzmények</string>
-    <string name="settings_sync_history_subtitle">Szinkronizálási munkamenetek megtekintése (utolsó 48 óra)</string>
-    <string name="settings_import_subtitle">Események hozzáadása ICS fájlból bármelyik naptárhoz</string>
+    <string name="settings_sync_history_subtitle">Utolsó 48 óra</string>
+    <string name="settings_import_subtitle">ICS fájlból, bármelyik naptárba</string>
     <string name="settings_birthday_reminder">Születésnapi emlékeztető</string>
     <string name="settings_section_calendars">Naptárak és fiókok</string>
     <string name="settings_section_appearance">Megjelenés</string>
@@ -244,9 +244,9 @@
 
     <!-- ==================== Backup &amp; Restore Settings ==================== -->
     <string name="backup_settings_label">Beállítások mentése</string>
-    <string name="backup_settings_subtitle">A KashCal beállításainak mentése JSON fájlba</string>
+    <string name="backup_settings_subtitle">JSON fájlként</string>
     <string name="restore_settings_label">Beállítások visszaállítása</string>
-    <string name="restore_settings_subtitle">A KashCal beállításainak visszaállítása mentési fájlból</string>
+    <string name="restore_settings_subtitle">JSON mentési fájlból</string>
     <string name="restore_confirm_title">Visszaállítod a mentést?</string>
     <string name="restore_confirm_from">Mentés a KashCal %1$s verziójából, %2$s</string>
     <string name="restore_confirm_message_prefs_only">A beállításaid importálásra kerülnek.</string>
@@ -503,7 +503,6 @@
     <!-- ==================== Settings (Additional) ==================== -->
     <string name="settings_default_calendar">Alapértelmezett naptár</string>
     <string name="settings_default_event_length">Alapértelmezett eseményhossz</string>
-    <string name="settings_default_event_length_hint">Új események alapértelmezett hossza</string>
     <string name="settings_timed_event_alert">Időzített esemény értesítése</string>
     <string name="settings_all_day_event_alert">Egész napos esemény értesítése</string>
     <string name="settings_custom_alert_value">Egyéni (%1$s)</string>
@@ -531,7 +530,7 @@
     <string name="action_fetch_calendar">Naptár letöltése</string>
     <string name="action_import_from_file">Események importálása fájlból</string>
     <string name="settings_export_calendars">Naptárak exportálása</string>
-    <string name="settings_export_calendars_subtitle">Naptár mentése ICS fájlként</string>
+    <string name="settings_export_calendars_subtitle">ICS fájlként</string>
     <string name="export_calendar_no_events">Nincs esemény</string>
     <string name="export_calendar_preparing">Előkészítés…</string>
     <string name="cd_export_calendar">%1$s exportálása</string>
@@ -594,7 +593,7 @@
     <string name="holiday_catalog_validate_error">Nem sikerült elérni ezt a naptárt. Ellenőrizd a kapcsolatot, és próbáld újra.</string>
     <string name="holiday_catalog_attribution">Ünnepnaptárak a Mozilla Thunderbird forrásból, %1$s licenc alatt.</string>
     <string name="account_feeds_add">Hozzáadás fiókból</string>
-    <string name="account_feeds_note">Felsorolja az iCloud- és CalDAV-fiókjaidban mentett naptárhírcsatornákat. Kapcsold be, hogy hozzáadd a Naptárhírcsatornákhoz.</string>
+    <string name="account_feeds_note">Felsorolja az iCloud- és CalDAV-fiókjaidban mentett naptárhírcsatornákat. Kapcsold be valamelyiket, hogy hozzáadd a Naptárhírcsatornákhoz.</string>
     <string name="account_feeds_checking">Ellenőrzés…</string>
     <string name="account_feeds_none">Nem található naptárhírcsatorna</string>
     <string name="account_feeds_failed">Nem sikerült betölteni a naptárhírcsatornákat</string>
@@ -607,9 +606,9 @@
     <string name="birthdays_section_title">Születésnapok</string>
     <string name="anniversaries_section_title">Évfordulók</string>
     <string name="settings_contact_birthdays">Névjegy születésnapok</string>
-    <string name="settings_contact_birthdays_description">Születésnapok megjelenítése a telefon névjegyeiből egész napos naptáreseményekként.</string>
+    <string name="settings_contact_birthdays_description">Egész napos eseményként jelenik meg.</string>
     <string name="settings_contact_anniversaries">Névjegy évfordulók</string>
-    <string name="settings_contact_anniversaries_description">Évfordulók megjelenítése a telefon névjegyeiből egész napos naptáreseményekként.</string>
+    <string name="settings_contact_anniversaries_description">Egész napos eseményként jelenik meg.</string>
     <string name="settings_anniversary_reminder">Évfordulós emlékeztető</string>
     <string name="settings_calendar_color">Naptár szín</string>
     <string name="settings_default_reminder">Alapértelmezett emlékeztető</string>
@@ -626,12 +625,8 @@
     <string name="account_detail_section_sync">SZINKRONIZÁLÁS</string>
     <string name="account_detail_section_calendars">NAPTÁRAK</string>
     <string name="account_detail_section_account">FIÓK</string>
-    <string name="account_detail_enabled">Engedélyezve</string>
-    <string name="account_detail_enabled_subtitle">Fiók automatikus szinkronizálása</string>
     <string name="account_detail_sync_calendar">Naptár</string>
-    <string name="account_detail_sync_calendar_subtitle">A fiók naptárainak szinkronizálása</string>
     <string name="account_detail_sync_contacts">Névjegyek</string>
-    <string name="account_detail_sync_contacts_subtitle">A fiók névjegyeinek szinkronizálása</string>
     <string name="account_detail_contacts_permission_needed">A Névjegyek engedély ki van kapcsolva. Add meg a hozzáférést, hogy a névjegyek szinkronizálása folytatódjon.</string>
     <string name="account_detail_contacts_grant">Hozzáférés megadása</string>
     <string name="contact_sync_enabled_for">Névjegyek szinkronizálása ehhez: %1$s</string>
@@ -779,11 +774,9 @@
     <string name="settings_multiday_in_allday_strip_info">Az egynél több napig tartó, időponthoz kötött eseményeket az egész napos sávban jelenítse meg a heti nézet tetején, az időrács helyett. Kapcsolja ki, hogy minden nap az időrácsban maradjanak.</string>
     <string name="settings_show_declined">Visszautasított események megjelenítése</string>
     <string name="settings_widget_event_limit">Widget eseménykorlát</string>
-    <string name="settings_widget_event_limit_hint">Naponta megjelenő események maximális száma a modulokban</string>
     <string name="settings_detailed_widget_rows">Részletes modulsorok</string>
-    <string name="settings_detailed_widget_rows_info">Kompakt egy sor, vagy részletes két sor a befejezés idejével.</string>
+    <string name="settings_detailed_widget_rows_info">Bekapcsolva a widget minden eleme két sort foglal a befejezés idejével. Kikapcsolva egy kompakt sort.</string>
     <string name="settings_sync_lookback">Szinkronizálási visszatekintés</string>
-    <string name="settings_sync_lookback_hint">Milyen messzire szinkronizálja az eseményeket visszamenőleg</string>
     <string name="settings_change_notifications">Változásértesítések</string>
     <string name="settings_change_notifications_info">Értesítést küld, ha a háttérben futó szinkronizálás változásokat talál az eseményeidben. iCloud- és CalDAV-naptárakkal működik.</string>
     <string name="settings_calendar_notifications">Naptárértesítések</string>
@@ -865,7 +858,7 @@
     <string name="label_tomorrow">Holnap</string>
     <string name="label_yesterday">Tegnap</string>
     <string name="label_device_calendars">Eszköz naptárak</string>
-    <string name="label_default_calendar_hint">Az új események ebben a naptárban jönnek létre</string>
+    <string name="label_default_calendar_hint">Új eseményekhez</string>
     <string name="label_reminders_truncated">%1$d nem látható (%2$d összesen, max. %3$d szerkeszthető)</string>
     <string name="label_found_events">Találat: %1$d esemény</string>
     <string name="settings_search_placeholder">Beállítások keresése…</string>
@@ -878,15 +871,16 @@
     <string name="status_hours_ago">%1$d órája</string>
 
     <!-- ==================== i18n: Device Calendars Sheet ==================== -->
-    <string name="device_calendars_intro">Jelenítsd meg az eszköz naptárait: Google, Outlook és szinkronizáló alkalmazások.</string>
-    <string name="device_calendars_show_switch">Eszköz naptárak megjelenítése</string>
+    <string name="device_calendars_intro">Google, Outlook és más szinkronizáló alkalmazásokból ezen az eszközön.</string>
+    <string name="device_calendars_show_switch">Engedélyezés</string>
+    <string name="cd_device_calendars_switch">Eszköz naptárak: Engedélyezés</string>
     <string name="device_calendars_access_off">A KashCal naptárhozzáférése ki van kapcsolva.</string>
     <string name="device_calendars_pick_hint">Válaszd ki a megjelenítendő naptárakat.</string>
     <string name="device_calendars_empty">Nem található naptár.</string>
     <string name="device_calendars_local">Helyi</string>
     <string name="device_calendars_read_only_calendar">Csak olvasható (a naptár csak olvasható)</string>
     <string name="settings_sync_frequency">Szinkronizálási gyakoriság</string>
-    <string name="settings_sync_frequency_hint">Milyen gyakran szinkronizáljon a háttérben</string>
+    <string name="settings_sync_frequency_hint">A háttérben</string>
 
     <!-- ==================== i18n: Drawer ==================== -->
     <string name="drawer_calendars">Naptárak</string>

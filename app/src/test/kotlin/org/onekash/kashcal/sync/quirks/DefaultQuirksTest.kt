@@ -268,6 +268,28 @@ class DefaultQuirksTest {
     }
 
     @Test
+    fun `extractCalendars keeps a calendar collection at an inbox path`() {
+        // OpenTodo serves its Inbox task list at <home>/inbox/ as an ordinary VEVENT calendar
+        // (#473); the reply was captured from OpenTodo v1.18.0 with an Events app password.
+        val calendars = quirks.extractCalendars(
+            loadResource("caldav/resourcetype_proof/opentodo.xml"),
+            "http://localhost:26635",
+        )
+        assertEquals(listOf("Inbox"), calendars.map { it.displayName })
+        assertTrue(calendars.single().href.endsWith("/inbox/"))
+    }
+
+    @Test
+    fun `classifyCalendarProbe answers true for a calendar collection at a scheduling path`() {
+        // The probe must agree with the listing, or a listed calendar would be treated as gone.
+        val paths = listOf("/calendars/user/inbox/", "/calendars/user/outbox/", "/calendars/user/notifications/")
+        for (path in paths) {
+            val listing = radicaleListing(path, listOf("VEVENT"))
+            assertEquals(path, true, quirks.classifyCalendarProbe(listing, path))
+        }
+    }
+
+    @Test
     fun `extractCalendars leaves out a task-only list at a tasks path`() {
         val calendars = quirks.extractCalendars(
             radicaleListing("/calendars/user/tasks/", listOf("VTODO")),
@@ -681,71 +703,20 @@ END:VCALENDAR</cal:calendar-data>
     // ========== shouldSkipCalendar tests ==========
 
     @Test
-    fun `shouldSkipCalendar returns true for inbox`() {
-        assertTrue(quirks.shouldSkipCalendar("/user/inbox/", null))
-        assertTrue(quirks.shouldSkipCalendar("/calendars/INBOX/", null))
-    }
-
-    @Test
-    fun `shouldSkipCalendar returns true for outbox`() {
-        assertTrue(quirks.shouldSkipCalendar("/user/outbox/", null))
-    }
-
-    @Test
-    fun `shouldSkipCalendar does not skip a real calendar by its display name alone`() {
-        // A display name can't tell a task list apart: a real events calendar the user named
-        // "Tasks" or "Reminders" carries the <calendar> resourcetype and, when it advertises
-        // VEVENT, must surface. A task list is VTODO-only, which the VEVENT component gate in
-        // extractCalendars drops when the server advertises the component set; a name filter
-        // would only drop real calendars.
-        assertFalse(quirks.shouldSkipCalendar("/calendars/todo/", "Tasks"))
-        assertFalse(quirks.shouldSkipCalendar("/calendars/reminders-list/", "Reminders"))
-    }
-
-    @Test
-    fun `shouldSkipCalendar keeps a calendar whose path ends in tasks`() {
-        // A server may name a collection's path after what the creating client chose, so an
-        // events calendar can live at `.../Tasks/` (#421, Radicale). A task list is told apart
-        // by its component set in extractCalendars, never by its path.
-        assertFalse(quirks.shouldSkipCalendar("/calendars/user/tasks/", null))
-        assertFalse(quirks.shouldSkipCalendar("/calendars/user/tasks", null))
-        assertFalse(quirks.shouldSkipCalendar("/calendars/user/TASKS/", "Tasks"))
-        assertFalse(quirks.shouldSkipCalendar("/testuser1/Tasks/", "Tasks"))
-    }
-
-    @Test
-    fun `shouldSkipCalendar returns false for regular calendars`() {
-        assertFalse(quirks.shouldSkipCalendar("/calendars/user/personal/", "Personal"))
-        assertFalse(quirks.shouldSkipCalendar("/calendars/user/work/", "Work"))
-    }
-
-    @Test
-    fun `shouldSkipCalendar keeps a calendar whose path merely contains a reserved word as a substring`() {
-        // A reserved word must match only as a whole path segment, never as a substring of
-        // one, so a user's real calendar, or an account whose username embeds one of these
-        // words, survives discovery.
-        assertFalse(quirks.shouldSkipCalendar("/calendars/user/my-inbox-friends/", "My Inbox Friends"))
-        assertFalse(quirks.shouldSkipCalendar("/calendars/user/outbox-archive/", "Outbox Archive"))
-        assertFalse(quirks.shouldSkipCalendar("/calendars/notifications-events/personal/", "Personal"))
-        // Account whose username segment contains "inbox".
-        assertFalse(quirks.shouldSkipCalendar("/calendars/inboxman/work/", "Work"))
-    }
-
-    @Test
-    fun `shouldSkipCalendar keeps calendars of an account whose username segment is tasks`() {
-        assertFalse(quirks.shouldSkipCalendar("/calendars/tasks/personal/", "Personal"))
-        assertFalse(quirks.shouldSkipCalendar("/calendars/tasks/work/", "Work"))
-    }
-
-    @Test
-    fun `shouldSkipCalendar keeps a real calendar regardless of its display name`() {
-        // The display name never drives the skip: neither a substring ("Household tasks
-        // list") nor an exact match ("Tasks", "Reminders") drops a collection that
-        // carries <calendar>. VTODO-only lists are excluded by the VEVENT gate instead.
-        assertFalse(quirks.shouldSkipCalendar("/calendars/user/household/", "Household tasks list"))
-        assertFalse(quirks.shouldSkipCalendar("/calendars/user/mom/", "Reminders from Mom"))
-        assertFalse(quirks.shouldSkipCalendar("/calendars/user/todo/", "Tasks"))
-        assertFalse(quirks.shouldSkipCalendar("/calendars/user/rem/", "Reminders"))
+    fun `shouldSkipCalendar never skips by path or display name`() {
+        // Generic CalDAV leaves inclusion to the <calendar> resourcetype and the VEVENT
+        // component gate, so neither a scheduling word in the path nor a task-like name drops
+        // a collection (#421, #473).
+        val hrefs = listOf(
+            "/user/inbox/", "/calendars/INBOX/", "/user/outbox/",
+            "/calendars/user/notification/", "/calendars/user/notifications/",
+            "/calendars/user/my-inbox-friends/", "/calendars/inboxman/work/",
+            "/calendars/user/tasks/", "/calendars/tasks/personal/", "/calendars/user/personal/",
+        )
+        val names = listOf(null, "Inbox", "Tasks", "Reminders", "Household tasks list", "Personal")
+        for (href in hrefs) for (name in names) {
+            assertFalse("href='$href' name='$name'", quirks.shouldSkipCalendar(href, name))
+        }
     }
 
     // ========== isSyncTokenInvalid tests ==========

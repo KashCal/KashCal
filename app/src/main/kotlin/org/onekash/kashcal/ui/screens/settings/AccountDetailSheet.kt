@@ -139,7 +139,6 @@ fun AccountDetailSheet(
                 // Toggles the account's isEnabled flag.
                 SettingsToggleRow(
                     label = stringResource(R.string.account_detail_sync_calendar),
-                    subtitle = stringResource(R.string.account_detail_sync_calendar_subtitle),
                     checked = account.isEnabled,
                     onCheckedChange = { onToggleEnabled(it) }
                 )
@@ -148,7 +147,6 @@ fun AccountDetailSheet(
                 if (account.provider.supportsCardDAV) {
                     SettingsToggleRow(
                         label = stringResource(R.string.account_detail_sync_contacts),
-                        subtitle = stringResource(R.string.account_detail_sync_contacts_subtitle),
                         checked = account.contactSyncEnabled,
                         onCheckedChange = { onToggleContactSync(it) },
                         // Contact sync is still stabilizing.

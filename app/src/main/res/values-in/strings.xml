@@ -201,8 +201,8 @@
     <string name="force_sync_confirm">Unduh ulang %1$s dari %2$s. Perubahan yang belum disinkronkan tetap disimpan.</string>
     <string name="action_start">Mulai</string>
     <string name="settings_sync_history">Riwayat sinkronisasi</string>
-    <string name="settings_sync_history_subtitle">Lihat sesi sinkronisasi (48 jam terakhir)</string>
-    <string name="settings_import_subtitle">Tambahkan acara dari file ICS ke kalender mana pun</string>
+    <string name="settings_sync_history_subtitle">48 jam terakhir</string>
+    <string name="settings_import_subtitle">Dari file ICS, ke kalender mana pun</string>
     <string name="settings_birthday_reminder">Pengingat Ulang Tahun</string>
     <string name="settings_section_calendars">Kalender &amp; akun</string>
     <string name="settings_section_appearance">Tampilan</string>
@@ -244,9 +244,9 @@
 
     <!-- ==================== Backup &amp; Restore Settings ==================== -->
     <string name="backup_settings_label">Cadangkan pengaturan</string>
-    <string name="backup_settings_subtitle">Simpan konfigurasi KashCal ke file JSON</string>
+    <string name="backup_settings_subtitle">Sebagai file JSON</string>
     <string name="restore_settings_label">Pulihkan pengaturan</string>
-    <string name="restore_settings_subtitle">Pulihkan konfigurasi KashCal dari file cadangan</string>
+    <string name="restore_settings_subtitle">Dari file cadangan JSON</string>
     <string name="restore_confirm_title">Pulihkan cadangan?</string>
     <string name="restore_confirm_from">Cadangan dari KashCal %1$s, %2$s</string>
     <string name="restore_confirm_message_prefs_only">Preferensi Anda akan diimpor.</string>
@@ -502,7 +502,6 @@
     <!-- ==================== Settings (Additional) ==================== -->
     <string name="settings_default_calendar">Kalender Default</string>
     <string name="settings_default_event_length">Durasi Acara Default</string>
-    <string name="settings_default_event_length_hint">Durasi bawaan untuk acara baru</string>
     <string name="settings_timed_event_alert">Pengingat acara berwaktu</string>
     <string name="settings_all_day_event_alert">Pengingat acara sepanjang hari</string>
     <string name="settings_custom_alert_value">Kustom (%1$s)</string>
@@ -530,7 +529,7 @@
     <string name="action_fetch_calendar">Ambil Kalender</string>
     <string name="action_import_from_file">Impor acara dari file</string>
     <string name="settings_export_calendars">Ekspor kalender</string>
-    <string name="settings_export_calendars_subtitle">Simpan kalender sebagai file ICS</string>
+    <string name="settings_export_calendars_subtitle">Sebagai file ICS</string>
     <string name="export_calendar_no_events">Tidak ada acara</string>
     <string name="export_calendar_preparing">Menyiapkan…</string>
     <string name="cd_export_calendar">Ekspor %1$s</string>
@@ -593,7 +592,7 @@
     <string name="holiday_catalog_validate_error">Tidak dapat menjangkau kalender ini. Periksa koneksi Anda lalu coba lagi.</string>
     <string name="holiday_catalog_attribution">Kalender hari libur dari Mozilla Thunderbird, dilisensikan di bawah %1$s.</string>
     <string name="account_feeds_add">Tambah dari akun</string>
-    <string name="account_feeds_note">Menampilkan umpan kalender yang tersimpan di akun iCloud dan CalDAV Anda. Aktifkan untuk menambahkannya ke Umpan Kalender.</string>
+    <string name="account_feeds_note">Menampilkan umpan kalender yang tersimpan di akun iCloud dan CalDAV Anda. Aktifkan salah satunya untuk menambahkannya ke Umpan Kalender.</string>
     <string name="account_feeds_checking">Memeriksa…</string>
     <string name="account_feeds_none">Tidak ada umpan kalender ditemukan</string>
     <string name="account_feeds_failed">Tidak dapat memuat umpan kalender</string>
@@ -606,9 +605,9 @@
     <string name="birthdays_section_title">Ulang Tahun</string>
     <string name="anniversaries_section_title">Hari Jadi</string>
     <string name="settings_contact_birthdays">Ulang Tahun Kontak</string>
-    <string name="settings_contact_birthdays_description">Tampilkan ulang tahun dari kontak telepon sebagai acara sepanjang hari.</string>
+    <string name="settings_contact_birthdays_description">Ditampilkan sebagai acara sepanjang hari.</string>
     <string name="settings_contact_anniversaries">Hari Jadi Kontak</string>
-    <string name="settings_contact_anniversaries_description">Tampilkan hari jadi dari kontak telepon sebagai acara sepanjang hari.</string>
+    <string name="settings_contact_anniversaries_description">Ditampilkan sebagai acara sepanjang hari.</string>
     <string name="settings_anniversary_reminder">Pengingat Hari Jadi</string>
     <string name="settings_calendar_color">Warna Kalender</string>
     <string name="settings_default_reminder">Pengingat Default</string>
@@ -625,12 +624,8 @@
     <string name="account_detail_section_sync">SINKRONISASI</string>
     <string name="account_detail_section_calendars">KALENDER</string>
     <string name="account_detail_section_account">AKUN</string>
-    <string name="account_detail_enabled">Diaktifkan</string>
-    <string name="account_detail_enabled_subtitle">Sinkronkan akun ini secara otomatis</string>
     <string name="account_detail_sync_calendar">Kalender</string>
-    <string name="account_detail_sync_calendar_subtitle">Sinkronkan kalender akun ini</string>
     <string name="account_detail_sync_contacts">Kontak</string>
-    <string name="account_detail_sync_contacts_subtitle">Sinkronkan kontak akun ini</string>
     <string name="account_detail_contacts_permission_needed">Izin Kontak nonaktif. Berikan akses agar kontak tetap tersinkronisasi.</string>
     <string name="account_detail_contacts_grant">Berikan akses</string>
     <string name="contact_sync_enabled_for">Menyinkronkan kontak untuk %1$s</string>
@@ -769,11 +764,9 @@
     <string name="settings_multiday_in_allday_strip_info">Tampilkan acara berwaktu yang berlangsung lebih dari satu hari di strip sepanjang hari di bagian atas tampilan minggu, bukan di kisi waktu. Matikan untuk tetap menampilkannya di kisi waktu setiap hari.</string>
     <string name="settings_show_declined">Tampilkan acara yang ditolak</string>
     <string name="settings_widget_event_limit">Batas Acara Widget</string>
-    <string name="settings_widget_event_limit_hint">Jumlah acara terbanyak per hari di widget</string>
     <string name="settings_detailed_widget_rows">Baris widget terperinci</string>
-    <string name="settings_detailed_widget_rows_info">Baris tunggal ringkas, atau dua baris terperinci dengan waktu selesai.</string>
+    <string name="settings_detailed_widget_rows_info">Saat aktif, setiap entri widget memakai dua baris dengan waktu selesai. Saat nonaktif, satu baris ringkas.</string>
     <string name="settings_sync_lookback">Rentang Sinkronisasi Mundur</string>
-    <string name="settings_sync_lookback_hint">Seberapa jauh ke belakang menyinkronkan acara</string>
     <string name="settings_change_notifications">Notifikasi perubahan</string>
     <string name="settings_change_notifications_info">Mengirim notifikasi saat sinkronisasi latar belakang menemukan perubahan pada acara kamu. Berfungsi untuk kalender iCloud dan CalDAV.</string>
     <string name="settings_calendar_notifications">Notifikasi kalender</string>
@@ -854,7 +847,7 @@
     <string name="label_tomorrow">Besok</string>
     <string name="label_yesterday">Kemarin</string>
     <string name="label_device_calendars">Kalender Perangkat</string>
-    <string name="label_default_calendar_hint">Acara baru akan dibuat di kalender ini</string>
+    <string name="label_default_calendar_hint">Untuk acara baru</string>
     <string name="label_reminders_truncated">%1$d tidak ditampilkan (%2$d total, maks %3$d dapat diedit)</string>
     <string name="label_found_events">Ditemukan: %1$d acara</string>
     <string name="settings_search_placeholder">Cari pengaturan…</string>
@@ -867,15 +860,16 @@
     <string name="status_hours_ago">%1$dj lalu</string>
 
     <!-- ==================== i18n: Device Calendars Sheet ==================== -->
-    <string name="device_calendars_intro">Tampilkan kalender dari Google, Outlook, dan aplikasi sinkronisasi di perangkat ini.</string>
-    <string name="device_calendars_show_switch">Tampilkan kalender perangkat</string>
+    <string name="device_calendars_intro">Dari Google, Outlook, dan aplikasi sinkronisasi lain di perangkat ini.</string>
+    <string name="device_calendars_show_switch">Aktifkan</string>
+    <string name="cd_device_calendars_switch">Aktifkan kalender perangkat</string>
     <string name="device_calendars_access_off">Akses kalender nonaktif untuk KashCal.</string>
     <string name="device_calendars_pick_hint">Pilih kalender untuk ditampilkan.</string>
     <string name="device_calendars_empty">Kalender tidak ditemukan.</string>
     <string name="device_calendars_local">Lokal</string>
     <string name="device_calendars_read_only_calendar">Hanya-baca (kalender hanya-baca)</string>
     <string name="settings_sync_frequency">Frekuensi Sinkronisasi</string>
-    <string name="settings_sync_frequency_hint">Seberapa sering menyinkronkan di latar belakang</string>
+    <string name="settings_sync_frequency_hint">Di latar belakang</string>
 
     <!-- ==================== i18n: Drawer ==================== -->
     <string name="drawer_calendars">Kalender</string>

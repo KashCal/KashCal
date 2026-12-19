@@ -201,8 +201,8 @@
     <string name="force_sync_confirm">%2$s இலிருந்து %1$s ஐ மீண்டும் பதிவிறக்கவும். இன்னும் ஒத்திசைக்கப்படாத மாற்றங்கள் பாதுகாக்கப்படும்.</string>
     <string name="action_start">தொடங்கு</string>
     <string name="settings_sync_history">ஒத்திசைவு வரலாறு</string>
-    <string name="settings_sync_history_subtitle">ஒத்திசைவு அமர்வுகளைக் காண் (கடந்த 48 மணி)</string>
-    <string name="settings_import_subtitle">ICS கோப்பிலிருந்து நிகழ்வுகளை எந்த நாட்காட்டியிலும் சேர்</string>
+    <string name="settings_sync_history_subtitle">கடந்த 48 மணி</string>
+    <string name="settings_import_subtitle">ICS கோப்பிலிருந்து, எந்த நாட்காட்டியிலும்</string>
     <string name="settings_birthday_reminder">பிறந்தநாள் நினைவூட்டல்</string>
     <string name="settings_section_calendars">நாள்காட்டிகள் &amp; கணக்குகள்</string>
     <string name="settings_section_appearance">தோற்றம்</string>
@@ -244,9 +244,9 @@
 
     <!-- ==================== Backup &amp; Restore Settings ==================== -->
     <string name="backup_settings_label">அமைப்புகளைக் காப்புப்பிரதி எடு</string>
-    <string name="backup_settings_subtitle">KashCal கட்டமைப்பை JSON கோப்பில் சேமி</string>
+    <string name="backup_settings_subtitle">JSON கோப்பாக</string>
     <string name="restore_settings_label">அமைப்புகளை மீட்டெடு</string>
-    <string name="restore_settings_subtitle">காப்புப்பிரதி கோப்பிலிருந்து KashCal கட்டமைப்பை மீட்டெடு</string>
+    <string name="restore_settings_subtitle">JSON காப்புப்பிரதி கோப்பிலிருந்து</string>
     <string name="restore_confirm_title">காப்புப்பிரதியை மீட்டெடுக்கவா?</string>
     <string name="restore_confirm_from">KashCal %1$s இலிருந்து காப்புப்பிரதி, %2$s</string>
     <string name="restore_confirm_message_prefs_only">உங்கள் விருப்பங்கள் இறக்குமதி செய்யப்படும்.</string>
@@ -503,7 +503,6 @@
     <!-- ==================== Settings (Additional) ==================== -->
     <string name="settings_default_calendar">இயல்புநிலை நாட்காட்டி</string>
     <string name="settings_default_event_length">இயல்புநிலை நிகழ்வு நீளம்</string>
-    <string name="settings_default_event_length_hint">புதிய நிகழ்வுகளுக்கான இயல்புநிலை நீளம்</string>
     <string name="settings_timed_event_alert">நேரம் குறிக்கப்பட்ட நிகழ்வு எச்சரிக்கை</string>
     <string name="settings_all_day_event_alert">நாள் முழுவதும் நிகழ்வு எச்சரிக்கை</string>
     <string name="settings_custom_alert_value">தனிப்பயன் (%1$s)</string>
@@ -531,7 +530,7 @@
     <string name="action_fetch_calendar">நாட்காட்டியைப் பெறு</string>
     <string name="action_import_from_file">கோப்பிலிருந்து நிகழ்வுகளை இறக்குமதி செய்</string>
     <string name="settings_export_calendars">நாட்காட்டிகளை ஏற்றுமதி செய்</string>
-    <string name="settings_export_calendars_subtitle">நாட்காட்டியை ICS கோப்பாக சேமிக்கவும்</string>
+    <string name="settings_export_calendars_subtitle">ICS கோப்பாக</string>
     <string name="export_calendar_no_events">நிகழ்வுகள் இல்லை</string>
     <string name="export_calendar_preparing">தயாராகிறது…</string>
     <string name="cd_export_calendar">%1$s ஏற்றுமதி செய்</string>
@@ -607,9 +606,9 @@
     <string name="birthdays_section_title">பிறந்தநாட்கள்</string>
     <string name="anniversaries_section_title">ஆண்டு நினைவுகள்</string>
     <string name="settings_contact_birthdays">தொடர்பு பிறந்தநாட்கள்</string>
-    <string name="settings_contact_birthdays_description">தொலைபேசி தொடர்புகளிலிருந்து பிறந்தநாட்களை நாள் முழுவதும் நாட்காட்டி நிகழ்வுகளாகக் காட்டு.</string>
+    <string name="settings_contact_birthdays_description">நாள் முழுவதும் நிகழ்வுகளாகக் காட்டப்படும்.</string>
     <string name="settings_contact_anniversaries">தொடர்பு ஆண்டு நினைவுகள்</string>
-    <string name="settings_contact_anniversaries_description">தொலைபேசி தொடர்புகளிலிருந்து ஆண்டு நினைவுகளை நாள் முழுவதும் நாட்காட்டி நிகழ்வுகளாகக் காட்டு.</string>
+    <string name="settings_contact_anniversaries_description">நாள் முழுவதும் நிகழ்வுகளாகக் காட்டப்படும்.</string>
     <string name="settings_anniversary_reminder">ஆண்டு நினைவு நினைவூட்டல்</string>
     <string name="settings_calendar_color">நாட்காட்டி நிறம்</string>
     <string name="settings_default_reminder">இயல்புநிலை நினைவூட்டல்</string>
@@ -626,12 +625,8 @@
     <string name="account_detail_section_sync">ஒத்திசைவு</string>
     <string name="account_detail_section_calendars">நாட்காட்டிகள்</string>
     <string name="account_detail_section_account">கணக்கு</string>
-    <string name="account_detail_enabled">இயக்கப்பட்டது</string>
-    <string name="account_detail_enabled_subtitle">இந்தக் கணக்கை தானியக்கமாக ஒத்திசை</string>
     <string name="account_detail_sync_calendar">நாட்காட்டி</string>
-    <string name="account_detail_sync_calendar_subtitle">இந்தக் கணக்கின் நாட்காட்டிகளை ஒத்திசை</string>
     <string name="account_detail_sync_contacts">தொடர்புகள்</string>
-    <string name="account_detail_sync_contacts_subtitle">இந்தக் கணக்கின் தொடர்புகளை ஒத்திசை</string>
     <string name="account_detail_contacts_permission_needed">தொடர்புகள் அனுமதி முடக்கப்பட்டுள்ளது. தொடர்புகள் ஒத்திசைவைத் தொடர அணுகலை வழங்கவும்.</string>
     <string name="account_detail_contacts_grant">அணுகலை வழங்கு</string>
     <string name="contact_sync_enabled_for">%1$s-இன் தொடர்புகள் ஒத்திசைக்கப்படுகின்றன</string>
@@ -779,11 +774,9 @@
     <string name="settings_multiday_in_allday_strip_info">ஒரு நாளுக்கு மேல் நீடிக்கும் நேரம் குறிக்கப்பட்ட நிகழ்வுகளை நேர கட்டத்திற்குப் பதிலாக வார காட்சியின் மேலே உள்ள முழு நாள் பட்டையில் காட்டு. ஒவ்வொரு நாளும் அவற்றை நேர கட்டத்தில் வைத்திருக்க அணைக்கவும்.</string>
     <string name="settings_show_declined">மறுக்கப்பட்ட நிகழ்வுகளைக் காட்டு</string>
     <string name="settings_widget_event_limit">விட்ஜெட் நிகழ்வு வரம்பு</string>
-    <string name="settings_widget_event_limit_hint">விட்ஜெட்டில் ஒரு நாளைக்கு காட்டப்படும் அதிகபட்ச நிகழ்வுகள்</string>
     <string name="settings_detailed_widget_rows">விரிவான விட்ஜெட் வரிசைகள்</string>
-    <string name="settings_detailed_widget_rows_info">சுருக்கமான ஒற்றை வரி, அல்லது முடிவு நேரத்துடன் விரிவான இரண்டு வரிகள்.</string>
+    <string name="settings_detailed_widget_rows_info">இயக்கத்தில் இருக்கும்போது, விட்ஜெட்டின் ஒவ்வொரு பதிவும் முடிவு நேரத்துடன் இரண்டு வரிகளில் காட்டப்படும். அணைக்கப்பட்டிருக்கும்போது, ஒரு சுருக்கமான வரியில்.</string>
     <string name="settings_sync_lookback">ஒத்திசைவு திரும்பப்பார்வை</string>
-    <string name="settings_sync_lookback_hint">எவ்வளவு பின்னோக்கி நிகழ்வுகளை ஒத்திசைக்க வேண்டும்</string>
     <string name="settings_change_notifications">மாற்ற அறிவிப்புகள்</string>
     <string name="settings_change_notifications_info">பின்னணி ஒத்திசைவு உங்கள் நிகழ்வுகளில் மாற்றங்களைக் கண்டறியும்போது ஓர் அறிவிப்பை அனுப்பும். iCloud மற்றும் CalDAV நாட்காட்டிகளுக்கு வேலை செய்யும்.</string>
     <string name="settings_calendar_notifications">நாட்காட்டி அறிவிப்புகள்</string>
@@ -865,7 +858,7 @@
     <string name="label_tomorrow">நாளை</string>
     <string name="label_yesterday">நேற்று</string>
     <string name="label_device_calendars">சாதன நாட்காட்டிகள்</string>
-    <string name="label_default_calendar_hint">புதிய நிகழ்வுகள் இந்த நாட்காட்டியில் உருவாக்கப்படும்</string>
+    <string name="label_default_calendar_hint">புதிய நிகழ்வுகளுக்கு</string>
     <string name="label_reminders_truncated">%1$d காட்டப்படவில்லை (%2$d மொத்தம், அதிகபட்சம் %3$d திருத்தக்கூடியவை)</string>
     <string name="label_found_events">கண்டறியப்பட்டவை: %1$d நிகழ்வுகள்</string>
     <string name="settings_search_placeholder">அமைப்புகளைத் தேடு…</string>
@@ -878,15 +871,16 @@
     <string name="status_hours_ago">%1$d ம. முன்</string>
 
     <!-- ==================== i18n: Device Calendars Sheet ==================== -->
-    <string name="device_calendars_intro">இந்தச் சாதனத்தில் உள்ள Google, Outlook மற்றும் ஒத்திசைவு ஆப்ப்களின் நாட்காட்டிகளைக் காட்டு.</string>
-    <string name="device_calendars_show_switch">சாதன நாட்காட்டிகளைக் காட்டு</string>
+    <string name="device_calendars_intro">Google, Outlook மற்றும் இந்தச் சாதனத்திலுள்ள பிற ஒத்திசைவு ஆப்ஸிலிருந்து.</string>
+    <string name="device_calendars_show_switch">இயக்கு</string>
+    <string name="cd_device_calendars_switch">சாதன நாட்காட்டிகளை இயக்கு</string>
     <string name="device_calendars_access_off">KashCal-க்கான நாட்காட்டி அணுகல் ஆஃபில் உள்ளது.</string>
     <string name="device_calendars_pick_hint">காட்ட வேண்டிய நாட்காட்டிகளைத் தேர்ந்தெடுக்கவும்.</string>
     <string name="device_calendars_empty">நாட்காட்டிகள் எதுவும் கிடைக்கவில்லை.</string>
     <string name="device_calendars_local">உள்ளூர்</string>
     <string name="device_calendars_read_only_calendar">படிக்க மட்டும் (நாட்காட்டி படிக்க மட்டும்)</string>
     <string name="settings_sync_frequency">ஒத்திசைவு இடைவெளி</string>
-    <string name="settings_sync_frequency_hint">பின்னணியில் எவ்வளவு அடிக்கடி ஒத்திசைக்க வேண்டும்</string>
+    <string name="settings_sync_frequency_hint">பின்னணியில்</string>
 
     <!-- ==================== i18n: Drawer ==================== -->
     <string name="drawer_calendars">நாட்காட்டிகள்</string>

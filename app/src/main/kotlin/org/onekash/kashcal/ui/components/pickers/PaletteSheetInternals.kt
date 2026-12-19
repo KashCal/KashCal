@@ -15,6 +15,8 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.selection.selectable
+import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
@@ -36,6 +38,9 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import org.onekash.kashcal.R
@@ -66,13 +71,20 @@ const val DEFAULT_SWATCH_TEST_TAG = "swatch-default"
 /** Returns the test tag of the swatch for [argb], its hex without `#`. */
 fun swatchTestTag(argb: Int): String = "swatch-" + argbToHex(argb)
 
+/**
+ * Draws one round color swatch that a screen reader reads as a radio choice named [label].
+ *
+ * The selected state comes from the radio choice; the checkmark is a sighted-only cue.
+ */
 @Composable
 internal fun SwatchCell(
     color: Color,
+    @StringRes label: Int,
     isSelected: Boolean,
     isDefault: Boolean,
     onClick: () -> Unit
 ) {
+    val name = stringResource(label)
     val checkColor = remember(color) { contrastForegroundOn(color) }
     val outlineColor = MaterialTheme.colorScheme.outline
     val size = LocalSwatchSize.current
@@ -90,14 +102,15 @@ internal fun SwatchCell(
                     )
                 else Modifier
             )
-            .clickable { onClick() }
+            .selectable(selected = isSelected, role = Role.RadioButton, onClick = onClick)
+            .semantics { contentDescription = name }
             .testTag(if (isDefault) DEFAULT_SWATCH_TEST_TAG else swatchTestTag(color.toArgb())),
         contentAlignment = Alignment.Center
     ) {
         if (isSelected) {
             Icon(
                 Icons.Default.Check,
-                contentDescription = stringResource(R.string.cd_checkmark),
+                contentDescription = null,
                 tint = checkColor,
                 modifier = Modifier.size(size / 2)
             )
@@ -139,13 +152,18 @@ private fun GridRows(
         modifier = Modifier.fillMaxWidth(),
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
-        cells.chunked(4).forEach { row ->
-            Row(
-                horizontalArrangement = Arrangement.spacedBy(SWATCH_GAP)
-            ) {
-                row.forEach { cell -> cell() }
+        Column(
+            modifier = Modifier.selectableGroup(),
+            horizontalAlignment = Alignment.CenterHorizontally
+        ) {
+            cells.chunked(4).forEach { row ->
+                Row(
+                    horizontalArrangement = Arrangement.spacedBy(SWATCH_GAP)
+                ) {
+                    row.forEach { cell -> cell() }
+                }
+                Spacer(modifier = Modifier.height(SWATCH_GAP))
             }
-            Spacer(modifier = Modifier.height(SWATCH_GAP))
         }
 
         Row(

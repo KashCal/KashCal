@@ -201,8 +201,8 @@
     <string name="force_sync_confirm">%2$s %1$s yeniden indir. Henüz eşitlenmemiş değişiklikler korunur.</string>
     <string name="action_start">Başlat</string>
     <string name="settings_sync_history">Eşitleme geçmişi</string>
-    <string name="settings_sync_history_subtitle">Eşitleme oturumlarını görüntüle (son 48 saat)</string>
-    <string name="settings_import_subtitle">Bir ICS dosyasından etkinlikleri herhangi bir takvime ekle</string>
+    <string name="settings_sync_history_subtitle">Son 48 saat</string>
+    <string name="settings_import_subtitle">ICS dosyasından, herhangi bir takvime</string>
     <string name="settings_birthday_reminder">Doğum Günü Hatırlatıcısı</string>
     <string name="settings_section_calendars">Takvimler ve hesaplar</string>
     <string name="settings_section_appearance">Görünüm</string>
@@ -244,9 +244,9 @@
 
     <!-- ==================== Backup &amp; Restore Settings ==================== -->
     <string name="backup_settings_label">Ayarları yedekle</string>
-    <string name="backup_settings_subtitle">KashCal yapılandırmasını JSON dosyasına kaydet</string>
+    <string name="backup_settings_subtitle">JSON dosyası olarak</string>
     <string name="restore_settings_label">Ayarları geri yükle</string>
-    <string name="restore_settings_subtitle">KashCal yapılandırmasını yedek dosyasından geri yükle</string>
+    <string name="restore_settings_subtitle">JSON yedek dosyasından</string>
     <string name="restore_confirm_title">Yedek geri yüklensin mi?</string>
     <string name="restore_confirm_from">KashCal %1$s sürümünden yedek, %2$s</string>
     <string name="restore_confirm_message_prefs_only">Tercihlerin içe aktarılacak.</string>
@@ -503,7 +503,6 @@
     <!-- ==================== Settings (Additional) ==================== -->
     <string name="settings_default_calendar">Varsayılan Takvim</string>
     <string name="settings_default_event_length">Varsayılan Etkinlik Süresi</string>
-    <string name="settings_default_event_length_hint">Yeni etkinlikler için varsayılan süre</string>
     <string name="settings_timed_event_alert">Zamanlı etkinlik uyarısı</string>
     <string name="settings_all_day_event_alert">Tüm gün etkinlik uyarısı</string>
     <string name="settings_custom_alert_value">Özel (%1$s)</string>
@@ -531,7 +530,7 @@
     <string name="action_fetch_calendar">Takvimi Getir</string>
     <string name="action_import_from_file">Etkinlikleri dosyadan içe aktar</string>
     <string name="settings_export_calendars">Takvimleri dışa aktar</string>
-    <string name="settings_export_calendars_subtitle">Bir takvimi ICS dosyası olarak kaydet</string>
+    <string name="settings_export_calendars_subtitle">ICS dosyası olarak</string>
     <string name="export_calendar_no_events">Etkinlik yok</string>
     <string name="export_calendar_preparing">Hazırlanıyor…</string>
     <string name="cd_export_calendar">%1$s dışa aktar</string>
@@ -594,7 +593,7 @@
     <string name="holiday_catalog_validate_error">Bu takvime ulaşılamadı. Bağlantınızı kontrol edip tekrar deneyin.</string>
     <string name="holiday_catalog_attribution">Mozilla Thunderbird tatil takvimleri, %1$s lisansı altında sunulmaktadır.</string>
     <string name="account_feeds_add">Hesaptan ekle</string>
-    <string name="account_feeds_note">iCloud ve CalDAV hesaplarında kayıtlı takvim akışlarını listeler. Takvim Akışları\'na eklemek için aç.</string>
+    <string name="account_feeds_note">iCloud ve CalDAV hesaplarında kayıtlı takvim akışlarını listeler. Birini açarsan Takvim Akışları\'na eklenir.</string>
     <string name="account_feeds_checking">Kontrol ediliyor…</string>
     <string name="account_feeds_none">Takvim akışı bulunamadı</string>
     <string name="account_feeds_failed">Takvim akışları yüklenemedi</string>
@@ -607,9 +606,9 @@
     <string name="birthdays_section_title">Doğum Günleri</string>
     <string name="anniversaries_section_title">Yıl Dönümleri</string>
     <string name="settings_contact_birthdays">Kişi Doğum Günleri</string>
-    <string name="settings_contact_birthdays_description">Telefon kişilerinden doğum günlerini tüm gün takvim etkinlikleri olarak göster.</string>
+    <string name="settings_contact_birthdays_description">Tüm gün etkinlikleri olarak gösterilir.</string>
     <string name="settings_contact_anniversaries">Kişi Yıl Dönümleri</string>
-    <string name="settings_contact_anniversaries_description">Telefon kişilerinden yıl dönümlerini tüm gün takvim etkinlikleri olarak göster.</string>
+    <string name="settings_contact_anniversaries_description">Tüm gün etkinlikleri olarak gösterilir.</string>
     <string name="settings_anniversary_reminder">Yıl Dönümü Hatırlatıcısı</string>
     <string name="settings_calendar_color">Takvim Rengi</string>
     <string name="settings_default_reminder">Varsayılan Hatırlatıcı</string>
@@ -626,12 +625,8 @@
     <string name="account_detail_section_sync">EŞİTLEME</string>
     <string name="account_detail_section_calendars">TAKVİMLER</string>
     <string name="account_detail_section_account">HESAP</string>
-    <string name="account_detail_enabled">Etkin</string>
-    <string name="account_detail_enabled_subtitle">Bu hesabı otomatik eşitle</string>
     <string name="account_detail_sync_calendar">Takvim</string>
-    <string name="account_detail_sync_calendar_subtitle">Bu hesabın takvimlerini eşitle</string>
     <string name="account_detail_sync_contacts">Kişiler</string>
-    <string name="account_detail_sync_contacts_subtitle">Bu hesabın kişilerini eşitle</string>
     <string name="account_detail_contacts_permission_needed">Kişiler izni kapalı. Kişilerin eşitlenmesini sürdürmek için erişime izin ver.</string>
     <string name="account_detail_contacts_grant">Erişime izin ver</string>
     <string name="contact_sync_enabled_for">%1$s için kişiler senkronize ediliyor</string>
@@ -779,11 +774,9 @@
     <string name="settings_multiday_in_allday_strip_info">Bir günden fazla süren saatli etkinlikleri zaman ızgarası yerine hafta görünümünün üst kısmındaki tüm gün şeridinde göster. Bunları her gün zaman ızgarasında tutmak için kapatın.</string>
     <string name="settings_show_declined">Reddedilen etkinlikleri göster</string>
     <string name="settings_widget_event_limit">Widget Etkinlik Sınırı</string>
-    <string name="settings_widget_event_limit_hint">Widget\'larda günde gösterilen en fazla etkinlik</string>
     <string name="settings_detailed_widget_rows">Ayrıntılı widget satırları</string>
-    <string name="settings_detailed_widget_rows_info">Kompakt tek satır ya da bitiş saatiyle ayrıntılı iki satır.</string>
+    <string name="settings_detailed_widget_rows_info">Açıkken widget\'taki her öğe bitiş saatiyle iki satır kaplar. Kapalıyken tek, kompakt bir satır.</string>
     <string name="settings_sync_lookback">Eşitleme Geçmişi Süresi</string>
-    <string name="settings_sync_lookback_hint">Etkinlikler ne kadar geriye eşitlenecek</string>
     <string name="settings_change_notifications">Değişiklik bildirimleri</string>
     <string name="settings_change_notifications_info">Arka plan eşitlemesi etkinliklerinde değişiklik bulduğunda bildirim gönderir. iCloud ve CalDAV takvimlerinde çalışır.</string>
     <string name="settings_calendar_notifications">Takvim bildirimleri</string>
@@ -865,7 +858,7 @@
     <string name="label_tomorrow">Yarın</string>
     <string name="label_yesterday">Dün</string>
     <string name="label_device_calendars">Cihaz Takvimleri</string>
-    <string name="label_default_calendar_hint">Yeni etkinlikler bu takvimde oluşturulacak</string>
+    <string name="label_default_calendar_hint">Yeni etkinlikler için</string>
     <string name="label_reminders_truncated">%1$d gösterilmiyor (%2$d toplam, en fazla %3$d düzenlenebilir)</string>
     <string name="label_found_events">Bulunan: %1$d etkinlik</string>
     <string name="settings_search_placeholder">Ayarlarda ara…</string>
@@ -878,15 +871,16 @@
     <string name="status_hours_ago">%1$ds önce</string>
 
     <!-- ==================== i18n: Device Calendars Sheet ==================== -->
-    <string name="device_calendars_intro">Bu cihazdaki Google, Outlook ve eşitleme uygulamalarının takvimlerini göster.</string>
-    <string name="device_calendars_show_switch">Cihaz takvimlerini göster</string>
+    <string name="device_calendars_intro">Google, Outlook ve bu cihazdaki diğer eşitleme uygulamalarından.</string>
+    <string name="device_calendars_show_switch">Etkinleştir</string>
+    <string name="cd_device_calendars_switch">Cihaz takvimlerini etkinleştir</string>
     <string name="device_calendars_access_off">KashCal için takvim erişimi kapalı.</string>
     <string name="device_calendars_pick_hint">Gösterilecek takvimleri seç.</string>
     <string name="device_calendars_empty">Takvim bulunamadı.</string>
     <string name="device_calendars_local">Yerel</string>
     <string name="device_calendars_read_only_calendar">Salt okunur (takvim salt okunur)</string>
     <string name="settings_sync_frequency">Eşitleme Sıklığı</string>
-    <string name="settings_sync_frequency_hint">Arka planda ne sıklıkla eşitleneceği</string>
+    <string name="settings_sync_frequency_hint">Arka planda</string>
 
     <!-- ==================== i18n: Drawer ==================== -->
     <string name="drawer_calendars">Takvimler</string>

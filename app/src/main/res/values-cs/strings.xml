@@ -201,8 +201,8 @@
     <string name="force_sync_confirm">Znovu stáhnout %1$s z %2$s. Dosud nesynchronizované změny jsou zachovány.</string>
     <string name="action_start">Spustit</string>
     <string name="settings_sync_history">Historie synchronizace</string>
-    <string name="settings_sync_history_subtitle">Zobrazit relace synchronizace (posledních 48 hodin)</string>
-    <string name="settings_import_subtitle">Přidat události ze souboru ICS do libovolného kalendáře</string>
+    <string name="settings_sync_history_subtitle">Posledních 48 hodin</string>
+    <string name="settings_import_subtitle">Ze souboru ICS, do libovolného kalendáře</string>
     <string name="settings_birthday_reminder">Připomínka narozenin</string>
     <string name="settings_section_calendars">Kalendáře a účty</string>
     <string name="settings_section_appearance">Vzhled</string>
@@ -244,9 +244,9 @@
 
     <!-- ==================== Backup &amp; Restore Settings ==================== -->
     <string name="backup_settings_label">Zálohovat nastavení</string>
-    <string name="backup_settings_subtitle">Uložit konfiguraci KashCal do souboru JSON</string>
+    <string name="backup_settings_subtitle">Jako soubor JSON</string>
     <string name="restore_settings_label">Obnovit nastavení</string>
-    <string name="restore_settings_subtitle">Obnovit konfiguraci KashCal ze záložního souboru</string>
+    <string name="restore_settings_subtitle">Ze záložního souboru JSON</string>
     <string name="restore_confirm_title">Obnovit zálohu?</string>
     <string name="restore_confirm_from">Záloha z KashCal %1$s, %2$s</string>
     <string name="restore_confirm_message_prefs_only">Vaše předvolby budou importovány.</string>
@@ -505,7 +505,6 @@
     <!-- ==================== Settings (Additional) ==================== -->
     <string name="settings_default_calendar">Výchozí kalendář</string>
     <string name="settings_default_event_length">Výchozí délka události</string>
-    <string name="settings_default_event_length_hint">Výchozí délka nových událostí</string>
     <string name="settings_timed_event_alert">Upozornění na časovanou událost</string>
     <string name="settings_all_day_event_alert">Upozornění na celodenní událost</string>
     <string name="settings_custom_alert_value">Vlastní (%1$s)</string>
@@ -533,7 +532,7 @@
     <string name="action_fetch_calendar">Načíst kalendář</string>
     <string name="action_import_from_file">Importovat události ze souboru</string>
     <string name="settings_export_calendars">Exportovat kalendáře</string>
-    <string name="settings_export_calendars_subtitle">Uložit kalendář jako soubor ICS</string>
+    <string name="settings_export_calendars_subtitle">Jako soubor ICS</string>
     <string name="export_calendar_no_events">Žádné události</string>
     <string name="export_calendar_preparing">Příprava…</string>
     <string name="cd_export_calendar">Exportovat %1$s</string>
@@ -609,9 +608,9 @@
     <string name="birthdays_section_title">Narozeniny</string>
     <string name="anniversaries_section_title">Výročí</string>
     <string name="settings_contact_birthdays">Narozeniny kontaktů</string>
-    <string name="settings_contact_birthdays_description">Zobrazit narozeniny z kontaktů telefonu jako celodenní události v kalendáři.</string>
+    <string name="settings_contact_birthdays_description">Zobrazeno jako celodenní události.</string>
     <string name="settings_contact_anniversaries">Výročí kontaktů</string>
-    <string name="settings_contact_anniversaries_description">Zobrazit výročí z kontaktů telefonu jako celodenní události v kalendáři.</string>
+    <string name="settings_contact_anniversaries_description">Zobrazeno jako celodenní události.</string>
     <string name="settings_anniversary_reminder">Připomínka výročí</string>
     <string name="settings_calendar_color">Barva kalendáře</string>
     <string name="settings_default_reminder">Výchozí připomínka</string>
@@ -628,12 +627,8 @@
     <string name="account_detail_section_sync">SYNCHRONIZACE</string>
     <string name="account_detail_section_calendars">KALENDÁŘE</string>
     <string name="account_detail_section_account">ÚČET</string>
-    <string name="account_detail_enabled">Povoleno</string>
-    <string name="account_detail_enabled_subtitle">Automaticky synchronizovat tento účet</string>
     <string name="account_detail_sync_calendar">Kalendář</string>
-    <string name="account_detail_sync_calendar_subtitle">Synchronizovat kalendáře tohoto účtu</string>
     <string name="account_detail_sync_contacts">Kontakty</string>
-    <string name="account_detail_sync_contacts_subtitle">Synchronizovat kontakty tohoto účtu</string>
     <string name="account_detail_contacts_permission_needed">Oprávnění ke kontaktům je vypnuté. Povol přístup, aby se kontakty dál synchronizovaly.</string>
     <string name="account_detail_contacts_grant">Povolit přístup</string>
     <string name="contact_sync_enabled_for">Synchronizace kontaktů pro %1$s</string>
@@ -799,11 +794,9 @@
     <string name="settings_multiday_in_allday_strip_info">Zobrazit časované události trvající déle než jeden den v pruhu celodenních událostí v horní části týdenního zobrazení, místo v časové mřížce. Vypnutím je ponecháte v časové mřížce každý den.</string>
     <string name="settings_show_declined">Zobrazit odmítnuté události</string>
     <string name="settings_widget_event_limit">Limit událostí widgetu</string>
-    <string name="settings_widget_event_limit_hint">Nejvíce událostí zobrazených za den ve widgetech</string>
     <string name="settings_detailed_widget_rows">Podrobné řádky widgetu</string>
-    <string name="settings_detailed_widget_rows_info">Kompaktní jeden řádek nebo podrobné dva řádky s časem konce.</string>
+    <string name="settings_detailed_widget_rows_info">Zapnuto: každá položka widgetu zabírá dva řádky s časem konce. Vypnuto: jeden kompaktní řádek.</string>
     <string name="settings_sync_lookback">Rozsah synchronizace zpět</string>
-    <string name="settings_sync_lookback_hint">Jak daleko zpět synchronizovat události</string>
     <string name="settings_change_notifications">Oznámení o změnách</string>
     <string name="settings_change_notifications_info">Pošle oznámení, když synchronizace na pozadí najde změny ve vašich událostech. Funguje pro kalendáře iCloud a CalDAV.</string>
     <string name="settings_calendar_notifications">Oznámení kalendářů</string>
@@ -887,7 +880,7 @@
     <string name="label_tomorrow">Zítra</string>
     <string name="label_yesterday">Včera</string>
     <string name="label_device_calendars">Kalendáře zařízení</string>
-    <string name="label_default_calendar_hint">Nové události budou vytvořeny v tomto kalendáři</string>
+    <string name="label_default_calendar_hint">Pro nové události</string>
     <string name="label_reminders_truncated">%1$d nezobrazeno (%2$d celkem, max %3$d editovatelných)</string>
     <string name="label_found_events">Nalezeno: %1$d událostí</string>
     <string name="settings_search_placeholder">Hledat v nastavení…</string>
@@ -900,15 +893,16 @@
     <string name="status_hours_ago">před %1$d hod</string>
 
     <!-- ==================== i18n: Device Calendars Sheet ==================== -->
-    <string name="device_calendars_intro">Zobrazit kalendáře v tomto zařízení: Google, Outlook a synchronizační aplikace.</string>
-    <string name="device_calendars_show_switch">Zobrazit kalendáře zařízení</string>
+    <string name="device_calendars_intro">Z Google, Outlook a dalších synchronizačních aplikací v tomto zařízení.</string>
+    <string name="device_calendars_show_switch">Povolit</string>
+    <string name="cd_device_calendars_switch">Povolit kalendáře zařízení</string>
     <string name="device_calendars_access_off">Přístup ke kalendáři je pro KashCal vypnutý.</string>
     <string name="device_calendars_pick_hint">Vyberte kalendáře k zobrazení.</string>
     <string name="device_calendars_empty">Nebyly nalezeny žádné kalendáře.</string>
     <string name="device_calendars_local">Místní</string>
     <string name="device_calendars_read_only_calendar">Pouze pro čtení (kalendář je pouze pro čtení)</string>
     <string name="settings_sync_frequency">Četnost synchronizace</string>
-    <string name="settings_sync_frequency_hint">Jak často synchronizovat na pozadí</string>
+    <string name="settings_sync_frequency_hint">Na pozadí</string>
 
     <!-- ==================== i18n: Drawer ==================== -->
     <string name="drawer_calendars">Kalendáře</string>

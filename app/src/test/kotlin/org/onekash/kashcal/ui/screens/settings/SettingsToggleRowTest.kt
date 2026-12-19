@@ -4,7 +4,9 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.DateRange
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.ui.test.assertCountEquals
 import androidx.compose.ui.test.junit4.createComposeRule
+import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
@@ -128,7 +130,7 @@ class SettingsToggleRowTest {
                     checked = false,
                     onCheckedChange = { toggleCount++ },
                     info = SettingsRowInfo(
-                        title = "Smart add",
+                        label = "Smart add",
                         text = "Type naturally to fill in the details.",
                     ),
                 )
@@ -141,6 +143,28 @@ class SettingsToggleRowTest {
         composeTestRule.onNodeWithText("Type naturally to fill in the details.")
             .assertExists()
         assertEquals("Info tap must not toggle the row", 0, toggleCount)
+    }
+
+    @Test
+    fun `open tooltip shows only the explanation, not the row label again`() {
+        composeTestRule.setContent {
+            MaterialTheme {
+                SettingsToggleRow(
+                    icon = Icons.Default.DateRange,
+                    label = "Smart event add",
+                    checked = false,
+                    onCheckedChange = {},
+                    info = SettingsRowInfo(
+                        label = "Smart event add",
+                        text = "Type naturally to fill in the details.",
+                    ),
+                )
+            }
+        }
+        composeTestRule.onNodeWithContentDescription("About Smart event add").performClick()
+        composeTestRule.waitForIdle()
+        composeTestRule.onNodeWithText("Type naturally to fill in the details.").assertExists()
+        composeTestRule.onAllNodesWithText("Smart event add").assertCountEquals(1)
     }
 
     @Test
@@ -169,7 +193,7 @@ class SettingsToggleRowTest {
                     checked = false,
                     onCheckedChange = { toggled = it },
                     info = SettingsRowInfo(
-                        title = "Smart event add",
+                        label = "Smart event add",
                         text = "Type naturally to fill in the details.",
                     ),
                 )

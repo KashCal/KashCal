@@ -201,8 +201,8 @@
     <string name="force_sync_confirm">从%2$s重新下载%1$s。未同步的更改将保留。</string>
     <string name="action_start">开始</string>
     <string name="settings_sync_history">同步历史</string>
-    <string name="settings_sync_history_subtitle">查看同步会话（过去48小时）</string>
-    <string name="settings_import_subtitle">从 ICS 文件将事件添加到任意日历</string>
+    <string name="settings_sync_history_subtitle">过去 48 小时</string>
+    <string name="settings_import_subtitle">来自 ICS 文件，可导入任意日历</string>
     <string name="settings_birthday_reminder">生日提醒</string>
     <string name="settings_section_calendars">日历与账户</string>
     <string name="settings_section_appearance">外观</string>
@@ -244,9 +244,9 @@
 
     <!-- ==================== Backup &amp; Restore Settings ==================== -->
     <string name="backup_settings_label">备份设置</string>
-    <string name="backup_settings_subtitle">将开序历配置保存为 JSON 文件</string>
+    <string name="backup_settings_subtitle">JSON 文件</string>
     <string name="restore_settings_label">恢复设置</string>
-    <string name="restore_settings_subtitle">从备份文件恢复开序历配置</string>
+    <string name="restore_settings_subtitle">来自 JSON 备份文件</string>
     <string name="restore_confirm_title">恢复备份？</string>
     <string name="restore_confirm_from">来自 KashCal %1$s 的备份，%2$s</string>
     <string name="restore_confirm_message_prefs_only">将导入您的偏好设置。</string>
@@ -502,7 +502,6 @@
     <!-- ==================== Settings (Additional) ==================== -->
     <string name="settings_default_calendar">默认日历</string>
     <string name="settings_default_event_length">默认事件时长</string>
-    <string name="settings_default_event_length_hint">新活动的默认时长</string>
     <string name="settings_timed_event_alert">定时活动提醒</string>
     <string name="settings_all_day_event_alert">全天活动提醒</string>
     <string name="settings_custom_alert_value">自定义 (%1$s)</string>
@@ -530,7 +529,7 @@
     <string name="action_fetch_calendar">获取日历</string>
     <string name="action_import_from_file">从文件导入事件</string>
     <string name="settings_export_calendars">导出日历</string>
-    <string name="settings_export_calendars_subtitle">将日历保存为 ICS 文件</string>
+    <string name="settings_export_calendars_subtitle">ICS 文件</string>
     <string name="export_calendar_no_events">没有事件</string>
     <string name="export_calendar_preparing">准备中…</string>
     <string name="cd_export_calendar">导出%1$s</string>
@@ -606,9 +605,9 @@
     <string name="birthdays_section_title">生日</string>
     <string name="anniversaries_section_title">纪念日</string>
     <string name="settings_contact_birthdays">联系人生日</string>
-    <string name="settings_contact_birthdays_description">将联系人的生日显示为全天日历事件。</string>
+    <string name="settings_contact_birthdays_description">显示为全天事件。</string>
     <string name="settings_contact_anniversaries">联系人纪念日</string>
-    <string name="settings_contact_anniversaries_description">将联系人的纪念日显示为全天日历事件。</string>
+    <string name="settings_contact_anniversaries_description">显示为全天事件。</string>
     <string name="settings_anniversary_reminder">纪念日提醒</string>
     <string name="settings_calendar_color">日历颜色</string>
     <string name="settings_default_reminder">默认提醒</string>
@@ -625,12 +624,8 @@
     <string name="account_detail_section_sync">同步</string>
     <string name="account_detail_section_calendars">日历</string>
     <string name="account_detail_section_account">账户</string>
-    <string name="account_detail_enabled">已启用</string>
-    <string name="account_detail_enabled_subtitle">自动同步此账户</string>
     <string name="account_detail_sync_calendar">日历</string>
-    <string name="account_detail_sync_calendar_subtitle">同步此账户的日历</string>
     <string name="account_detail_sync_contacts">联系人</string>
-    <string name="account_detail_sync_contacts_subtitle">同步此账户的联系人</string>
     <string name="account_detail_contacts_permission_needed">联系人权限已关闭。请授予访问权限以继续同步联系人。</string>
     <string name="account_detail_contacts_grant">授予访问权限</string>
     <string name="contact_sync_enabled_for">正在同步 %1$s 的联系人</string>
@@ -769,11 +764,9 @@
     <string name="settings_multiday_in_allday_strip_info">在周视图顶部的全天条中显示跨越多天的定时事件，而不是在时间网格中显示。关闭此选项可将它们每天保留在时间网格中。</string>
     <string name="settings_show_declined">显示已拒绝的事件</string>
     <string name="settings_widget_event_limit">小部件事件上限</string>
-    <string name="settings_widget_event_limit_hint">小部件中每天显示的最多事件数</string>
     <string name="settings_detailed_widget_rows">小部件详细行</string>
-    <string name="settings_detailed_widget_rows_info">紧凑单行显示，或包含结束时间的详细两行显示。</string>
+    <string name="settings_detailed_widget_rows_info">开启后，小部件中的每项以两行显示并包含结束时间；关闭后，以紧凑的单行显示。</string>
     <string name="settings_sync_lookback">同步回溯范围</string>
-    <string name="settings_sync_lookback_hint">同步事件的回溯时长</string>
     <string name="settings_change_notifications">变更通知</string>
     <string name="settings_change_notifications_info">后台同步发现事件有变更时发送通知。适用于 iCloud 和 CalDAV 日历。</string>
     <string name="settings_calendar_notifications">日历通知</string>
@@ -854,7 +847,7 @@
     <string name="label_tomorrow">明天</string>
     <string name="label_yesterday">昨天</string>
     <string name="label_device_calendars">设备日历</string>
-    <string name="label_default_calendar_hint">新事件将在此日历中创建</string>
+    <string name="label_default_calendar_hint">用于新事件</string>
     <string name="label_reminders_truncated">%1$d 个未显示（共 %2$d 个，最多可编辑 %3$d 个）</string>
     <string name="label_found_events">发现：%1$d 个事件</string>
     <string name="settings_search_placeholder">搜索设置…</string>
@@ -867,15 +860,16 @@
     <string name="status_hours_ago">%1$d 小时前</string>
 
     <!-- ==================== i18n: Device Calendars Sheet ==================== -->
-    <string name="device_calendars_intro">显示此设备上来自 Google、Outlook 和同步应用的日历。</string>
-    <string name="device_calendars_show_switch">显示设备日历</string>
+    <string name="device_calendars_intro">来自此设备上的 Google、Outlook 和其他同步应用。</string>
+    <string name="device_calendars_show_switch">启用</string>
+    <string name="cd_device_calendars_switch">启用设备日历</string>
     <string name="device_calendars_access_off">开序历的日历访问权限已关闭。</string>
     <string name="device_calendars_pick_hint">选择要显示的日历。</string>
     <string name="device_calendars_empty">未找到日历。</string>
     <string name="device_calendars_local">本地</string>
     <string name="device_calendars_read_only_calendar">只读（日历为只读）</string>
     <string name="settings_sync_frequency">同步频率</string>
-    <string name="settings_sync_frequency_hint">后台同步的频率</string>
+    <string name="settings_sync_frequency_hint">在后台</string>
 
     <!-- ==================== i18n: Drawer ==================== -->
     <string name="drawer_calendars">日历</string>

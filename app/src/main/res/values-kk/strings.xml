@@ -201,8 +201,8 @@
     <string name="force_sync_confirm">%2$s ішінен %1$s қайта жүктеу. Әлі синхрондалмаған өзгерістер сақталады.</string>
     <string name="action_start">Бастау</string>
     <string name="settings_sync_history">Синхрондау тарихы</string>
-    <string name="settings_sync_history_subtitle">Синхрондау сеанстарын көру (соңғы 48 сағат)</string>
-    <string name="settings_import_subtitle">ICS файлынан оқиғаларды кез келген күнтізбеге қосу</string>
+    <string name="settings_sync_history_subtitle">Соңғы 48 сағат</string>
+    <string name="settings_import_subtitle">ICS файлынан, кез келген күнтізбеге</string>
     <string name="settings_birthday_reminder">Туған күн еске салғышы</string>
     <string name="settings_section_calendars">Күнтізбелер &amp; тіркелгілер</string>
     <string name="settings_section_appearance">Безендіру</string>
@@ -244,9 +244,9 @@
 
     <!-- ==================== Backup &amp; Restore Settings ==================== -->
     <string name="backup_settings_label">Параметрлердің сақтық көшірмесі</string>
-    <string name="backup_settings_subtitle">KashCal конфигурациясын JSON файлына сақтау</string>
+    <string name="backup_settings_subtitle">JSON файлы ретінде</string>
     <string name="restore_settings_label">Параметрлерді қалпына келтіру</string>
-    <string name="restore_settings_subtitle">KashCal конфигурациясын сақтық көшірме файлынан қалпына келтіру</string>
+    <string name="restore_settings_subtitle">JSON сақтық көшірме файлынан</string>
     <string name="restore_confirm_title">Сақтық көшірмені қалпына келтіру керек пе?</string>
     <string name="restore_confirm_from">KashCal %1$s, %2$s нұсқасынан жасалған сақтық көшірме</string>
     <string name="restore_confirm_message_prefs_only">Теңшеулеріңіз импортталады.</string>
@@ -503,7 +503,6 @@
     <!-- ==================== Settings (Additional) ==================== -->
     <string name="settings_default_calendar">Әдепкі күнтізбе</string>
     <string name="settings_default_event_length">Әдепкі оқиға ұзақтығы</string>
-    <string name="settings_default_event_length_hint">Жаңа оқиғалардың әдепкі ұзақтығы</string>
     <string name="settings_timed_event_alert">Уақыты белгіленген оқиға туралы ескерту</string>
     <string name="settings_all_day_event_alert">Күні бойы оқиға туралы ескерту</string>
     <string name="settings_custom_alert_value">Таңдамалы (%1$s)</string>
@@ -531,7 +530,7 @@
     <string name="action_fetch_calendar">Күнтізбені жүктеу</string>
     <string name="action_import_from_file">Файлдан оқиғаларды импорттау</string>
     <string name="settings_export_calendars">Күнтізбелерді экспорттау</string>
-    <string name="settings_export_calendars_subtitle">Күнтізбені ICS файлы ретінде сақтау</string>
+    <string name="settings_export_calendars_subtitle">ICS файлы ретінде</string>
     <string name="export_calendar_no_events">Оқиғалар жоқ</string>
     <string name="export_calendar_preparing">Дайындалуда…</string>
     <string name="cd_export_calendar">%1$s экспорттау</string>
@@ -594,7 +593,7 @@
     <string name="holiday_catalog_validate_error">Бұл күнтізбеге қосылу мүмкін болмады. Байланысыңызды тексеріп, қайталап көріңіз.</string>
     <string name="holiday_catalog_attribution">Mozilla Thunderbird мереке күнтізбелері, %1$s аясында лицензияланған.</string>
     <string name="account_feeds_add">Есептік жазбадан қосу</string>
-    <string name="account_feeds_note">iCloud және CalDAV есептік жазбаларыңызда сақталған күнтізбе арналарын көрсетеді. Күнтізбе арналары бөліміне қосу үшін іске қосыңыз.</string>
+    <string name="account_feeds_note">iCloud және CalDAV есептік жазбаларыңызда сақталған күнтізбе арналарын көрсетеді. Күнтізбе арналары бөліміне қосу үшін біреуін іске қосыңыз.</string>
     <string name="account_feeds_checking">Тексеру…</string>
     <string name="account_feeds_none">Күнтізбе арналары табылмады</string>
     <string name="account_feeds_failed">Күнтізбе арналарын жүктеу мүмкін болмады</string>
@@ -607,9 +606,9 @@
     <string name="birthdays_section_title">Туған күндер</string>
     <string name="anniversaries_section_title">Мерейтойлар</string>
     <string name="settings_contact_birthdays">Контакт туған күндері</string>
-    <string name="settings_contact_birthdays_description">Телефон контактілерінен туған күндерді күні бойғы оқиғалар ретінде көрсету.</string>
+    <string name="settings_contact_birthdays_description">Күні бойғы оқиғалар ретінде көрсетіледі.</string>
     <string name="settings_contact_anniversaries">Контакт мерейтойлары</string>
-    <string name="settings_contact_anniversaries_description">Телефон контактілерінен мерейтойларды күні бойғы оқиғалар ретінде көрсету.</string>
+    <string name="settings_contact_anniversaries_description">Күні бойғы оқиғалар ретінде көрсетіледі.</string>
     <string name="settings_anniversary_reminder">Мерейтой еске салғышы</string>
     <string name="settings_calendar_color">Күнтізбе түсі</string>
     <string name="settings_default_reminder">Әдепкі еске салғыш</string>
@@ -626,12 +625,8 @@
     <string name="account_detail_section_sync">СИНХРОНДАУ</string>
     <string name="account_detail_section_calendars">КҮНТІЗБЕЛЕР</string>
     <string name="account_detail_section_account">ЕСЕПТІК ЖАЗБА</string>
-    <string name="account_detail_enabled">Қосулы</string>
-    <string name="account_detail_enabled_subtitle">Бұл есептік жазбаны автоматты синхрондау</string>
     <string name="account_detail_sync_calendar">Күнтізбе</string>
-    <string name="account_detail_sync_calendar_subtitle">Осы есептік жазбаның күнтізбелерін синхрондау</string>
     <string name="account_detail_sync_contacts">Контактілер</string>
-    <string name="account_detail_sync_contacts_subtitle">Осы есептік жазбаның контактілерін синхрондау</string>
     <string name="account_detail_contacts_permission_needed">Контактілерге рұқсат өшірулі. Контактілер синхрондалуын жалғастыру үшін рұқсат беріңіз.</string>
     <string name="account_detail_contacts_grant">Рұқсат беру</string>
     <string name="contact_sync_enabled_for">%1$s үшін контактілер синхрондалуда</string>
@@ -779,11 +774,9 @@
     <string name="settings_multiday_in_allday_strip_info">Бір күннен астам созылатын уақыты белгіленген оқиғаларды уақыт торының орнына апталық көріністің жоғарғы жағындағы күні бойы жолағында көрсету. Оларды әр күні уақыт торында сақтау үшін өшіріңіз.</string>
     <string name="settings_show_declined">Қабылданбаған оқиғаларды көрсету</string>
     <string name="settings_widget_event_limit">Виджет оқиға шектеуі</string>
-    <string name="settings_widget_event_limit_hint">Виджеттерде күніне көрсетілетін оқиғалардың ең көбі</string>
     <string name="settings_detailed_widget_rows">Егжей-тегжейлі виджет жолдары</string>
-    <string name="settings_detailed_widget_rows_info">Ықшам бір жол немесе аяқталу уақыты бар егжей-тегжейлі екі жол.</string>
+    <string name="settings_detailed_widget_rows_info">Қосулы болса, виджеттің әр жазбасы аяқталу уақытымен екі жолға шығады. Өшірулі болса, бір ықшам жолға.</string>
     <string name="settings_sync_lookback">Синхрондау кері кезеңі</string>
-    <string name="settings_sync_lookback_hint">Оқиғаларды қаншалықты кері синхрондау</string>
     <string name="settings_change_notifications">Өзгеріс хабарламалары</string>
     <string name="settings_change_notifications_info">Фондық синхрондау оқиғаларыңыздағы өзгерістерді тапқанда хабарлама жібереді. iCloud және CalDAV күнтізбелері үшін жұмыс істейді.</string>
     <string name="settings_calendar_notifications">Күнтізбе хабарландырулары</string>
@@ -865,7 +858,7 @@
     <string name="label_tomorrow">Ертең</string>
     <string name="label_yesterday">Кеше</string>
     <string name="label_device_calendars">Құрылғы күнтізбелері</string>
-    <string name="label_default_calendar_hint">Жаңа оқиғалар осы күнтізбеде жасалады</string>
+    <string name="label_default_calendar_hint">Жаңа оқиғалар үшін</string>
     <string name="label_reminders_truncated">%1$d көрсетілмейді (барлығы %2$d, макс. %3$d өңделетін)</string>
     <string name="label_found_events">Табылды: %1$d оқиға</string>
     <string name="settings_search_placeholder">Параметрлерді іздеу…</string>
@@ -878,15 +871,16 @@
     <string name="status_hours_ago">%1$d сағ бұрын</string>
 
     <!-- ==================== i18n: Device Calendars Sheet ==================== -->
-    <string name="device_calendars_intro">Осы құрылғыдағы Google, Outlook және синхрондау қолданбаларының күнтізбелерін көрсету.</string>
-    <string name="device_calendars_show_switch">Құрылғы күнтізбелерін көрсету</string>
+    <string name="device_calendars_intro">Осы құрылғыдағы Google, Outlook және басқа синхрондау қолданбаларынан.</string>
+    <string name="device_calendars_show_switch">Қосу</string>
+    <string name="cd_device_calendars_switch">Құрылғы күнтізбелерін қосу</string>
     <string name="device_calendars_access_off">KashCal үшін күнтізбеге кіру рұқсаты өшірулі.</string>
     <string name="device_calendars_pick_hint">Көрсетілетін күнтізбелерді таңдаңыз.</string>
     <string name="device_calendars_empty">Күнтізбелер табылмады.</string>
     <string name="device_calendars_local">Жергілікті</string>
     <string name="device_calendars_read_only_calendar">Тек оқу (күнтізбе тек оқуға арналған)</string>
     <string name="settings_sync_frequency">Синхрондау жиілігі</string>
-    <string name="settings_sync_frequency_hint">Фондық режимде қаншалықты жиі синхрондау керектігі</string>
+    <string name="settings_sync_frequency_hint">Фондық режимде</string>
 
     <!-- ==================== i18n: Drawer ==================== -->
     <string name="drawer_calendars">Күнтізбелер</string>

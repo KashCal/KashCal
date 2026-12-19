@@ -32,14 +32,13 @@ class ResponseTooLargeException(message: String) : IOException(message)
  * Reads this response's body into a String, rejecting bodies over [maxBytes]. Always closes
  * the body.
  *
- * Decodes with the Content-Type charset, falling back to UTF-8. A null body reads as "".
+ * Decodes with the Content-Type charset, falling back to UTF-8. An empty body reads as "".
  *
  * @throws ResponseTooLargeException if the body exceeds [maxBytes], detected from the
  *   Content-Length header before buffering or, without one (chunked or streaming), from the
  *   buffered size.
  */
 fun Response.readBoundedBody(maxBytes: Long = MAX_HTTP_RESPONSE_SIZE_BYTES): String {
-    val body = this.body ?: return ""
     return body.use { b ->
         val source = b.source()
         val contentLength = b.contentLength()
@@ -65,7 +64,7 @@ fun Response.readBoundedBody(maxBytes: Long = MAX_HTTP_RESPONSE_SIZE_BYTES): Str
 
 /**
  * Reads this response's body into a [ByteArray], rejecting bodies over [maxBytes]. Always
- * closes the body. A null body reads as an empty array.
+ * closes the body. An empty body reads as an empty array.
  *
  * The bytes are not charset-decoded: decoding a binary payload such as a JPEG or PNG photo
  * through a String replaces every invalid byte sequence with U+FFFD and corrupts the image.
@@ -74,7 +73,6 @@ fun Response.readBoundedBody(maxBytes: Long = MAX_HTTP_RESPONSE_SIZE_BYTES): Str
  *   as [readBoundedBody].
  */
 fun Response.readBoundedBytes(maxBytes: Long = MAX_HTTP_RESPONSE_SIZE_BYTES): ByteArray {
-    val body = this.body ?: return ByteArray(0)
     return body.use { b ->
         val source = b.source()
         val contentLength = b.contentLength()

@@ -151,8 +151,10 @@ interface CalDavQuirks {
     )
 
     /**
-     * Returns whether a calendar href is a reserved collection to skip (inbox, outbox,
-     * notifications).
+     * Returns whether to skip a calendar collection by its href or display name. An
+     * implementation that filters by name calls it from its own listing and probe
+     * (`ICloudQuirks`), on collections that passed the `<calendar>` resourcetype gate; generic
+     * CalDAV never skips ([DefaultQuirks.shouldSkipCalendar]).
      */
     fun shouldSkipCalendar(href: String, displayName: String?): Boolean
 

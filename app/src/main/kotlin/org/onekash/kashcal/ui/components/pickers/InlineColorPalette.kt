@@ -93,6 +93,7 @@ private fun swatches(
     {
         SwatchCell(
             color = Color(entry.argb),
+            label = entry.labelRes,
             isSelected = selectedArgb == entry.argb,
             isDefault = false,
             onClick = { onPick(entry.argb) },
@@ -116,6 +117,7 @@ internal fun eventPaletteCells(
     val defaultCell: @Composable () -> Unit = {
         SwatchCell(
             color = Color(calendarDefaultArgb),
+            label = R.string.label_calendar_default,
             isSelected = selectedArgb == null,
             isDefault = true,
             onClick = { onPick(null) },

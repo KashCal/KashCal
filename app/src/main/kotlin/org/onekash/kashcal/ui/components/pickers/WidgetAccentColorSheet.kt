@@ -114,6 +114,7 @@ fun WidgetAccentColorSheet(
                     val defaultCell: @Composable () -> Unit = {
                         SwatchCell(
                             color = Color(defaultSeed),
+                            label = R.string.settings_accent_color_brand,
                             isSelected = source == WidgetColorSource.SEED && selectedArgb == defaultSeed,
                             isDefault = true,
                             onClick = { onColorSelected(defaultSeed) }
@@ -124,6 +125,7 @@ fun WidgetAccentColorSheet(
                             {
                                 SwatchCell(
                                     color = Color(entry.argb),
+                                    label = entry.labelRes,
                                     isSelected = source == WidgetColorSource.SEED && selectedArgb == entry.argb,
                                     isDefault = false,
                                     onClick = { onColorSelected(entry.argb) }

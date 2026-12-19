@@ -201,8 +201,8 @@
     <string name="force_sync_confirm">%1$s van %2$s opnieuw downloaden. Nog niet gesynchroniseerde wijzigingen blijven behouden.</string>
     <string name="action_start">Starten</string>
     <string name="settings_sync_history">Synchronisatiegeschiedenis</string>
-    <string name="settings_sync_history_subtitle">Sync-sessies bekijken (afgelopen 48 uur)</string>
-    <string name="settings_import_subtitle">Afspraken vanuit een ICS-bestand aan een agenda toevoegen</string>
+    <string name="settings_sync_history_subtitle">Laatste 48 uur</string>
+    <string name="settings_import_subtitle">Uit een ICS-bestand, in een willekeurige agenda</string>
     <string name="settings_birthday_reminder">Verjaardagsherinnering</string>
     <string name="settings_section_calendars">Agenda\'s &amp; accounts</string>
     <string name="settings_section_appearance">Weergave</string>
@@ -244,9 +244,9 @@
 
     <!-- ==================== Backup &amp; Restore Settings ==================== -->
     <string name="backup_settings_label">Instellingen back-uppen</string>
-    <string name="backup_settings_subtitle">KashCal-configuratie opslaan in een JSON-bestand</string>
+    <string name="backup_settings_subtitle">Als JSON-bestand</string>
     <string name="restore_settings_label">Instellingen herstellen</string>
-    <string name="restore_settings_subtitle">KashCal-configuratie vanuit een back-upbestand herstellen</string>
+    <string name="restore_settings_subtitle">Uit een JSON-back-upbestand</string>
     <string name="restore_confirm_title">Back-up herstellen?</string>
     <string name="restore_confirm_from">Back-up van KashCal %1$s, %2$s</string>
     <string name="restore_confirm_message_prefs_only">Je voorkeuren worden geïmporteerd.</string>
@@ -503,7 +503,6 @@
     <!-- ==================== Settings (Additional) ==================== -->
     <string name="settings_default_calendar">Standaardagenda</string>
     <string name="settings_default_event_length">Standaard afspraakduur</string>
-    <string name="settings_default_event_length_hint">Standaardduur voor nieuwe afspraken</string>
     <string name="settings_timed_event_alert">Herinnering voor afspraak met tijd</string>
     <string name="settings_all_day_event_alert">Herinnering voor afspraak van hele dag</string>
     <string name="settings_custom_alert_value">Aangepast (%1$s)</string>
@@ -530,7 +529,7 @@
     <string name="action_fetch_calendar">Agenda ophalen</string>
     <string name="action_import_from_file">Afspraken uit bestand importeren</string>
     <string name="settings_export_calendars">Agenda\'s exporteren</string>
-    <string name="settings_export_calendars_subtitle">Agenda opslaan als ICS-bestand</string>
+    <string name="settings_export_calendars_subtitle">Als ICS-bestand</string>
     <string name="export_calendar_no_events">Geen afspraken</string>
     <string name="export_calendar_preparing">Voorbereiden…</string>
     <string name="cd_export_calendar">%1$s exporteren</string>
@@ -606,9 +605,9 @@
     <string name="birthdays_section_title">Verjaardagen</string>
     <string name="anniversaries_section_title">Jubilea</string>
     <string name="settings_contact_birthdays">Verjaardagen van contacten</string>
-    <string name="settings_contact_birthdays_description">Verjaardagen uit je contacten tonen als hele dag afspraken in de agenda.</string>
+    <string name="settings_contact_birthdays_description">Getoond als afspraken voor de hele dag.</string>
     <string name="settings_contact_anniversaries">Jubilea van contacten</string>
-    <string name="settings_contact_anniversaries_description">Jubilea uit je contacten tonen als hele dag afspraken in de agenda.</string>
+    <string name="settings_contact_anniversaries_description">Getoond als afspraken voor de hele dag.</string>
     <string name="settings_anniversary_reminder">Jubileumherinnering</string>
     <string name="settings_calendar_color">Agendakleur</string>
     <string name="settings_default_reminder">Standaard herinnering</string>
@@ -625,12 +624,8 @@
     <string name="account_detail_section_sync">SYNC</string>
     <string name="account_detail_section_calendars">AGENDA\'S</string>
     <string name="account_detail_section_account">ACCOUNT</string>
-    <string name="account_detail_enabled">Ingeschakeld</string>
-    <string name="account_detail_enabled_subtitle">Dit account automatisch synchroniseren</string>
     <string name="account_detail_sync_calendar">Agenda</string>
-    <string name="account_detail_sync_calendar_subtitle">Agenda\'s van dit account synchroniseren</string>
     <string name="account_detail_sync_contacts">Contacten</string>
-    <string name="account_detail_sync_contacts_subtitle">Contacten van dit account synchroniseren</string>
     <string name="account_detail_contacts_permission_needed">Toestemming voor contacten staat uit. Geef toegang om contacten te blijven synchroniseren.</string>
     <string name="account_detail_contacts_grant">Toegang geven</string>
     <string name="contact_sync_enabled_for">Contacten synchroniseren voor %1$s</string>
@@ -778,11 +773,9 @@
     <string name="settings_multiday_in_allday_strip_info">Toon afspraken met een tijd die langer dan één dag duren in de hele-dag-balk boven aan de weekweergave, in plaats van in het tijdrooster. Zet uit om ze elke dag in het tijdrooster te houden.</string>
     <string name="settings_show_declined">Geweigerde afspraken tonen</string>
     <string name="settings_widget_event_limit">Widget-afspraklimiet</string>
-    <string name="settings_widget_event_limit_hint">Maximaal aantal afspraken per dag in widgets</string>
     <string name="settings_detailed_widget_rows">Gedetailleerde widgetregels</string>
-    <string name="settings_detailed_widget_rows_info">Compact op één regel, of gedetailleerd op twee regels met eindtijd.</string>
+    <string name="settings_detailed_widget_rows_info">Aan: elke rij in de widget beslaat twee regels met de eindtijd. Uit: één compacte regel.</string>
     <string name="settings_sync_lookback">Sync-terugblik</string>
-    <string name="settings_sync_lookback_hint">Hoe ver terug afspraken worden gesynchroniseerd</string>
     <string name="settings_change_notifications">Wijzigingsmeldingen</string>
     <string name="settings_change_notifications_info">Stuurt een melding wanneer een synchronisatie op de achtergrond wijzigingen in je afspraken vindt. Werkt voor iCloud- en CalDAV-agenda\'s.</string>
     <string name="settings_calendar_notifications">Agendameldingen</string>
@@ -864,7 +857,7 @@
     <string name="label_tomorrow">Morgen</string>
     <string name="label_yesterday">Gisteren</string>
     <string name="label_device_calendars">Apparaatagenda\'s</string>
-    <string name="label_default_calendar_hint">Nieuwe afspraken worden in deze agenda gemaakt</string>
+    <string name="label_default_calendar_hint">Voor nieuwe afspraken</string>
     <string name="label_reminders_truncated">%1$d niet getoond (%2$d totaal, max %3$d bewerkbaar)</string>
     <string name="label_found_events">Gevonden: %1$d afspraken</string>
     <string name="settings_search_placeholder">Instellingen zoeken…</string>
@@ -877,15 +870,16 @@
     <string name="status_hours_ago">%1$d u geleden</string>
 
     <!-- ==================== i18n: Device Calendars Sheet ==================== -->
-    <string name="device_calendars_intro">Agenda\'s van Google, Outlook en sync-apps op dit apparaat tonen.</string>
-    <string name="device_calendars_show_switch">Apparaatagenda\'s tonen</string>
+    <string name="device_calendars_intro">Van Google, Outlook en andere sync-apps op dit apparaat.</string>
+    <string name="device_calendars_show_switch">Inschakelen</string>
+    <string name="cd_device_calendars_switch">Apparaatagenda\'s inschakelen</string>
     <string name="device_calendars_access_off">Agendatoegang staat uit voor KashCal.</string>
     <string name="device_calendars_pick_hint">Kies agenda\'s om te tonen.</string>
     <string name="device_calendars_empty">Geen agenda\'s gevonden.</string>
     <string name="device_calendars_local">Lokaal</string>
     <string name="device_calendars_read_only_calendar">Alleen lezen (agenda is alleen-lezen)</string>
     <string name="settings_sync_frequency">Synchronisatiefrequentie</string>
-    <string name="settings_sync_frequency_hint">Hoe vaak op de achtergrond wordt gesynchroniseerd</string>
+    <string name="settings_sync_frequency_hint">Op de achtergrond</string>
 
     <!-- ==================== i18n: Drawer ==================== -->
     <string name="drawer_calendars">Agenda\'s</string>

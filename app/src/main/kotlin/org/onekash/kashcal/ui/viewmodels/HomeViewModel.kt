@@ -565,6 +565,7 @@ class HomeViewModel(
     private val dayVisibleEventIds = MutableStateFlow<List<Long>>(emptyList())
 
     /** Attendees of the active quick-view event, for its chips; null when no event is active. */
+    @Suppress("OPT_IN_USAGE")
     val quickViewAttendees: StateFlow<EventAttendeeUiState?> =
         quickViewEventId
             .flatMapLatest { id -> if (id == null) flowOf(null) else buildAttendeeFlow(id) }
@@ -576,12 +577,14 @@ class HomeViewModel(
      * the list that produced the snapshot is stale (search results don't re-run after an edit).
      * Null when no event is active or the event was deleted.
      */
+    @Suppress("OPT_IN_USAGE")
     val quickViewEventLive: StateFlow<Event?> =
         quickViewEventId
             .flatMapLatest { id -> if (id == null) flowOf(null) else eventReader.getEventByIdFlow(id) }
             .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), null)
 
     /** Attendees of the event open in the EventFormSheet, for its read-only chip row. */
+    @Suppress("OPT_IN_USAGE")
     val formAttendees: StateFlow<EventAttendeeUiState?> =
         formEventId
             .flatMapLatest { id -> if (id == null) flowOf(null) else buildAttendeeFlow(id) }
@@ -614,6 +617,7 @@ class HomeViewModel(
      * set, no per-card subscription; each event's models are built with its own account, so
      * [AttendeeUiModel.isYou] marks the right attendee.
      */
+    @Suppress("OPT_IN_USAGE")
     val dayAttendees: StateFlow<Map<Long, List<AttendeeUiModel>>> =
         dayVisibleEventIds
             .flatMapLatest { ids -> buildDayAttendeesFlow(ids) }
@@ -1972,7 +1976,7 @@ class HomeViewModel(
                 _uiState.update {
                     it.copy(
                         eventDots = currentDots.toPersistentMap(),
-                        loadedMonths = it.loadedMonths.add(loadedMonthEncoded)
+                        loadedMonths = it.loadedMonths.adding(loadedMonthEncoded)
                     )
                 }
 
@@ -2093,7 +2097,7 @@ class HomeViewModel(
                 _uiState.update {
                     it.copy(
                         eventDots = currentDots.toPersistentMap(),
-                        loadedYears = it.loadedYears.add(year)
+                        loadedYears = it.loadedYears.adding(year)
                     )
                 }
 
@@ -4078,7 +4082,7 @@ class HomeViewModel(
         }
         formScopeCheckJob?.cancel()
         if (!checksMove) return
-        val editingId = formState.editingEventId ?: return
+        val editingId = formState.editingEventId
         formScopeCheckJob = viewModelScope.launch {
             val blocked = withContext(ioDispatcher) {
                 try {

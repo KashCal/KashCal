@@ -80,7 +80,7 @@ class ContactEventRenameReminderTest {
                     ContactsContract.CommonDataKinds.Event.START_DATE,
                     ContactsContract.CommonDataKinds.Event.TYPE
                 )
-            ).apply { addRow(arrayOf("ann-key", contactName, "1990-%02d-%02d".format(today.monthValue, today.dayOfMonth), 0)) }
+            ).apply { addRow(arrayOf<Any>("ann-key", contactName, "1990-%02d-%02d".format(today.monthValue, today.dayOfMonth), 0)) }
         }
     }
 

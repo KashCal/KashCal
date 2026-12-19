@@ -201,8 +201,8 @@
     <string name="force_sync_confirm">%2$s ਤੋਂ %1$s ਦੁਬਾਰਾ ਡਾਊਨਲੋਡ ਕਰੋ। ਅਜੇ ਸਿੰਕ ਨਾ ਕੀਤੀਆਂ ਤਬਦੀਲੀਆਂ ਰੱਖੀਆਂ ਜਾਂਦੀਆਂ ਹਨ।</string>
     <string name="action_start">ਸ਼ੁਰੂ ਕਰੋ</string>
     <string name="settings_sync_history">ਸਿੰਕ ਇਤਿਹਾਸ</string>
-    <string name="settings_sync_history_subtitle">ਸਿੰਕ ਸੈਸ਼ਨ ਦੇਖੋ (ਪਿਛਲੇ 48 ਘੰਟੇ)</string>
-    <string name="settings_import_subtitle">ICS ਫ਼ਾਈਲ ਤੋਂ ਕਿਸੇ ਵੀ ਕੈਲੰਡਰ ਵਿੱਚ ਘਟਨਾਵਾਂ ਸ਼ਾਮਲ ਕਰੋ</string>
+    <string name="settings_sync_history_subtitle">ਪਿਛਲੇ 48 ਘੰਟੇ</string>
+    <string name="settings_import_subtitle">ICS ਫ਼ਾਈਲ ਤੋਂ, ਕਿਸੇ ਵੀ ਕੈਲੰਡਰ ਵਿੱਚ</string>
     <string name="settings_birthday_reminder">ਜਨਮਦਿਨ ਯਾਦ-ਦਹਾਨੀ</string>
     <string name="settings_section_calendars">ਕੈਲੰਡਰ &amp; ਖਾਤੇ</string>
     <string name="settings_section_appearance">ਦਿੱਖ</string>
@@ -244,9 +244,9 @@
 
     <!-- ==================== Backup &amp; Restore Settings ==================== -->
     <string name="backup_settings_label">ਸੈਟਿੰਗਾਂ ਦਾ ਬੈਕਅੱਪ ਲਓ</string>
-    <string name="backup_settings_subtitle">KashCal ਸੰਰਚਨਾ JSON ਫ਼ਾਈਲ ਵਿੱਚ ਸੁਰੱਖਿਅਤ ਕਰੋ</string>
+    <string name="backup_settings_subtitle">JSON ਫ਼ਾਈਲ ਵਜੋਂ</string>
     <string name="restore_settings_label">ਸੈਟਿੰਗਾਂ ਰੀਸਟੋਰ ਕਰੋ</string>
-    <string name="restore_settings_subtitle">ਬੈਕਅੱਪ ਫ਼ਾਈਲ ਤੋਂ KashCal ਸੰਰਚਨਾ ਰੀਸਟੋਰ ਕਰੋ</string>
+    <string name="restore_settings_subtitle">JSON ਬੈਕਅੱਪ ਫ਼ਾਈਲ ਤੋਂ</string>
     <string name="restore_confirm_title">ਬੈਕਅੱਪ ਰੀਸਟੋਰ ਕਰਨਾ ਹੈ?</string>
     <string name="restore_confirm_from">KashCal %1$s, %2$s ਤੋਂ ਬੈਕਅੱਪ</string>
     <string name="restore_confirm_message_prefs_only">ਤੁਹਾਡੀਆਂ ਤਰਜੀਹਾਂ ਆਯਾਤ ਕੀਤੀਆਂ ਜਾਣਗੀਆਂ।</string>
@@ -503,7 +503,6 @@
     <!-- ==================== Settings (Additional) ==================== -->
     <string name="settings_default_calendar">ਡਿਫ਼ੌਲਟ ਕੈਲੰਡਰ</string>
     <string name="settings_default_event_length">ਡਿਫ਼ੌਲਟ ਘਟਨਾ ਸਮਾਂ</string>
-    <string name="settings_default_event_length_hint">ਨਵੇਂ ਸਮਾਗਮਾਂ ਲਈ ਮੂਲ ਮਿਆਦ</string>
     <string name="settings_timed_event_alert">ਸਮਾਂ-ਬੱਧ ਸਮਾਗਮ ਸੁਚੇਤਨਾ</string>
     <string name="settings_all_day_event_alert">ਪੂਰੇ-ਦਿਨ ਦੇ ਸਮਾਗਮ ਦੀ ਸੁਚੇਤਨਾ</string>
     <string name="settings_custom_alert_value">ਕਸਟਮ (%1$s)</string>
@@ -531,7 +530,7 @@
     <string name="action_fetch_calendar">ਕੈਲੰਡਰ ਲਿਆਓ</string>
     <string name="action_import_from_file">ਫ਼ਾਈਲ ਤੋਂ ਘਟਨਾਵਾਂ ਇੰਪੋਰਟ</string>
     <string name="settings_export_calendars">ਕੈਲੰਡਰ ਐਕਸਪੋਰਟ ਕਰੋ</string>
-    <string name="settings_export_calendars_subtitle">ਕੈਲੰਡਰ ਨੂੰ ICS ਫਾਈਲ ਵਜੋਂ ਸੁਰੱਖਿਅਤ ਕਰੋ</string>
+    <string name="settings_export_calendars_subtitle">ICS ਫ਼ਾਈਲ ਵਜੋਂ</string>
     <string name="export_calendar_no_events">ਕੋਈ ਘਟਨਾ ਨਹੀਂ</string>
     <string name="export_calendar_preparing">ਤਿਆਰੀ…</string>
     <string name="cd_export_calendar">%1$s ਐਕਸਪੋਰਟ ਕਰੋ</string>
@@ -594,7 +593,7 @@
     <string name="holiday_catalog_validate_error">ਇਸ ਕੈਲੰਡਰ ਤੱਕ ਨਹੀਂ ਪਹੁੰਚ ਸਕੇ। ਆਪਣਾ ਕਨੈਕਸ਼ਨ ਜਾਂਚੋ ਅਤੇ ਮੁੜ ਕੋਸ਼ਿਸ਼ ਕਰੋ।</string>
     <string name="holiday_catalog_attribution">Mozilla Thunderbird ਤੋਂ ਛੁੱਟੀ ਕੈਲੰਡਰ, %1$s ਅਧੀਨ ਲਾਇਸੰਸਸ਼ੁਦਾ।</string>
     <string name="account_feeds_add">ਖਾਤੇ ਤੋਂ ਜੋੜੋ</string>
-    <string name="account_feeds_note">ਤੁਹਾਡੇ iCloud ਅਤੇ CalDAV ਖਾਤਿਆਂ \'ਤੇ ਰੱਖਿਅਤ ਕੈਲੰਡਰ ਫ਼ੀਡ ਦਿਖਾਉਂਦਾ ਹੈ। ਕੈਲੰਡਰ ਫ਼ੀਡ ਵਿੱਚ ਜੋੜਨ ਲਈ ਚਾਲੂ ਕਰੋ।</string>
+    <string name="account_feeds_note">ਤੁਹਾਡੇ iCloud ਅਤੇ CalDAV ਖਾਤਿਆਂ \'ਤੇ ਰੱਖਿਅਤ ਕੈਲੰਡਰ ਫ਼ੀਡ ਦਿਖਾਉਂਦਾ ਹੈ। ਕੈਲੰਡਰ ਫ਼ੀਡ ਵਿੱਚ ਜੋੜਨ ਲਈ ਕੋਈ ਇੱਕ ਚਾਲੂ ਕਰੋ।</string>
     <string name="account_feeds_checking">ਜਾਂਚ ਕਰ ਰਿਹਾ ਹੈ…</string>
     <string name="account_feeds_none">ਕੋਈ ਕੈਲੰਡਰ ਫ਼ੀਡ ਨਹੀਂ ਮਿਲੀ</string>
     <string name="account_feeds_failed">ਕੈਲੰਡਰ ਫ਼ੀਡ ਲੋਡ ਨਹੀਂ ਕੀਤੀਆਂ ਜਾ ਸਕੀਆਂ</string>
@@ -607,9 +606,9 @@
     <string name="birthdays_section_title">ਜਨਮਦਿਨ</string>
     <string name="anniversaries_section_title">ਵਰ੍ਹੇਗੰਢਾਂ</string>
     <string name="settings_contact_birthdays">ਸੰਪਰਕ ਜਨਮਦਿਨ</string>
-    <string name="settings_contact_birthdays_description">ਫ਼ੋਨ ਸੰਪਰਕਾਂ ਤੋਂ ਜਨਮਦਿਨ ਸਾਰੇ ਦਿਨ ਦੀਆਂ ਘਟਨਾਵਾਂ ਵਜੋਂ ਦਿਖਾਓ।</string>
+    <string name="settings_contact_birthdays_description">ਸਾਰੇ ਦਿਨ ਦੀਆਂ ਘਟਨਾਵਾਂ ਵਜੋਂ ਦਿਖਾਇਆ ਜਾਂਦਾ ਹੈ।</string>
     <string name="settings_contact_anniversaries">ਸੰਪਰਕ ਵਰ੍ਹੇਗੰਢਾਂ</string>
-    <string name="settings_contact_anniversaries_description">ਫ਼ੋਨ ਸੰਪਰਕਾਂ ਤੋਂ ਵਰ੍ਹੇਗੰਢਾਂ ਸਾਰੇ ਦਿਨ ਦੀਆਂ ਘਟਨਾਵਾਂ ਵਜੋਂ ਦਿਖਾਓ।</string>
+    <string name="settings_contact_anniversaries_description">ਸਾਰੇ ਦਿਨ ਦੀਆਂ ਘਟਨਾਵਾਂ ਵਜੋਂ ਦਿਖਾਇਆ ਜਾਂਦਾ ਹੈ।</string>
     <string name="settings_anniversary_reminder">ਵਰ੍ਹੇਗੰਢ ਯਾਦ-ਦਹਾਨੀ</string>
     <string name="settings_calendar_color">ਕੈਲੰਡਰ ਰੰਗ</string>
     <string name="settings_default_reminder">ਡਿਫ਼ੌਲਟ ਯਾਦ-ਦਹਾਨੀ</string>
@@ -626,12 +625,8 @@
     <string name="account_detail_section_sync">ਸਿੰਕ</string>
     <string name="account_detail_section_calendars">ਕੈਲੰਡਰ</string>
     <string name="account_detail_section_account">ਖਾਤਾ</string>
-    <string name="account_detail_enabled">ਸਮਰੱਥ</string>
-    <string name="account_detail_enabled_subtitle">ਇਹ ਖਾਤਾ ਆਪਣੇ ਆਪ ਸਿੰਕ ਕਰੋ</string>
     <string name="account_detail_sync_calendar">ਕੈਲੰਡਰ</string>
-    <string name="account_detail_sync_calendar_subtitle">ਇਸ ਖਾਤੇ ਦੇ ਕੈਲੰਡਰ ਸਿੰਕ ਕਰੋ</string>
     <string name="account_detail_sync_contacts">ਸੰਪਰਕ</string>
-    <string name="account_detail_sync_contacts_subtitle">ਇਸ ਖਾਤੇ ਦੇ ਸੰਪਰਕ ਸਿੰਕ ਕਰੋ</string>
     <string name="account_detail_contacts_permission_needed">ਸੰਪਰਕ ਇਜਾਜ਼ਤ ਬੰਦ ਹੈ। ਸੰਪਰਕ ਸਿੰਕ ਹੁੰਦੇ ਰੱਖਣ ਲਈ ਪਹੁੰਚ ਦਿਓ।</string>
     <string name="account_detail_contacts_grant">ਪਹੁੰਚ ਦਿਓ</string>
     <string name="contact_sync_enabled_for">%1$s ਲਈ ਸੰਪਰਕ ਸਿੰਕ ਹੋ ਰਹੇ ਹਨ</string>
@@ -779,11 +774,9 @@
     <string name="settings_multiday_in_allday_strip_info">ਇੱਕ ਦਿਨ ਤੋਂ ਵੱਧ ਸਮੇਂ ਤੱਕ ਚੱਲਣ ਵਾਲੇ ਸਮਾਂ-ਨਿਰਧਾਰਤ ਇਵੈਂਟਾਂ ਨੂੰ ਸਮਾਂ ਗਰਿੱਡ ਦੀ ਬਜਾਏ ਹਫ਼ਤਾਵਾਰੀ ਦ੍ਰਿਸ਼ ਦੇ ਸਿਖਰ \'ਤੇ ਪੂਰੇ ਦਿਨ ਦੀ ਪੱਟੀ ਵਿੱਚ ਦਿਖਾਓ। ਹਰ ਰੋਜ਼ ਉਹਨਾਂ ਨੂੰ ਸਮਾਂ ਗਰਿੱਡ ਵਿੱਚ ਰੱਖਣ ਲਈ ਬੰਦ ਕਰੋ।</string>
     <string name="settings_show_declined">ਨਾਮਨਜ਼ੂਰ ਕੀਤੇ ਸਮਾਗਮ ਦਿਖਾਓ</string>
     <string name="settings_widget_event_limit">ਵਿਜੇਟ ਘਟਨਾ ਸੀਮਾ</string>
-    <string name="settings_widget_event_limit_hint">ਵਿਜੇਟਾਂ ਵਿੱਚ ਪ੍ਰਤੀ ਦਿਨ ਵੱਧ ਤੋਂ ਵੱਧ ਦਿਖਾਏ ਜਾਣ ਵਾਲੇ ਸਮਾਗਮ</string>
     <string name="settings_detailed_widget_rows">ਵਿਸਤ੍ਰਿਤ ਵਿਜੇਟ ਕਤਾਰਾਂ</string>
-    <string name="settings_detailed_widget_rows_info">ਸੰਖੇਪ ਇੱਕ ਲਾਈਨ, ਜਾਂ ਸਮਾਪਤੀ ਸਮੇਂ ਦੇ ਨਾਲ ਵਿਸਤ੍ਰਿਤ ਦੋ ਲਾਈਨਾਂ।</string>
+    <string name="settings_detailed_widget_rows_info">ਚਾਲੂ ਹੋਣ \'ਤੇ, ਵਿਜੇਟ ਦੀ ਹਰ ਐਂਟਰੀ ਸਮਾਪਤੀ ਸਮੇਂ ਨਾਲ ਦੋ ਲਾਈਨਾਂ ਵਿੱਚ ਦਿਖਦੀ ਹੈ। ਬੰਦ ਹੋਣ \'ਤੇ, ਇੱਕ ਸੰਖੇਪ ਲਾਈਨ ਵਿੱਚ।</string>
     <string name="settings_sync_lookback">ਸਿੰਕ ਲੁੱਕਬੈਕ</string>
-    <string name="settings_sync_lookback_hint">ਸਮਾਗਮਾਂ ਨੂੰ ਕਿੰਨਾ ਪਿੱਛੇ ਤੱਕ ਸਿੰਕ ਕਰਨਾ ਹੈ</string>
     <string name="settings_change_notifications">ਤਬਦੀਲੀ ਸੂਚਨਾਵਾਂ</string>
     <string name="settings_change_notifications_info">ਜਦੋਂ ਬੈਕਗ੍ਰਾਊਂਡ ਸਿੰਕ ਨੂੰ ਤੁਹਾਡੇ ਸਮਾਗਮਾਂ ਵਿੱਚ ਤਬਦੀਲੀਆਂ ਮਿਲਦੀਆਂ ਹਨ ਤਾਂ ਸੂਚਨਾ ਭੇਜਦਾ ਹੈ। iCloud ਅਤੇ CalDAV ਕੈਲੰਡਰਾਂ ਲਈ ਕੰਮ ਕਰਦਾ ਹੈ।</string>
     <string name="settings_calendar_notifications">ਕੈਲੰਡਰ ਸੂਚਨਾਵਾਂ</string>
@@ -865,7 +858,7 @@
     <string name="label_tomorrow">ਕੱਲ੍ਹ</string>
     <string name="label_yesterday">ਕੱਲ੍ਹ (ਬੀਤੀ)</string>
     <string name="label_device_calendars">ਡਿਵਾਈਸ ਕੈਲੰਡਰ</string>
-    <string name="label_default_calendar_hint">ਨਵੀਆਂ ਘਟਨਾਵਾਂ ਇਸ ਕੈਲੰਡਰ ਵਿੱਚ ਬਣਾਈਆਂ ਜਾਣਗੀਆਂ</string>
+    <string name="label_default_calendar_hint">ਨਵੀਆਂ ਘਟਨਾਵਾਂ ਲਈ</string>
     <string name="label_reminders_truncated">%1$d ਨਹੀਂ ਦਿਖਾਈਆਂ (%2$d ਕੁੱਲ, ਅਧਿਕਤਮ %3$d ਸੰਪਾਦਨਯੋਗ)</string>
     <string name="label_found_events">ਮਿਲੀਆਂ: %1$d ਘਟਨਾਵਾਂ</string>
     <string name="settings_search_placeholder">ਸੈਟਿੰਗਾਂ ਖੋਜੋ…</string>
@@ -878,15 +871,16 @@
     <string name="status_hours_ago">%1$d ਘੰਟੇ ਪਹਿਲਾਂ</string>
 
     <!-- ==================== i18n: Device Calendars Sheet ==================== -->
-    <string name="device_calendars_intro">ਇਸ ਡਿਵਾਈਸ ਉੱਤੇ Google, Outlook ਅਤੇ ਸਿੰਕ ਐਪਾਂ ਦੇ ਕੈਲੰਡਰ ਦਿਖਾਓ।</string>
-    <string name="device_calendars_show_switch">ਡਿਵਾਈਸ ਕੈਲੰਡਰ ਦਿਖਾਓ</string>
+    <string name="device_calendars_intro">ਇਸ ਡਿਵਾਈਸ ਉੱਤੇ Google, Outlook ਅਤੇ ਹੋਰ ਸਿੰਕ ਐਪਾਂ ਤੋਂ।</string>
+    <string name="device_calendars_show_switch">ਸਮਰੱਥ ਕਰੋ</string>
+    <string name="cd_device_calendars_switch">ਡਿਵਾਈਸ ਕੈਲੰਡਰ ਸਮਰੱਥ ਕਰੋ</string>
     <string name="device_calendars_access_off">KashCal ਲਈ ਕੈਲੰਡਰ ਪਹੁੰਚ ਬੰਦ ਹੈ।</string>
     <string name="device_calendars_pick_hint">ਦਿਖਾਉਣ ਲਈ ਕੈਲੰਡਰ ਚੁਣੋ।</string>
     <string name="device_calendars_empty">ਕੋਈ ਕੈਲੰਡਰ ਨਹੀਂ ਮਿਲਿਆ।</string>
     <string name="device_calendars_local">ਸਥਾਨਕ</string>
     <string name="device_calendars_read_only_calendar">ਸਿਰਫ਼ ਪੜ੍ਹਨ (ਸਿਰਫ਼-ਪੜ੍ਹਨਯੋਗ ਕੈਲੰਡਰ)</string>
     <string name="settings_sync_frequency">ਸਿੰਕ ਵਾਰਵਾਰਤਾ</string>
-    <string name="settings_sync_frequency_hint">ਬੈਕਗ੍ਰਾਊਂਡ ਵਿੱਚ ਕਿੰਨੀ ਵਾਰ ਸਿੰਕ ਕਰਨਾ ਹੈ</string>
+    <string name="settings_sync_frequency_hint">ਬੈਕਗ੍ਰਾਊਂਡ ਵਿੱਚ</string>
 
     <!-- ==================== i18n: Drawer ==================== -->
     <string name="drawer_calendars">ਕੈਲੰਡਰ</string>

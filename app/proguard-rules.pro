@@ -19,19 +19,7 @@
 -keepattributes RuntimeVisibleAnnotations
 -keepattributes RuntimeVisibleParameterAnnotations
 
-# Keep Kotlin classes with @Keep annotation
--keep @androidx.annotation.Keep class * { *; }
--keep class kotlin.Metadata { *; }
-
 # Kotlin Coroutines
--keepnames class kotlinx.coroutines.internal.MainDispatcherFactory {}
--keepnames class kotlinx.coroutines.CoroutineExceptionHandler {}
--keepclassmembers class kotlinx.coroutines.** {
-    volatile <fields>;
-}
--keepclassmembernames class kotlinx.** {
-    volatile <fields>;
-}
 -dontwarn kotlinx.coroutines.flow.**
 
 # ----------------------------------------------------------------------------
@@ -65,7 +53,6 @@
 -keep class * extends androidx.room.RoomDatabase { *; }
 -keep @androidx.room.Entity class * { *; }
 -keep @androidx.room.Dao class * { *; }
--keepclassmembers @androidx.room.Entity class * { *; }
 
 # ----------------------------------------------------------------------------
 # Hilt / Dagger
@@ -97,11 +84,9 @@
 
 # Hilt ViewModel
 -keep class * extends androidx.lifecycle.ViewModel { *; }
--keep @dagger.hilt.android.lifecycle.HiltViewModel class * { *; }
 
 # Hilt WorkManager
 -keep class * extends androidx.work.ListenableWorker { *; }
--keep @androidx.hilt.work.HiltWorker class * { *; }
 
 # KashCal DI modules
 -keep class org.onekash.kashcal.di.** { *; }
@@ -110,15 +95,9 @@
 # kotlinx.serialization (compiler plugin, no reflection — minimal rules needed)
 # ----------------------------------------------------------------------------
 
--keepattributes *Annotation*, InnerClasses
 -dontnote kotlinx.serialization.**
 -keepclassmembers class kotlinx.serialization.json.** { *** Companion; }
 -keepclasseswithmembers class kotlinx.serialization.json.** { kotlinx.serialization.KSerializer serializer(...); }
--keepclassmembers @kotlinx.serialization.Serializable class org.onekash.kashcal.** {
-    *** Companion;
-    *** INSTANCE;
-    kotlinx.serialization.KSerializer serializer(...);
-}
 
 # ----------------------------------------------------------------------------
 # OkHttp
@@ -147,18 +126,6 @@
 
 # NUCLEAR: Keep EVERYTHING in ical4j - no shrinking, no optimization, no obfuscation
 -keep,includedescriptorclasses class net.fortuna.ical4j.** { *; }
--keep,includedescriptorclasses interface net.fortuna.ical4j.** { *; }
--keep,includedescriptorclasses enum net.fortuna.ical4j.** { *; }
-
-# Keep all members with all access levels
--keepclassmembers class net.fortuna.ical4j.** {
-    public *;
-    protected *;
-    private *;
-    <init>(...);
-    <fields>;
-    <methods>;
-}
 
 # Prevent any modification to ical4j classes
 -keepclasseswithmembers class net.fortuna.ical4j.** { *; }
@@ -166,9 +133,6 @@
 
 # Keep class hierarchy and generic signatures
 -keepattributes Signature,InnerClasses,EnclosingMethod,Exceptions
--keepattributes SourceFile,LineNumberTable
--keepattributes *Annotation*
--keepattributes RuntimeVisible*Annotations
 
 # Keep ical4j service providers (loaded via ServiceLoader from META-INF/services)
 -keep class * implements net.fortuna.ical4j.model.ComponentFactory { *; }
@@ -181,17 +145,6 @@
 # Keep ical4j's ZoneRulesProvider, which ical4j constructs and registers itself
 -keep class net.fortuna.ical4j.model.DefaultZoneRulesProvider { *; }
 -keep class * implements java.time.zone.ZoneRulesProvider { *; }
-
-# Ensure ServiceLoader can instantiate service providers
--keepclassmembers class * implements net.fortuna.ical4j.model.ComponentFactory {
-    public <init>();
-}
--keepclassmembers class * implements net.fortuna.ical4j.model.PropertyFactory {
-    public <init>();
-}
--keepclassmembers class * implements net.fortuna.ical4j.model.ParameterFactory {
-    public <init>();
-}
 
 # ical4j dependencies that also need protection
 -keep class org.cache2k.** { *; }
@@ -256,20 +209,6 @@
 # ----------------------------------------------------------------------------
 
 -keep class org.onekash.icaldav.** { *; }
--keep interface org.onekash.icaldav.** { *; }
-
-# ----------------------------------------------------------------------------
-# WorkManager
-# ----------------------------------------------------------------------------
-
--keep class * extends androidx.work.Worker { *; }
--keep class * extends androidx.work.ListenableWorker {
-    public <init>(android.content.Context, androidx.work.WorkerParameters);
-}
-
-# WorkManager ships consumer rules; keep only our worker entry points, which
-# WorkManager instantiates reflectively by class name.
--keep class org.onekash.kashcal.sync.worker.** { *; }
 
 # ----------------------------------------------------------------------------
 # DataStore Preferences
@@ -294,9 +233,6 @@
 -keep class com.google.crypto.tink.** { *; }
 -dontwarn com.google.crypto.tink.**
 
-# KashCal Auth
--keep class org.onekash.kashcal.data.auth.** { *; }
-
 # KashCal Repository layer (v22.0.0)
 -keep class org.onekash.kashcal.data.repository.** { *; }
 
@@ -306,9 +242,6 @@
 # ----------------------------------------------------------------------------
 # KashCal Application Classes
 # ----------------------------------------------------------------------------
-
-# Keep Application class
--keep class org.onekash.kashcal.KashCalApplication { *; }
 
 # Keep all UI models
 -keep class org.onekash.kashcal.ui.viewmodels.** { *; }
@@ -322,26 +255,6 @@
 
 # Keep network classes
 -keep class org.onekash.kashcal.network.** { *; }
-
-# ----------------------------------------------------------------------------
-# Enum classes (prevent obfuscation of enum values)
-# ----------------------------------------------------------------------------
-
--keepclassmembers enum * {
-    public static **[] values();
-    public static ** valueOf(java.lang.String);
-}
-
-# KashCal enums
--keep enum org.onekash.kashcal.data.db.entity.SyncStatus { *; }
-
-# ----------------------------------------------------------------------------
-# Parcelable (for state saving)
-# ----------------------------------------------------------------------------
-
--keepclassmembers class * implements android.os.Parcelable {
-    public static final ** CREATOR;
-}
 
 # ----------------------------------------------------------------------------
 # Serializable
@@ -369,10 +282,8 @@
 # Glance Widgets (HIGH PRIORITY)
 # ----------------------------------------------------------------------------
 
-# Glance ships consumer rules; keep our widget + receiver subclasses, which the
-# platform instantiates reflectively from the manifest.
--keep class * extends androidx.glance.appwidget.GlanceAppWidget { *; }
--keep class * extends androidx.glance.appwidget.GlanceAppWidgetReceiver { *; }
+# Glance ships consumer rules; our widget and receiver subclasses, which the
+# platform instantiates reflectively from the manifest, all live in this package.
 -keep class org.onekash.kashcal.widget.** { *; }
 
 # ----------------------------------------------------------------------------
@@ -387,9 +298,3 @@
 
 -keep class org.onekash.kashcal.data.ics.** { *; }
 -keep class org.onekash.kashcal.util.** { *; }
-
-# ----------------------------------------------------------------------------
-# Additional Enums
-# ----------------------------------------------------------------------------
-
--keep enum org.onekash.kashcal.data.db.entity.ReminderStatus { *; }

@@ -9,6 +9,7 @@ plugins {
     alias(libs.plugins.kover)
     alias(libs.plugins.dokka)
     alias(libs.plugins.kotlin.serialization)
+    alias(libs.plugins.androidx.baselineprofile)
 }
 
 composeCompiler {
@@ -38,6 +39,8 @@ val localProps = Properties().apply {
 android {
     namespace = "org.onekash.kashcal"
     compileSdk = 37
+    // Compose 1.13 needs the 37.1+ API stubs.
+    compileSdkMinor = 2
 
     // Leave out the encrypted dependency metadata, which only Google can read.
     // F-Droid and IzzyOnDroid require this for transparency.
@@ -70,10 +73,10 @@ android {
     // keeps them out of release APKs.
     sourceSets {
         getByName("androidTest") {
-            assets.srcDirs("$projectDir/schemas")
+            assets.directories.add("$projectDir/schemas")
         }
         getByName("debug") {
-            assets.srcDirs("$projectDir/schemas")
+            assets.directories.add("$projectDir/schemas")
         }
     }
 
@@ -125,11 +128,6 @@ android {
     kotlin {
         compilerOptions {
             jvmTarget = org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_21
-            // Opt into Kotlin 2.4's default annotation target for constructor
-            // params: an annotation applies to the param and to the backing
-            // property or field. That matches the intent for @Inject, @Volatile,
-            // @Immutable and others at ~36 sites in this project (warning KT-73255).
-            freeCompilerArgs.add("-Xannotation-default-target=param-property")
         }
     }
 
@@ -267,7 +265,15 @@ tasks.matching { it.name == "testReleaseUnitTest" }.configureEach {
     enabled = false
 }
 
+// The profiles are committed; BaselineProfileGenerator records them on a device.
+baselineProfile {
+    automaticGenerationDuringBuild = false
+    mergeIntoMain = true
+}
+
 dependencies {
+    baselineProfile(project(":baselineprofile"))
+
     // AndroidX Core
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.lifecycle.runtime.ktx)
@@ -341,8 +347,8 @@ dependencies {
 
     // MaterialKolor (seed -> M3 ColorScheme).
     // Exclude its Compose Multiplatform transitives: the app supplies the androidx
-    // Compose equivalents, and MaterialKolor's CMP graph otherwise drags
-    // androidx.compose.material3 up to an alpha (1.5.0-alpha08) past the pinned BOM.
+    // Compose libraries through the BOM, and without the excludes about 30 JetBrains
+    // wrapper artifacts (Compose, lifecycle, savedstate) join the runtime classpath.
     implementation(libs.materialkolor) {
         exclude(group = "org.jetbrains.compose.material3")
         exclude(group = "org.jetbrains.compose.runtime")

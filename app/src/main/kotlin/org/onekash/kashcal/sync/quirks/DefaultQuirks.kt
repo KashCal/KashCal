@@ -43,7 +43,7 @@ class DefaultQuirks(
     override fun extractCalendars(responseBody: String, baseHost: String): List<CalDavQuirks.ParsedCalendar> {
         val calendars = xmlParser.extractCalendars(responseBody)
         return calendars.filter { parsed ->
-            isListable(parsed.href, parsed.displayName, parsed.supportedComponents)
+            isListable(parsed.supportedComponents)
         }
     }
 
@@ -52,22 +52,21 @@ class DefaultQuirks(
 
     override fun classifyCalendarProbe(responseBody: String, requestedPath: String): Boolean? {
         val probed = xmlParser.extractProbedCollection(responseBody, requestedPath) ?: return null
-        return probed.isCalendar &&
-            isListable(requestedPath, probed.displayName, probed.supportedComponents)
+        return probed.isCalendar && isListable(probed.supportedComponents)
     }
 
     /**
      * Decides inclusion for both calendar listings and calendar probes, so a calendar the
-     * listing leaves out is also reported as not listable by a probe.
+     * listing leaves out is also reported as not listable by a probe. Both callers only pass
+     * collections whose resourcetype holds `<calendar>`; this adds the component gate.
+     *
+     * Skips calendars that support only non-VEVENT components (VTODO-only, VJOURNAL-only). An
+     * empty set means the server advertised no component set, so it's kept; a VTODO-only list
+     * therefore surfaces on a server that omits the set. Neither the name nor the path is used
+     * (see [shouldSkipCalendar]).
      */
-    private fun isListable(href: String, displayName: String, supportedComponents: Set<String>): Boolean =
-        !shouldSkipCalendar(href, displayName) &&
-            // Skip calendars that support only non-VEVENT components (VTODO-only, VJOURNAL-only).
-            // An empty set means the server advertised no component set, so it's kept. A
-            // VTODO-only list therefore surfaces on a server that omits the set. Neither its
-            // name nor its path is used to hide it: the creating client can pick both, so an events
-            // calendar can be named "Tasks" or sit at `.../Tasks/` (#421).
-            (supportedComponents.isEmpty() || "VEVENT" in supportedComponents)
+    private fun isListable(supportedComponents: Set<String>): Boolean =
+        supportedComponents.isEmpty() || "VEVENT" in supportedComponents
 
     override fun extractICalData(responseBody: String): List<CalDavQuirks.ParsedEventData> {
         return xmlParser.extractICalData(responseBody)
@@ -140,12 +139,20 @@ class DefaultQuirks(
         return xmlParser.extractSyncCollectionData(responseBody)
     }
 
-    override fun shouldSkipCalendar(href: String, displayName: String?): Boolean {
-        // Skips the scheduling (inbox, outbox) and notification collections a server may
-        // expose beside real calendars. Task lists are left to the component gate in
-        // [isListable].
-        return matchesReservedCollection(href = href)
-    }
+    /**
+     * Returns false: generic CalDAV never skips a calendar by its path or display name.
+     *
+     * RFC 4791 §4.2 types a calendar by its `<calendar>` resourcetype, and RFC 6638 §2.2.1 finds
+     * the scheduling Inbox through the principal's `schedule-inbox-URL`, never by name. The
+     * scheduling Inbox/Outbox and notification collections lack `<calendar>`, so the parser
+     * already leaves them out (`CollectionResourceTypeProofFixtureTest`), while a server may
+     * name a real calendar after one of those words: OpenTodo serves its Inbox list at
+     * `<home>/inbox/` (#473), and an events calendar can sit at `.../Tasks/` (#421). Don't
+     * replace this with a skip on a scheduling resourcetype: SOGo puts `schedule-outbox` on its
+     * real primary calendar. If a server ever reports its scheduling Inbox as `<calendar>`,
+     * match the principal's `schedule-inbox-URL` exactly.
+     */
+    override fun shouldSkipCalendar(href: String, displayName: String?): Boolean = false
 
     override fun formatDateForQuery(epochMillis: Long): String {
         val cal = Calendar.getInstance(TimeZone.getTimeZone("UTC"))
@@ -161,24 +168,27 @@ class DefaultQuirks(
 }
 
 /**
- * Path segments of the scheduling and notification collections a CalDAV server exposes
- * beside real calendars (RFC 6638 §2.1). "tasks" isn't one of them: a task list is told apart
- * by its component set, not its path, because an events calendar can sit at `.../Tasks/`
- * (#421).
+ * Path segments servers commonly give their scheduling and notification collections (a server
+ * convention, not an RFC rule), skipped by the iCloud and CardDAV quirks; generic CalDAV
+ * doesn't use them ([DefaultQuirks.shouldSkipCalendar]). "tasks" isn't one of
+ * them: a task list is told apart by its component set, not its path, because an events
+ * calendar can sit at `.../Tasks/` (#421).
  */
 internal val RESERVED_CALENDAR_SEGMENTS =
     setOf("inbox", "outbox", "notification", "notifications")
 
 /**
- * Returns whether an href names a reserved collection; shared by the CalDAV and CardDAV
- * quirks. A reserved word matches only as a whole path segment, never as a substring, so a
- * user's calendar "my-inbox-friends" or "outbox-archive", or an account whose username
- * embeds one of these words, survives discovery.
+ * Returns whether an href names a reserved collection; shared by
+ * [org.onekash.kashcal.sync.provider.icloud.ICloudQuirks] and
+ * [org.onekash.kashcal.sync.carddav.DefaultCardDavQuirks]. A reserved word matches only as a
+ * whole path segment, never as a substring, so a user's calendar "my-inbox-friends" or
+ * "outbox-archive", or an account whose username embeds one of these words, survives
+ * discovery.
  *
  * The display name is never a discriminator: this runs only on collections that passed the
  * `<calendar>` or `<addressbook>` resourcetype gate, so a name match could only drop a real
  * collection the user named "Tasks", "Reminders" or "Inbox". A CalDAV task list is left to
- * the component gate in [DefaultQuirks.isListable].
+ * the VEVENT component gate of the iCloud listing.
  */
 internal fun matchesReservedCollection(href: String): Boolean =
     href.lowercase().split('/').any { it in RESERVED_CALENDAR_SEGMENTS }

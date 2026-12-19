@@ -106,9 +106,9 @@ class SettingsModelsTest {
 
     @Test
     fun `ICloudConnectionState states are distinct types`() {
-        val notConnected = ICloudConnectionState.NotConnected()
-        val connecting = ICloudConnectionState.Connecting
-        val connected = ICloudConnectionState.Connected(accountId = 1L, appleId = "test@icloud.com")
+        val notConnected: ICloudConnectionState = ICloudConnectionState.NotConnected()
+        val connecting: ICloudConnectionState = ICloudConnectionState.Connecting
+        val connected: ICloudConnectionState = ICloudConnectionState.Connected(accountId = 1L, appleId = "test@icloud.com")
 
         assertTrue(notConnected is ICloudConnectionState.NotConnected)
         assertTrue(connecting is ICloudConnectionState.Connecting)

@@ -98,6 +98,7 @@ fun AccentColorSheet(
                     val defaultCell: @Composable () -> Unit = {
                         SwatchCell(
                             color = Color(defaultSeed),
+                            label = R.string.settings_accent_color_brand,
                             isSelected = !useDynamic && selectedArgb == defaultSeed,
                             isDefault = true,
                             onClick = { onColorSelected(defaultSeed) }
@@ -108,6 +109,7 @@ fun AccentColorSheet(
                             {
                                 SwatchCell(
                                     color = Color(entry.argb),
+                                    label = entry.labelRes,
                                     isSelected = !useDynamic && selectedArgb == entry.argb,
                                     isDefault = false,
                                     onClick = { onColorSelected(entry.argb) }

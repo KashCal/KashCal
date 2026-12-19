@@ -17,12 +17,11 @@ import java.io.StringReader
 /**
  * Provides the shared helpers for the collection-discovery safety matrix.
  *
- * It answers, on every reachable server: do the scheduling and notification collections a
- * server exposes beside real calendars and address books ever carry the `<calendar>` or
- * `<addressbook>` resourcetype? If they never do, the parser's resourcetype gate already
- * excludes them and the reserved-word name filter in the quirks is redundant. That is what
- * makes it safe to keep the filter whole-segment, not a substring match that can drop a
- * user's real collection.
+ * It answers, on every reachable server: does the production listing ever show a scheduling
+ * or notification collection ([scheduledRowsListed]), and does a reserved-word name filter only
+ * skip collections the resourcetype and VEVENT gates drop anyway? Generic CalDAV lists by the
+ * gates alone ([DefaultQuirks.shouldSkipCalendar]); the iCloud and CardDAV quirks keep a name
+ * filter.
  *
  * The matrix is built from the raw home-set PROPFIND response, not the parser's filtered
  * output, so it sees the inbox, outbox and notification collections the parser drops and can
@@ -37,22 +36,20 @@ object CollectionResourceTypeProof {
     private val XML_MEDIA_TYPE = "application/xml; charset=utf-8".toMediaType()
 
     /**
-     * Resourcetype local names servers use for scheduling and notification collections. Used
-     * only for the matrix's fold column ([CollectionRow.foldsSchedulingResourceType]), never
-     * to exclude. The production name filter never inspects resourcetype or display name; it
-     * matches reserved words against whole path segments.
+     * Resourcetype local names servers use for scheduling and notification collections. The
+     * proof uses them to classify rows ([CollectionRow.isStandaloneScheduling],
+     * [CollectionRow.foldsSchedulingResourceType], [scheduledRowsListed]); no production filter
+     * reads them.
      */
     private val SCHEDULING_RESOURCETYPES = setOf("schedule-inbox", "schedule-outbox", "notification", "notifications")
 
-    /** Reserved path-segment words the production name filter skips, matched as whole segments. */
-    val RESERVED_SEGMENTS = setOf("inbox", "outbox", "notification", "notifications")
-
     // Production quirks instances. The proof calls these, never a copy of the skip logic, so
     // a regression in the shipped predicate (e.g. substring matching or a display-name skip)
-    // is caught. The name filter ignores the base URL; any value works.
-    private val genericCalDavQuirks = DefaultQuirks(serverBaseUrl = "https://example.test/")
+    // is caught. The filters and listings ignore the base URL; any value works.
+    private const val PLACEHOLDER_URL = "https://example.test/"
+    private val genericCalDavQuirks = DefaultQuirks(serverBaseUrl = PLACEHOLDER_URL)
     private val iCloudQuirks = ICloudQuirks()
-    private val genericCardDavQuirks = DefaultCardDavQuirks(serverBaseUrl = "https://example.test/")
+    private val genericCardDavQuirks = DefaultCardDavQuirks(serverBaseUrl = PLACEHOLDER_URL)
 
     /**
      * Returns whether the production CalDAV name filter skips [row]. [isICloud] selects
@@ -62,6 +59,41 @@ object CollectionResourceTypeProof {
     fun calDavNameFilterSkips(row: CollectionRow, isICloud: Boolean): Boolean =
         if (isICloud) iCloudQuirks.shouldSkipCalendar(row.href, row.displayName)
         else genericCalDavQuirks.shouldSkipCalendar(row.href, row.displayName)
+
+    /** Returns the hrefs [DefaultQuirks.extractCalendars], the generic CalDAV listing, keeps. */
+    fun genericListingHrefs(xml: String): Set<String> =
+        genericCalDavQuirks.extractCalendars(xml, PLACEHOLDER_URL).map { it.href }.toSet()
+
+    /**
+     * Returns, by listing name ("generic", "icloud"), the hrefs each production listing keeps
+     * from [server]'s home-set [xml]. The generic listing runs for iCloud too: an Apple ID added
+     * through the CalDAV form is listed by [DefaultQuirks].
+     */
+    fun listingsFor(server: String, xml: String): Map<String, Set<String>> = buildMap {
+        put("generic", genericListingHrefs(xml))
+        if (server.equals("icloud", ignoreCase = true)) {
+            put("icloud", iCloudQuirks.extractCalendars(xml, PLACEHOLDER_URL).map { it.href }.toSet())
+        }
+    }
+
+    /**
+     * Resourcetypes no listed collection may carry. `schedule-outbox` isn't one: SOGo puts it on
+     * its real primary calendar. A standalone Outbox lacks `<calendar>` and is caught by
+     * [CollectionRow.isStandaloneScheduling].
+     */
+    private val NEVER_LISTED_RESOURCETYPES = setOf("schedule-inbox", "notification", "notifications")
+
+    /**
+     * Returns "listing: href" for every scheduling or notification collection in [rows] that
+     * one of [listings] shows, including one that also claims `<calendar>`; empty when none
+     * does. Hrefs are redacted.
+     */
+    fun scheduledRowsListed(rows: List<CollectionRow>, listings: Map<String, Set<String>>): List<String> =
+        rows.filter { row ->
+            row.isStandaloneScheduling || row.resourceTypes.any { it in NEVER_LISTED_RESOURCETYPES }
+        }.flatMap { row ->
+            listings.filterValues { row.href in it }.keys.map { "$it: ${redactPii(row.href)}" }
+        }
 
     /** Returns whether the production CardDAV name filter ([DefaultCardDavQuirks]) skips [row]. */
     fun cardDavNameFilterSkips(row: CollectionRow): Boolean =
@@ -93,6 +125,13 @@ object CollectionResourceTypeProof {
 
         /** CardDAV has no component gate: a book shows exactly when it carries `<addressbook>`. */
         val appSurfacesAsAddressBook: Boolean get() = isAddressBook
+
+        /**
+         * True for a scheduling Inbox/Outbox or notification collection that is not also a
+         * calendar or address book: the collections no listing may ever show.
+         */
+        val isStandaloneScheduling: Boolean
+            get() = !isCalendar && !isAddressBook && resourceTypes.any { it in SCHEDULING_RESOURCETYPES }
 
         /**
          * True when a scheduling or notification resourcetype sits beside a calendar or

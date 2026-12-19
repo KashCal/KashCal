@@ -1,0 +1,3 @@
+• Optional grid lines in the full-height Month view
+• Fixes for widget refresh, repeating events from files, and CalDAV inbox calendars
+• Clearer Settings and screen reader color names

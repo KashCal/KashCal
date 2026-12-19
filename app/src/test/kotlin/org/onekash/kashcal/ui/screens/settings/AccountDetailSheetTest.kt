@@ -26,7 +26,7 @@ import java.util.Locale
  * Contract for the account detail sheet's contact-sync affordance.
  *
  * CardDAV contact sync is a beta feature, so the Contacts toggle carries a "Beta" badge inline
- * after its label, and a subtitle instead of an info button. The badge must appear only for
+ * after its label, with no subtitle and no info button. The badge must appear only for
  * CardDAV-capable providers: the whole toggle is gated on [AccountProvider.supportsCardDAV], so a
  * local account shows neither toggle nor badge.
  *
@@ -66,17 +66,19 @@ class AccountDetailSheetTest {
     }
 
     /**
-     * The row explains itself with a subtitle and carries no ⓘ button.
+     * The sync switches show only their labels, and the contacts switch has no ⓘ button.
      *
      * Contact sync is two-way: every sync pushes device edits and deletions (deletions first)
      * before pulling. An info text calling it "read-only, server to phone only" would be false,
      * and a user believing it could lose their server-side contacts. So the absence is
-     * asserted: any replacement affordance has to be written knowing the sync is two-way.
+     * asserted: any explanation added later has to be written knowing the sync is two-way.
      */
     @Test
-    fun `contacts toggle explains itself with a subtitle and no info button`() {
+    fun `the sync switches show only their labels and the contacts switch has no info button`() {
         renderSheet(AccountProvider.CALDAV)
-        composeTestRule.onNodeWithText(str(R.string.account_detail_sync_contacts_subtitle)).assertIsDisplayed()
+        composeTestRule.onNodeWithText(str(R.string.account_detail_sync_calendar)).assertIsDisplayed()
+        composeTestRule.onNodeWithText("Sync this account's calendars").assertDoesNotExist()
+        composeTestRule.onNodeWithText("Sync this account's contacts").assertDoesNotExist()
         val cd = str(R.string.cd_about_setting).format(str(R.string.account_detail_sync_contacts))
         composeTestRule.onNodeWithContentDescription(cd).assertDoesNotExist()
     }

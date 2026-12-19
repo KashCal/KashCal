@@ -201,8 +201,8 @@
     <string name="force_sync_confirm">Загрузить заново %1$s из %2$s. Несинхронизированные изменения сохранятся.</string>
     <string name="action_start">Начать</string>
     <string name="settings_sync_history">История синхронизации</string>
-    <string name="settings_sync_history_subtitle">Показать сеансы синхронизации (за 48 часов)</string>
-    <string name="settings_import_subtitle">Добавить события из файла ICS в любой календарь</string>
+    <string name="settings_sync_history_subtitle">Последние 48 часов</string>
+    <string name="settings_import_subtitle">Из файла ICS, в любой календарь</string>
     <string name="settings_birthday_reminder">Напоминание о дне рождения</string>
     <string name="settings_section_calendars">Календари и аккаунты</string>
     <string name="settings_section_appearance">Оформление</string>
@@ -244,9 +244,9 @@
 
     <!-- ==================== Backup &amp; Restore Settings ==================== -->
     <string name="backup_settings_label">Сохранить настройки</string>
-    <string name="backup_settings_subtitle">Сохранить конфигурацию KashCal в файл JSON</string>
+    <string name="backup_settings_subtitle">Как файл JSON</string>
     <string name="restore_settings_label">Восстановить настройки</string>
-    <string name="restore_settings_subtitle">Восстановить конфигурацию KashCal из резервной копии</string>
+    <string name="restore_settings_subtitle">Из файла резервной копии JSON</string>
     <string name="restore_confirm_title">Восстановить резервную копию?</string>
     <string name="restore_confirm_from">Резервная копия KashCal %1$s, %2$s</string>
     <string name="restore_confirm_message_prefs_only">Будут импортированы ваши настройки.</string>
@@ -505,7 +505,6 @@
     <!-- ==================== Settings (Additional) ==================== -->
     <string name="settings_default_calendar">Календарь по умолчанию</string>
     <string name="settings_default_event_length">Длительность события по умолчанию</string>
-    <string name="settings_default_event_length_hint">Длительность по умолчанию для новых событий</string>
     <string name="settings_timed_event_alert">Оповещение о событии со временем</string>
     <string name="settings_all_day_event_alert">Оповещение о событии на весь день</string>
     <string name="settings_custom_alert_value">Другое (%1$s)</string>
@@ -533,7 +532,7 @@
     <string name="action_fetch_calendar">Загрузить календарь</string>
     <string name="action_import_from_file">Импортировать события из файла</string>
     <string name="settings_export_calendars">Экспорт календарей</string>
-    <string name="settings_export_calendars_subtitle">Сохранить календарь как ICS-файл</string>
+    <string name="settings_export_calendars_subtitle">Как файл ICS</string>
     <string name="export_calendar_no_events">Нет событий</string>
     <string name="export_calendar_preparing">Подготовка…</string>
     <string name="cd_export_calendar">Экспортировать %1$s</string>
@@ -609,9 +608,9 @@
     <string name="birthdays_section_title">Дни рождения</string>
     <string name="anniversaries_section_title">Годовщины</string>
     <string name="settings_contact_birthdays">Дни рождения из контактов</string>
-    <string name="settings_contact_birthdays_description">Показывать дни рождения из контактов как события на весь день.</string>
+    <string name="settings_contact_birthdays_description">Показываются как события на весь день.</string>
     <string name="settings_contact_anniversaries">Годовщины из контактов</string>
-    <string name="settings_contact_anniversaries_description">Показывать годовщины из контактов как события на весь день.</string>
+    <string name="settings_contact_anniversaries_description">Показываются как события на весь день.</string>
     <string name="settings_anniversary_reminder">Напоминание о годовщине</string>
     <string name="settings_calendar_color">Цвет календаря</string>
     <string name="settings_default_reminder">Напоминание по умолчанию</string>
@@ -628,12 +627,8 @@
     <string name="account_detail_section_sync">СИНХРОНИЗАЦИЯ</string>
     <string name="account_detail_section_calendars">КАЛЕНДАРИ</string>
     <string name="account_detail_section_account">УЧЁТНАЯ ЗАПИСЬ</string>
-    <string name="account_detail_enabled">Включено</string>
-    <string name="account_detail_enabled_subtitle">Автоматическая синхронизация</string>
     <string name="account_detail_sync_calendar">Календарь</string>
-    <string name="account_detail_sync_calendar_subtitle">Синхронизировать календари этого аккаунта</string>
     <string name="account_detail_sync_contacts">Контакты</string>
-    <string name="account_detail_sync_contacts_subtitle">Синхронизировать контакты этого аккаунта</string>
     <string name="account_detail_contacts_permission_needed">Доступ к контактам отключён. Предоставьте доступ, чтобы контакты продолжали синхронизироваться.</string>
     <string name="account_detail_contacts_grant">Предоставить доступ</string>
     <string name="contact_sync_enabled_for">Синхронизация контактов для %1$s</string>
@@ -799,11 +794,9 @@
     <string name="settings_multiday_in_allday_strip_info">Показывать события со временем, длящиеся более одного дня, в полосе на весь день в верхней части недельного вида, вместо временной сетки. Отключите, чтобы они оставались во временной сетке каждый день.</string>
     <string name="settings_show_declined">Показывать отклонённые события</string>
     <string name="settings_widget_event_limit">Лимит событий в виджете</string>
-    <string name="settings_widget_event_limit_hint">Максимум событий в день в виджетах</string>
     <string name="settings_detailed_widget_rows">Подробные строки виджета</string>
-    <string name="settings_detailed_widget_rows_info">Компактная одна строка или подробные две строки с временем окончания.</string>
+    <string name="settings_detailed_widget_rows_info">Если включено, каждая запись виджета занимает две строки со временем окончания. Если выключено, одну компактную строку.</string>
     <string name="settings_sync_lookback">Глубина синхронизации</string>
-    <string name="settings_sync_lookback_hint">Насколько давние события синхронизировать</string>
     <string name="settings_change_notifications">Уведомления об изменениях</string>
     <string name="settings_change_notifications_info">Отправляет уведомление, когда фоновая синхронизация находит изменения в твоих событиях. Работает с календарями iCloud и CalDAV.</string>
     <string name="settings_calendar_notifications">Уведомления календарей</string>
@@ -887,7 +880,7 @@
     <string name="label_tomorrow">Завтра</string>
     <string name="label_yesterday">Вчера</string>
     <string name="label_device_calendars">Календари устройства</string>
-    <string name="label_default_calendar_hint">Новые события создаются в этом календаре</string>
+    <string name="label_default_calendar_hint">Для новых событий</string>
     <string name="label_reminders_truncated">%1$d не показано (%2$d всего, макс. %3$d редактируемых)</string>
     <string name="label_found_events">Найдено: %1$d событий</string>
     <string name="settings_search_placeholder">Поиск в настройках…</string>
@@ -900,15 +893,16 @@
     <string name="status_hours_ago">%1$d ч. назад</string>
 
     <!-- ==================== i18n: Device Calendars Sheet ==================== -->
-    <string name="device_calendars_intro">Показывать календари из Google, Outlook и приложений синхронизации на этом устройстве.</string>
-    <string name="device_calendars_show_switch">Показывать календари устройства</string>
+    <string name="device_calendars_intro">Из Google, Outlook и других приложений синхронизации на этом устройстве.</string>
+    <string name="device_calendars_show_switch">Включить</string>
+    <string name="cd_device_calendars_switch">Включить календари устройства</string>
     <string name="device_calendars_access_off">Доступ к календарю для KashCal отключён.</string>
     <string name="device_calendars_pick_hint">Выбери календари для показа.</string>
     <string name="device_calendars_empty">Календари не найдены.</string>
     <string name="device_calendars_local">Локальный</string>
     <string name="device_calendars_read_only_calendar">Только чтение (календарь доступен только для чтения)</string>
     <string name="settings_sync_frequency">Частота синхронизации</string>
-    <string name="settings_sync_frequency_hint">Как часто синхронизировать в фоне</string>
+    <string name="settings_sync_frequency_hint">В фоновом режиме</string>
 
     <!-- ==================== i18n: Drawer ==================== -->
     <string name="drawer_calendars">Календари</string>

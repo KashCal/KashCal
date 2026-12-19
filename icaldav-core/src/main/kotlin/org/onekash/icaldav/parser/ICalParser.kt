@@ -411,7 +411,7 @@ class ICalParser(
         val raw = mutableMapOf<String, String>()
 
         for (prop in vtodo.getAllProperties()) {
-            val propName = prop.name?.uppercase() ?: continue
+            val propName = prop.name.uppercase()
             if (propName in handledTodoProperties) continue
             if (propName == "BEGIN" || propName == "END") continue
 
@@ -590,7 +590,7 @@ class ICalParser(
         val raw = mutableMapOf<String, String>()
 
         for (prop in vjournal.getAllProperties()) {
-            val propName = prop.name?.uppercase() ?: continue
+            val propName = prop.name.uppercase()
             if (propName in handledJournalProperties) continue
             if (propName == "BEGIN" || propName == "END") continue
 
@@ -867,9 +867,13 @@ class ICalParser(
                 rawProperties = rawProperties
             )
 
-            // Non-compliant servers can send DTEND before DTSTART; swap them
-            val repaired = if (event.dtEnd != null && event.dtEnd!!.timestamp < event.dtStart.timestamp) {
-                event.copy(dtStart = event.dtEnd!!, dtEnd = event.dtStart)
+            // RFC 5545 §3.8.2.2 requires DTEND after DTSTART. A DTEND before DTSTART is dropped,
+            // so DURATION, else the §3.6.1 default length, applies ([ICalEvent.effectiveEnd]) and
+            // DTSTART, the first instance of a series, stays. A phone calendar export writes
+            // DTEND as epoch 0 for a series (#468); swapping them would move such a series to
+            // 1970 and make each weekly occurrence decades long.
+            val repaired = if (event.dtEnd != null && event.dtEnd.timestamp < event.dtStart.timestamp) {
+                event.copy(dtEnd = null)
             } else {
                 event
             }
@@ -1478,7 +1482,7 @@ class ICalParser(
         val raw = mutableMapOf<String, String>()
 
         for (prop in vevent.getAllProperties()) {
-            val propName = prop.name?.uppercase() ?: continue
+            val propName = prop.name.uppercase()
 
             if (propName in handledProperties) continue
 
@@ -1603,17 +1607,13 @@ class ICalParser(
                 val start = ICalDateTime.parse(parts[0])
 
                 val end = if (parts[1].startsWith("P")) {
-                    // Duration format
+                    // parseDuration throws on a bad duration; the catch below drops the period.
                     val duration = ICalAlarm.parseDuration(parts[1])
-                    if (duration != null) {
-                        ICalDateTime.fromTimestamp(
-                            timestamp = start.timestamp + duration.toMillis(),
-                            timezone = start.timezone,
-                            isDate = start.isDate
-                        )
-                    } else {
-                        return@mapNotNull null
-                    }
+                    ICalDateTime.fromTimestamp(
+                        timestamp = start.timestamp + duration.toMillis(),
+                        timezone = start.timezone,
+                        isDate = start.isDate
+                    )
                 } else {
                     // DateTime format
                     ICalDateTime.parse(parts[1])

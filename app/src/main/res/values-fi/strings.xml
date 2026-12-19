@@ -201,8 +201,8 @@
     <string name="force_sync_confirm">Lataa uudelleen %1$s %2$s. Synkronoimattomat muutokset säilyvät.</string>
     <string name="action_start">Aloita</string>
     <string name="settings_sync_history">Synkronointihistoria</string>
-    <string name="settings_sync_history_subtitle">Näytä synkronointiistunnot (viimeiset 48 tuntia)</string>
-    <string name="settings_import_subtitle">Lisää tapahtumia ICS-tiedostosta mihin tahansa kalenteriin</string>
+    <string name="settings_sync_history_subtitle">Viimeiset 48 tuntia</string>
+    <string name="settings_import_subtitle">ICS-tiedostosta mihin tahansa kalenteriin</string>
     <string name="settings_birthday_reminder">Syntymäpäivämuistutus</string>
     <string name="settings_section_calendars">Kalenterit ja tilit</string>
     <string name="settings_section_appearance">Ulkoasu</string>
@@ -244,9 +244,9 @@
 
     <!-- ==================== Backup &amp; Restore Settings ==================== -->
     <string name="backup_settings_label">Varmuuskopioi asetukset</string>
-    <string name="backup_settings_subtitle">Tallenna KashCalin asetukset JSON-tiedostoon</string>
+    <string name="backup_settings_subtitle">JSON-tiedostona</string>
     <string name="restore_settings_label">Palauta asetukset</string>
-    <string name="restore_settings_subtitle">Palauta KashCalin asetukset varmuuskopiosta</string>
+    <string name="restore_settings_subtitle">JSON-varmuuskopiotiedostosta</string>
     <string name="restore_confirm_title">Palautetaanko varmuuskopio?</string>
     <string name="restore_confirm_from">KashCal %1$s -varmuuskopio, %2$s</string>
     <string name="restore_confirm_message_prefs_only">Asetuksesi tuodaan.</string>
@@ -503,7 +503,6 @@
     <!-- ==================== Settings (Additional) ==================== -->
     <string name="settings_default_calendar">Oletuskalenteri</string>
     <string name="settings_default_event_length">Tapahtuman oletuspituus</string>
-    <string name="settings_default_event_length_hint">Uusien tapahtumien oletuskesto</string>
     <string name="settings_timed_event_alert">Kellonaikaan sidotun tapahtuman muistutus</string>
     <string name="settings_all_day_event_alert">Koko päivän tapahtuman muistutus</string>
     <string name="settings_custom_alert_value">Mukautettu (%1$s)</string>
@@ -531,7 +530,7 @@
     <string name="action_fetch_calendar">Hae kalenteri</string>
     <string name="action_import_from_file">Tuo tapahtumat tiedostosta</string>
     <string name="settings_export_calendars">Vie kalenterit</string>
-    <string name="settings_export_calendars_subtitle">Tallenna kalenteri ICS-tiedostona</string>
+    <string name="settings_export_calendars_subtitle">ICS-tiedostona</string>
     <string name="export_calendar_no_events">Ei tapahtumia</string>
     <string name="export_calendar_preparing">Valmistellaan…</string>
     <string name="cd_export_calendar">Vie %1$s</string>
@@ -607,9 +606,9 @@
     <string name="birthdays_section_title">Syntymäpäivät</string>
     <string name="anniversaries_section_title">Vuosipäivät</string>
     <string name="settings_contact_birthdays">Yhteystietojen syntymäpäivät</string>
-    <string name="settings_contact_birthdays_description">Näytä yhteystietojen syntymäpäivät koko päivän kalenteritapahtumina.</string>
+    <string name="settings_contact_birthdays_description">Näytetään koko päivän tapahtumina.</string>
     <string name="settings_contact_anniversaries">Yhteystietojen vuosipäivät</string>
-    <string name="settings_contact_anniversaries_description">Näytä yhteystietojen vuosipäivät koko päivän kalenteritapahtumina.</string>
+    <string name="settings_contact_anniversaries_description">Näytetään koko päivän tapahtumina.</string>
     <string name="settings_anniversary_reminder">Vuosipäivämuistutus</string>
     <string name="settings_calendar_color">Kalenterin väri</string>
     <string name="settings_default_reminder">Oletusmuistutus</string>
@@ -626,12 +625,8 @@
     <string name="account_detail_section_sync">SYNKRONOINTI</string>
     <string name="account_detail_section_calendars">KALENTERIT</string>
     <string name="account_detail_section_account">TILI</string>
-    <string name="account_detail_enabled">Käytössä</string>
-    <string name="account_detail_enabled_subtitle">Synkronoi tämä tili automaattisesti</string>
     <string name="account_detail_sync_calendar">Kalenteri</string>
-    <string name="account_detail_sync_calendar_subtitle">Synkronoi tämän tilin kalenterit</string>
     <string name="account_detail_sync_contacts">Yhteystiedot</string>
-    <string name="account_detail_sync_contacts_subtitle">Synkronoi tämän tilin yhteystiedot</string>
     <string name="account_detail_contacts_permission_needed">Yhteystietojen käyttöoikeus on pois päältä. Myönnä käyttöoikeus, jotta yhteystietojen synkronointi jatkuu.</string>
     <string name="account_detail_contacts_grant">Myönnä käyttöoikeus</string>
     <string name="contact_sync_enabled_for">Synkronoidaan tilin %1$s yhteystietoja</string>
@@ -779,11 +774,9 @@
     <string name="settings_multiday_in_allday_strip_info">Näytä yli yhden päivän mittaiset ajastetut tapahtumat viikkonäkymän yläreunan koko päivän palkissa aikaruudukon sijaan. Poista käytöstä, jos haluat pitää ne aikaruudukossa joka päivä.</string>
     <string name="settings_show_declined">Näytä hylätyt tapahtumat</string>
     <string name="settings_widget_event_limit">Widgetin tapahtumaraja</string>
-    <string name="settings_widget_event_limit_hint">Tapahtumien enimmäismäärä päivässä widgeteissä</string>
     <string name="settings_detailed_widget_rows">Widgetin yksityiskohtaiset rivit</string>
-    <string name="settings_detailed_widget_rows_info">Tiivis yksi rivi tai yksityiskohtaiset kaksi riviä päättymisajan kanssa.</string>
+    <string name="settings_detailed_widget_rows_info">Kun päällä, jokainen widgetin kohde vie kaksi riviä päättymisajan kanssa. Kun pois, yhden tiiviin rivin.</string>
     <string name="settings_sync_lookback">Synkronoinnin takaisinkatse</string>
-    <string name="settings_sync_lookback_hint">Kuinka kauas taakse tapahtumia synkronoidaan</string>
     <string name="settings_change_notifications">Muutosilmoitukset</string>
     <string name="settings_change_notifications_info">Lähettää ilmoituksen, kun taustasynkronointi löytää muutoksia tapahtumiisi. Toimii iCloud- ja CalDAV-kalentereissa.</string>
     <string name="settings_calendar_notifications">Kalenterien ilmoitukset</string>
@@ -865,7 +858,7 @@
     <string name="label_tomorrow">Huomenna</string>
     <string name="label_yesterday">Eilen</string>
     <string name="label_device_calendars">Laitteen kalenterit</string>
-    <string name="label_default_calendar_hint">Uudet tapahtumat luodaan tähän kalenteriin</string>
+    <string name="label_default_calendar_hint">Uusille tapahtumille</string>
     <string name="label_reminders_truncated">%1$d ei näytetty (%2$d yhteensä, enintään %3$d muokattavissa)</string>
     <string name="label_found_events">Löydetty: %1$d tapahtumaa</string>
     <string name="settings_search_placeholder">Hae asetuksista…</string>
@@ -878,15 +871,16 @@
     <string name="status_hours_ago">%1$d t sitten</string>
 
     <!-- ==================== i18n: Device Calendars Sheet ==================== -->
-    <string name="device_calendars_intro">Näytä tämän laitteen kalenterit: Google, Outlook ja synkronointisovellukset.</string>
-    <string name="device_calendars_show_switch">Näytä laitteen kalenterit</string>
+    <string name="device_calendars_intro">Googlesta, Outlookista ja muista synkronointisovelluksista tällä laitteella.</string>
+    <string name="device_calendars_show_switch">Ota käyttöön</string>
+    <string name="cd_device_calendars_switch">Ota käyttöön laitteen kalenterit</string>
     <string name="device_calendars_access_off">Sovelluksen KashCal kalenterin käyttöoikeus on pois päältä.</string>
     <string name="device_calendars_pick_hint">Valitse näytettävät kalenterit.</string>
     <string name="device_calendars_empty">Kalentereita ei löytynyt.</string>
     <string name="device_calendars_local">Paikallinen</string>
     <string name="device_calendars_read_only_calendar">Vain luku (kalenteri on vain luku -tilassa)</string>
     <string name="settings_sync_frequency">Synkronointitiheys</string>
-    <string name="settings_sync_frequency_hint">Kuinka usein taustalla synkronoidaan</string>
+    <string name="settings_sync_frequency_hint">Taustalla</string>
 
     <!-- ==================== i18n: Drawer ==================== -->
     <string name="drawer_calendars">Kalenterit</string>

@@ -109,6 +109,12 @@ class DefaultCalendarSheetSectionOrderTest {
     }
 
     @Test
+    fun `the sheet's second line says it is for new events`() {
+        show(allRoom, device)
+        rule.onNodeWithText("For new events").assertExists()
+    }
+
+    @Test
     fun `accounts, then device calendars, then Offline last`() {
         show(allRoom, device)
 

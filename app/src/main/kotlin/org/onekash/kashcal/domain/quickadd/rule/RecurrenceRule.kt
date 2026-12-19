@@ -456,7 +456,8 @@ object RecurrenceRule : ParseRule {
             if (context.isConsumed(unitIndex)) return false
             if (unitToken.type != TokenType.UNIT) return false
 
-            val rrule = unitToRrule(unitToken.value as? ChronoUnit ?: return false, interval) ?: return false
+            val unit = unitToken.value as? ChronoUnit ?: return false
+            val rrule = unitToRrule(unit, interval) ?: return false
             val consumed = mutableListOf(everyIndex, nextIndex, unitIndex)
 
             val onIndex = unitIndex + 1
@@ -470,7 +471,6 @@ object RecurrenceRule : ParseRule {
                             val day = weekdayToken.value as? DayOfWeek
                             if (day != null) {
                                 // Only a weekly rule takes the weekday as BYDAY.
-                                val unit = unitToken.value as ChronoUnit
                                 val rruleWithDay = if (unit == ChronoUnit.WEEKS) {
                                     val wkstDow = DateTimeUtils.resolveFirstDayOfWeekAsDow(context.firstDayOfWeek)
                                     RruleBuilder.weekly(interval = interval, days = setOf(day), wkst = wkstDow)

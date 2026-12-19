@@ -574,7 +574,7 @@ class AccountSettingsScreenComposeTest {
     fun `Export calendars replaces the local-only row and opens the export sheet`() {
         val rec = Rec()
         render(rec)
-        composeTestRule.onNodeWithText("Save a calendar as an ICS file").assertExists()
+        composeTestRule.onNodeWithText("As an ICS file").assertExists()
         composeTestRule.onNodeWithText("Export Local calendar").assertDoesNotExist()
 
         composeTestRule.onNodeWithText("Export calendars").performClick()
@@ -802,6 +802,13 @@ class AccountSettingsScreenComposeTest {
 
         assertOnlyTroubleshooting(rec, fired = "exportDebugReport", expected = 0)
         composeTestRule.onNodeWithText("Share report").assertDoesNotExist()
+    }
+
+    @Test
+    fun `backup, import and troubleshooting rows say only what their label leaves out`() {
+        render()
+        listOf("As a JSON file", "From a JSON backup file", "From an ICS file, into any calendar", "Last 48 hours")
+            .forEach { composeTestRule.onNodeWithText(it).assertExists() }
     }
 
     @Test

@@ -78,11 +78,11 @@ data class AttendeeUiModel(
             // A user-organizer already on the list under another alias counts as represented
             // through the existing "You" row; otherwise that organizer would show twice.
             if (!canonicalOrganizer.isNullOrBlank()) {
-                val userIsOrganizer = currentAccount?.matchesAttendee(organizerAddress!!) == true
+                val userIsOrganizer = currentAccount?.matchesAttendee(organizerAddress) == true
                 val organizerOnList = mapped.any { it.bareAddress == canonicalOrganizer } ||
                     (userIsOrganizer && mapped.any { it.isYou })
                 if (!organizerOnList) {
-                    val selfDisplayName = if (userIsOrganizer) currentAccount?.displayName else null
+                    val selfDisplayName = if (userIsOrganizer) currentAccount.displayName else null
                     return listOf(
                         synthesizedOrganizerChip(
                             canonicalOrganizer,

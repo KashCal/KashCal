@@ -201,8 +201,8 @@
     <string name="force_sync_confirm">%2$sから%1$sを再ダウンロードします。未同期の変更は保持されます。</string>
     <string name="action_start">開始</string>
     <string name="settings_sync_history">同期履歴</string>
-    <string name="settings_sync_history_subtitle">同期セッションを表示（過去48時間）</string>
-    <string name="settings_import_subtitle">ICSファイルの予定を任意のカレンダーに追加します</string>
+    <string name="settings_sync_history_subtitle">過去48時間</string>
+    <string name="settings_import_subtitle">ICSファイルから、任意のカレンダーへ</string>
     <string name="settings_birthday_reminder">誕生日リマインダー</string>
     <string name="settings_section_calendars">カレンダーとアカウント</string>
     <string name="settings_section_appearance">外観</string>
@@ -244,9 +244,9 @@
 
     <!-- ==================== Backup &amp; Restore Settings ==================== -->
     <string name="backup_settings_label">設定をバックアップ</string>
-    <string name="backup_settings_subtitle">KashCalの設定をJSONファイルに保存します</string>
+    <string name="backup_settings_subtitle">JSONファイルとして</string>
     <string name="restore_settings_label">設定を復元</string>
-    <string name="restore_settings_subtitle">バックアップファイルからKashCalの設定を復元します</string>
+    <string name="restore_settings_subtitle">JSONバックアップファイルから</string>
     <string name="restore_confirm_title">バックアップを復元しますか？</string>
     <string name="restore_confirm_from">KashCal %1$s のバックアップ、%2$s</string>
     <string name="restore_confirm_message_prefs_only">設定がインポートされます。</string>
@@ -502,7 +502,6 @@
     <!-- ==================== Settings (Additional) ==================== -->
     <string name="settings_default_calendar">デフォルトカレンダー</string>
     <string name="settings_default_event_length">デフォルトの予定時間</string>
-    <string name="settings_default_event_length_hint">新しい予定の既定の長さ</string>
     <string name="settings_timed_event_alert">時刻指定の予定の通知</string>
     <string name="settings_all_day_event_alert">終日予定の通知</string>
     <string name="settings_custom_alert_value">カスタム (%1$s)</string>
@@ -530,7 +529,7 @@
     <string name="action_fetch_calendar">カレンダーを取得</string>
     <string name="action_import_from_file">ファイルから予定をインポート</string>
     <string name="settings_export_calendars">カレンダーをエクスポート</string>
-    <string name="settings_export_calendars_subtitle">カレンダーをICSファイルとして保存</string>
+    <string name="settings_export_calendars_subtitle">ICSファイルとして</string>
     <string name="export_calendar_no_events">予定なし</string>
     <string name="export_calendar_preparing">準備中…</string>
     <string name="cd_export_calendar">%1$sをエクスポート</string>
@@ -606,9 +605,9 @@
     <string name="birthdays_section_title">誕生日</string>
     <string name="anniversaries_section_title">記念日</string>
     <string name="settings_contact_birthdays">連絡先の誕生日</string>
-    <string name="settings_contact_birthdays_description">連絡先の誕生日を終日カレンダー予定として表示します。</string>
+    <string name="settings_contact_birthdays_description">終日の予定として表示します。</string>
     <string name="settings_contact_anniversaries">連絡先の記念日</string>
-    <string name="settings_contact_anniversaries_description">連絡先の記念日を終日カレンダー予定として表示します。</string>
+    <string name="settings_contact_anniversaries_description">終日の予定として表示します。</string>
     <string name="settings_anniversary_reminder">記念日リマインダー</string>
     <string name="settings_calendar_color">カレンダーの色</string>
     <string name="settings_default_reminder">デフォルトのリマインダー</string>
@@ -625,12 +624,8 @@
     <string name="account_detail_section_sync">同期</string>
     <string name="account_detail_section_calendars">カレンダー</string>
     <string name="account_detail_section_account">アカウント</string>
-    <string name="account_detail_enabled">有効</string>
-    <string name="account_detail_enabled_subtitle">このアカウントを自動同期</string>
     <string name="account_detail_sync_calendar">カレンダー</string>
-    <string name="account_detail_sync_calendar_subtitle">このアカウントのカレンダーを同期します</string>
     <string name="account_detail_sync_contacts">連絡先</string>
-    <string name="account_detail_sync_contacts_subtitle">このアカウントの連絡先を同期します</string>
     <string name="account_detail_contacts_permission_needed">連絡先の権限がオフです。連絡先の同期を続けるにはアクセスを許可してください。</string>
     <string name="account_detail_contacts_grant">アクセスを許可</string>
     <string name="contact_sync_enabled_for">%1$s の連絡先を同期しています</string>
@@ -769,11 +764,9 @@
     <string name="settings_multiday_in_allday_strip_info">1日を超えて続く時間指定イベントを、時間グリッドではなく、週表示の上部にある終日欄に表示します。オフにすると、毎日時間グリッドに表示されたままになります。</string>
     <string name="settings_show_declined">辞退した予定を表示</string>
     <string name="settings_widget_event_limit">ウィジェットの予定上限</string>
-    <string name="settings_widget_event_limit_hint">ウィジェットに1日あたり表示する予定の最大数</string>
     <string name="settings_detailed_widget_rows">ウィジェットの詳細行</string>
-    <string name="settings_detailed_widget_rows_info">コンパクトな1行表示、または終了時刻付きの詳細な2行表示。</string>
+    <string name="settings_detailed_widget_rows_info">オンにすると、ウィジェットの各項目が終了時刻付きの2行で表示されます。オフにすると、コンパクトな1行で表示されます。</string>
     <string name="settings_sync_lookback">同期の遡り期間</string>
-    <string name="settings_sync_lookback_hint">予定を同期する遡り期間</string>
     <string name="settings_change_notifications">変更の通知</string>
     <string name="settings_change_notifications_info">バックグラウンド同期で予定の変更が見つかったときに通知を送信します。iCloud と CalDAV のカレンダーで利用できます。</string>
     <string name="settings_calendar_notifications">カレンダーの通知</string>
@@ -854,7 +847,7 @@
     <string name="label_tomorrow">明日</string>
     <string name="label_yesterday">昨日</string>
     <string name="label_device_calendars">デバイスカレンダー</string>
-    <string name="label_default_calendar_hint">新しい予定はこのカレンダーに作成されます</string>
+    <string name="label_default_calendar_hint">新しい予定の保存先</string>
     <string name="label_reminders_truncated">%1$d件が非表示（合計%2$d件、最大%3$d件まで編集可能）</string>
     <string name="label_found_events">検出: %1$d件の予定</string>
     <string name="settings_search_placeholder">設定を検索…</string>
@@ -867,15 +860,16 @@
     <string name="status_hours_ago">%1$d時間前</string>
 
     <!-- ==================== i18n: Device Calendars Sheet ==================== -->
-    <string name="device_calendars_intro">このデバイスのGoogle、Outlook、同期アプリのカレンダーを表示します。</string>
-    <string name="device_calendars_show_switch">デバイスカレンダーを表示</string>
+    <string name="device_calendars_intro">このデバイスのGoogle、Outlook、その他の同期アプリから。</string>
+    <string name="device_calendars_show_switch">有効にする</string>
+    <string name="cd_device_calendars_switch">デバイスカレンダーを有効にする</string>
     <string name="device_calendars_access_off">KashCalのカレンダーへのアクセスがオフになっています。</string>
     <string name="device_calendars_pick_hint">表示するカレンダーを選んでください。</string>
     <string name="device_calendars_empty">カレンダーが見つかりませんでした。</string>
     <string name="device_calendars_local">ローカル</string>
     <string name="device_calendars_read_only_calendar">読み取り専用（カレンダーが読み取り専用）</string>
     <string name="settings_sync_frequency">同期頻度</string>
-    <string name="settings_sync_frequency_hint">バックグラウンドで同期する頻度</string>
+    <string name="settings_sync_frequency_hint">バックグラウンドで</string>
 
     <!-- ==================== i18n: Drawer ==================== -->
     <string name="drawer_calendars">カレンダー</string>

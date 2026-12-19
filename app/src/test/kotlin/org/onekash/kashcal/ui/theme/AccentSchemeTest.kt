@@ -4,6 +4,7 @@ import androidx.compose.material3.ColorScheme
 import androidx.compose.material3.darkColorScheme
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.toArgb
 import org.junit.Assert.assertEquals
 import org.junit.Test
 import org.onekash.kashcal.ui.shared.EventColorPalette
@@ -168,6 +169,40 @@ class AccentSchemeTest {
     }
 
     /**
+     * Pins the exact colors four seeds produce, so a MaterialKolor update that shifts the palette
+     * fails here even when every contrast check above still passes (a new default color spec, or
+     * changed spec rules). If an update moves these on purpose, compare the accents before and
+     * after, then replace the values.
+     */
+    @Test
+    fun `seeds keep their generated colors`() {
+        // primary, primaryContainer, secondaryContainer, surface, outline
+        val expected = mapOf(
+            "brandTeal/light" to listOf("00544A", "0E6E62", "C9E9E1", "F7FAF8", "6E7976"),
+            "brandTeal/dark" to listOf("84D5C6", "0E6E62", "2F4C47", "101413", "889390"),
+            "white/light" to listOf("5D5F5F", "FFFFFF", "FFFFFF", "FCF8F8", "747878"),
+            "white/dark" to listOf("FFFFFF", "FFFFFF", "FFFFFF", "141313", "8E9192"),
+            "black/light" to listOf("000000", "000000", "000000", "F9F9F9", "7E7576"),
+            "black/dark" to listOf("C6C6C6", "000000", "000000", "131313", "988E90"),
+            "gold/light" to listOf("705D00", "FFD700", "F8E290", "FFF9EF", "7E775F"),
+            "gold/dark" to listOf("FFF6DF", "FFD700", "544601", "161308", "999077"),
+        )
+        val seeds = mapOf(
+            "brandTeal" to 0xFF0E6E62.toInt(),
+            "white" to 0xFFFFFFFF.toInt(),
+            "black" to 0xFF000000.toInt(),
+            "gold" to 0xFFFFD700.toInt(),
+        )
+        for ((key, colors) in expected) {
+            val (name, face) = key.split("/")
+            val s = accentColorScheme(seeds.getValue(name), dark = face == "dark")
+            val actual = listOf(s.primary, s.primaryContainer, s.secondaryContainer, s.surface, s.outline)
+                .map { "%06X".format(it.toArgb() and 0xFFFFFF) }
+            assertEquals(key, colors, actual)
+        }
+    }
+
+    /**
      * Checks the achromatic snap: for pure white and pure black seeds both accent-container pairs
      * (primary and secondary) are the inverse pair (black on white, white on black, 21:1) in both
      * faces. The reason is on the snap in AccentScheme.kt.
@@ -257,7 +292,7 @@ class AccentSchemeTest {
 
     /** The unmodified MaterialKolor scheme the production function post-processes. */
     private fun rawContentScheme(seed: Int, dark: Boolean): ColorScheme =
-        com.materialkolor.dynamicColorScheme(
+        com.materialkolor.material3.dynamicColorScheme(
             seedColor = Color(seed),
             isDark = dark,
             style = com.materialkolor.PaletteStyle.Content,

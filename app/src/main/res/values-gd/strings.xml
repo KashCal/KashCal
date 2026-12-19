@@ -201,8 +201,8 @@
     <string name="force_sync_confirm">Ath-luchdaich %1$s o %2$s. Thèid atharrachaidhean nach deach a shioncronachadh fhathast a chumail.</string>
     <string name="action_start">Tòisich</string>
     <string name="settings_sync_history">Eachdraidh sioncronachaidh</string>
-    <string name="settings_sync_history_subtitle">Seall seiseanan sioncronachaidh (48 uairean mu dheireadh)</string>
-    <string name="settings_import_subtitle">Cuir tachartasan bho fhaidhle ICS ri mìosachan sam bith</string>
+    <string name="settings_sync_history_subtitle">48 uairean mu dheireadh</string>
+    <string name="settings_import_subtitle">À faidhle ICS, gu mìosachan sam bith</string>
     <string name="settings_birthday_reminder">Cuimhneachan Co-là Breith</string>
     <string name="settings_section_calendars">Mìosachain is cunntasan</string>
     <string name="settings_section_appearance">Coltas</string>
@@ -244,9 +244,9 @@
 
     <!-- ==================== Backup &amp; Restore Settings ==================== -->
     <string name="backup_settings_label">Dèan lethbhreac-glèidhidh de na roghainnean</string>
-    <string name="backup_settings_subtitle">Sàbhail rèiteachadh KashCal gu faidhle JSON</string>
+    <string name="backup_settings_subtitle">Mar fhaidhle JSON</string>
     <string name="restore_settings_label">Aisig na roghainnean</string>
-    <string name="restore_settings_subtitle">Aisig rèiteachadh KashCal bho fhaidhle lethbhreac-glèidhidh</string>
+    <string name="restore_settings_subtitle">À faidhle lethbhreac-glèidhidh JSON</string>
     <string name="restore_confirm_title">A bheil thu airson an lethbhreac-glèidhidh aiseag?</string>
     <string name="restore_confirm_from">Lethbhreac-glèidhidh bho KashCal %1$s, %2$s</string>
     <string name="restore_confirm_message_prefs_only">Thèid na roghainnean agad ion-phortadh.</string>
@@ -505,7 +505,6 @@
     <!-- ==================== Settings (Additional) ==================== -->
     <string name="settings_default_calendar">Mìosachan Bunaiteach</string>
     <string name="settings_default_event_length">Fad Tachartais Bunaiteach</string>
-    <string name="settings_default_event_length_hint">Faid bhunaiteach airson tachartasan ùra</string>
     <string name="settings_timed_event_alert">Caismeachd tachartais le àm</string>
     <string name="settings_all_day_event_alert">Caismeachd tachartais fad an latha</string>
     <string name="settings_custom_alert_value">Gnàthaichte (%1$s)</string>
@@ -533,7 +532,7 @@
     <string name="action_fetch_calendar">Faigh Mìosachan</string>
     <string name="action_import_from_file">Ion-phortaich tachartasan bho fhaidhle</string>
     <string name="settings_export_calendars">Às-phortaich mìosachain</string>
-    <string name="settings_export_calendars_subtitle">Sàbhail mìosachan mar fhaidhle ICS</string>
+    <string name="settings_export_calendars_subtitle">Mar fhaidhle ICS</string>
     <string name="export_calendar_no_events">Gun tachartasan</string>
     <string name="export_calendar_preparing">Ag ullachadh…</string>
     <string name="cd_export_calendar">Às-phortaich %1$s</string>
@@ -609,9 +608,9 @@
     <string name="birthdays_section_title">Co-làithean Breith</string>
     <string name="anniversaries_section_title">Cuimhneachanan</string>
     <string name="settings_contact_birthdays">Co-làithean Breith Luchd-aithne</string>
-    <string name="settings_contact_birthdays_description">Seall co-làithean breith bho d\' luchd-aithne fòn mar thachartasan mìosachain fad an latha.</string>
+    <string name="settings_contact_birthdays_description">Thèid an sealltainn mar thachartasan fad an latha.</string>
     <string name="settings_contact_anniversaries">Cuimhneachanan Luchd-aithne</string>
-    <string name="settings_contact_anniversaries_description">Seall cuimhneachanan bho d\' luchd-aithne fòn mar thachartasan mìosachain fad an latha.</string>
+    <string name="settings_contact_anniversaries_description">Thèid an sealltainn mar thachartasan fad an latha.</string>
     <string name="settings_anniversary_reminder">Cuimhneachan Cuimhneachaidh</string>
     <string name="settings_calendar_color">Dath Mìosachain</string>
     <string name="settings_default_reminder">Cuimhneachan Bunaiteach</string>
@@ -628,12 +627,8 @@
     <string name="account_detail_section_sync">SIONCRONACHADH</string>
     <string name="account_detail_section_calendars">MÌOSACHAIN</string>
     <string name="account_detail_section_account">CUNNTAS</string>
-    <string name="account_detail_enabled">Air a chur an comas</string>
-    <string name="account_detail_enabled_subtitle">Sioncronaich an cunntas seo gu fèin-obrachail</string>
     <string name="account_detail_sync_calendar">Mìosachan</string>
-    <string name="account_detail_sync_calendar_subtitle">Sioncronaich mìosachain a\' chunntais seo</string>
     <string name="account_detail_sync_contacts">Luchd-aithne</string>
-    <string name="account_detail_sync_contacts_subtitle">Sioncronaich luchd-aithne a\' chunntais seo</string>
     <string name="account_detail_contacts_permission_needed">Tha cead luchd-aithne dheth. Thoir cead-inntrigidh gus leantainn air adhart le sioncronachadh luchd-aithne.</string>
     <string name="account_detail_contacts_grant">Thoir cead-inntrigidh</string>
     <string name="contact_sync_enabled_for">A\' sioncronachadh luchd-aithne %1$s</string>
@@ -799,11 +794,9 @@
     <string name="settings_multiday_in_allday_strip_info">Seall tachartasan le àm a mhaireas barrachd air aon latha san stiall latha shlàin aig mullach an t-seallaidh seachdaine, seach anns a\' ghriod ùine. Cuir dheth gus an cumail sa ghriod ùine gach latha.</string>
     <string name="settings_show_declined">Seall tachartasan a dhiùltadh</string>
     <string name="settings_widget_event_limit">Crìoch Thachartasan Widget</string>
-    <string name="settings_widget_event_limit_hint">An àireamh as motha de thachartasan gach latha ann an widgets</string>
     <string name="settings_detailed_widget_rows">Sreathan widget mionaideach</string>
-    <string name="settings_detailed_widget_rows_info">Aon loidhne dhlùth, no dà loidhne mhionaideach le àm crìochnachaidh.</string>
+    <string name="settings_detailed_widget_rows_info">Nuair a bhios e air, gabhaidh gach sreath sa widget dà loidhne le àm crìochnachaidh. Nuair a bhios e dheth, aon loidhne dhlùth.</string>
     <string name="settings_sync_lookback">Coimhead Air Ais Sioncronachaidh</string>
-    <string name="settings_sync_lookback_hint">Dè cho fada air ais a shioncronaichear tachartasan</string>
     <string name="settings_change_notifications">Brathan mu atharraichean</string>
     <string name="settings_change_notifications_info">Cuiridh e brath nuair a lorgas sioncronachadh sa chùlaibh atharraichean air na tachartasan agad. Obraichidh e le mìosachain iCloud agus CalDAV.</string>
     <string name="settings_calendar_notifications">Brathan mìosachain</string>
@@ -887,7 +880,7 @@
     <string name="label_tomorrow">A-màireach</string>
     <string name="label_yesterday">An-dè</string>
     <string name="label_device_calendars">Mìosachain an Uidheim</string>
-    <string name="label_default_calendar_hint">Thèid tachartasan ùra a chruthachadh sa mhìosachan seo</string>
+    <string name="label_default_calendar_hint">Airson tachartasan ùra</string>
     <string name="label_reminders_truncated">%1$d gun sealltainn (%2$d san iomlan, as motha %3$d ri dheasachadh)</string>
     <string name="label_found_events">Air lorg: %1$d tachartas</string>
     <string name="settings_search_placeholder">Lorg sna roghainnean…</string>
@@ -900,15 +893,16 @@
     <string name="status_hours_ago">%1$d uair air ais</string>
 
     <!-- ==================== i18n: Device Calendars Sheet ==================== -->
-    <string name="device_calendars_intro">Seall mìosachain o Google, Outlook is aplacaidean sioncronachaidh air an uidheam seo.</string>
-    <string name="device_calendars_show_switch">Seall mìosachain an uidheim</string>
+    <string name="device_calendars_intro">Bho Google, Outlook is aplacaidean sioncronachaidh eile air an uidheam seo.</string>
+    <string name="device_calendars_show_switch">Cuir an comas</string>
+    <string name="cd_device_calendars_switch">Cuir an comas mìosachain an uidheim</string>
     <string name="device_calendars_access_off">Tha cothrom air a’ mhìosachan dheth airson KashCal.</string>
     <string name="device_calendars_pick_hint">Tagh mìosachain airson an sealltainn.</string>
     <string name="device_calendars_empty">Cha deach mìosachan a lorg.</string>
     <string name="device_calendars_local">Ionadail</string>
     <string name="device_calendars_read_only_calendar">Leughadh a-mhàin (mìosachan leughaidh a-mhàin)</string>
     <string name="settings_sync_frequency">Tricead Sioncronachaidh</string>
-    <string name="settings_sync_frequency_hint">Dè cho tric \'s a shioncronaichear air a\' chùlaibh</string>
+    <string name="settings_sync_frequency_hint">Air a\' chùlaibh</string>
 
     <!-- ==================== i18n: Drawer ==================== -->
     <string name="drawer_calendars">Mìosachain</string>

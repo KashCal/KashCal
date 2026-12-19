@@ -201,8 +201,8 @@
     <string name="force_sync_confirm">Ail-lwytho %1$s o %2$s. Mae newidiadau heb eu cysoni\'n cael eu cadw.</string>
     <string name="action_start">Dechrau</string>
     <string name="settings_sync_history">Hanes cysoni</string>
-    <string name="settings_sync_history_subtitle">Gweld sesiynau cysoni (48 awr diwethaf)</string>
-    <string name="settings_import_subtitle">Ychwanegu digwyddiadau o ffeil ICS at unrhyw galendr</string>
+    <string name="settings_sync_history_subtitle">48 awr diwethaf</string>
+    <string name="settings_import_subtitle">O ffeil ICS, i unrhyw galendr</string>
     <string name="settings_birthday_reminder">Atgoffa Pen-blwydd</string>
     <string name="settings_section_calendars">Calendrau a chyfrifon</string>
     <string name="settings_section_appearance">Golwg</string>
@@ -244,9 +244,9 @@
 
     <!-- ==================== Backup &amp; Restore Settings ==================== -->
     <string name="backup_settings_label">Creu copi wrth gefn o\'r gosodiadau</string>
-    <string name="backup_settings_subtitle">Cadw ffurfweddiad KashCal i ffeil JSON</string>
+    <string name="backup_settings_subtitle">Fel ffeil JSON</string>
     <string name="restore_settings_label">Adfer gosodiadau</string>
-    <string name="restore_settings_subtitle">Adfer ffurfweddiad KashCal o ffeil copi wrth gefn</string>
+    <string name="restore_settings_subtitle">O ffeil copi wrth gefn JSON</string>
     <string name="restore_confirm_title">Adfer y copi wrth gefn?</string>
     <string name="restore_confirm_from">Copi wrth gefn o KashCal %1$s, %2$s</string>
     <string name="restore_confirm_message_prefs_only">Caiff dy ddewisiadau eu mewnforio.</string>
@@ -507,7 +507,6 @@
     <!-- ==================== Settings (Additional) ==================== -->
     <string name="settings_default_calendar">Calendr Rhagosodedig</string>
     <string name="settings_default_event_length">Hyd Digwyddiad Rhagosodedig</string>
-    <string name="settings_default_event_length_hint">Hyd rhagosodedig ar gyfer digwyddiadau newydd</string>
     <string name="settings_timed_event_alert">Rhybudd digwyddiad ag amser</string>
     <string name="settings_all_day_event_alert">Rhybudd digwyddiad drwy\'r dydd</string>
     <string name="settings_custom_alert_value">Personol (%1$s)</string>
@@ -535,7 +534,7 @@
     <string name="action_fetch_calendar">Nol Calendr</string>
     <string name="action_import_from_file">Mewnforio digwyddiadau o ffeil</string>
     <string name="settings_export_calendars">Allforio calendrau</string>
-    <string name="settings_export_calendars_subtitle">Cadw calendr fel ffeil ICS</string>
+    <string name="settings_export_calendars_subtitle">Fel ffeil ICS</string>
     <string name="export_calendar_no_events">Dim digwyddiadau</string>
     <string name="export_calendar_preparing">Yn paratoi…</string>
     <string name="cd_export_calendar">Allforio %1$s</string>
@@ -611,9 +610,9 @@
     <string name="birthdays_section_title">Pen-blwyddi</string>
     <string name="anniversaries_section_title">Pen-blwyddi Priodas</string>
     <string name="settings_contact_birthdays">Pen-blwyddi Cysylltiadau</string>
-    <string name="settings_contact_birthdays_description">Dangos pen-blwyddi o\'ch cysylltiadau ffôn fel digwyddiadau calendr drwy\'r dydd.</string>
+    <string name="settings_contact_birthdays_description">Dangosir fel digwyddiadau drwy\'r dydd.</string>
     <string name="settings_contact_anniversaries">Pen-blwyddi Priodas Cysylltiadau</string>
-    <string name="settings_contact_anniversaries_description">Dangos pen-blwyddi priodas o\'ch cysylltiadau ffôn fel digwyddiadau calendr drwy\'r dydd.</string>
+    <string name="settings_contact_anniversaries_description">Dangosir fel digwyddiadau drwy\'r dydd.</string>
     <string name="settings_anniversary_reminder">Atgoffa Pen-blwydd Priodas</string>
     <string name="settings_calendar_color">Lliw Calendr</string>
     <string name="settings_default_reminder">Nodyn Atgoffa Rhagosodedig</string>
@@ -630,12 +629,8 @@
     <string name="account_detail_section_sync">CYSONI</string>
     <string name="account_detail_section_calendars">CALENDRAU</string>
     <string name="account_detail_section_account">CYFRIF</string>
-    <string name="account_detail_enabled">Wedi\'i alluogi</string>
-    <string name="account_detail_enabled_subtitle">Cysoni\'r cyfrif hwn yn awtomatig</string>
     <string name="account_detail_sync_calendar">Calendr</string>
-    <string name="account_detail_sync_calendar_subtitle">Cysoni calendrau\'r cyfrif hwn</string>
     <string name="account_detail_sync_contacts">Cysylltiadau</string>
-    <string name="account_detail_sync_contacts_subtitle">Cysoni cysylltiadau\'r cyfrif hwn</string>
     <string name="account_detail_contacts_permission_needed">Mae caniatâd cysylltiadau wedi\'i ddiffodd. Rhowch fynediad i barhau i gysoni cysylltiadau.</string>
     <string name="account_detail_contacts_grant">Rhoi mynediad</string>
     <string name="contact_sync_enabled_for">Cysoni cysylltiadau %1$s</string>
@@ -819,11 +814,9 @@
     <string name="settings_multiday_in_allday_strip_info">Dangos digwyddiadau ag amser sy\'n rhychwantu mwy nag un diwrnod yn y stribed drwy\'r dydd ar frig y golwg wythnosol, yn lle\'r grid amser. Diffoddwch i\'w cadw yn y grid amser bob dydd.</string>
     <string name="settings_show_declined">Dangos digwyddiadau a wrthodwyd</string>
     <string name="settings_widget_event_limit">Terfyn Digwyddiadau Widget</string>
-    <string name="settings_widget_event_limit_hint">Y mwyaf o ddigwyddiadau a ddangosir bob dydd mewn widgets</string>
     <string name="settings_detailed_widget_rows">Rhesi widget manwl</string>
-    <string name="settings_detailed_widget_rows_info">Un llinell gryno, neu dwy linell fanwl gydag amser gorffen.</string>
+    <string name="settings_detailed_widget_rows_info">Pan fydd ymlaen, mae pob rhes yn y teclyn yn dangos dwy linell gydag amser gorffen. Pan fydd i ffwrdd, un llinell gryno.</string>
     <string name="settings_sync_lookback">Edrych yn Ôl Cysoni</string>
-    <string name="settings_sync_lookback_hint">Pa mor bell yn ôl i gysoni digwyddiadau</string>
     <string name="settings_change_notifications">Hysbysiadau newidiadau</string>
     <string name="settings_change_notifications_info">Yn anfon hysbysiad pan fydd cysoni yn y cefndir yn dod o hyd i newidiadau i dy ddigwyddiadau. Yn gweithio ar gyfer calendrau iCloud a CalDAV.</string>
     <string name="settings_calendar_notifications">Hysbysiadau calendr</string>
@@ -909,7 +902,7 @@
     <string name="label_tomorrow">Yfory</string>
     <string name="label_yesterday">Ddoe</string>
     <string name="label_device_calendars">Calendrau\'r Ddyfais</string>
-    <string name="label_default_calendar_hint">Bydd digwyddiadau newydd yn cael eu creu yn y calendr hwn</string>
+    <string name="label_default_calendar_hint">Ar gyfer digwyddiadau newydd</string>
     <string name="label_reminders_truncated">%1$d heb eu dangos (%2$d cyfanswm, uchafswm %3$d y gellir eu golygu)</string>
     <string name="label_found_events">Wedi canfod: %1$d digwyddiad</string>
     <string name="settings_search_placeholder">Chwilio gosodiadau…</string>
@@ -922,15 +915,16 @@
     <string name="status_hours_ago">%1$d awr yn ôl</string>
 
     <!-- ==================== i18n: Device Calendars Sheet ==================== -->
-    <string name="device_calendars_intro">Dangos calendrau o Google, Outlook ac apiau cysoni ar y ddyfais hon.</string>
-    <string name="device_calendars_show_switch">Dangos calendrau\'r ddyfais</string>
+    <string name="device_calendars_intro">O Google, Outlook ac apiau cysoni eraill ar y ddyfais hon.</string>
+    <string name="device_calendars_show_switch">Galluogi</string>
+    <string name="cd_device_calendars_switch">Galluogi calendrau\'r ddyfais</string>
     <string name="device_calendars_access_off">Mae mynediad at galendr i ffwrdd i KashCal.</string>
     <string name="device_calendars_pick_hint">Dewiswch galendrau i\'w dangos.</string>
     <string name="device_calendars_empty">Heb ddod o hyd i galendrau.</string>
     <string name="device_calendars_local">Lleol</string>
     <string name="device_calendars_read_only_calendar">Darllen yn unig (calendr darllen-yn-unig)</string>
     <string name="settings_sync_frequency">Amlder Cysoni</string>
-    <string name="settings_sync_frequency_hint">Pa mor aml i gysoni yn y cefndir</string>
+    <string name="settings_sync_frequency_hint">Yn y cefndir</string>
 
     <!-- ==================== i18n: Drawer ==================== -->
     <string name="drawer_calendars">Calendrau</string>

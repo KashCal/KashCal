@@ -201,8 +201,8 @@
     <string name="force_sync_confirm">Landa kabusha %1$s kusuka ku-%2$s. Izinguquko ezingakavumelaniselwa ziyagcinwa.</string>
     <string name="action_start">Qala</string>
     <string name="settings_sync_history">Umlando wokuvumelanisa</string>
-    <string name="settings_sync_history_subtitle">Buka izinhlelo zokuvumelanisa (amahora angama-48 edlule)</string>
-    <string name="settings_import_subtitle">Engeza imicimbi esuka efayeleni le-ICS kunoma yiliphi ikhalenda</string>
+    <string name="settings_sync_history_subtitle">Amahora angama-48 edlule</string>
+    <string name="settings_import_subtitle">Kusuka efayeleni le-ICS, kunoma yiliphi ikhalenda</string>
     <string name="settings_birthday_reminder">Isikhumbuzi Sosuku Lokuzalwa</string>
     <string name="settings_section_calendars">Amakhalenda &amp; ama-akhawunti</string>
     <string name="settings_section_appearance">Ukubonakala</string>
@@ -244,9 +244,9 @@
 
     <!-- ==================== Backup &amp; Restore Settings ==================== -->
     <string name="backup_settings_label">Yenza isipele sezilungiselelo</string>
-    <string name="backup_settings_subtitle">Gcina ukumiswa kwe-KashCal efayeleni le-JSON</string>
+    <string name="backup_settings_subtitle">Njengefayela le-JSON</string>
     <string name="restore_settings_label">Buyisela izilungiselelo</string>
-    <string name="restore_settings_subtitle">Buyisela ukumiswa kwe-KashCal kusuka kufayela lesipele</string>
+    <string name="restore_settings_subtitle">Kusuka kufayela lesipele le-JSON</string>
     <string name="restore_confirm_title">Buyisela isipele?</string>
     <string name="restore_confirm_from">Isipele esivela ku-KashCal %1$s, %2$s</string>
     <string name="restore_confirm_message_prefs_only">Okuncamelwayo kwakho kuzongeniswa.</string>
@@ -503,7 +503,6 @@
     <!-- ==================== Settings (Additional) ==================== -->
     <string name="settings_default_calendar">Ikhalenda Ezenzakalelayo</string>
     <string name="settings_default_event_length">Ubude Bomcimbi Obuzenzakalelayo</string>
-    <string name="settings_default_event_length_hint">Ubude obuzenzakalelayo bemicimbi emisha</string>
     <string name="settings_timed_event_alert">Isexwayiso somcimbi onesikhathi</string>
     <string name="settings_all_day_event_alert">Isexwayiso somcimbi wosuku lonke</string>
     <string name="settings_custom_alert_value">Ngokwezifiso (%1$s)</string>
@@ -531,7 +530,7 @@
     <string name="action_fetch_calendar">Landa Ikhalenda</string>
     <string name="action_import_from_file">Ngenisa imicimbi kusuka efayeleni</string>
     <string name="settings_export_calendars">Thumela amakhalenda</string>
-    <string name="settings_export_calendars_subtitle">Londoloza ikhalenda njengefayela le-ICS</string>
+    <string name="settings_export_calendars_subtitle">Njengefayela le-ICS</string>
     <string name="export_calendar_no_events">Ayikho imicimbi</string>
     <string name="export_calendar_preparing">Kuyalungiselelwa…</string>
     <string name="cd_export_calendar">Thumela i-%1$s</string>
@@ -594,7 +593,7 @@
     <string name="holiday_catalog_validate_error">Ayikwazanga ukufinyelela le khalenda. Hlola uxhumano lwakho bese uzama futhi.</string>
     <string name="holiday_catalog_attribution">Amakhalenda amaholide avela ku-Mozilla Thunderbird, alayisensiwe ngaphansi kwe-%1$s.</string>
     <string name="account_feeds_add">Engeza kusuka ku-akhawunti</string>
-    <string name="account_feeds_note">Ibala amafidi ekhalenda alondolozwe kuma-akhawunti akho e-iCloud ne-CalDAV. Vula ifidi ukuze yengezwe ku-Amafidi Wekhalenda.</string>
+    <string name="account_feeds_note">Ibala amafidi ekhalenda alondolozwe kuma-akhawunti akho e-iCloud ne-CalDAV. Vula ifidi eyodwa ukuze yengezwe ku-Amafidi Wekhalenda.</string>
     <string name="account_feeds_checking">Iyahlola…</string>
     <string name="account_feeds_none">Awekho amafidi ekhalenda atholakele</string>
     <string name="account_feeds_failed">Ayikwazanga ukulayisha amafidi ekhalenda</string>
@@ -607,9 +606,9 @@
     <string name="birthdays_section_title">Izinsuku Zokuzalwa</string>
     <string name="anniversaries_section_title">Izinkumbulo</string>
     <string name="settings_contact_birthdays">Izinsuku Zokuzalwa Zabantu Abaxhunywe Nabo</string>
-    <string name="settings_contact_birthdays_description">Bonisa izinsuku zokuzalwa kusuka kubantu abaxhunywe nabo efoni yakho njengomcimbi wekhalenda wosuku lonke.</string>
+    <string name="settings_contact_birthdays_description">Kuboniswa njengemicimbi yosuku lonke.</string>
     <string name="settings_contact_anniversaries">Izinkumbulo Zabantu Abaxhunywe Nabo</string>
-    <string name="settings_contact_anniversaries_description">Bonisa izinkumbulo kusuka kubantu abaxhunywe nabo efoni yakho njengomcimbi wekhalenda wosuku lonke.</string>
+    <string name="settings_contact_anniversaries_description">Kuboniswa njengemicimbi yosuku lonke.</string>
     <string name="settings_anniversary_reminder">Isikhumbuzi Senkumbulo</string>
     <string name="settings_calendar_color">Umbala Wekhalenda</string>
     <string name="settings_default_reminder">Isikhumbuzi Esizenzakalelayo</string>
@@ -626,12 +625,8 @@
     <string name="account_detail_section_sync">UKUVUMELANISA</string>
     <string name="account_detail_section_calendars">AMAKHALENDA</string>
     <string name="account_detail_section_account">I-AKHAWUNTI</string>
-    <string name="account_detail_enabled">Kunikwe amandla</string>
-    <string name="account_detail_enabled_subtitle">Vumelanisa le akhawunti ngokuzenzakalelayo</string>
     <string name="account_detail_sync_calendar">Ikhalenda</string>
-    <string name="account_detail_sync_calendar_subtitle">Vumelanisa amakhalenda ale akhawunti</string>
     <string name="account_detail_sync_contacts">Oxhumana nabo</string>
-    <string name="account_detail_sync_contacts_subtitle">Vumelanisa oxhumana nabo bale akhawunti</string>
     <string name="account_detail_contacts_permission_needed">Imvume yoxhumana nabo ivaliwe. Nikeza ukufinyelela ukuze uqhubeke uvumelanise oxhumana nabo.</string>
     <string name="account_detail_contacts_grant">Nikeza ukufinyelela</string>
     <string name="contact_sync_enabled_for">Kuvumelaniswa oxhumana nabo ku-%1$s</string>
@@ -779,11 +774,9 @@
     <string name="settings_multiday_in_allday_strip_info">Bonisa izehlakalo ezinesikhathi ezithatha isikhathi esingaphezu kosuku olulodwa kubande losuku lonke phezulu kokubukwa kwesonto, esikhundleni sohlaka lwesikhathi. Vala ukuze uzigcine ohlakeni lwesikhathi zonke izinsuku.</string>
     <string name="settings_show_declined">Bonisa imicimbi enqatshelwe</string>
     <string name="settings_widget_event_limit">Umkhawulo Womcimbi We-Widget</string>
-    <string name="settings_widget_event_limit_hint">Imicimbi eminingi eboniswa ngosuku kuma-widget</string>
     <string name="settings_detailed_widget_rows">Imigqa ye-widget enemininingwane</string>
-    <string name="settings_detailed_widget_rows_info">Umugqa owodwa ominyene, noma imigqa emibili enemininingwane enesikhathi sokuphela.</string>
+    <string name="settings_detailed_widget_rows_info">Uma kuvuliwe, into ngayinye kuwijethi ithatha imigqa emibili enesikhathi sokuphela. Uma kuvaliwe, umugqa owodwa ominyene.</string>
     <string name="settings_sync_lookback">Ukubheka Emuva Kokuvumelanisa</string>
-    <string name="settings_sync_lookback_hint">Ukuthi kubuyele emuva kangakanani ukuvumelanisa imicimbi</string>
     <string name="settings_change_notifications">Izaziso Zezinguquko</string>
     <string name="settings_change_notifications_info">Ithumela isaziso uma ukuvumelanisa kwangasemuva kuthola izinguquko emicimbini yakho. Kusebenza kumakhalenda e-iCloud ne-CalDAV.</string>
     <string name="settings_calendar_notifications">Izaziso Zekhalenda</string>
@@ -865,7 +858,7 @@
     <string name="label_tomorrow">Kusasa</string>
     <string name="label_yesterday">Izolo</string>
     <string name="label_device_calendars">Amakhalenda Edivayisi</string>
-    <string name="label_default_calendar_hint">Imicimbi emisha izokwenziwa kule khalenda</string>
+    <string name="label_default_calendar_hint">Yemicimbi emisha</string>
     <string name="label_reminders_truncated">%1$d akuboniswanga (%2$d esiphelele, okuningi %3$d okuhlelekayo)</string>
     <string name="label_found_events">Kutholwe: imicimbi engu-%1$d</string>
     <string name="settings_search_placeholder">Sesha izilungiselelo…</string>
@@ -878,15 +871,16 @@
     <string name="status_hours_ago">%1$dh edlule</string>
 
     <!-- ==================== i18n: Device Calendars Sheet ==================== -->
-    <string name="device_calendars_intro">Bonisa amakhalenda avela ku-Google, Outlook, nama-app okuvumelanisa kule divayisi.</string>
-    <string name="device_calendars_show_switch">Bonisa amakhalenda edivayisi</string>
+    <string name="device_calendars_intro">Kusuka ku-Google, Outlook, namanye ama-app okuvumelanisa kule divayisi.</string>
+    <string name="device_calendars_show_switch">Nika amandla</string>
+    <string name="cd_device_calendars_switch">Nika amandla amakhalenda edivayisi</string>
     <string name="device_calendars_access_off">Ukufinyelela kwekhalenda kuvaliwe ku-KashCal.</string>
     <string name="device_calendars_pick_hint">Khetha amakhalenda ozowabonisa.</string>
     <string name="device_calendars_empty">Awekho amakhalenda atholakele.</string>
     <string name="device_calendars_local">Okwangakini</string>
     <string name="device_calendars_read_only_calendar">Ukufunda kuphela (ikhalenda ifundeka kuphela)</string>
     <string name="settings_sync_frequency">Ukuvamisa Kokuvumelanisa</string>
-    <string name="settings_sync_frequency_hint">Ukuthi kuvumelaniswa kangaki ngasemuva</string>
+    <string name="settings_sync_frequency_hint">Ngasemuva</string>
 
     <!-- ==================== i18n: Drawer ==================== -->
     <string name="drawer_calendars">Amakhalenda</string>

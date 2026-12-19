@@ -201,8 +201,8 @@
     <string name="force_sync_confirm">%1$sን ከ%2$s እንደገና አውርድ። እስካሁን ያልተመሳሰሉ ለውጦች ይጠበቃሉ።</string>
     <string name="action_start">ጀምር</string>
     <string name="settings_sync_history">የማመሳሰል ታሪክ</string>
-    <string name="settings_sync_history_subtitle">የማመሳሰል ክፍለ ጊዜዎችን ተመልከት (ባለፉት 48 ሰዓታት)</string>
-    <string name="settings_import_subtitle">ከ ICS ፋይል ወደ ማንኛውም ቀን መቁጠሪያ ክስተቶችን ጨምር</string>
+    <string name="settings_sync_history_subtitle">ያለፉት 48 ሰዓታት</string>
+    <string name="settings_import_subtitle">ከ ICS ፋይል፣ ወደ ማንኛውም የቀን መቁጠሪያ</string>
     <string name="settings_birthday_reminder">የልደት ቀን ማስታወሻ</string>
     <string name="settings_section_calendars">የቀን መቁጠሪያዎች እና መለያዎች</string>
     <string name="settings_section_appearance">መልክ</string>
@@ -244,9 +244,9 @@
 
     <!-- ==================== Backup &amp; Restore Settings ==================== -->
     <string name="backup_settings_label">ቅንብሮችን ምትኬ አስቀምጥ</string>
-    <string name="backup_settings_subtitle">የKashCal ውቅርን ወደ JSON ፋይል አስቀምጥ</string>
+    <string name="backup_settings_subtitle">እንደ JSON ፋይል</string>
     <string name="restore_settings_label">ቅንብሮችን መልስ</string>
-    <string name="restore_settings_subtitle">የKashCal ውቅርን ከምትኬ ፋይል መልስ</string>
+    <string name="restore_settings_subtitle">ከ JSON ምትኬ ፋይል</string>
     <string name="restore_confirm_title">ምትኬውን መልስ?</string>
     <string name="restore_confirm_from">ከKashCal %1$s, %2$s የተገኘ ምትኬ</string>
     <string name="restore_confirm_message_prefs_only">ምርጫዎችዎ ይገባሉ።</string>
@@ -503,7 +503,6 @@
     <!-- ==================== Settings (Additional) ==================== -->
     <string name="settings_default_calendar">ነባሪ ቀን መቁጠሪያ</string>
     <string name="settings_default_event_length">ነባሪ የክስተት ርዝመት</string>
-    <string name="settings_default_event_length_hint">ለአዲስ ክስተቶች ነባሪ ርዝመት</string>
     <string name="settings_timed_event_alert">በሰዓት የተወሰነ ክስተት ማንቂያ</string>
     <string name="settings_all_day_event_alert">ሙሉ ቀን ክስተት ማንቂያ</string>
     <string name="settings_custom_alert_value">ብጁ (%1$s)</string>
@@ -531,7 +530,7 @@
     <string name="action_fetch_calendar">ቀን መቁጠሪያ አምጣ</string>
     <string name="action_import_from_file">ከፋይል ክስተቶችን አስገባ</string>
     <string name="settings_export_calendars">የቀን መቁጠሪያዎችን ላክ</string>
-    <string name="settings_export_calendars_subtitle">የቀን መቁጠሪያን እንደ ICS ፋይል አስቀምጥ</string>
+    <string name="settings_export_calendars_subtitle">እንደ ICS ፋይል</string>
     <string name="export_calendar_no_events">ምንም ክስተቶች የሉም</string>
     <string name="export_calendar_preparing">በማዘጋጀት ላይ…</string>
     <string name="cd_export_calendar">%1$s ላክ</string>
@@ -594,7 +593,7 @@
     <string name="holiday_catalog_validate_error">ይህን ቀን መቁጠሪያ መድረስ አልተቻለም። ግንኙነትዎን ይፈትሹና እንደገና ይሞክሩ።</string>
     <string name="holiday_catalog_attribution">የበዓል ቀን መቁጠሪያዎች ከ Mozilla Thunderbird፣ በ%1$s ስር ፈቃድ ተሰጥቷቸዋል።</string>
     <string name="account_feeds_add">ከመለያ አክል</string>
-    <string name="account_feeds_note">በiCloud እና CalDAV መለያዎችዎ ላይ የተቀመጡትን የቀን መቁጠሪያ ምግቦች ይዘረዝራል። ወደ የቀን መቁጠሪያ ምግቦች ለማከል ያብሩ።</string>
+    <string name="account_feeds_note">በiCloud እና CalDAV መለያዎችዎ ላይ የተቀመጡትን የቀን መቁጠሪያ ምግቦች ይዘረዝራል። ወደ የቀን መቁጠሪያ ምግቦች ለማከል አንዱን ያብሩ።</string>
     <string name="account_feeds_checking">በመፈተሽ ላይ…</string>
     <string name="account_feeds_none">ምንም የቀን መቁጠሪያ ምግቦች አልተገኙም</string>
     <string name="account_feeds_failed">የቀን መቁጠሪያ ምግቦችን መጫን አልተቻለም</string>
@@ -607,9 +606,9 @@
     <string name="birthdays_section_title">ልደቶች</string>
     <string name="anniversaries_section_title">ዓመታዊ በዓሎች</string>
     <string name="settings_contact_birthdays">የእውቂያ ልደቶች</string>
-    <string name="settings_contact_birthdays_description">የስልክ እውቂያዎችዎን ልደቶች እንደ ሙሉ ቀን የቀን መቁጠሪያ ክስተቶች ያሳዩ።</string>
+    <string name="settings_contact_birthdays_description">እንደ ሙሉ ቀን ክስተቶች ይታያሉ።</string>
     <string name="settings_contact_anniversaries">የእውቂያ ዓመታዊ በዓሎች</string>
-    <string name="settings_contact_anniversaries_description">የስልክ እውቂያዎችዎን ዓመታዊ በዓሎች እንደ ሙሉ ቀን የቀን መቁጠሪያ ክስተቶች ያሳዩ።</string>
+    <string name="settings_contact_anniversaries_description">እንደ ሙሉ ቀን ክስተቶች ይታያሉ።</string>
     <string name="settings_anniversary_reminder">የዓመታዊ በዓል ማስታወሻ</string>
     <string name="settings_calendar_color">የቀን መቁጠሪያ ቀለም</string>
     <string name="settings_default_reminder">ነባሪ ማስታወሻ</string>
@@ -626,12 +625,8 @@
     <string name="account_detail_section_sync">ማመሳሰል</string>
     <string name="account_detail_section_calendars">ቀን መቁጠሪያዎች</string>
     <string name="account_detail_section_account">መለያ</string>
-    <string name="account_detail_enabled">ነቅቷል</string>
-    <string name="account_detail_enabled_subtitle">ይህን መለያ በራስ-ሰር አመሳስል</string>
     <string name="account_detail_sync_calendar">የቀን መቁጠሪያ</string>
-    <string name="account_detail_sync_calendar_subtitle">የዚህን መለያ የቀን መቁጠሪያዎች አመሳስል</string>
     <string name="account_detail_sync_contacts">እውቂያዎች</string>
-    <string name="account_detail_sync_contacts_subtitle">የዚህን መለያ እውቂያዎች አመሳስል</string>
     <string name="account_detail_contacts_permission_needed">የእውቂያ ፈቃድ ጠፍቷል። እውቂያዎች መመሳሰላቸውን እንዲቀጥሉ መዳረሻ ይፍቀዱ።</string>
     <string name="account_detail_contacts_grant">መዳረሻ ይፍቀዱ</string>
     <string name="contact_sync_enabled_for">የ%1$s ዕውቂያዎች እየተመሳሰሉ ነው</string>
@@ -779,11 +774,9 @@
     <string name="settings_multiday_in_allday_strip_info">ከአንድ ቀን በላይ የሚዘልቁ በሰዓት የተያዙ ክንውኖችን በሳምንት እይታ አናት ላይ ባለው ሙሉ ቀን ሰቅ ውስጥ አሳይ፣ ከጊዜ ሰሌዳው ይልቅ። በየቀኑ በጊዜ ሰሌዳው ውስጥ እንዲቆዩ ለማድረግ አጥፋ።</string>
     <string name="settings_show_declined">ውድቅ የተደረጉ ክስተቶችን አሳይ</string>
     <string name="settings_widget_event_limit">የዊጀት ክስተት ገደብ</string>
-    <string name="settings_widget_event_limit_hint">በመግብሮች ውስጥ በቀን የሚታዩ አብዛኞቹ ክስተቶች</string>
     <string name="settings_detailed_widget_rows">ዝርዝር የመግብር ረድፎች</string>
-    <string name="settings_detailed_widget_rows_info">ጥምር ነጠላ መስመር፣ ወይም ከመጨረሻ ሰዓት ጋር ዝርዝር ሁለት መስመሮች።</string>
+    <string name="settings_detailed_widget_rows_info">ሲበራ፣ የዊጀት ረድፎች ከመጨረሻ ሰዓት ጋር ሁለት መስመሮችን ያሳያሉ። ሲጠፋ፣ አንድ ጥምር መስመር።</string>
     <string name="settings_sync_lookback">የማመሳሰል ወደ ኋላ መመልከት</string>
-    <string name="settings_sync_lookback_hint">ክስተቶችን ወደ ኋላ ምን ያህል ርቀት ማመሳሰል</string>
     <string name="settings_change_notifications">የለውጥ ማሳወቂያዎች</string>
     <string name="settings_change_notifications_info">ከበስተጀርባ የሚደረግ ማመሳሰል በክስተቶችዎ ላይ ለውጦችን ሲያገኝ ማሳወቂያ ይልካል። ለiCloud እና CalDAV ቀን መቁጠሪያዎች ይሰራል።</string>
     <string name="settings_calendar_notifications">የቀን መቁጠሪያ ማሳወቂያዎች</string>
@@ -865,7 +858,7 @@
     <string name="label_tomorrow">ነገ</string>
     <string name="label_yesterday">ትናንት</string>
     <string name="label_device_calendars">የመሳሪያ ቀን መቁጠሪያዎች</string>
-    <string name="label_default_calendar_hint">አዲስ ክስተቶች በዚህ ቀን መቁጠሪያ ውስጥ ይፈጠራሉ</string>
+    <string name="label_default_calendar_hint">ለአዲስ ክስተቶች</string>
     <string name="label_reminders_truncated">%1$d አልታየም (%2$d ጠቅላላ፣ ከፍተኛ %3$d ሊስተካከል የሚችል)</string>
     <string name="label_found_events">ተገኝቷል: %1$d ክስተቶች</string>
     <string name="settings_search_placeholder">ቅንብሮችን ይፈልጉ…</string>
@@ -878,15 +871,16 @@
     <string name="status_hours_ago">ከ%1$dሰ በፊት</string>
 
     <!-- ==================== i18n: Device Calendars Sheet ==================== -->
-    <string name="device_calendars_intro">በዚህ መሳሪያ ላይ ካሉ Google፣ Outlook እና የማመሳሰያ መተግበሪያዎች የቀን መቁጠሪያዎችን አሳይ።</string>
-    <string name="device_calendars_show_switch">የመሳሪያ ቀን መቁጠሪያዎችን አሳይ</string>
+    <string name="device_calendars_intro">ከGoogle፣ Outlook እና በዚህ መሳሪያ ላይ ካሉ ሌሎች የማመሳሰያ መተግበሪያዎች።</string>
+    <string name="device_calendars_show_switch">አንቃ</string>
+    <string name="cd_device_calendars_switch">የመሳሪያ ቀን መቁጠሪያዎችን አንቃ</string>
     <string name="device_calendars_access_off">ለKashCal የቀን መቁጠሪያ መዳረሻ ጠፍቷል።</string>
     <string name="device_calendars_pick_hint">የሚታዩ የቀን መቁጠሪያዎችን ይምረጡ።</string>
     <string name="device_calendars_empty">ምንም የቀን መቁጠሪያ አልተገኘም።</string>
     <string name="device_calendars_local">አካባቢያዊ</string>
     <string name="device_calendars_read_only_calendar">የንባብ ብቻ (ቀን መቁጠሪያ የንባብ ብቻ ነው)</string>
     <string name="settings_sync_frequency">የማመሳሰል ድግግሞሽ</string>
-    <string name="settings_sync_frequency_hint">ከበስተጀርባ ምን ያህል ጊዜ እንደሚያመሳስል</string>
+    <string name="settings_sync_frequency_hint">ከበስተጀርባ</string>
 
     <!-- ==================== i18n: Drawer ==================== -->
     <string name="drawer_calendars">ቀን መቁጠሪያዎች</string>

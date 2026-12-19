@@ -28,6 +28,7 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.RangeSlider
+import androidx.compose.material3.RangeSliderState
 import androidx.compose.material3.Slider
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Switch
@@ -506,12 +507,18 @@ private fun DayStripRangeSlider(
 
         // The interactive RangeSlider on top. Its track is a transparent full-width box, so the
         // gradient shows through and the thumbs still have a track.
+        // Controlled state: the caller's hours are pushed in on every recomposition, as the
+        // value-based RangeSlider does. Start it at the real hours: a default 0..1 state would
+        // clamp the first startValue write.
+        val sliderState = remember {
+            RangeSliderState(workStartMin.toFloat(), workEndMin.toFloat(), (1440 / 30) - 1, 0f..1440f)
+        }
+        sliderState.startValue = workStartMin.toFloat()
+        sliderState.endValue = workEndMin.toFloat()
         RangeSlider(
-            value = workStartMin.toFloat()..workEndMin.toFloat(),
+            state = sliderState,
             onValueChange = onValueChange,
             onValueChangeFinished = onValueChangeFinished,
-            valueRange = 0f..1440f,
-            steps = (1440 / 30) - 1,
             track = {
                 Box(
                     modifier = Modifier

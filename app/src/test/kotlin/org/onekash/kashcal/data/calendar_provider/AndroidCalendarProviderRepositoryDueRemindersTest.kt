@@ -94,7 +94,7 @@ class AndroidCalendarProviderRepositoryDueRemindersTest {
         val id = event(CAL_A, start, 60)
         provider.db.execSQL(
             "UPDATE Events SET description = ? WHERE _id = ?",
-            arrayOf("Join with Google Meet: https://meet.google.com/abc-defg-hij", id)
+            arrayOf<Any>("Join with Google Meet: https://meet.google.com/abc-defg-hij", id)
         )
 
         val due = batch(DeviceReminderCursor(base - MINUTE, 0, 0), nowMs = base).due.single()

@@ -23,7 +23,7 @@ import org.onekash.kashcal.data.calendar_provider.DeviceCalendar
  *    screen as built.
  *  - body: the "Device calendars" heading, and a refresh icon beside it shown only when
  *    isEnabled and hasReadPermission, which calls onRefresh.
- *  - callbacks: the "Show device calendars" switch calls onToggle and a calendar row calls
+ *  - callbacks: the device calendars switch calls onToggle and a calendar row calls
  *    onToggleCalendar. The list has no reminders switch (device reminders are switched in the
  *    Calendar notifications sheet).
  *

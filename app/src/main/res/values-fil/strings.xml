@@ -201,8 +201,8 @@
     <string name="force_sync_confirm">I-download muli ang %1$s mula sa %2$s. Pinapanatili ang mga pagbabagong hindi pa naka-sync.</string>
     <string name="action_start">Simulan</string>
     <string name="settings_sync_history">Kasaysayan ng sync</string>
-    <string name="settings_sync_history_subtitle">Tingnan ang mga sync session (huling 48 oras)</string>
-    <string name="settings_import_subtitle">Magdagdag ng mga event mula sa ICS file sa anumang kalendaryo</string>
+    <string name="settings_sync_history_subtitle">Huling 48 oras</string>
+    <string name="settings_import_subtitle">Mula sa ICS file, sa anumang kalendaryo</string>
     <string name="settings_birthday_reminder">Paalala ng Kaarawan</string>
     <string name="settings_section_calendars">Mga kalendaryo &amp; account</string>
     <string name="settings_section_appearance">Hitsura</string>
@@ -244,9 +244,9 @@
 
     <!-- ==================== Backup &amp; Restore Settings ==================== -->
     <string name="backup_settings_label">I-backup ang mga setting</string>
-    <string name="backup_settings_subtitle">I-save ang configuration ng KashCal sa isang JSON file</string>
+    <string name="backup_settings_subtitle">Bilang JSON file</string>
     <string name="restore_settings_label">I-restore ang mga setting</string>
-    <string name="restore_settings_subtitle">I-restore ang configuration ng KashCal mula sa backup file</string>
+    <string name="restore_settings_subtitle">Mula sa JSON backup file</string>
     <string name="restore_confirm_title">I-restore ang backup?</string>
     <string name="restore_confirm_from">Backup mula sa KashCal %1$s, %2$s</string>
     <string name="restore_confirm_message_prefs_only">Mai-i-import ang iyong mga kagustuhan.</string>
@@ -503,7 +503,6 @@
     <!-- ==================== Settings (Additional) ==================== -->
     <string name="settings_default_calendar">Default na Kalendaryo</string>
     <string name="settings_default_event_length">Default na Haba ng Event</string>
-    <string name="settings_default_event_length_hint">Default na haba para sa mga bagong kaganapan</string>
     <string name="settings_timed_event_alert">Alerto sa naka-iskedyul na kaganapan</string>
     <string name="settings_all_day_event_alert">Alerto sa kaganapang buong araw</string>
     <string name="settings_custom_alert_value">Custom (%1$s)</string>
@@ -531,7 +530,7 @@
     <string name="action_fetch_calendar">Kunin ang Kalendaryo</string>
     <string name="action_import_from_file">Mag-import ng mga event mula sa file</string>
     <string name="settings_export_calendars">I-export ang mga kalendaryo</string>
-    <string name="settings_export_calendars_subtitle">I-save ang kalendaryo bilang ICS file</string>
+    <string name="settings_export_calendars_subtitle">Bilang ICS file</string>
     <string name="export_calendar_no_events">Walang event</string>
     <string name="export_calendar_preparing">Naghahanda…</string>
     <string name="cd_export_calendar">I-export ang %1$s</string>
@@ -594,7 +593,7 @@
     <string name="holiday_catalog_validate_error">Hindi maabot ang kalendaryong ito. Suriin ang iyong koneksyon at subukang muli.</string>
     <string name="holiday_catalog_attribution">Mga kalendaryo ng pista opisyal mula sa Mozilla Thunderbird, lisensyado sa ilalim ng %1$s.</string>
     <string name="account_feeds_add">Magdagdag mula sa account</string>
-    <string name="account_feeds_note">Inililista ang mga calendar feed na naka-save sa iyong mga iCloud at CalDAV account. I-on para idagdag ito sa Mga Calendar Feed.</string>
+    <string name="account_feeds_note">Inililista ang mga calendar feed na naka-save sa iyong mga iCloud at CalDAV account. I-on ang isa para idagdag ito sa Mga Calendar Feed.</string>
     <string name="account_feeds_checking">Sinusuri…</string>
     <string name="account_feeds_none">Walang nahanap na calendar feed</string>
     <string name="account_feeds_failed">Hindi ma-load ang mga calendar feed</string>
@@ -607,9 +606,9 @@
     <string name="birthdays_section_title">Mga Kaarawan</string>
     <string name="anniversaries_section_title">Mga Anibersaryo</string>
     <string name="settings_contact_birthdays">Mga Kaarawan ng Contact</string>
-    <string name="settings_contact_birthdays_description">Ipakita ang mga kaarawan mula sa mga contact sa telepono bilang buong araw na event.</string>
+    <string name="settings_contact_birthdays_description">Ipinapakita bilang mga buong araw na event.</string>
     <string name="settings_contact_anniversaries">Mga Anibersaryo ng Contact</string>
-    <string name="settings_contact_anniversaries_description">Ipakita ang mga anibersaryo mula sa mga contact sa telepono bilang buong araw na event.</string>
+    <string name="settings_contact_anniversaries_description">Ipinapakita bilang mga buong araw na event.</string>
     <string name="settings_anniversary_reminder">Paalala ng Anibersaryo</string>
     <string name="settings_calendar_color">Kulay ng Kalendaryo</string>
     <string name="settings_default_reminder">Default na Paalala</string>
@@ -626,12 +625,8 @@
     <string name="account_detail_section_sync">SYNC</string>
     <string name="account_detail_section_calendars">MGA KALENDARYO</string>
     <string name="account_detail_section_account">ACCOUNT</string>
-    <string name="account_detail_enabled">Naka-enable</string>
-    <string name="account_detail_enabled_subtitle">Awtomatikong i-sync ang account na ito</string>
     <string name="account_detail_sync_calendar">Kalendaryo</string>
-    <string name="account_detail_sync_calendar_subtitle">I-sync ang mga kalendaryo ng account na ito</string>
     <string name="account_detail_sync_contacts">Mga Contact</string>
-    <string name="account_detail_sync_contacts_subtitle">I-sync ang mga contact ng account na ito</string>
     <string name="account_detail_contacts_permission_needed">Naka-off ang pahintulot sa Mga Contact. Magbigay ng access para patuloy na mag-sync ang mga contact.</string>
     <string name="account_detail_contacts_grant">Magbigay ng access</string>
     <string name="contact_sync_enabled_for">Sini-sync ang mga contact para sa %1$s</string>
@@ -779,11 +774,9 @@
     <string name="settings_multiday_in_allday_strip_info">Ipakita ang mga naka-iskedyul na kaganapan na tumatagal nang higit sa isang araw sa all-day strip sa itaas ng view ng linggo, sa halip na sa timed grid. I-off para panatilihin ang mga ito sa timed grid sa bawat araw.</string>
     <string name="settings_show_declined">Ipakita ang mga tinanggihang kaganapan</string>
     <string name="settings_widget_event_limit">Limitasyon ng Widget Event</string>
-    <string name="settings_widget_event_limit_hint">Pinakamaraming kaganapan bawat araw sa mga widget</string>
     <string name="settings_detailed_widget_rows">Detalyadong mga hilera ng widget</string>
-    <string name="settings_detailed_widget_rows_info">Maigsing isang linya, o detalyadong dalawang linya na may oras ng pagtatapos.</string>
+    <string name="settings_detailed_widget_rows_info">Kapag naka-on, bawat row ng widget ay may dalawang linya na may oras ng pagtatapos. Kapag naka-off, isang maigsing linya.</string>
     <string name="settings_sync_lookback">Saklaw ng Sync Lookback</string>
-    <string name="settings_sync_lookback_hint">Gaano kalayo pabalik i-sync ang mga kaganapan</string>
     <string name="settings_change_notifications">Mga notification ng pagbabago</string>
     <string name="settings_change_notifications_info">Nagpapadala ng notification kapag may nakitang pagbabago sa iyong mga event ang pag-sync sa background. Gumagana para sa mga kalendaryo ng iCloud at CalDAV.</string>
     <string name="settings_calendar_notifications">Mga notification ng kalendaryo</string>
@@ -865,7 +858,7 @@
     <string name="label_tomorrow">Bukas</string>
     <string name="label_yesterday">Kahapon</string>
     <string name="label_device_calendars">Mga Device Calendar</string>
-    <string name="label_default_calendar_hint">Ang mga bagong event ay gagawin sa kalendaryong ito</string>
+    <string name="label_default_calendar_hint">Para sa mga bagong event</string>
     <string name="label_reminders_truncated">%1$d hindi ipinakita (%2$d kabuuan, max %3$d na mae-edit)</string>
     <string name="label_found_events">Natagpuan: %1$d event</string>
     <string name="settings_search_placeholder">Maghanap ng mga setting…</string>
@@ -878,15 +871,16 @@
     <string name="status_hours_ago">%1$do ang nakakaraan</string>
 
     <!-- ==================== i18n: Device Calendars Sheet ==================== -->
-    <string name="device_calendars_intro">Ipakita ang mga kalendaryo mula sa Google, Outlook, at mga sync app sa device na ito.</string>
-    <string name="device_calendars_show_switch">Ipakita ang mga device calendar</string>
+    <string name="device_calendars_intro">Mula sa Google, Outlook, at iba pang sync app sa device na ito.</string>
+    <string name="device_calendars_show_switch">I-enable</string>
+    <string name="cd_device_calendars_switch">I-enable ang mga device calendar</string>
     <string name="device_calendars_access_off">Naka-off ang access sa kalendaryo para sa KashCal.</string>
     <string name="device_calendars_pick_hint">Pumili ng mga kalendaryong ipapakita.</string>
     <string name="device_calendars_empty">Walang nahanap na kalendaryo.</string>
     <string name="device_calendars_local">Lokal</string>
     <string name="device_calendars_read_only_calendar">Read only (read-only ang kalendaryo)</string>
     <string name="settings_sync_frequency">Dalas ng Sync</string>
-    <string name="settings_sync_frequency_hint">Gaano kadalas mag-sync sa background</string>
+    <string name="settings_sync_frequency_hint">Sa background</string>
 
     <!-- ==================== i18n: Drawer ==================== -->
     <string name="drawer_calendars">Mga Kalendaryo</string>

@@ -201,8 +201,8 @@
     <string name="force_sync_confirm">Εκ νέου λήψη %1$s από %2$s. Οι μη συγχρονισμένες αλλαγές διατηρούνται.</string>
     <string name="action_start">Έναρξη</string>
     <string name="settings_sync_history">Ιστορικό συγχρονισμού</string>
-    <string name="settings_sync_history_subtitle">Προβολή συνεδριών συγχρονισμού (τελευταίες 48 ώρες)</string>
-    <string name="settings_import_subtitle">Προσθήκη συμβάντων από αρχείο ICS σε οποιοδήποτε ημερολόγιο</string>
+    <string name="settings_sync_history_subtitle">Τελευταίες 48 ώρες</string>
+    <string name="settings_import_subtitle">Από αρχείο ICS, σε οποιοδήποτε ημερολόγιο</string>
     <string name="settings_birthday_reminder">Υπενθύμιση γενεθλίων</string>
     <string name="settings_section_calendars">Ημερολόγια και λογαριασμοί</string>
     <string name="settings_section_appearance">Εμφάνιση</string>
@@ -244,9 +244,9 @@
 
     <!-- ==================== Backup &amp; Restore Settings ==================== -->
     <string name="backup_settings_label">Δημιουργία αντιγράφου ρυθμίσεων</string>
-    <string name="backup_settings_subtitle">Αποθήκευση της διαμόρφωσης του KashCal σε αρχείο JSON</string>
+    <string name="backup_settings_subtitle">Ως αρχείο JSON</string>
     <string name="restore_settings_label">Επαναφορά ρυθμίσεων</string>
-    <string name="restore_settings_subtitle">Επαναφορά της διαμόρφωσης του KashCal από αρχείο αντιγράφου ασφαλείας</string>
+    <string name="restore_settings_subtitle">Από αρχείο αντιγράφου ασφαλείας JSON</string>
     <string name="restore_confirm_title">Να γίνει επαναφορά του αντιγράφου;</string>
     <string name="restore_confirm_from">Αντίγραφο από KashCal %1$s, %2$s</string>
     <string name="restore_confirm_message_prefs_only">Οι προτιμήσεις σας θα εισαχθούν.</string>
@@ -503,7 +503,6 @@
     <!-- ==================== Settings (Additional) ==================== -->
     <string name="settings_default_calendar">Προεπιλεγμένο ημερολόγιο</string>
     <string name="settings_default_event_length">Προεπιλεγμένη διάρκεια συμβάντος</string>
-    <string name="settings_default_event_length_hint">Προεπιλεγμένη διάρκεια για νέα συμβάντα</string>
     <string name="settings_timed_event_alert">Ειδοποίηση συμβάντος με ώρα</string>
     <string name="settings_all_day_event_alert">Ειδοποίηση ολοήμερου συμβάντος</string>
     <string name="settings_custom_alert_value">Προσαρμοσμένο (%1$s)</string>
@@ -531,7 +530,7 @@
     <string name="action_fetch_calendar">Λήψη ημερολογίου</string>
     <string name="action_import_from_file">Εισαγωγή συμβάντων από αρχείο</string>
     <string name="settings_export_calendars">Εξαγωγή ημερολογίων</string>
-    <string name="settings_export_calendars_subtitle">Αποθήκευση ημερολογίου ως αρχείο ICS</string>
+    <string name="settings_export_calendars_subtitle">Ως αρχείο ICS</string>
     <string name="export_calendar_no_events">Δεν υπάρχουν συμβάντα</string>
     <string name="export_calendar_preparing">Προετοιμασία…</string>
     <string name="cd_export_calendar">Εξαγωγή %1$s</string>
@@ -607,9 +606,9 @@
     <string name="birthdays_section_title">Γενέθλια</string>
     <string name="anniversaries_section_title">Επέτειοι</string>
     <string name="settings_contact_birthdays">Γενέθλια επαφών</string>
-    <string name="settings_contact_birthdays_description">Εμφάνιση γενεθλίων από τις επαφές τηλεφώνου ως ολοήμερα συμβάντα.</string>
+    <string name="settings_contact_birthdays_description">Εμφανίζονται ως ολοήμερα συμβάντα.</string>
     <string name="settings_contact_anniversaries">Επέτειοι επαφών</string>
-    <string name="settings_contact_anniversaries_description">Εμφάνιση επετείων από τις επαφές τηλεφώνου ως ολοήμερα συμβάντα.</string>
+    <string name="settings_contact_anniversaries_description">Εμφανίζονται ως ολοήμερα συμβάντα.</string>
     <string name="settings_anniversary_reminder">Υπενθύμιση επετείου</string>
     <string name="settings_calendar_color">Χρώμα ημερολογίου</string>
     <string name="settings_default_reminder">Προεπιλεγμένη υπενθύμιση</string>
@@ -626,12 +625,8 @@
     <string name="account_detail_section_sync">ΣΥΓΧΡΟΝΙΣΜΟΣ</string>
     <string name="account_detail_section_calendars">ΗΜΕΡΟΛΟΓΙΑ</string>
     <string name="account_detail_section_account">ΛΟΓΑΡΙΑΣΜΟΣ</string>
-    <string name="account_detail_enabled">Ενεργοποιημένο</string>
-    <string name="account_detail_enabled_subtitle">Αυτόματος συγχρονισμός αυτού του λογαριασμού</string>
     <string name="account_detail_sync_calendar">Ημερολόγιο</string>
-    <string name="account_detail_sync_calendar_subtitle">Συγχρονισμός των ημερολογίων αυτού του λογαριασμού</string>
     <string name="account_detail_sync_contacts">Επαφές</string>
-    <string name="account_detail_sync_contacts_subtitle">Συγχρονισμός των επαφών αυτού του λογαριασμού</string>
     <string name="account_detail_contacts_permission_needed">Η άδεια για τις Επαφές είναι απενεργοποιημένη. Παραχωρήστε πρόσβαση για να συνεχιστεί ο συγχρονισμός των επαφών.</string>
     <string name="account_detail_contacts_grant">Παραχώρηση πρόσβασης</string>
     <string name="contact_sync_enabled_for">Συγχρονισμός επαφών για %1$s</string>
@@ -779,11 +774,9 @@
     <string name="settings_multiday_in_allday_strip_info">Εμφάνιση συμβάντων με ώρα που εκτείνονται σε περισσότερες από μία ημέρες στη λωρίδα ολοήμερων στο πάνω μέρος της εβδομαδιαίας προβολής, αντί στο πλέγμα ωρών. Απενεργοποιήστε το για να παραμένουν στο πλέγμα ωρών κάθε ημέρα.</string>
     <string name="settings_show_declined">Εμφάνιση απορριφθέντων συμβάντων</string>
     <string name="settings_widget_event_limit">Όριο συμβάντων widget</string>
-    <string name="settings_widget_event_limit_hint">Μέγιστος αριθμός συμβάντων που εμφανίζονται ανά ημέρα στα γραφικά στοιχεία</string>
     <string name="settings_detailed_widget_rows">Λεπτομερείς γραμμές γραφικού στοιχείου</string>
-    <string name="settings_detailed_widget_rows_info">Συμπαγής μονή γραμμή ή λεπτομερείς δύο γραμμές με την ώρα λήξης.</string>
+    <string name="settings_detailed_widget_rows_info">Όταν είναι ενεργό, κάθε καταχώριση του widget καταλαμβάνει δύο γραμμές με την ώρα λήξης. Όταν είναι ανενεργό, μία συμπαγή γραμμή.</string>
     <string name="settings_sync_lookback">Αναδρομικός συγχρονισμός</string>
-    <string name="settings_sync_lookback_hint">Πόσο παλιά συμβάντα να συγχρονίζονται</string>
     <string name="settings_change_notifications">Ειδοποιήσεις αλλαγών</string>
     <string name="settings_change_notifications_info">Στέλνει ειδοποίηση όταν ο συγχρονισμός στο παρασκήνιο εντοπίσει αλλαγές στα συμβάντα σας. Λειτουργεί για ημερολόγια iCloud και CalDAV.</string>
     <string name="settings_calendar_notifications">Ειδοποιήσεις ημερολογίων</string>
@@ -865,7 +858,7 @@
     <string name="label_tomorrow">Αύριο</string>
     <string name="label_yesterday">Χθες</string>
     <string name="label_device_calendars">Ημερολόγια συσκευής</string>
-    <string name="label_default_calendar_hint">Τα νέα συμβάντα θα δημιουργούνται σε αυτό το ημερολόγιο</string>
+    <string name="label_default_calendar_hint">Για νέα συμβάντα</string>
     <string name="label_reminders_truncated">%1$d δεν εμφανίζονται (%2$d σύνολο, μέγ. %3$d επεξεργάσιμα)</string>
     <string name="label_found_events">Βρέθηκαν: %1$d συμβάντα</string>
     <string name="settings_search_placeholder">Αναζήτηση ρυθμίσεων…</string>
@@ -878,15 +871,16 @@
     <string name="status_hours_ago">πριν %1$d ώρ</string>
 
     <!-- ==================== i18n: Device Calendars Sheet ==================== -->
-    <string name="device_calendars_intro">Εμφάνιση ημερολογίων από Google, Outlook και εφαρμογές συγχρονισμού σε αυτή τη συσκευή.</string>
-    <string name="device_calendars_show_switch">Εμφάνιση ημερολογίων συσκευής</string>
+    <string name="device_calendars_intro">Από Google, Outlook και άλλες εφαρμογές συγχρονισμού σε αυτή τη συσκευή.</string>
+    <string name="device_calendars_show_switch">Ενεργοποίηση</string>
+    <string name="cd_device_calendars_switch">Ενεργοποίηση ημερολογίων συσκευής</string>
     <string name="device_calendars_access_off">Η πρόσβαση στο ημερολόγιο είναι απενεργοποιημένη για το KashCal.</string>
     <string name="device_calendars_pick_hint">Επιλέξτε ημερολόγια για εμφάνιση.</string>
     <string name="device_calendars_empty">Δεν βρέθηκαν ημερολόγια.</string>
     <string name="device_calendars_local">Τοπικό</string>
     <string name="device_calendars_read_only_calendar">Μόνο ανάγνωση (ημερολόγιο μόνο για ανάγνωση)</string>
     <string name="settings_sync_frequency">Συχνότητα συγχρονισμού</string>
-    <string name="settings_sync_frequency_hint">Πόσο συχνά να γίνεται συγχρονισμός στο παρασκήνιο</string>
+    <string name="settings_sync_frequency_hint">Στο παρασκήνιο</string>
 
     <!-- ==================== i18n: Drawer ==================== -->
     <string name="drawer_calendars">Ημερολόγια</string>

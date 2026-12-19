@@ -101,7 +101,7 @@ fun InviteesBlock(
     val mode = when {
         !rsvpVisible -> InviteesBlockMode.SummaryOnly
         alwaysExpanded -> InviteesBlockMode.Expanded
-        isInteractiveResponse && !changing -> InviteesBlockMode.Collapsed(currentUserPartstat!!)
+        isInteractiveResponse && !changing -> InviteesBlockMode.Collapsed(currentUserPartstat)
         else -> InviteesBlockMode.Expanded
     }
 

@@ -102,6 +102,8 @@ class AccountFeedsSheetTest {
             .performClick()
 
         composeTestRule.onNodeWithText(str(R.string.account_feeds_note)).assertIsDisplayed()
+        composeTestRule.onNodeWithText("Turn one on to add it to Calendar Feeds.", substring = true)
+            .assertIsDisplayed()
     }
 
     @Test

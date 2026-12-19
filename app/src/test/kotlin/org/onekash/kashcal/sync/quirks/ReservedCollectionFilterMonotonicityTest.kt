@@ -14,7 +14,8 @@ import org.onekash.kashcal.sync.provider.icloud.ICloudQuirks
  * The reserved-word filter (`shouldSkipCalendar`, `shouldSkipAddressBook`) is redundancy on top
  * of the positive `<calendar>` or `<addressbook>` resourcetype gate: it runs only on collections
  * that carry that resourcetype, and a skip drops the collection unconditionally. Its only
- * failure mode is hiding a real collection, a user-facing regression.
+ * failure mode is hiding a real collection, a user-facing regression. Generic CalDAV has none
+ * ([DefaultQuirks.shouldSkipCalendar]); iCloud and CardDAV keep one.
  *
  * The v2026.08.08-3 predicates are transcribed verbatim below as reference oracles. A corpus of
  * (href, displayName) pairs (real collection shapes, reserved words as whole segments and as
@@ -75,7 +76,8 @@ class ReservedCollectionFilterMonotonicityTest {
         "/calendars/user/work/",
         "/calendars/user/family-events/",
         "/addressbooks/alice/default/",
-        // Reserved words as whole segments (skipped by both).
+        // Reserved words as whole segments (skipped by the oracles and by the iCloud and CardDAV
+        // filters; generic CalDAV keeps them).
         "/calendars/user/inbox/",
         "/calendars/user/outbox/",
         "/calendars/user/notification/",

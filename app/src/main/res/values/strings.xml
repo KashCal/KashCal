@@ -316,9 +316,10 @@
     <!-- Button that starts the force full sync after the box is ticked -->
     <string name="action_start">Start</string>
     <string name="settings_sync_history">Sync history</string>
-    <string name="settings_sync_history_subtitle">View sync sessions (last 48 hours)</string>
-    <!-- Keep ".ics" untranslated (file extension) -->
-    <string name="settings_import_subtitle">Add events from an ICS file to any calendar</string>
+    <!-- Second line of the Sync history row: how far back the list goes -->
+    <string name="settings_sync_history_subtitle">Last 48 hours</string>
+    <!-- Second line of the Import events from file row: the file format and where the events can go. Keep "ICS" untranslated -->
+    <string name="settings_import_subtitle">From an ICS file, into any calendar</string>
     <string name="settings_birthday_reminder">Birthday Reminder</string>
     <!-- Section headers in Settings screen -->
     <string name="settings_section_calendars">Calendars &amp; accounts</string>
@@ -372,11 +373,11 @@
     <string name="app_lock_disable_prompt_title">Unlock to turn off App lock</string>
 
     <!-- ==================== Backup &amp; Restore Settings ==================== -->
-    <!-- Row labels in the Backup &amp; Restore section. Keep "KashCal" and "JSON" untranslated. -->
+    <!-- Row labels and their second lines in the Backup &amp; Restore section; a second line names the file format. Keep "JSON" untranslated. -->
     <string name="backup_settings_label">Back up settings</string>
-    <string name="backup_settings_subtitle">Save KashCal configuration to a JSON file</string>
+    <string name="backup_settings_subtitle">As a JSON file</string>
     <string name="restore_settings_label">Restore settings</string>
-    <string name="restore_settings_subtitle">Restore KashCal configuration from a backup file</string>
+    <string name="restore_settings_subtitle">From a JSON backup file</string>
     <!-- Restore confirmation dialog. %1$s = app version, %2$s = ISO-8601 timestamp. Write the app name as this locale writes it elsewhere. -->
     <string name="restore_confirm_title">Restore backup?</string>
     <string name="restore_confirm_from">Backup from KashCal %1$s, %2$s</string>
@@ -785,8 +786,6 @@
     <!-- "Default calendar" = where new events are created by default -->
     <string name="settings_default_calendar">Default calendar</string>
     <string name="settings_default_event_length">Default event length</string>
-    <!-- Subtitle hint at the top of the default event length sheet -->
-    <string name="settings_default_event_length_hint">Default length for new events</string>
     <!-- "Alert" = reminder notification. Row for timed (non-all-day) events. -->
     <string name="settings_timed_event_alert">Timed event alert</string>
     <!-- Row for all-day event reminders -->
@@ -819,8 +818,8 @@
     <string name="action_fetch_calendar">Fetch Calendar</string>
     <string name="action_import_from_file">Import events from file</string>
     <string name="settings_export_calendars">Export calendars</string>
-    <!-- Keep "ICS" untranslated (file format) -->
-    <string name="settings_export_calendars_subtitle">Save a calendar as an ICS file</string>
+    <!-- Second line of the Export calendars row: the file format. Keep "ICS" untranslated -->
+    <string name="settings_export_calendars_subtitle">As an ICS file</string>
     <string name="export_calendar_no_events">No events</string>
     <string name="export_calendar_preparing">Preparing…</string>
     <string name="cd_export_calendar">Export %1$s</string>
@@ -906,8 +905,8 @@
     <string name="holiday_catalog_attribution_license" translatable="false">CC BY-SA 3.0</string>
     <!-- Calendar Feeds button and sheet title: add the calendar feeds a signed-in iCloud or CalDAV account stores on its server -->
     <string name="account_feeds_add">Add from account</string>
-    <!-- Note at the top of the "Add from account" sheet. "iCloud" and "CalDAV" are proper nouns; "Calendar Feeds" is the screen's name -->
-    <string name="account_feeds_note">Lists the calendar feeds saved on your iCloud and CalDAV accounts. Turn on to add it to Calendar Feeds.</string>
+    <!-- Text the info button beside the "Add from account" title opens. "iCloud" and "CalDAV" are proper nouns; "Calendar Feeds" is the screen's name; "one" = one of the listed feeds -->
+    <string name="account_feeds_note">Lists the calendar feeds saved on your iCloud and CalDAV accounts. Turn one on to add it to Calendar Feeds.</string>
     <!-- Shown in an account's section while its server is asked for feeds -->
     <string name="account_feeds_checking">Checking…</string>
     <!-- An account's server lists no calendar feeds, or no account is left -->
@@ -927,9 +926,10 @@
     <string name="birthdays_section_title">Birthdays</string>
     <string name="anniversaries_section_title">Anniversaries</string>
     <string name="settings_contact_birthdays">Contact Birthdays</string>
-    <string name="settings_contact_birthdays_description">Show birthdays from your phone contacts as all-day calendar events.</string>
+    <!-- Second line of the Contact Birthdays and Contact Anniversaries switches; the screen's footer says they come from the phone's contacts -->
+    <string name="settings_contact_birthdays_description">Shown as all-day events.</string>
     <string name="settings_contact_anniversaries">Contact Anniversaries</string>
-    <string name="settings_contact_anniversaries_description">Show anniversaries from your phone contacts as all-day calendar events.</string>
+    <string name="settings_contact_anniversaries_description">Shown as all-day events.</string>
     <string name="settings_anniversary_reminder">Anniversary Reminder</string>
     <string name="settings_calendar_color">Calendar Color</string>
     <string name="settings_default_reminder">Default Reminder</string>
@@ -951,14 +951,9 @@
     <string name="account_detail_section_sync">SYNC</string>
     <string name="account_detail_section_calendars">CALENDARS</string>
     <string name="account_detail_section_account">ACCOUNT</string>
-    <!-- Toggle label: enable/disable automatic sync -->
-    <string name="account_detail_enabled">Enabled</string>
-    <string name="account_detail_enabled_subtitle">Sync this account automatically</string>
     <!-- Toggle labels for what an account syncs: calendars and contacts -->
     <string name="account_detail_sync_calendar">Calendar</string>
-    <string name="account_detail_sync_calendar_subtitle">Sync this account\'s calendars</string>
     <string name="account_detail_sync_contacts">Contacts</string>
-    <string name="account_detail_sync_contacts_subtitle">Sync this account\'s contacts</string>
     <!-- Inline banner shown when contact sync is on but the Contacts permission was revoked -->
     <string name="account_detail_contacts_permission_needed">Contacts permission is off. Grant access to keep contacts syncing.</string>
     <string name="account_detail_contacts_grant">Grant access</string>
@@ -1144,16 +1139,12 @@
     <string name="settings_show_declined">Show declined events</string>
     <!-- "Widget" = Android home screen widget. Use platform's standard widget term. -->
     <string name="settings_widget_event_limit">Widget event limit</string>
-    <!-- Subtitle hint under the Widget event limit row -->
-    <string name="settings_widget_event_limit_hint">Most events shown per day in widgets</string>
     <!-- "Widget" = Android home screen widget. Toggle: compact single-line rows vs detailed two-line rows. -->
     <string name="settings_detailed_widget_rows">Detailed widget rows</string>
     <!-- Info tooltip explaining the Detailed widget rows toggle -->
-    <string name="settings_detailed_widget_rows_info">Compact single line, or detailed two lines with end time.</string>
+    <string name="settings_detailed_widget_rows_info">When on, widget rows show two lines with the end time. When off, one compact line.</string>
     <!-- "Lookback" = how far back in time to sync -->
     <string name="settings_sync_lookback">Sync lookback</string>
-    <!-- Subtitle hint under the Sync lookback row -->
-    <string name="settings_sync_lookback_hint">How far back to sync events</string>
     <!-- Settings toggle: post a system notification when a background sync finds calendar changes -->
     <string name="settings_change_notifications">Change notifications</string>
     <!-- Info tooltip for the Change notifications toggle; also the description of its notification channel -->
@@ -1290,7 +1281,8 @@
     <string name="label_tomorrow">Tomorrow</string>
     <string name="label_yesterday">Yesterday</string>
     <string name="label_device_calendars">Device calendars</string>
-    <string name="label_default_calendar_hint">New events will be created in this calendar</string>
+    <!-- Second line under the Default calendar sheet's heading: the calendar picked here is where new events go -->
+    <string name="label_default_calendar_hint">For new events</string>
     <!-- %1$d = truncated count, %2$d = total count, %3$d = max editable -->
     <string name="label_reminders_truncated">%1$d not shown (%2$d total, max %3$d editable)</string>
     <!-- %1$d = event count found from ICS fetch -->
@@ -1308,11 +1300,13 @@
 
     <!-- ==================== i18n: Device Calendars Sheet ==================== -->
     <!-- "Device calendars" = calendars from other apps on this phone, not KashCal's own calendars -->
-    <!-- Description at the top of the Device calendars screen. "Sync apps" = apps that sync a calendar account into the phone's calendar storage; keep "Google" and "Outlook" untranslated. -->
-    <string name="device_calendars_intro">Show calendars from Google, Outlook, and sync apps on this device.</string>
-    <!-- Label of the switch that turns device calendars on or off -->
-    <string name="device_calendars_show_switch">Show device calendars</string>
-    <!-- Note above the switch on the Device calendars screen while KashCal can't read the phone's calendars (never asked or refused); its button reuses action_allow. Kept short on purpose: the intro just above says what the screen shows. Write the app name as this locale writes it elsewhere. -->
+    <!-- Line under the Device calendars heading: where these calendars come from. "Sync apps" = apps that sync a calendar account into the phone's calendar storage; keep "Google" and "Outlook" untranslated. -->
+    <string name="device_calendars_intro">From Google, Outlook, and other sync apps on this device.</string>
+    <!-- Label of the switch that turns device calendars on or off; the heading above names them. Use the same verb as action_enable -->
+    <string name="device_calendars_show_switch">Enable</string>
+    <!-- Screen-reader name of that switch. Include the switch's visible label (device_calendars_show_switch) word for word, so a voice command saying the label still finds it; word order follows the language -->
+    <string name="cd_device_calendars_switch">Enable device calendars</string>
+    <!-- Note above the switch on the Device calendars screen while KashCal can't read the phone's calendars (never asked or refused); its button reuses action_allow. Kept short on purpose: the heading and intro above say what the screen shows. Write the app name as this locale writes it elsewhere. -->
     <string name="device_calendars_access_off">Calendar access is off for KashCal.</string>
     <!-- Shown under the switch while it is on and no calendar is picked yet -->
     <string name="device_calendars_pick_hint">Pick calendars to show.</string>
@@ -1322,7 +1316,8 @@
     <string name="device_calendars_read_only_calendar">Read only (calendar is read-only)</string>
 
     <string name="settings_sync_frequency">Sync frequency</string>
-    <string name="settings_sync_frequency_hint">How often to sync in the background</string>
+    <!-- Second line under the Sync frequency sheet's heading: syncs at the picked interval run in the background -->
+    <string name="settings_sync_frequency_hint">In the background</string>
     <!-- Section header: feature is in preview/beta (uppercase label) -->
     <!-- %1$d = event count, used when not default -->
     <!-- %1$d = event count, used when default -->

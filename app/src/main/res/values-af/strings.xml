@@ -201,8 +201,8 @@
     <string name="force_sync_confirm">Herlaai %1$s vanaf %2$s af. Veranderinge wat nog nie gesinkroniseer is nie word behou.</string>
     <string name="action_start">Begin</string>
     <string name="settings_sync_history">Sinkroniseringsgeskiedenis</string>
-    <string name="settings_sync_history_subtitle">Bekyk sinkroniseringsessies (laaste 48 uur)</string>
-    <string name="settings_import_subtitle">Voeg gebeurtenisse vanaf \'n ICS-lêer by enige kalender</string>
+    <string name="settings_sync_history_subtitle">Laaste 48 uur</string>
+    <string name="settings_import_subtitle">Vanaf \'n ICS-lêer, in enige kalender</string>
     <string name="settings_birthday_reminder">Verjaarsdagherinnering</string>
     <string name="settings_section_calendars">Kalenders &amp; rekeninge</string>
     <string name="settings_section_appearance">Voorkoms</string>
@@ -244,9 +244,9 @@
 
     <!-- ==================== Backup &amp; Restore Settings ==================== -->
     <string name="backup_settings_label">Rugsteuninstellings</string>
-    <string name="backup_settings_subtitle">Stoor KashCal-konfigurasie na \'n JSON-lêer</string>
+    <string name="backup_settings_subtitle">As \'n JSON-lêer</string>
     <string name="restore_settings_label">Herstel instellings</string>
-    <string name="restore_settings_subtitle">Herstel KashCal-konfigurasie vanaf \'n rugsteunlêer</string>
+    <string name="restore_settings_subtitle">Vanaf \'n JSON-rugsteunlêer</string>
     <string name="restore_confirm_title">Herstel rugsteun?</string>
     <string name="restore_confirm_from">Rugsteun van KashCal %1$s, %2$s</string>
     <string name="restore_confirm_message_prefs_only">Jou voorkeure sal ingevoer word.</string>
@@ -503,7 +503,6 @@
     <!-- ==================== Settings (Additional) ==================== -->
     <string name="settings_default_calendar">Verstek Kalender</string>
     <string name="settings_default_event_length">Verstek Gebeurtenislengte</string>
-    <string name="settings_default_event_length_hint">Verstek lengte vir nuwe gebeurtenisse</string>
     <string name="settings_timed_event_alert">Tydgebonde gebeurtenis-waarskuwing</string>
     <string name="settings_all_day_event_alert">Heeldag-gebeurtenis-waarskuwing</string>
     <string name="settings_custom_alert_value">Aangepas (%1$s)</string>
@@ -531,7 +530,7 @@
     <string name="action_fetch_calendar">Haal Kalender</string>
     <string name="action_import_from_file">Voer gebeurtenisse vanaf lêer in</string>
     <string name="settings_export_calendars">Voer kalenders uit</string>
-    <string name="settings_export_calendars_subtitle">Stoor ’n kalender as ’n ICS-lêer</string>
+    <string name="settings_export_calendars_subtitle">As \'n ICS-lêer</string>
     <string name="export_calendar_no_events">Geen gebeurtenisse</string>
     <string name="export_calendar_preparing">Berei voor…</string>
     <string name="cd_export_calendar">Voer %1$s uit</string>
@@ -594,7 +593,7 @@
     <string name="holiday_catalog_validate_error">Kon nie hierdie kalender bereik nie. Gaan jou verbinding na en probeer weer.</string>
     <string name="holiday_catalog_attribution">Vakansiekalenders van Mozilla Thunderbird, gelisensieer onder %1$s.</string>
     <string name="account_feeds_add">Voeg van rekening by</string>
-    <string name="account_feeds_note">Lys die kalendervoere wat op jou iCloud- en CalDAV-rekeninge gestoor is. Skakel aan om dit by Kalendervoere te voeg.</string>
+    <string name="account_feeds_note">Lys die kalendervoere wat op jou iCloud- en CalDAV-rekeninge gestoor is. Skakel een aan om dit by Kalendervoere te voeg.</string>
     <string name="account_feeds_checking">Besig om na te gaan…</string>
     <string name="account_feeds_none">Geen kalendervoere gevind nie</string>
     <string name="account_feeds_failed">Kon nie kalendervoere laai nie</string>
@@ -607,9 +606,9 @@
     <string name="birthdays_section_title">Verjaarsdae</string>
     <string name="anniversaries_section_title">Herdenkings</string>
     <string name="settings_contact_birthdays">Kontak Verjaarsdae</string>
-    <string name="settings_contact_birthdays_description">Wys verjaarsdae uit jou telefoonkontakte as heeldag-kalendergebeurtenisse.</string>
+    <string name="settings_contact_birthdays_description">Word as heeldaggebeurtenisse gewys.</string>
     <string name="settings_contact_anniversaries">Kontak Herdenkings</string>
-    <string name="settings_contact_anniversaries_description">Wys herdenkings uit jou telefoonkontakte as heeldag-kalendergebeurtenisse.</string>
+    <string name="settings_contact_anniversaries_description">Word as heeldaggebeurtenisse gewys.</string>
     <string name="settings_anniversary_reminder">Herdenkingsherinnering</string>
     <string name="settings_calendar_color">Kalenderkleur</string>
     <string name="settings_default_reminder">Verstek Herinnering</string>
@@ -626,12 +625,8 @@
     <string name="account_detail_section_sync">SINKRONISERING</string>
     <string name="account_detail_section_calendars">KALENDERS</string>
     <string name="account_detail_section_account">REKENING</string>
-    <string name="account_detail_enabled">Geaktiveer</string>
-    <string name="account_detail_enabled_subtitle">Sinkroniseer hierdie rekening outomaties</string>
     <string name="account_detail_sync_calendar">Kalender</string>
-    <string name="account_detail_sync_calendar_subtitle">Sinkroniseer hierdie rekening se kalenders</string>
     <string name="account_detail_sync_contacts">Kontakte</string>
-    <string name="account_detail_sync_contacts_subtitle">Sinkroniseer hierdie rekening se kontakte</string>
     <string name="account_detail_contacts_permission_needed">Kontaktoestemming is af. Verleen toegang om kontakte te bly sinkroniseer.</string>
     <string name="account_detail_contacts_grant">Verleen toegang</string>
     <string name="contact_sync_enabled_for">Sinchroniseer kontakte vir %1$s</string>
@@ -779,11 +774,9 @@
     <string name="settings_multiday_in_allday_strip_info">Wys afsprake met tye wat oor meer as een dag strek in die heeldag-strook bo-aan die weekaansig, in plaas van in die tydrooster. Skakel af om hulle in die tydrooster op elke dag te hou.</string>
     <string name="settings_show_declined">Wys afgewysde gebeurtenisse</string>
     <string name="settings_widget_event_limit">Widget-gebeurtenislimiet</string>
-    <string name="settings_widget_event_limit_hint">Meeste gebeurtenisse per dag in legstukke gewys</string>
     <string name="settings_detailed_widget_rows">Gedetailleerde legstuk-rye</string>
-    <string name="settings_detailed_widget_rows_info">Kompakte enkele reël, of gedetailleerde twee reëls met eindtyd.</string>
+    <string name="settings_detailed_widget_rows_info">Wanneer aan, wys widgetrye twee reëls met die eindtyd. Wanneer af, een kompakte reël.</string>
     <string name="settings_sync_lookback">Sinkroniseringsrugsig</string>
-    <string name="settings_sync_lookback_hint">Hoe ver terug om gebeurtenisse te sinkroniseer</string>
     <string name="settings_change_notifications">Veranderingskennisgewings</string>
     <string name="settings_change_notifications_info">Stuur \'n kennisgewing wanneer \'n agtergrondsinkronisering veranderinge aan jou gebeurtenisse vind. Werk vir iCloud- en CalDAV-kalenders.</string>
     <string name="settings_calendar_notifications">Kalenderkennisgewings</string>
@@ -865,7 +858,7 @@
     <string name="label_tomorrow">Môre</string>
     <string name="label_yesterday">Gister</string>
     <string name="label_device_calendars">Toestelkalenders</string>
-    <string name="label_default_calendar_hint">Nuwe gebeurtenisse sal in hierdie kalender geskep word</string>
+    <string name="label_default_calendar_hint">Vir nuwe gebeurtenisse</string>
     <string name="label_reminders_truncated">%1$d nie gewys nie (%2$d totaal, maks %3$d redigeerbaar)</string>
     <string name="label_found_events">Gevind: %1$d gebeurtenisse</string>
     <string name="settings_search_placeholder">Soek instellings…</string>
@@ -878,15 +871,16 @@
     <string name="status_hours_ago">%1$du gelede</string>
 
     <!-- ==================== i18n: Device Calendars Sheet ==================== -->
-    <string name="device_calendars_intro">Wys kalenders van Google, Outlook en sinkroniseerprogramme op hierdie toestel.</string>
-    <string name="device_calendars_show_switch">Wys toestelkalenders</string>
+    <string name="device_calendars_intro">Van Google, Outlook en ander sinkroniseerprogramme op hierdie toestel.</string>
+    <string name="device_calendars_show_switch">Aktiveer</string>
+    <string name="cd_device_calendars_switch">Aktiveer toestelkalenders</string>
     <string name="device_calendars_access_off">Kalendertoegang is af vir KashCal.</string>
     <string name="device_calendars_pick_hint">Kies kalenders om te wys.</string>
     <string name="device_calendars_empty">Geen kalenders gevind nie.</string>
     <string name="device_calendars_local">Plaaslik</string>
     <string name="device_calendars_read_only_calendar">Leesalleen (kalender is leesalleen)</string>
     <string name="settings_sync_frequency">Sinkroniseringsfrekwensie</string>
-    <string name="settings_sync_frequency_hint">Hoe dikwels om op die agtergrond te sinkroniseer</string>
+    <string name="settings_sync_frequency_hint">Op die agtergrond</string>
 
     <!-- ==================== i18n: Drawer ==================== -->
     <string name="drawer_calendars">Kalenders</string>

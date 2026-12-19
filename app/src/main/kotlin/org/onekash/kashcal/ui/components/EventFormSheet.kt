@@ -44,6 +44,7 @@ import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.ExposedDropdownMenu
 import androidx.compose.material3.ExposedDropdownMenuAnchorType
 import androidx.compose.material3.ExposedDropdownMenuBox
 import androidx.compose.material3.FilterChip
@@ -1406,7 +1407,7 @@ fun EventFormContent(
                 // otherwise stage two pendingFormSave snapshots before the sheet
                 // renders.
                 state = state.copy(isSaving = true, error = null)
-                onRequestRecurringSave!!(
+                onRequestRecurringSave(
                     state,
                     state.editingOccurrenceTs!!,
                     initialRrule,
@@ -2838,9 +2839,9 @@ fun EventFormContent(
                             state = state.copy(isSaving = true)
                             try {
                                 val result: Result<Unit> = if (canDeleteDevice && state.editingDeviceEventId != null) {
-                                    onDeleteDeviceEvent!!(state)
-                                } else if (canDeleteRoom && eventId != null) {
-                                    onDelete!!(eventId, state.editingOccurrenceTs)
+                                    onDeleteDeviceEvent(state)
+                                } else if (canDeleteRoom) {
+                                    onDelete(eventId, state.editingOccurrenceTs)
                                 } else {
                                     Result.failure(IllegalStateException("No delete handler"))
                                 }

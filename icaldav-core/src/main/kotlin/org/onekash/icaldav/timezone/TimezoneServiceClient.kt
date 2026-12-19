@@ -2,7 +2,7 @@ package org.onekash.icaldav.timezone
 
 import java.io.IOException
 import java.net.HttpURLConnection
-import java.net.URL
+import java.net.URI
 import java.util.concurrent.ConcurrentHashMap
 
 /**
@@ -38,7 +38,7 @@ class TimezoneServiceClient(
         val url = getTzurl(tzid)
 
         return try {
-            val connection = URL(url).openConnection() as HttpURLConnection
+            val connection = URI(url).toURL().openConnection() as HttpURLConnection
             connection.requestMethod = "GET"
             connection.connectTimeout = connectTimeoutMs
             connection.readTimeout = readTimeoutMs
@@ -77,7 +77,7 @@ class TimezoneServiceClient(
      */
     fun isAvailable(): Boolean {
         return try {
-            val connection = URL(serviceUrl).openConnection() as HttpURLConnection
+            val connection = URI(serviceUrl).toURL().openConnection() as HttpURLConnection
             connection.requestMethod = "HEAD"
             connection.connectTimeout = connectTimeoutMs
             connection.readTimeout = readTimeoutMs

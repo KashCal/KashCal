@@ -71,14 +71,15 @@ class SettingsOpenSyncLookbackTest {
         }
     }
 
-    private val sheetHint = "How far back to sync events"
+    // Only the open sheet lists this option; the Settings row shows the current value.
+    private val sheetOption = "All events"
 
     @Test
     fun `the request opens the Sync lookback sheet and is cleared`() {
         val host = Host()
         render(host)
 
-        rule.onNodeWithText(sheetHint).assertExists()
+        rule.onNodeWithText(sheetOption).assertExists()
         assertEquals(1, host.opened)
         assertFalse(host.requested)
     }
@@ -87,13 +88,13 @@ class SettingsOpenSyncLookbackTest {
     fun `a request made while loading opens the sheet once loading ends`() {
         val host = Host().apply { loading = true }
         render(host)
-        rule.onNodeWithText(sheetHint).assertDoesNotExist()
+        rule.onNodeWithText(sheetOption).assertDoesNotExist()
         assertEquals(0, host.opened)
 
         host.loading = false
         rule.waitForIdle()
 
-        rule.onNodeWithText(sheetHint).assertExists()
+        rule.onNodeWithText(sheetOption).assertExists()
         assertEquals(1, host.opened)
     }
 
@@ -101,14 +102,14 @@ class SettingsOpenSyncLookbackTest {
     fun `returning to the Settings root does not open the sheet again`() {
         val host = Host()
         render(host)
-        rule.onNodeWithText(sheetHint).assertExists()
+        rule.onNodeWithText(sheetOption).assertExists()
 
         host.onRoot = false
         rule.waitForIdle()
         host.onRoot = true
         rule.waitForIdle()
 
-        rule.onNodeWithText(sheetHint).assertDoesNotExist()
+        rule.onNodeWithText(sheetOption).assertDoesNotExist()
         assertEquals(1, host.opened)
     }
 

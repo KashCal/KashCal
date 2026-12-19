@@ -3,7 +3,7 @@ package org.onekash.kashcal.ui.theme
 import androidx.compose.material3.ColorScheme
 import androidx.compose.ui.graphics.Color
 import com.materialkolor.PaletteStyle
-import com.materialkolor.dynamicColorScheme
+import com.materialkolor.material3.dynamicColorScheme
 
 /**
  * Builds a full Material 3 [ColorScheme] from one accent seed color.

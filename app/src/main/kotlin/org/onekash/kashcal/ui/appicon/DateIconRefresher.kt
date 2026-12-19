@@ -76,7 +76,7 @@ class DateIconRefresher internal constructor(
             context.getSystemService(ActivityManager::class.java).appTasks.mapNotNull { task ->
                 // getTaskInfo throws if the task went away after appTasks listed it.
                 runCatching { task.taskInfo }.getOrNull()?.let {
-                    OwnTask(base = it.baseIntent?.component, top = it.topActivity)
+                    OwnTask(base = it.baseIntent.component, top = it.topActivity)
                 }
             }
     }

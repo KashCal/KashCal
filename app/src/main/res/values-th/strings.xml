@@ -201,8 +201,8 @@
     <string name="force_sync_confirm">ดาวน์โหลด%1$sจาก%2$sใหม่ การเปลี่ยนแปลงที่ยังไม่ซิงค์จะยังอยู่</string>
     <string name="action_start">เริ่ม</string>
     <string name="settings_sync_history">ประวัติการซิงค์</string>
-    <string name="settings_sync_history_subtitle">ดูเซสชันการซิงค์ (48 ชั่วโมงล่าสุด)</string>
-    <string name="settings_import_subtitle">เพิ่มกิจกรรมจากไฟล์ ICS ไปยังปฏิทินใดก็ได้</string>
+    <string name="settings_sync_history_subtitle">48 ชั่วโมงล่าสุด</string>
+    <string name="settings_import_subtitle">จากไฟล์ ICS ไปยังปฏิทินใดก็ได้</string>
     <string name="settings_birthday_reminder">แจ้งเตือนวันเกิด</string>
     <string name="settings_section_calendars">ปฏิทินและบัญชี</string>
     <string name="settings_section_appearance">รูปลักษณ์</string>
@@ -244,9 +244,9 @@
 
     <!-- ==================== Backup &amp; Restore Settings ==================== -->
     <string name="backup_settings_label">สำรองข้อมูลการตั้งค่า</string>
-    <string name="backup_settings_subtitle">บันทึกการตั้งค่า KashCal เป็นไฟล์ JSON</string>
+    <string name="backup_settings_subtitle">เป็นไฟล์ JSON</string>
     <string name="restore_settings_label">กู้คืนการตั้งค่า</string>
-    <string name="restore_settings_subtitle">กู้คืนการตั้งค่า KashCal จากไฟล์สำรอง</string>
+    <string name="restore_settings_subtitle">จากไฟล์สำรอง JSON</string>
     <string name="restore_confirm_title">กู้คืนข้อมูลสำรองหรือไม่?</string>
     <string name="restore_confirm_from">ข้อมูลสำรองจาก KashCal %1$s, %2$s</string>
     <string name="restore_confirm_message_prefs_only">การตั้งค่าของคุณจะถูกนำเข้า</string>
@@ -502,7 +502,6 @@
     <!-- ==================== Settings (Additional) ==================== -->
     <string name="settings_default_calendar">ปฏิทินเริ่มต้น</string>
     <string name="settings_default_event_length">ระยะเวลากิจกรรมเริ่มต้น</string>
-    <string name="settings_default_event_length_hint">ระยะเวลาเริ่มต้นสำหรับกิจกรรมใหม่</string>
     <string name="settings_timed_event_alert">การแจ้งเตือนกิจกรรมแบบระบุเวลา</string>
     <string name="settings_all_day_event_alert">การแจ้งเตือนกิจกรรมทั้งวัน</string>
     <string name="settings_custom_alert_value">กำหนดเอง (%1$s)</string>
@@ -530,7 +529,7 @@
     <string name="action_fetch_calendar">ดึงปฏิทิน</string>
     <string name="action_import_from_file">นำเข้ากิจกรรมจากไฟล์</string>
     <string name="settings_export_calendars">ส่งออกปฏิทิน</string>
-    <string name="settings_export_calendars_subtitle">บันทึกปฏิทินเป็นไฟล์ ICS</string>
+    <string name="settings_export_calendars_subtitle">เป็นไฟล์ ICS</string>
     <string name="export_calendar_no_events">ไม่มีกิจกรรม</string>
     <string name="export_calendar_preparing">กำลังเตรียม…</string>
     <string name="cd_export_calendar">ส่งออก%1$s</string>
@@ -606,9 +605,9 @@
     <string name="birthdays_section_title">วันเกิด</string>
     <string name="anniversaries_section_title">วันครบรอบ</string>
     <string name="settings_contact_birthdays">วันเกิดผู้ติดต่อ</string>
-    <string name="settings_contact_birthdays_description">แสดงวันเกิดจากผู้ติดต่อเป็นกิจกรรมทั้งวัน</string>
+    <string name="settings_contact_birthdays_description">แสดงเป็นกิจกรรมทั้งวัน</string>
     <string name="settings_contact_anniversaries">วันครบรอบผู้ติดต่อ</string>
-    <string name="settings_contact_anniversaries_description">แสดงวันครบรอบจากผู้ติดต่อเป็นกิจกรรมทั้งวัน</string>
+    <string name="settings_contact_anniversaries_description">แสดงเป็นกิจกรรมทั้งวัน</string>
     <string name="settings_anniversary_reminder">แจ้งเตือนวันครบรอบ</string>
     <string name="settings_calendar_color">สีปฏิทิน</string>
     <string name="settings_default_reminder">แจ้งเตือนเริ่มต้น</string>
@@ -625,12 +624,8 @@
     <string name="account_detail_section_sync">ซิงค์</string>
     <string name="account_detail_section_calendars">ปฏิทิน</string>
     <string name="account_detail_section_account">บัญชี</string>
-    <string name="account_detail_enabled">เปิดใช้</string>
-    <string name="account_detail_enabled_subtitle">ซิงค์บัญชีนี้อัตโนมัติ</string>
     <string name="account_detail_sync_calendar">ปฏิทิน</string>
-    <string name="account_detail_sync_calendar_subtitle">ซิงค์ปฏิทินของบัญชีนี้</string>
     <string name="account_detail_sync_contacts">รายชื่อติดต่อ</string>
-    <string name="account_detail_sync_contacts_subtitle">ซิงค์รายชื่อติดต่อของบัญชีนี้</string>
     <string name="account_detail_contacts_permission_needed">สิทธิ์การเข้าถึงรายชื่อติดต่อถูกปิดอยู่ โปรดอนุญาตการเข้าถึงเพื่อให้ซิงค์รายชื่อติดต่อต่อไป</string>
     <string name="account_detail_contacts_grant">อนุญาตการเข้าถึง</string>
     <string name="contact_sync_enabled_for">กำลังซิงค์รายชื่อติดต่อสำหรับ %1$s</string>
@@ -769,11 +764,9 @@
     <string name="settings_multiday_in_allday_strip_info">แสดงกิจกรรมที่มีเวลาซึ่งกินเวลามากกว่าหนึ่งวันในแถบตลอดวันที่ด้านบนของมุมมองสัปดาห์ แทนที่จะแสดงในตารางเวลา ปิดเพื่อให้กิจกรรมเหล่านี้อยู่ในตารางเวลาในแต่ละวัน</string>
     <string name="settings_show_declined">แสดงกิจกรรมที่ปฏิเสธ</string>
     <string name="settings_widget_event_limit">จำนวนกิจกรรมสูงสุดในวิดเจ็ต</string>
-    <string name="settings_widget_event_limit_hint">จำนวนกิจกรรมสูงสุดที่แสดงต่อวันในวิดเจ็ต</string>
     <string name="settings_detailed_widget_rows">แถวรายละเอียดของวิดเจ็ต</string>
-    <string name="settings_detailed_widget_rows_info">แสดงแบบบรรทัดเดียวกระชับ หรือแบบสองบรรทัดพร้อมเวลาสิ้นสุด</string>
+    <string name="settings_detailed_widget_rows_info">เมื่อเปิด แต่ละรายการในวิดเจ็ตจะแสดงสองบรรทัดพร้อมเวลาสิ้นสุด เมื่อปิด จะแสดงบรรทัดเดียวแบบกระชับ</string>
     <string name="settings_sync_lookback">ซิงค์ย้อนหลัง</string>
-    <string name="settings_sync_lookback_hint">ระยะเวลาย้อนหลังในการซิงค์กิจกรรม</string>
     <string name="settings_change_notifications">การแจ้งเตือนการเปลี่ยนแปลง</string>
     <string name="settings_change_notifications_info">ส่งการแจ้งเตือนเมื่อการซิงค์เบื้องหลังพบการเปลี่ยนแปลงในกิจกรรมของคุณ ใช้ได้กับปฏิทิน iCloud และ CalDAV</string>
     <string name="settings_calendar_notifications">การแจ้งเตือนปฏิทิน</string>
@@ -854,7 +847,7 @@
     <string name="label_tomorrow">พรุ่งนี้</string>
     <string name="label_yesterday">เมื่อวาน</string>
     <string name="label_device_calendars">ปฏิทินอุปกรณ์</string>
-    <string name="label_default_calendar_hint">กิจกรรมใหม่จะถูกสร้างในปฏิทินนี้</string>
+    <string name="label_default_calendar_hint">สำหรับกิจกรรมใหม่</string>
     <string name="label_reminders_truncated">%1$d ไม่แสดง (ทั้งหมด %2$d, แก้ไขได้สูงสุด %3$d)</string>
     <string name="label_found_events">พบ: %1$d กิจกรรม</string>
     <string name="settings_search_placeholder">ค้นหาการตั้งค่า…</string>
@@ -867,15 +860,16 @@
     <string name="status_hours_ago">%1$d ชั่วโมงที่แล้ว</string>
 
     <!-- ==================== i18n: Device Calendars Sheet ==================== -->
-    <string name="device_calendars_intro">แสดงปฏิทินจาก Google, Outlook และแอปซิงค์ในอุปกรณ์นี้</string>
-    <string name="device_calendars_show_switch">แสดงปฏิทินอุปกรณ์</string>
+    <string name="device_calendars_intro">จาก Google, Outlook และแอปซิงค์อื่น ๆ ในอุปกรณ์นี้</string>
+    <string name="device_calendars_show_switch">เปิดใช้</string>
+    <string name="cd_device_calendars_switch">เปิดใช้ปฏิทินอุปกรณ์</string>
     <string name="device_calendars_access_off">สิทธิ์เข้าถึงปฏิทินของ KashCal ปิดอยู่</string>
     <string name="device_calendars_pick_hint">เลือกปฏิทินที่จะแสดง</string>
     <string name="device_calendars_empty">ไม่พบปฏิทิน</string>
     <string name="device_calendars_local">ในเครื่อง</string>
     <string name="device_calendars_read_only_calendar">อ่านอย่างเดียว (ปฏิทินอ่านอย่างเดียว)</string>
     <string name="settings_sync_frequency">ความถี่การซิงค์</string>
-    <string name="settings_sync_frequency_hint">ความถี่ในการซิงค์เบื้องหลัง</string>
+    <string name="settings_sync_frequency_hint">ในเบื้องหลัง</string>
 
     <!-- ==================== i18n: Drawer ==================== -->
     <string name="drawer_calendars">ปฏิทิน</string>
