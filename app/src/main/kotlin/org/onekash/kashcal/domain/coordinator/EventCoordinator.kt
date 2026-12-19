@@ -64,10 +64,12 @@ import javax.inject.Singleton
  *
  * Writes go through [EventWriter] and reads through [EventReader]. After an event create, edit,
  * move or delete it requests an expedited sync for a synced calendar, arms or cancels the affected
- * reminders and refreshes the widgets. It also fronts RRULE expansion ([OccurrenceGenerator]), the
- * offline calendars ([LocalCalendarInitializer]), ICS subscriptions and file import, and the
- * contact birthday and anniversary calendars. Device-calendar events don't come here; they go
- * through `DeviceEventWriter`.
+ * reminders and refreshes the widgets. A calendar visibility change (a Room calendar's visible
+ * flag, or a device calendar hidden in the drawer, which is a KashCal preference) also refreshes
+ * the widgets, since they apply the same filter. It also fronts RRULE expansion
+ * ([OccurrenceGenerator]), the offline calendars ([LocalCalendarInitializer]), ICS subscriptions
+ * and file import, and the contact birthday and anniversary calendars. Device-calendar events don't
+ * come here; they go through `DeviceEventWriter`.
  *
  * ```
  * UI Layer (ViewModels)
@@ -225,8 +227,8 @@ class EventCoordinator @Inject constructor(
      * [WidgetUpdateManager.updateAllWidgets] logs a failure other than cancellation instead of
      * throwing, and schedules a retry when the failure is transient.
      */
-    private suspend fun triggerWidgetUpdate() {
-        widgetUpdateManager.updateAllWidgets()
+    private suspend fun triggerWidgetUpdate(reason: String = "unknown") {
+        widgetUpdateManager.updateAllWidgets(reason)
     }
 
     // ========== Reminder Scheduling ==========
@@ -732,9 +734,23 @@ class EventCoordinator @Inject constructor(
         return eventReader.getCalendarById(calendarId)
     }
 
-    /** Writes the calendar's visible flag, the source of truth for which calendars show. */
+    /**
+     * Writes the calendar's visible flag, the source of truth for which calendars show, then
+     * refreshes the widgets. A failed write throws and skips the refresh.
+     */
     suspend fun setCalendarVisibility(calendarId: Long, visible: Boolean) {
         eventReader.setCalendarVisibility(calendarId, visible)
+        triggerWidgetUpdate("calendar_visibility_changed")
+    }
+
+    /**
+     * Hides device calendar [calendarId] in KashCal if shown, shows it if hidden, then refreshes
+     * the widgets, which read the same hidden set. Writes only the KashCal preference, never
+     * CalendarProvider.
+     */
+    suspend fun toggleDeviceCalendarVisibility(calendarId: Long) {
+        dataStore.toggleDeviceCalendarHidden(calendarId)
+        triggerWidgetUpdate("device_calendar_hidden_changed")
     }
 
     /**

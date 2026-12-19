@@ -1912,6 +1912,7 @@ class AccountSettingsViewModelTest {
         advanceUntilIdle()
 
         coVerify { dataStore.setShowEventEmojis(true) }
+        coVerify { widgetUpdateManager.updateAllWidgets("event_emojis_changed") }
     }
 
     @Test
@@ -1923,6 +1924,7 @@ class AccountSettingsViewModelTest {
         advanceUntilIdle()
 
         coVerify { dataStore.setShowEventEmojis(false) }
+        coVerify { widgetUpdateManager.updateAllWidgets("event_emojis_changed") }
     }
 
     @Test
@@ -3723,6 +3725,30 @@ class AccountSettingsViewModelTest {
 
     // ==================== Device calendar list, toggles and ICS import ====================
 
+    @Test
+    fun `disabling device calendars stores the switch before the manager stops provider reads`() = runTest {
+        val vm = createViewModel()
+        advanceUntilIdle()
+        vm.onToggleDeviceCalendars(false)
+        advanceUntilIdle()
+        coVerifyOrder {
+            dataStore.setDeviceCalendarsEnabled(false)
+            calendarProviderManager.onDisabled()
+        }
+    }
+
+    @Test
+    fun `enabling device calendars stores the switch before the manager starts provider reads`() = runTest {
+        val vm = createViewModel()
+        advanceUntilIdle()
+        vm.onToggleDeviceCalendars(true)
+        advanceUntilIdle()
+        coVerifyOrder {
+            dataStore.setDeviceCalendarsEnabled(true)
+            calendarProviderManager.onEnabled()
+        }
+    }
+
     private fun settingsDeviceCalendar(id: Long) = DeviceCalendar(
         id = id,
         displayName = "Cal $id",
@@ -3782,6 +3808,10 @@ class AccountSettingsViewModelTest {
         viewModel.onToggleShowDeclinedEvents(true)
         advanceUntilIdle()
 
+        coVerifyOrder {
+            dataStore.setShowDeclinedEvents(true)
+            calendarProviderManager.onDeviceCalendarSettingsChanged()
+        }
         coVerify(exactly = 1) { calendarProviderManager.onDeviceCalendarSettingsChanged() }
         verify(exactly = 0) { calendarProviderManager.onEnabled() }
         verify(exactly = 0) { calendarProviderManager.notifyDeviceCalendarChanged() }
@@ -4096,6 +4126,7 @@ class AccountSettingsViewModelTest {
 
         coVerifyOrder {
             dataStore.setEnabledDeviceCalendarIds(any())
+            calendarProviderManager.onDeviceCalendarSettingsChanged()
             deviceCalendarReminderScheduler.scheduleNextReminder()
         }
     }

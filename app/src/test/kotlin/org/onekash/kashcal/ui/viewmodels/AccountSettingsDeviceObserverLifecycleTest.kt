@@ -65,7 +65,8 @@ import java.io.File
 /**
  * Tests that the CalendarProvider observer must run while device calendars are enabled and
  * READ_CALENDAR is granted, and only then, whatever changed the setting: the master switch, a
- * settings toggle or a backup restore. A toggle while device calendars are off only re-queries.
+ * settings toggle or a backup restore. A toggle while device calendars are off re-queries without
+ * observing.
  *
  * Drives the real AccountSettingsViewModel with a real CalendarProviderManager, a real DataStore
  * and a real backup importer, and counts observers through Robolectric's ContentResolver.
@@ -215,7 +216,7 @@ class AccountSettingsDeviceObserverLifecycleTest {
     // ---- settings actions while device calendars are off ----
 
     @Test
-    fun `show declined while device calendars are off only re-queries`() = runTest(testDispatcher) {
+    fun `show declined while device calendars are off re-queries without observing`() = runTest(testDispatcher) {
         val viewModel = createViewModel()
         advanceUntilIdle()
         val before = manager.changeSignal.value
@@ -228,7 +229,7 @@ class AccountSettingsDeviceObserverLifecycleTest {
     }
 
     @Test
-    fun `ticking a calendar while device calendars are off only re-queries`() = runTest(testDispatcher) {
+    fun `ticking a calendar while device calendars are off re-queries without observing`() = runTest(testDispatcher) {
         val viewModel = createViewModel()
         advanceUntilIdle()
         val before = manager.changeSignal.value
@@ -307,7 +308,7 @@ class AccountSettingsDeviceObserverLifecycleTest {
         verify { reminderScheduler.cancelPendingAlarm() }
         notifyProviderChange()
         passDebounce()
-        coVerify(exactly = 0) { widgetUpdateManager.updateAllWidgets(any()) }
+        coVerify(exactly = 0) { widgetUpdateManager.updateAllWidgets("device_calendar_changed") }
     }
 
     @Test

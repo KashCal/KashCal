@@ -88,7 +88,9 @@ class MonthWidget : GlanceAppWidget() {
                 value = dataStore.showWeekNumbers.first()
             }
 
-            val targetMonth = remember(monthOffset) {
+            // Keyed on the refresh stamp too, so a refresh in a session still open across a month
+            // boundary (the midnight one) moves the grid into the new month.
+            val targetMonth = remember(monthOffset, refreshStamp) {
                 YearMonth.now().plusMonths(monthOffset.toLong())
             }
             val monthGrid = remember(targetMonth, firstDayOfWeek) {
@@ -96,7 +98,7 @@ class MonthWidget : GlanceAppWidget() {
             }
 
             // The grid renders at once and events appear when fetched. Re-fetches when the grid
-            // changes (arrows, first-day-of-week) or the refresh stamp does.
+            // changes (arrows, first-day-of-week, a month rollover) or the refresh stamp does.
             val monthEvents by produceState(
                 initialValue = emptyMap<Int, List<WidgetDataRepository.WidgetEvent>>(),
                 key1 = monthGrid,
