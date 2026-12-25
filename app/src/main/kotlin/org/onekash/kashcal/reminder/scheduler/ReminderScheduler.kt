@@ -958,6 +958,43 @@ class ReminderScheduler @Inject constructor(
         }
     }
 
+    /**
+     * Fires notifications for any PENDING all-day reminders whose trigger time was earlier today
+     * (between local midnight and now), e.g. when the device was off overnight and just booted.
+     */
+    suspend fun fireMissedTodayAllDayReminders(
+        notificationManager: org.onekash.kashcal.reminder.notification.ReminderNotificationManager
+    ) = rearmMutex.withLock {
+        val now = System.currentTimeMillis()
+        val localZone = ZoneId.systemDefault()
+        val startOfToday = java.time.LocalDate.now(localZone).atStartOfDay(localZone).toInstant().toEpochMilli()
+        if (now <= startOfToday) return@withLock
+
+        val missedToday = scheduledRemindersDao.getPendingInRange(startOfToday, now)
+            .filter { it.isAllDay }
+
+        if (missedToday.isEmpty()) return@withLock
+
+        Log.d(TAG, "Found ${missedToday.size} missed all-day reminder(s) from today on boot")
+        for (reminder in missedToday) {
+            if (!shouldFireReminder(reminder.eventId)) {
+                cancelRemindersForEvent(reminder.eventId)
+                continue
+            }
+            if (!hasLiveOccurrenceForReminder(reminder)) {
+                cancelReminderForOccurrence(reminder.eventId, reminder.occurrenceTime)
+                continue
+            }
+            if (isCalendarMutedForReminder(reminder)) {
+                markAsFired(reminder.id)
+                continue
+            }
+            markAsFired(reminder.id)
+            notificationManager.showNotification(reminder)
+            Log.d(TAG, "Fired missed today all-day reminder ${reminder.id} for event ${reminder.eventId}")
+        }
+    }
+
     /** Returns the reminder with [reminderId], or null. */
     suspend fun getReminder(reminderId: Long): ScheduledReminder? {
         return scheduledRemindersDao.getById(reminderId)

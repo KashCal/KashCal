@@ -3,6 +3,7 @@ package org.onekash.kashcal.reminder.receiver
 import android.util.Log
 import org.onekash.kashcal.reminder.device.DeviceCalendarChangeWatcher
 import org.onekash.kashcal.reminder.device.DeviceCalendarReminderScheduler
+import org.onekash.kashcal.reminder.notification.ReminderNotificationManager
 import org.onekash.kashcal.reminder.scheduler.ReminderScheduler
 import org.onekash.kashcal.widget.WidgetUpdateManager
 import javax.inject.Inject
@@ -18,6 +19,7 @@ class BootRecoveryHandler @Inject constructor(
     private val deviceCalendarReminderScheduler: DeviceCalendarReminderScheduler,
     private val widgetUpdateManager: WidgetUpdateManager,
     private val deviceCalendarChangeWatcher: DeviceCalendarChangeWatcher,
+    private val notificationManager: ReminderNotificationManager,
 ) {
     companion object {
         private const val TAG = "BootRecoveryHandler"
@@ -35,7 +37,8 @@ class BootRecoveryHandler @Inject constructor(
      * step and the widget alarm.
      */
     suspend fun rescheduleReminders() {
-        // Room reminders: reschedule from database
+        // Room reminders: fire missed today all-day reminders, then reschedule future from database
+        reminderScheduler.fireMissedTodayAllDayReminders(notificationManager)
         reminderScheduler.rescheduleAllPending()
         reminderScheduler.cleanupOldReminders()
         Log.d(TAG, "Successfully rescheduled Room reminders")

@@ -229,6 +229,7 @@ val TIMED_PRESET_CHIPS = listOf(
  * - 1w before: 9540 ("-PT159H", 9 AM a week before)
  */
 val ALL_DAY_PRESET_CHIPS = listOf(
+    PresetChip("00:00", 0),
     PresetChip("9AM", -540),
     PresetChip("1d", 900),
     PresetChip("2d", 2340),
