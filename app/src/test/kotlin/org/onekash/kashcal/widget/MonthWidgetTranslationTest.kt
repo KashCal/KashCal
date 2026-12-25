@@ -180,6 +180,17 @@ abstract class MonthWidgetTranslationCases {
         endDay = endDay
     )
 
+    @Test
+    fun `automatic sizes translate from one week through full month`() {
+        val fixture = MonthFixture(MonthGrid.compute(2026, 4, Calendar.SUNDAY),
+            2026, 4, Calendar.SUNDAY, emptyMap(), true, LocalDate.of(2026, 5, 31))
+        for (height in listOf(40, 70, 80, 100, 150, 180, 200, 230, 270, 304, 600)) {
+            val result = render(fixture, DpSize((if (height < 100) 170 else 250).dp, height.dp))
+            val root = result.remoteViews.apply(context, android.widget.FrameLayout(context))
+            assertNotNull(root)
+        }
+    }
+
     protected fun render(fixture: MonthFixture, size: DpSize) = runBlocking {
         GlanceRemoteViews().compose(context = context, size = size) {
             GlanceTheme {
