@@ -2199,6 +2199,22 @@ class HomeViewModelTest {
     }
 
     @Test
+    fun `More apps opens once however often it is tapped and closes on dismiss`() = runTest {
+        val viewModel = createViewModel()
+        advanceUntilIdle()
+        assertFalse(viewModel.uiState.value.showMoreAppsSheet)
+
+        viewModel.openMoreAppsSheet()
+        viewModel.openMoreAppsSheet()
+        advanceUntilIdle()
+        assertTrue(viewModel.uiState.value.showMoreAppsSheet)
+
+        viewModel.closeMoreAppsSheet()
+        advanceUntilIdle()
+        assertFalse(viewModel.uiState.value.showMoreAppsSheet)
+    }
+
+    @Test
     fun `completeOnboarding persists the answer and closes the sheet`() = runTest {
         coEvery { accountRepository.getAllAccounts() } returns emptyList()
         coEvery { eventReader.getTotalEventCount() } returns 0

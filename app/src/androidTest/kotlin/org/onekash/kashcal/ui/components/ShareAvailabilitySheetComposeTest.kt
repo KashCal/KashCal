@@ -69,6 +69,8 @@ class ShareAvailabilitySheetComposeTest {
                     onHoursCommit = {},
                     onAllDayToggle = {},
                     onShare = {},
+                    onOpenBooking = { true },
+                    onDismissBookingCard = {},
                     onDismiss = {}
                 )
             }
@@ -89,6 +91,8 @@ class ShareAvailabilitySheetComposeTest {
                     onHoursCommit = {},
                     onAllDayToggle = {},
                     onShare = {},
+                    onOpenBooking = { true },
+                    onDismissBookingCard = {},
                     onDismiss = {}
                 )
             }
@@ -110,6 +114,8 @@ class ShareAvailabilitySheetComposeTest {
                     onHoursCommit = {},
                     onAllDayToggle = {},
                     onShare = {},
+                    onOpenBooking = { true },
+                    onDismissBookingCard = {},
                     onDismiss = {}
                 )
             }
@@ -131,6 +137,8 @@ class ShareAvailabilitySheetComposeTest {
                     onHoursCommit = {},
                     onAllDayToggle = {},
                     onShare = {},
+                    onOpenBooking = { true },
+                    onDismissBookingCard = {},
                     onDismiss = {}
                 )
             }
@@ -151,6 +159,8 @@ class ShareAvailabilitySheetComposeTest {
                     onHoursCommit = {},
                     onAllDayToggle = {},
                     onShare = {},
+                    onOpenBooking = { true },
+                    onDismissBookingCard = {},
                     onDismiss = {}
                 )
             }
@@ -173,6 +183,8 @@ class ShareAvailabilitySheetComposeTest {
                     onHoursCommit = {},
                     onAllDayToggle = {},
                     onShare = { captured = it },
+                    onOpenBooking = { true },
+                    onDismissBookingCard = {},
                     onDismiss = {}
                 )
             }
@@ -195,6 +207,8 @@ class ShareAvailabilitySheetComposeTest {
                     onHoursCommit = {},
                     onAllDayToggle = { newValue = it },
                     onShare = {},
+                    onOpenBooking = { true },
+                    onDismissBookingCard = {},
                     onDismiss = {}
                 )
             }
@@ -217,6 +231,8 @@ class ShareAvailabilitySheetComposeTest {
                     onHoursCommit = {},
                     onAllDayToggle = {},
                     onShare = {},
+                    onOpenBooking = { true },
+                    onDismissBookingCard = {},
                     onDismiss = {}
                 )
             }
@@ -238,6 +254,8 @@ class ShareAvailabilitySheetComposeTest {
                     onHoursCommit = {},
                     onAllDayToggle = {},
                     onShare = {},
+                    onOpenBooking = { true },
+                    onDismissBookingCard = {},
                     onDismiss = {}
                 )
             }
@@ -264,6 +282,8 @@ class ShareAvailabilitySheetComposeTest {
                     onHoursCommit = {},
                     onAllDayToggle = {},
                     onShare = {},
+                    onOpenBooking = { true },
+                    onDismissBookingCard = {},
                     onDismiss = {}
                 )
             }

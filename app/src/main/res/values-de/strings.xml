@@ -301,34 +301,11 @@
     <string name="whats_new_next">Weiter</string>
     <string name="whats_new_page_of">Seite %1$d von %2$d</string>
     <string name="whats_new_find_it_in">Zu finden unter</string>
-    <string name="whats_new_v598_title">Hilf, Android offen zu halten</string>
-    <string name="whats_new_v598_body">Google ändert, wie du Apps auf deinem Gerät installierst. Wir brauchen deine Hilfe.</string>
-    <string name="whats_new_v598_action_label">keepandroidopen.org besuchen</string>
-    <string name="whats_new_v732_title">Ein bleibendes Dankeschön</string>
-    <string name="whats_new_v732_body">Diese Version ist den Unterstützern von KashCal gewidmet. Ein kleiner Beitrag mit großer, wiederkehrender Wirkung.</string>
-    <string name="whats_new_v732_caption">Noch kein Unterstützer?</string>
-    <string name="whats_new_v732_action_label">Nimm uns in deine Pläne auf</string>
-    <string name="whats_new_v772_icon_title">Dein Symbol kennt das Datum</string>
-    <string name="whats_new_v772_icon_body">Wähle das Symbol „Heutiges Datum“ und KashCal zeigt den Tag des Monats auf deinem Startbildschirm. Es springt jede Nacht von selbst um.</string>
-    <string name="whats_new_v772_changes_title">Sieh, was sich geändert hat</string>
-    <string name="whats_new_v772_changes_body">Neue, bearbeitete und entfernte Termine aus deinen iCloud- und CalDAV-Kalendern landen 7 Tage lang in „Letzte Änderungen“. Tippe auf einen, um ihn zu öffnen.</string>
-    <string name="whats_new_v772_notifications_body">Erhalte eine Benachrichtigung, wenn eine Hintergrund-Synchronisierung Änderungen an deinen iCloud- oder CalDAV-Terminen findet. Die Funktion bleibt aus, bis du sie einschaltest.</string>
-    <string name="whats_new_v803_offline_title">Kalender, die auf dem Handy bleiben</string>
-    <string name="whats_new_v803_offline_body">Manche Pläne gehören nicht auf einen Server. Gib ihnen eigene Offline-Kalender, so viele du willst.</string>
-    <string name="whats_new_v803_backup_title">Sicherungen, um die du dich nicht kümmern musst</string>
-    <string name="whats_new_v803_backup_body">Wähle einmal einen Ordner, und KashCal legt dort immer eine aktuelle Kopie deiner Offline-Kalender ab.</string>
-    <string name="whats_new_v803_print_title">Deine Woche auf Papier</string>
-    <string name="whats_new_v803_print_body">Drucke die Woche, die du gerade siehst. An welchen Kühlschrank sie kommt, entscheidest du.</string>
-    <string name="whats_new_hero_sample_lunch">Teamessen</string>
-    <string name="whats_new_hero_sample_review">Design-Review</string>
-    <string name="whats_new_hero_sample_book_club">Buchclub</string>
-    <string name="whats_new_hero_sample_dentist">Zahnarzt</string>
-    <string name="whats_new_hero_sample_yoga">Yoga</string>
-    <string name="whats_new_hero_sample_calendar">Arbeit</string>
-    <string name="whats_new_hero_sample_family">Familie</string>
-    <string name="whats_new_hero_sample_garden">Garten</string>
-    <string name="whats_new_hero_sample_folder">Kalendersicherungen</string>
-    <string name="whats_new_hero_now">jetzt</string>
+    <string name="whats_new_v860_body">Teile einen Link, und andere fragen einen Termin an, wenn du frei bist. Wir sehen deine Termine nie. Kommt 2027.</string>
+    <string name="whats_new_v860_sample_heading">Termin mit Kai buchen</string>
+    <string name="booking_title">Lass andere Termine mit dir buchen</string>
+    <string name="booking_join">Auf die Warteliste</string>
+    <string name="booking_card_body">Die KashCal-Terminbuchung kommt 2027.</string>
 
     <!-- ==================== Sign-In Sheets ==================== -->
     <string name="signin_icloud_title">iCloud verbinden</string>
@@ -1399,10 +1376,8 @@
     <string name="contact_birthday">Geburtstag von %1$s</string>
     <string name="contact_anniversary_with_age">%2$s Jahrestag von %1$s</string>
     <string name="contact_anniversary">Jahrestag von %1$s</string>
-    <string name="ordinal_suffix_st">%1$d.</string>
-    <string name="ordinal_suffix_nd">%1$d.</string>
-    <string name="ordinal_suffix_rd">%1$d.</string>
-    <string name="ordinal_suffix_th">%1$d.</string>
+    <string name="contact_leap_day_note">Das Datum ist der %1$s. Es wird am %2$s angezeigt, weil %3$s kein Schaltjahr ist.</string>
+    <string name="contact_ordinal">{0}.</string>
 
     <!-- ==================== i18n: Sync Banner / Snackbar ==================== -->
     <string name="sync_banner_syncing">Kalender werden synchronisiert…</string>
@@ -1613,6 +1588,10 @@
     <string name="hub_section_make_it_yours">Mach\'s dir eigen</string>
     <string name="hub_section_own_your_calendar">Dein Kalender gehört dir</string>
     <string name="hub_privacy_data_ownership">So bleiben deine Daten deine</string>
+    <string name="hub_more_from">Mehr von %1$s</string>
+    <string name="more_apps_kashpass_detail">Dein KeePass-Tresor in einer App ohne Internetzugriff</string>
+    <string name="more_apps_kashcake_detail">Erinnerungen an die Geburtstage deiner Kontakte</string>
+    <string name="hub_booking_waitlist">Warteliste für Terminbuchung</string>
     <string name="hub_accounts_and_settings">Konten &amp; Einstellungen</string>
 
     <!-- ==================== Share Availability ==================== -->

@@ -301,34 +301,11 @@
     <string name="whats_new_next">Volgende</string>
     <string name="whats_new_page_of">Pagina %1$d van %2$d</string>
     <string name="whats_new_find_it_in">Te vinden in</string>
-    <string name="whats_new_v598_title">Help Android open te houden</string>
-    <string name="whats_new_v598_body">Google verandert de manier waarop je apps op je apparaat installeert. We hebben je hulp nodig.</string>
-    <string name="whats_new_v598_action_label">Bezoek keepandroidopen.org</string>
-    <string name="whats_new_v732_title">Een blijvend dankjewel</string>
-    <string name="whats_new_v732_body">Deze versie is opgedragen aan de supporters van KashCal. Een kleine bijdrage met een groot, terugkerend effect.</string>
-    <string name="whats_new_v732_caption">Nog geen supporter?</string>
-    <string name="whats_new_v732_action_label">Voeg ons toe aan je plannen</string>
-    <string name="whats_new_v772_icon_title">Je pictogram kent de datum</string>
-    <string name="whats_new_v772_icon_body">Kies het pictogram Datum van vandaag en KashCal toont de dag van de maand op je startscherm. Het verspringt elke nacht vanzelf.</string>
-    <string name="whats_new_v772_changes_title">Zie wat er veranderd is</string>
-    <string name="whats_new_v772_changes_body">Nieuwe, bewerkte en verwijderde afspraken uit je iCloud- en CalDAV-agenda\'s worden 7 dagen bewaard in Recente wijzigingen. Tik op een afspraak om hem te openen.</string>
-    <string name="whats_new_v772_notifications_body">Krijg een melding wanneer een synchronisatie op de achtergrond wijzigingen in je iCloud- of CalDAV-afspraken vindt. Dit staat uit totdat je het aanzet.</string>
-    <string name="whats_new_v803_offline_title">Agenda\'s die op je telefoon blijven</string>
-    <string name="whats_new_v803_offline_body">Sommige plannen horen niet op een server. Geef ze hun eigen offline agenda\'s, zoveel als je wilt.</string>
-    <string name="whats_new_v803_backup_title">Back-ups waar je niet meer aan hoeft te denken</string>
-    <string name="whats_new_v803_backup_body">Kies één keer een map, en KashCal bewaart daar steeds een verse kopie van je offline agenda\'s.</string>
-    <string name="whats_new_v803_print_title">Je week op papier</string>
-    <string name="whats_new_v803_print_body">Print de week die je bekijkt. Op welke koelkast hij komt, mag je zelf weten.</string>
-    <string name="whats_new_hero_sample_lunch">Teamlunch</string>
-    <string name="whats_new_hero_sample_review">Ontwerpreview</string>
-    <string name="whats_new_hero_sample_book_club">Leesclub</string>
-    <string name="whats_new_hero_sample_dentist">Tandarts</string>
-    <string name="whats_new_hero_sample_yoga">Yoga</string>
-    <string name="whats_new_hero_sample_calendar">Werk</string>
-    <string name="whats_new_hero_sample_family">Gezin</string>
-    <string name="whats_new_hero_sample_garden">Tuin</string>
-    <string name="whats_new_hero_sample_folder">Agenda-back-ups</string>
-    <string name="whats_new_hero_now">nu</string>
+    <string name="whats_new_v860_body">Deel een link en anderen vragen een afspraak aan op een moment dat je vrij bent. We zien je afspraken nooit. Komt in 2027.</string>
+    <string name="whats_new_v860_sample_heading">Boek een afspraak met Kai</string>
+    <string name="booking_title">Laat anderen een afspraak met je boeken</string>
+    <string name="booking_join">Zet me op de wachtlijst</string>
+    <string name="booking_card_body">Afspraken boeken met KashCal komt in 2027.</string>
 
     <!-- ==================== Sign-In Sheets ==================== -->
     <string name="signin_icloud_title">iCloud verbinden</string>
@@ -1399,10 +1376,8 @@
     <string name="contact_birthday">Verjaardag van %1$s</string>
     <string name="contact_anniversary_with_age">%2$s jubileum van %1$s</string>
     <string name="contact_anniversary">Jubileum van %1$s</string>
-    <string name="ordinal_suffix_st">%1$de</string>
-    <string name="ordinal_suffix_nd">%1$de</string>
-    <string name="ordinal_suffix_rd">%1$de</string>
-    <string name="ordinal_suffix_th">%1$de</string>
+    <string name="contact_leap_day_note">De datum is %1$s. Die wordt op %2$s getoond omdat %3$s geen schrikkeljaar is.</string>
+    <string name="contact_ordinal">{0}e</string>
 
     <!-- ==================== i18n: Sync Banner / Snackbar ==================== -->
     <string name="sync_banner_syncing">Agenda\'s synchroniseren…</string>
@@ -1613,6 +1588,10 @@
     <string name="hub_section_make_it_yours">Maak het je eigen</string>
     <string name="hub_section_own_your_calendar">Jouw agenda, jouw regels</string>
     <string name="hub_privacy_data_ownership">Hoe je gegevens van jou blijven</string>
+    <string name="hub_more_from">Meer van %1$s</string>
+    <string name="more_apps_kashpass_detail">Je KeePass-kluis in een app zonder internettoegang</string>
+    <string name="more_apps_kashcake_detail">Herinnert je aan de verjaardagen van je contacten</string>
+    <string name="hub_booking_waitlist">Wachtlijst voor boekingen</string>
     <string name="hub_accounts_and_settings">Accounts en instellingen</string>
 
     <!-- ==================== Share Availability ==================== -->

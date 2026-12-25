@@ -1,0 +1,3 @@
+• Booking links are coming in 2027: join the waitlist from your account page
+• Birthdays: fixes for missing, doubled and wrongly aged entries
+• Sharing: events go out on the day you opened, with the right dates

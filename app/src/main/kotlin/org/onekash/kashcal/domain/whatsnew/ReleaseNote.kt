@@ -10,11 +10,11 @@ import androidx.compose.runtime.Immutable
  *
  * @param versionCode the BuildConfig.VERSION_CODE the entry announces. [WhatsNewGate] shows it
  *   once the user runs that version and hasn't seen it yet.
- * @param titleRes page heading, e.g. "Help keep Android open".
+ * @param titleRes page heading, e.g. "Let people book time with you".
  * @param bodyRes paragraph shown below the title.
  * @param bulletsRes string array with one item per bullet, so translators can't break the
  *   layout by mishandling newlines.
- * @param captionRes small caption just above the action button, e.g. "Not a supporter yet?".
+ * @param captionRes small caption just above the action button.
  * @param actionLabelRes label of the action button below the content.
  * @param actionUrlRes string resource holding the URL the button opens, so the URL can differ
  *   per locale. The button shows only when both this and [actionLabelRes] are set.

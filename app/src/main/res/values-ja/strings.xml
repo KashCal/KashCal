@@ -300,34 +300,11 @@
     <string name="whats_new_next">次へ</string>
     <string name="whats_new_page_of">%2$dページ中%1$dページ目</string>
     <string name="whats_new_find_it_in">場所</string>
-    <string name="whats_new_v598_title">Androidをオープンに保つお手伝いを</string>
-    <string name="whats_new_v598_body">Googleは、あなたが端末にアプリをインストールする方法を変更しようとしています。皆さんのご協力が必要です。</string>
-    <string name="whats_new_v598_action_label">keepandroidopen.org を開く</string>
-    <string name="whats_new_v732_title">変わらぬ感謝を込めて</string>
-    <string name="whats_new_v732_body">このリリースは、KashCalを支えてくださる皆さまに捧げます。小さなご支援が、繰り返し大きな力になります。</string>
-    <string name="whats_new_v732_caption">まだ支援されていませんか？</string>
-    <string name="whats_new_v732_action_label">予定に加える</string>
-    <string name="whats_new_v772_icon_title">アイコンが日付を知っています</string>
-    <string name="whats_new_v772_icon_body">「今日の日付」アイコンを選ぶと、KashCal がホーム画面に今日の日にちを表示します。毎晩、自動で新しい日付に切り替わります。</string>
-    <string name="whats_new_v772_changes_title">変更内容を確認</string>
-    <string name="whats_new_v772_changes_body">iCloud と CalDAV のカレンダーで追加、編集、削除された予定は、7 日間「最近の変更」に表示されます。タップすると開きます。</string>
-    <string name="whats_new_v772_notifications_body">バックグラウンド同期で iCloud または CalDAV の予定の変更が見つかったときに通知を受け取れます。オンにするまではオフのままです。</string>
-    <string name="whats_new_v803_offline_title">スマホの中だけのカレンダー</string>
-    <string name="whats_new_v803_offline_body">サーバーに置かなくていい予定もあります。そんな予定のために、オフラインカレンダーをいくつでも作れます。</string>
-    <string name="whats_new_v803_backup_title">バックアップはおまかせ</string>
-    <string name="whats_new_v803_backup_body">フォルダを一度選ぶだけで、KashCalがオフラインカレンダーの最新のコピーをそこに保存し続けます。</string>
-    <string name="whats_new_v803_print_title">1週間を紙で</string>
-    <string name="whats_new_v803_print_body">表示中の週をそのまま印刷できます。どの冷蔵庫に貼るかは、あなた次第です。</string>
-    <string name="whats_new_hero_sample_lunch">チームランチ</string>
-    <string name="whats_new_hero_sample_review">デザインレビュー</string>
-    <string name="whats_new_hero_sample_book_club">読書会</string>
-    <string name="whats_new_hero_sample_dentist">歯医者</string>
-    <string name="whats_new_hero_sample_yoga">ヨガ</string>
-    <string name="whats_new_hero_sample_calendar">仕事</string>
-    <string name="whats_new_hero_sample_family">家族</string>
-    <string name="whats_new_hero_sample_garden">ガーデニング</string>
-    <string name="whats_new_hero_sample_folder">カレンダーのバックアップ</string>
-    <string name="whats_new_hero_now">今</string>
+    <string name="whats_new_v860_body">リンクを共有すると、相手が空き時間に予約をリクエストできます。予定の内容が私たちに見えることはありません。2027年に登場します。</string>
+    <string name="whats_new_v860_sample_heading">Kaiさんとの時間を予約</string>
+    <string name="booking_title">空き時間を予約してもらえます</string>
+    <string name="booking_join">ウェイトリストに登録</string>
+    <string name="booking_card_body">KashCalの予約機能は2027年に登場します。</string>
 
     <!-- ==================== Sign-In Sheets ==================== -->
     <string name="signin_icloud_title">iCloudに接続</string>
@@ -1329,10 +1306,8 @@
     <string name="contact_birthday">%1$sの誕生日</string>
     <string name="contact_anniversary_with_age">%1$sの%2$s周年記念日</string>
     <string name="contact_anniversary">%1$sの記念日</string>
-    <string name="ordinal_suffix_st">第%1$d</string>
-    <string name="ordinal_suffix_nd">第%1$d</string>
-    <string name="ordinal_suffix_rd">第%1$d</string>
-    <string name="ordinal_suffix_th">第%1$d</string>
+    <string name="contact_leap_day_note">日付は%1$sです。%3$s年はうるう年ではないため、%2$sに表示されます。</string>
+    <string name="contact_ordinal">{0}</string>
 
     <!-- ==================== i18n: Sync Banner / Snackbar ==================== -->
     <string name="sync_banner_syncing">カレンダーを同期中…</string>
@@ -1533,6 +1508,10 @@
     <string name="hub_section_make_it_yours">自分仕様に</string>
     <string name="hub_section_own_your_calendar">あなたのカレンダー</string>
     <string name="hub_privacy_data_ownership">データがあなたのものであり続ける仕組み</string>
+    <string name="hub_more_from">%1$sのその他のアプリ</string>
+    <string name="more_apps_kashpass_detail">KeePassの保管庫を開くアプリ。インターネットにはアクセスしません</string>
+    <string name="more_apps_kashcake_detail">連絡先に登録した誕生日のリマインダー</string>
+    <string name="hub_booking_waitlist">予約機能のウェイトリスト</string>
     <string name="hub_accounts_and_settings">アカウントと設定</string>
 
     <!-- ==================== Share Availability ==================== -->

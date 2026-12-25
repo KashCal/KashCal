@@ -134,6 +134,14 @@ class ShareAvailabilityPreferencesTest {
         assertFalse(dataStore.shareAvailabilityIncludeAllDay.first())
     }
 
+    @Test
+    fun `the booking card is not dismissed until it is`() = runTest {
+        assertFalse(dataStore.bookingCardDismissed.first())
+
+        dataStore.setBookingCardDismissed(true)
+        assertTrue(dataStore.bookingCardDismissed.first())
+    }
+
     // ========== Write-side clamping ==========
 
     @Test
@@ -177,6 +185,7 @@ class ShareAvailabilityPreferencesTest {
         dataStore.setShareAvailabilityWorkStartMinutes(600)
         dataStore.setShareAvailabilityWorkEndMinutes(1200)
         dataStore.setShareAvailabilityIncludeAllDay(true)
+        dataStore.setBookingCardDismissed(true)
 
         // Read by the raw key strings: a renamed key fails here instead of silently dropping
         // user prefs on upgrade.
@@ -185,5 +194,6 @@ class ShareAvailabilityPreferencesTest {
         assertEquals(600, prefs[intPreferencesKey("share_availability_work_start_min")])
         assertEquals(1200, prefs[intPreferencesKey("share_availability_work_end_min")])
         assertEquals(true, prefs[booleanPreferencesKey("share_availability_include_all_day")])
+        assertEquals(true, prefs[booleanPreferencesKey("booking_card_dismissed")])
     }
 }

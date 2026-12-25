@@ -23,11 +23,13 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.automirrored.filled.OpenInNew
 import androidx.compose.material.icons.filled.AppShortcut
+import androidx.compose.material.icons.filled.Apps
 import androidx.compose.material.icons.filled.BrightnessMedium
 import androidx.compose.material.icons.filled.CalendarMonth
 import androidx.compose.material.icons.filled.Edit
 import androidx.compose.material.icons.filled.History
 import androidx.compose.material.icons.filled.Info
+import androidx.compose.material.icons.filled.Link
 import androidx.compose.material.icons.filled.LocalOffer
 import androidx.compose.material.icons.filled.Lock
 import androidx.compose.material.icons.filled.MailOutline
@@ -108,7 +110,7 @@ import org.onekash.kashcal.widget.WidgetThemeSource
  * It has its own untitled top bar with a back arrow, and a [BackHandler] so system back
  * dismisses it through the same [onBack] as the arrow. A hero avatar edits the user's initials
  * inline. Below it: Accounts & settings, the personalization rows, the calendar destinations,
- * a Privacy & security section, and About.
+ * a Privacy & security section, the other OneKash Labs apps, and About.
  */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -135,6 +137,8 @@ fun AccountHubScreen(
     onRecentChangesClick: () -> Unit = {},
     // Print your week opens the print sheet over the hub, like Share availability.
     onPrintWeekClick: () -> Unit = {},
+    // The other OneKash Labs apps open as a sheet over the hub, like About.
+    onMoreAppsClick: () -> Unit = {},
     // A slot so tests can stub it; null is the real section, which gets an AppearanceViewModel
     // through hiltViewModel(), which a plain Compose test has no graph for.
     makeItYours: (@Composable () -> Unit)? = null,
@@ -226,6 +230,11 @@ fun AccountHubScreen(
                 icon = Icons.Default.Share,
                 onClick = onShareAvailabilityClick,
             )
+            HubLinkRow(
+                label = stringResource(R.string.hub_booking_waitlist),
+                icon = Icons.Default.Link,
+                url = ExternalLinks.BOOKING,
+            )
             HubDrawerItem(
                 label = stringResource(R.string.print_your_week),
                 icon = Icons.Default.Print,
@@ -251,10 +260,19 @@ fun AccountHubScreen(
                 icon = Icons.Default.Security,
                 onClick = onAppPermissionsClick,
             )
-            PrivacyDataOwnershipRow()
+            HubLinkRow(
+                label = stringResource(R.string.hub_privacy_data_ownership),
+                icon = Icons.Default.Shield,
+                url = ExternalLinks.PRIVACY,
+            )
 
             HorizontalDivider(modifier = Modifier.padding(horizontal = 28.dp, vertical = 8.dp))
 
+            HubDrawerItem(
+                label = stringResource(R.string.hub_more_from, stringResource(R.string.onekash_labs)),
+                icon = Icons.Default.Apps,
+                onClick = onMoreAppsClick,
+            )
             HubDrawerItem(
                 label = stringResource(R.string.menu_about),
                 icon = Icons.Default.Info,
@@ -625,16 +643,15 @@ private fun HubHero(
     }
 }
 
-/** Shows the external link to the data-ownership policy, with an open-in-new icon. */
+/** Shows a row that opens [url] in the browser, with an open-in-new icon at its end. */
 @Composable
-private fun PrivacyDataOwnershipRow() {
+private fun HubLinkRow(label: String, icon: ImageVector, url: String) {
     val context = LocalContext.current
-    val label = stringResource(R.string.hub_privacy_data_ownership)
     val opensInBrowser = stringResource(R.string.cd_opens_in_browser)
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .clickable(role = Role.Button) { ExternalLinks.openUrl(context, ExternalLinks.PRIVACY) }
+            .clickable(role = Role.Button) { ExternalLinks.openUrl(context, url) }
             // The OpenInNew glyph is the only "leaves the app" cue and TalkBack skips it, so the
             // merged label carries "Opens in browser".
             .semantics(mergeDescendants = true) { contentDescription = "$label, $opensInBrowser" }
@@ -642,7 +659,7 @@ private fun PrivacyDataOwnershipRow() {
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Icon(
-            imageVector = Icons.Default.Shield,
+            imageVector = icon,
             contentDescription = null,
             tint = MaterialTheme.colorScheme.onSurfaceVariant,
             modifier = Modifier.size(24.dp),

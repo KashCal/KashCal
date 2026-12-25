@@ -301,34 +301,11 @@
     <string name="whats_new_next">Sekva</string>
     <string name="whats_new_page_of">Paĝo %1$d el %2$d</string>
     <string name="whats_new_find_it_in">Trovu ĝin en</string>
-    <string name="whats_new_v598_title">Helpu konservi Android-on malferma</string>
-    <string name="whats_new_v598_body">Google ŝanĝas la manieron kiel vi instalas aplikaĵojn sur via aparato. Ni bezonas vian helpon.</string>
-    <string name="whats_new_v598_action_label">Viziti keepandroidopen.org</string>
-    <string name="whats_new_v732_title">Daŭra dankesprimo</string>
-    <string name="whats_new_v732_body">Ĉi tiu eldono estas dediĉita al la subtenantoj de KashCal. Malgranda kontribuo kun granda daŭra rekompenco.</string>
-    <string name="whats_new_v732_caption">Ĉu vi ankoraŭ ne estas subtenanto?</string>
-    <string name="whats_new_v732_action_label">Aldonu nin al viaj planoj</string>
-    <string name="whats_new_v772_icon_title">Via piktogramo scias la daton</string>
-    <string name="whats_new_v772_icon_body">Elektu la piktogramon Hodiaŭa dato, kaj KashCal montras la tagon de la monato sur via hejmekrano. Ĝi ŝanĝiĝas memstare ĉiunokte.</string>
-    <string name="whats_new_v772_changes_title">Vidu, kio ŝanĝiĝis</string>
-    <string name="whats_new_v772_changes_body">Novaj, redaktitaj kaj forigitaj eventoj el viaj iCloud- kaj CalDAV-kalendaroj kolektiĝas en Lastatempaj ŝanĝoj dum 7 tagoj. Tuŝu unu por malfermi ĝin.</string>
-    <string name="whats_new_v772_notifications_body">Ricevu sciigon kiam fona sinkronigo trovas ŝanĝojn en viaj iCloud- aŭ CalDAV-eventoj. Ĝi restas malŝaltita ĝis vi ŝaltos ĝin.</string>
-    <string name="whats_new_v803_offline_title">Kalendaroj, kiuj restas en via telefono</string>
-    <string name="whats_new_v803_offline_body">Kelkaj planoj ne apartenas al servilo. Donu al ili proprajn eksterretajn kalendarojn, tiom, kiom vi volas.</string>
-    <string name="whats_new_v803_backup_title">Sekurkopioj, pri kiuj vi povas forgesi</string>
-    <string name="whats_new_v803_backup_body">Elektu dosierujon unufoje, kaj KashCal tenos tie freŝan kopion de viaj eksterretaj kalendaroj.</string>
-    <string name="whats_new_v803_print_title">Via semajno, sur papero</string>
-    <string name="whats_new_v803_print_body">Presu la semajnon, kiun vi rigardas. Sur kiun fridujon ĝi iros, dependas de vi.</string>
-    <string name="whats_new_hero_sample_lunch">Teama tagmanĝo</string>
-    <string name="whats_new_hero_sample_review">Dezajna revizio</string>
-    <string name="whats_new_hero_sample_book_club">Legoklubo</string>
-    <string name="whats_new_hero_sample_dentist">Dentisto</string>
-    <string name="whats_new_hero_sample_yoga">Jogo</string>
-    <string name="whats_new_hero_sample_calendar">Laboro</string>
-    <string name="whats_new_hero_sample_family">Familio</string>
-    <string name="whats_new_hero_sample_garden">Ĝardeno</string>
-    <string name="whats_new_hero_sample_folder">Sekurkopioj de kalendaroj</string>
-    <string name="whats_new_hero_now">nun</string>
+    <string name="whats_new_v860_body">Kunhavigu ligilon, kaj homoj petos tempon, kiam vi estas libera. Ni neniam vidas viajn eventojn. Venos en 2027.</string>
+    <string name="whats_new_v860_sample_heading">Rezervu tempon kun Kai</string>
+    <string name="booking_title">Lasu homojn rezervi tempon kun vi</string>
+    <string name="booking_join">Aliĝi al la atendolisto</string>
+    <string name="booking_card_body">KashCal Rezervado venos en 2027.</string>
 
     <!-- ==================== Sign-In Sheets ==================== -->
     <string name="signin_icloud_title">Konekti iCloud</string>
@@ -1400,10 +1377,8 @@
     <string name="contact_birthday">Naskidatreveno de %1$s</string>
     <string name="contact_anniversary_with_age">%2$s-a datreveno de %1$s</string>
     <string name="contact_anniversary">Datreveno de %1$s</string>
-    <string name="ordinal_suffix_st">%1$d-a</string>
-    <string name="ordinal_suffix_nd">%1$d-a</string>
-    <string name="ordinal_suffix_rd">%1$d-a</string>
-    <string name="ordinal_suffix_th">%1$d-a</string>
+    <string name="contact_leap_day_note">La dato estas %1$s. Ĝi aperas je %2$s, ĉar %3$s ne estas superjaro.</string>
+    <string name="contact_ordinal">{0}</string>
 
     <!-- ==================== i18n: Sync Banner / Snackbar ==================== -->
     <string name="sync_banner_syncing">Sinkronigante kalendarojn…</string>
@@ -1614,6 +1589,10 @@
     <string name="hub_section_make_it_yours">Personecigu</string>
     <string name="hub_section_own_your_calendar">Posedu vian kalendaron</string>
     <string name="hub_privacy_data_ownership">Kiel viaj datumoj restas viaj</string>
+    <string name="hub_more_from">Pliaj aplikaĵoj de %1$s</string>
+    <string name="more_apps_kashpass_detail">Via KeePass-trezorejo, en aplikaĵo sen aliro al Interreto</string>
+    <string name="more_apps_kashcake_detail">Memorigoj pri la naskiĝtagoj de viaj kontaktoj</string>
+    <string name="hub_booking_waitlist">Atendolisto por rezervado</string>
     <string name="hub_accounts_and_settings">Kontoj kaj agordoj</string>
 
     <!-- ==================== Share Availability ==================== -->

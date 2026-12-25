@@ -303,34 +303,11 @@
     <string name="whats_new_next">Toliau</string>
     <string name="whats_new_page_of">Puslapis %1$d iš %2$d</string>
     <string name="whats_new_find_it_in">Kur rasti</string>
-    <string name="whats_new_v598_title">Padėk išlaikyti Android atvirą</string>
-    <string name="whats_new_v598_body">Google keičia tai, kaip diegi programėles savo įrenginyje. Mums reikia tavo pagalbos.</string>
-    <string name="whats_new_v598_action_label">Apsilankyti keepandroidopen.org</string>
-    <string name="whats_new_v732_title">Nuolatinė padėka</string>
-    <string name="whats_new_v732_body">Ši versija skirta KashCal rėmėjams. Mažas indėlis su didele nuolatine grąža.</string>
-    <string name="whats_new_v732_caption">Dar nesi mūsų rėmėjas?</string>
-    <string name="whats_new_v732_action_label">Įtrauk mus į savo planus</string>
-    <string name="whats_new_v772_icon_title">Tavo piktograma žino datą</string>
-    <string name="whats_new_v772_icon_body">Pasirink piktogramą „Šiandienos data“, ir KashCal pagrindiniame ekrane rodys mėnesio dieną. Kas naktį ji pasikeičia savaime.</string>
-    <string name="whats_new_v772_changes_title">Pažiūrėk, kas pasikeitė</string>
-    <string name="whats_new_v772_changes_body">Nauji, redaguoti ir pašalinti įvykiai iš tavo iCloud ir CalDAV kalendorių 7 dienas kaupiami skiltyje „Naujausi pakeitimai“. Bakstelėk įvykį, kad jį atidarytum.</string>
-    <string name="whats_new_v772_notifications_body">Gauk pranešimą, kai foninis sinchronizavimas randa tavo iCloud ar CalDAV įvykių pakeitimų. Funkcija išjungta, kol jos neįjungsi.</string>
-    <string name="whats_new_v803_offline_title">Kalendoriai, kurie lieka telefone</string>
-    <string name="whats_new_v803_offline_body">Kai kuriems planams ne vieta serveryje. Sukurk jiems atskirus kalendorius be ryšio, kiek tik nori.</string>
-    <string name="whats_new_v803_backup_title">Atsarginės kopijos, apie kurias gali pamiršti</string>
-    <string name="whats_new_v803_backup_body">Vieną kartą pasirink aplanką, ir KashCal ten laikys naujausią tavo kalendorių be ryšio kopiją.</string>
-    <string name="whats_new_v803_print_title">Tavo savaitė popieriuje</string>
-    <string name="whats_new_v803_print_body">Atspausdink savaitę, kurią matai ekrane. O ant kurio šaldytuvo ją pakabinti, spręsti tau.</string>
-    <string name="whats_new_hero_sample_lunch">Komandos pietūs</string>
-    <string name="whats_new_hero_sample_review">Dizaino peržiūra</string>
-    <string name="whats_new_hero_sample_book_club">Knygų klubas</string>
-    <string name="whats_new_hero_sample_dentist">Odontologas</string>
-    <string name="whats_new_hero_sample_yoga">Joga</string>
-    <string name="whats_new_hero_sample_calendar">Darbas</string>
-    <string name="whats_new_hero_sample_family">Šeima</string>
-    <string name="whats_new_hero_sample_garden">Sodas</string>
-    <string name="whats_new_hero_sample_folder">Kalendorių atsarginės kopijos</string>
-    <string name="whats_new_hero_now">dabar</string>
+    <string name="whats_new_v860_body">Bendrink nuorodą, ir žmonės paprašys susitikimo tavo laisvu metu. Mes niekada nematome tavo įvykių. Pasirodys 2027 m.</string>
+    <string name="whats_new_v860_sample_heading">Rezervuok laiką su Kai</string>
+    <string name="booking_title">Leisk žmonėms rezervuoti laiką su tavimi</string>
+    <string name="booking_join">Įsirašyti į laukiančiųjų sąrašą</string>
+    <string name="booking_card_body">KashCal laiko rezervavimas pasirodys 2027 m.</string>
 
     <!-- ==================== Sign-In Sheets ==================== -->
     <string name="signin_icloud_title">Prijungti iCloud</string>
@@ -1542,10 +1519,8 @@
     <string name="contact_birthday">%1$s — gimtadienis</string>
     <string name="contact_anniversary_with_age">%1$s — %2$s metinės</string>
     <string name="contact_anniversary">%1$s — metinės</string>
-    <string name="ordinal_suffix_st">%1$d-as</string>
-    <string name="ordinal_suffix_nd">%1$d-as</string>
-    <string name="ordinal_suffix_rd">%1$d-ias</string>
-    <string name="ordinal_suffix_th">%1$d-as</string>
+    <string name="contact_leap_day_note">Tikroji data – %1$s, bet %3$s m. nėra keliamieji, todėl rodoma %2$s</string>
+    <string name="contact_ordinal">{0, selectordinal, =3{#-ias} =23{#-ias} =33{#-ias} =43{#-ias} =53{#-ias} =63{#-ias} =73{#-ias} =83{#-ias} =93{#-ias} =103{#-ias} =123{#-ias} =133{#-ias} =143{#-ias} other{#-as}}</string>
 
     <!-- ==================== i18n: Sync Banner / Snackbar ==================== -->
     <string name="sync_banner_syncing">Sinchronizuojami kalendoriai…</string>
@@ -1774,6 +1749,10 @@
     <string name="hub_section_make_it_yours">Pritaikyk sau</string>
     <string name="hub_section_own_your_calendar">Tavo kalendorius</string>
     <string name="hub_privacy_data_ownership">Kaip tavo duomenys lieka tavo</string>
+    <string name="hub_more_from">Daugiau „%1$s“ programėlių</string>
+    <string name="more_apps_kashpass_detail">Tavo KeePass saugykla programėlėje be interneto prieigos</string>
+    <string name="more_apps_kashcake_detail">Tavo kontaktų gimtadienių priminimai</string>
+    <string name="hub_booking_waitlist">Rezervavimas: laukiančiųjų sąrašas</string>
     <string name="hub_accounts_and_settings">Paskyros ir nustatymai</string>
 
     <!-- ==================== Share Availability ==================== -->

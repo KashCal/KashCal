@@ -12,6 +12,8 @@ data class ShareAvailabilityUiState(
     val previewText: String = "",
     val isShareEnabled: Boolean = false,
     val isLoading: Boolean = true,
+    /** Whether the booking card shows. False until the saved choice is read, so it can't flash. */
+    val showBookingCard: Boolean = false,
     /**
      * App time-format preference (`system`, `12h` or `24h`).
      * [org.onekash.kashcal.util.DateTimeUtils.isUse24Hour] combines it with the device's 24h

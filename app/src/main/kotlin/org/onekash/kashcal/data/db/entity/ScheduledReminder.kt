@@ -14,7 +14,8 @@ import androidx.room3.PrimaryKey
  * each alarm fired. A recurring event's one config yields a row per occurrence.
  *
  * The notification's event data is copied in, so the alarm receiver builds the notification
- * from this row; it still checks that the event and occurrence are live before posting.
+ * from this row; it still checks that the event and occurrence are live before posting, and
+ * reads the event for its meeting link and a contact birthday's or anniversary's full title.
  */
 @Entity(
     tableName = "scheduled_reminders",
@@ -65,9 +66,12 @@ data class ScheduledReminder(
     val snoozeCount: Int = 0,
 
     // ========== Event data copied for the notification ==========
-    // The alarm receiver runs with limited time and builds the notification from these
+    // The alarm receiver runs with limited time; these are enough to build the notification
 
-    /** Event title, the notification title. */
+    /**
+     * Event title. The notification shows it, except that a contact birthday or anniversary shows
+     * its full title when the event can be read; this is then only the contact's name.
+     */
     @ColumnInfo(name = "event_title")
     val eventTitle: String,
 

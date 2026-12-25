@@ -5,12 +5,16 @@ import androidx.datastore.preferences.core.PreferenceDataStoreFactory
 import androidx.test.core.app.ApplicationProvider
 import io.mockk.coEvery
 import io.mockk.coVerify
+import io.mockk.every
 import io.mockk.mockk
+import io.mockk.spyk
+import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.cancel
+import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.test.StandardTestDispatcher
 import kotlinx.coroutines.test.advanceUntilIdle
 import kotlinx.coroutines.test.resetMain
@@ -34,14 +38,15 @@ import org.onekash.kashcal.domain.insights.SimpleOccurrence
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
 import java.io.File
+import java.io.IOException
 import java.time.LocalDate
 import java.time.ZoneId
 import java.util.Locale
 
 /**
  * Tests [ShareAvailabilityViewModel] through its public surface: loading persisted settings, the
- * preview and share text, and the days, work-hours and all-day handlers. No test calls
- * [FreeBlockFinder] or [AvailabilityFormatter] directly.
+ * preview and share text, the days, work-hours and all-day handlers, and the booking card. No test
+ * calls [FreeBlockFinder] or [AvailabilityFormatter] directly.
  *
  * Uses a real file-backed DataStore, a real FreeBlockFinder and AvailabilityFormatter, and a
  * mocked [InsightsRepository] that feeds canned occurrences into the recompute.
@@ -266,5 +271,67 @@ class ShareAvailabilityViewModelTest {
         advanceUntilIdle()
 
         assertTrue(vm.uiState.value.includeAllDay)
+    }
+
+    // ========== Booking card ==========
+
+    @Test
+    fun `the booking card shows only once the saved choice is read`() = runTest(testDispatcher) {
+        val vm = createViewModel()
+        assertFalse(vm.uiState.value.showBookingCard)
+
+        advanceUntilIdle()
+        assertTrue(vm.uiState.value.showBookingCard)
+    }
+
+    @Test
+    fun `a dismissed booking card stays away after a refresh and in a new ViewModel`() = runTest(testDispatcher) {
+        val vm = createViewModel()
+        advanceUntilIdle()
+
+        vm.dismissBookingCard()
+        assertFalse("hidden at once", vm.uiState.value.showBookingCard)
+        advanceUntilIdle()
+        vm.refresh()
+        advanceUntilIdle()
+        assertFalse(vm.uiState.value.showBookingCard)
+
+        val next = createViewModel()
+        advanceUntilIdle()
+        assertFalse(next.uiState.value.showBookingCard)
+    }
+
+    @Test
+    fun `dismissing the booking card during a refresh keeps it away`() = runTest(testDispatcher) {
+        val savedChoiceRead = CompletableDeferred<Unit>()
+        dataStore = spyk(dataStore)
+        val vm = createViewModel()
+        advanceUntilIdle()
+        // The refresh reads "not dismissed" and reports it only after the user has dismissed.
+        every { dataStore.bookingCardDismissed } returns flow {
+            savedChoiceRead.await()
+            emit(false)
+        }
+
+        vm.refresh()
+        advanceUntilIdle()
+        vm.dismissBookingCard()
+        savedChoiceRead.complete(Unit)
+        advanceUntilIdle()
+
+        assertFalse(vm.uiState.value.showBookingCard)
+    }
+
+    @Test
+    fun `the booking card goes away even when the choice can't be saved`() = runTest(testDispatcher) {
+        dataStore = spyk(dataStore)
+        coEvery { dataStore.setBookingCardDismissed(any()) } throws IOException("disk full")
+        val vm = createViewModel()
+        advanceUntilIdle()
+
+        vm.dismissBookingCard()
+        advanceUntilIdle()
+
+        assertFalse(vm.uiState.value.showBookingCard)
     }
 }

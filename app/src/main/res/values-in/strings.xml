@@ -300,34 +300,11 @@
     <string name="whats_new_next">Berikutnya</string>
     <string name="whats_new_page_of">Halaman %1$d dari %2$d</string>
     <string name="whats_new_find_it_in">Temukan di</string>
-    <string name="whats_new_v598_title">Bantu Android tetap terbuka</string>
-    <string name="whats_new_v598_body">Google sedang mengubah cara Anda memasang aplikasi di perangkat. Kami butuh bantuan Anda.</string>
-    <string name="whats_new_v598_action_label">Kunjungi keepandroidopen.org</string>
-    <string name="whats_new_v732_title">Terima kasih yang abadi</string>
-    <string name="whats_new_v732_body">Rilis ini kami persembahkan untuk para pendukung KashCal. Kontribusi kecil dengan manfaat besar yang terus berlanjut.</string>
-    <string name="whats_new_v732_caption">Belum jadi pendukung?</string>
-    <string name="whats_new_v732_action_label">Tambahkan kami ke rencana Anda</string>
-    <string name="whats_new_v772_icon_title">Ikon Anda tahu tanggalnya</string>
-    <string name="whats_new_v772_icon_body">Pilih ikon Tanggal hari ini dan KashCal menampilkan tanggal di layar utama Anda. Ikon berganti sendiri setiap malam.</string>
-    <string name="whats_new_v772_changes_title">Lihat apa yang berubah</string>
-    <string name="whats_new_v772_changes_body">Acara baru, diedit, dan dihapus dari kalender iCloud dan CalDAV Anda terkumpul di Perubahan terbaru selama 7 hari. Ketuk salah satunya untuk membukanya.</string>
-    <string name="whats_new_v772_notifications_body">Dapatkan notifikasi saat sinkronisasi latar belakang menemukan perubahan pada acara iCloud atau CalDAV Anda. Fitur ini tetap nonaktif sampai Anda menyalakannya.</string>
-    <string name="whats_new_v803_offline_title">Kalender yang betah di ponsel</string>
-    <string name="whats_new_v803_offline_body">Ada rencana yang tidak perlu disimpan di server. Beri mereka kalender offline sendiri, sebanyak yang Anda mau.</string>
-    <string name="whats_new_v803_backup_title">Pencadangan yang bisa Anda lupakan</string>
-    <string name="whats_new_v803_backup_body">Pilih folder sekali, dan KashCal menyimpan salinan terbaru kalender offline Anda di sana.</string>
-    <string name="whats_new_v803_print_title">Minggu Anda, di atas kertas</string>
-    <string name="whats_new_v803_print_body">Cetak minggu yang sedang Anda lihat. Mau ditempel di kulkas yang mana, terserah Anda.</string>
-    <string name="whats_new_hero_sample_lunch">Makan siang tim</string>
-    <string name="whats_new_hero_sample_review">Tinjauan desain</string>
-    <string name="whats_new_hero_sample_book_club">Klub buku</string>
-    <string name="whats_new_hero_sample_dentist">Dokter gigi</string>
-    <string name="whats_new_hero_sample_yoga">Yoga</string>
-    <string name="whats_new_hero_sample_calendar">Kerja</string>
-    <string name="whats_new_hero_sample_family">Keluarga</string>
-    <string name="whats_new_hero_sample_garden">Kebun</string>
-    <string name="whats_new_hero_sample_folder">Cadangan kalender</string>
-    <string name="whats_new_hero_now">sekarang</string>
+    <string name="whats_new_v860_body">Bagikan tautan, lalu orang meminta waktu saat Anda luang. Kami tidak pernah melihat acara Anda. Hadir pada 2027.</string>
+    <string name="whats_new_v860_sample_heading">Buat janji dengan Kai</string>
+    <string name="booking_title">Biarkan orang membuat janji dengan Anda</string>
+    <string name="booking_join">Gabung daftar tunggu</string>
+    <string name="booking_card_body">KashCal Janji Temu hadir pada 2027.</string>
 
     <!-- ==================== Sign-In Sheets ==================== -->
     <string name="signin_icloud_title">Hubungkan iCloud</string>
@@ -1329,10 +1306,8 @@
     <string name="contact_birthday">Ulang Tahun %1$s</string>
     <string name="contact_anniversary_with_age">Hari Jadi ke-%2$s %1$s</string>
     <string name="contact_anniversary">Hari Jadi %1$s</string>
-    <string name="ordinal_suffix_st">ke-%1$d</string>
-    <string name="ordinal_suffix_nd">ke-%1$d</string>
-    <string name="ordinal_suffix_rd">ke-%1$d</string>
-    <string name="ordinal_suffix_th">ke-%1$d</string>
+    <string name="contact_leap_day_note">Tanggalnya %1$s. Ditampilkan pada %2$s karena %3$s bukan tahun kabisat.</string>
+    <string name="contact_ordinal">{0}</string>
 
     <!-- ==================== i18n: Sync Banner / Snackbar ==================== -->
     <string name="sync_banner_syncing">Menyinkronkan kalender…</string>
@@ -1534,6 +1509,10 @@
     <string name="hub_section_make_it_yours">Jadikan milikmu</string>
     <string name="hub_section_own_your_calendar">Miliki kalender Anda</string>
     <string name="hub_privacy_data_ownership">Bagaimana data Anda tetap milik Anda</string>
+    <string name="hub_more_from">Aplikasi lain dari %1$s</string>
+    <string name="more_apps_kashpass_detail">Brankas KeePass Anda, dalam aplikasi tanpa akses internet</string>
+    <string name="more_apps_kashcake_detail">Pengingat ulang tahun kontak Anda</string>
+    <string name="hub_booking_waitlist">Daftar tunggu Janji Temu</string>
     <string name="hub_accounts_and_settings">Akun &amp; Setelan</string>
 
     <!-- ==================== Share Availability ==================== -->

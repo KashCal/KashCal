@@ -300,34 +300,11 @@
     <string name="whats_new_next">Tiếp</string>
     <string name="whats_new_page_of">Trang %1$d trên %2$d</string>
     <string name="whats_new_find_it_in">Tìm ở</string>
-    <string name="whats_new_v598_title">Hãy giúp giữ Android luôn mở</string>
-    <string name="whats_new_v598_body">Google đang thay đổi cách bạn cài đặt ứng dụng trên thiết bị của mình. Chúng tôi cần sự giúp đỡ của bạn.</string>
-    <string name="whats_new_v598_action_label">Truy cập keepandroidopen.org</string>
-    <string name="whats_new_v732_title">Lời cảm ơn bền lâu</string>
-    <string name="whats_new_v732_body">Bản cập nhật này xin dành tặng những người ủng hộ KashCal. Một đóng góp nhỏ mang lại lợi ích lớn lâu dài.</string>
-    <string name="whats_new_v732_caption">Bạn chưa phải là người ủng hộ?</string>
-    <string name="whats_new_v732_action_label">Thêm chúng tôi vào kế hoạch</string>
-    <string name="whats_new_v772_icon_title">Biểu tượng biết hôm nay ngày mấy</string>
-    <string name="whats_new_v772_icon_body">Chọn biểu tượng Ngày hôm nay và KashCal sẽ hiển thị ngày trong tháng trên màn hình chính. Biểu tượng tự đổi sang ngày mới mỗi đêm.</string>
-    <string name="whats_new_v772_changes_title">Xem những gì đã thay đổi</string>
-    <string name="whats_new_v772_changes_body">Các sự kiện mới, đã sửa và đã xóa từ lịch iCloud và CalDAV của bạn được gom vào Thay đổi gần đây trong 7 ngày. Nhấn vào một mục để mở.</string>
-    <string name="whats_new_v772_notifications_body">Nhận thông báo khi đồng bộ chạy nền phát hiện thay đổi trong sự kiện iCloud hoặc CalDAV của bạn. Tính năng này tắt cho đến khi bạn bật lên.</string>
-    <string name="whats_new_v803_offline_title">Lịch chỉ ở trong máy</string>
-    <string name="whats_new_v803_offline_body">Có những kế hoạch không cần đưa lên máy chủ. Hãy tạo lịch ngoại tuyến riêng cho chúng, bao nhiêu tùy bạn.</string>
-    <string name="whats_new_v803_backup_title">Sao lưu mà không cần bận tâm</string>
-    <string name="whats_new_v803_backup_body">Chỉ cần chọn thư mục một lần, KashCal sẽ luôn lưu bản sao mới nhất của lịch ngoại tuyến vào đó.</string>
-    <string name="whats_new_v803_print_title">Tuần của bạn trên giấy</string>
-    <string name="whats_new_v803_print_body">In tuần bạn đang xem. Dán lên tủ lạnh nào là tùy bạn.</string>
-    <string name="whats_new_hero_sample_lunch">Ăn trưa cùng nhóm</string>
-    <string name="whats_new_hero_sample_review">Họp duyệt thiết kế</string>
-    <string name="whats_new_hero_sample_book_club">Câu lạc bộ sách</string>
-    <string name="whats_new_hero_sample_dentist">Nha sĩ</string>
-    <string name="whats_new_hero_sample_yoga">Yoga</string>
-    <string name="whats_new_hero_sample_calendar">Công việc</string>
-    <string name="whats_new_hero_sample_family">Gia đình</string>
-    <string name="whats_new_hero_sample_garden">Làm vườn</string>
-    <string name="whats_new_hero_sample_folder">Bản sao lưu lịch</string>
-    <string name="whats_new_hero_now">bây giờ</string>
+    <string name="whats_new_v860_body">Chia sẻ một liên kết để người khác xin đặt lịch hẹn vào lúc bạn rảnh. Chúng tôi không bao giờ thấy sự kiện của bạn. Ra mắt năm 2027.</string>
+    <string name="whats_new_v860_sample_heading">Đặt lịch hẹn với Kai</string>
+    <string name="booking_title">Để người khác đặt lịch hẹn với bạn</string>
+    <string name="booking_join">Tham gia danh sách chờ</string>
+    <string name="booking_card_body">Tính năng đặt lịch hẹn của KashCal sẽ ra mắt năm 2027.</string>
 
     <!-- ==================== Sign-In Sheets ==================== -->
     <string name="signin_icloud_title">Kết nối iCloud</string>
@@ -1329,10 +1306,8 @@
     <string name="contact_birthday">Sinh nhật của %1$s</string>
     <string name="contact_anniversary_with_age">Kỷ niệm thứ %2$s của %1$s</string>
     <string name="contact_anniversary">Ngày kỷ niệm của %1$s</string>
-    <string name="ordinal_suffix_st">thứ %1$d</string>
-    <string name="ordinal_suffix_nd">thứ %1$d</string>
-    <string name="ordinal_suffix_rd">thứ %1$d</string>
-    <string name="ordinal_suffix_th">thứ %1$d</string>
+    <string name="contact_leap_day_note">Ngày gốc là %1$s. Hiển thị vào %2$s vì năm %3$s không phải năm nhuận.</string>
+    <string name="contact_ordinal">{0}</string>
 
     <!-- ==================== i18n: Sync Banner / Snackbar ==================== -->
     <string name="sync_banner_syncing">Đang đồng bộ lịch…</string>
@@ -1533,6 +1508,10 @@
     <string name="hub_section_make_it_yours">Cá nhân hóa</string>
     <string name="hub_section_own_your_calendar">Lịch của bạn</string>
     <string name="hub_privacy_data_ownership">Cách dữ liệu của bạn luôn thuộc về bạn</string>
+    <string name="hub_more_from">Ứng dụng khác của %1$s</string>
+    <string name="more_apps_kashpass_detail">Mở kho mật khẩu KeePass của bạn, ứng dụng không có quyền truy cập internet</string>
+    <string name="more_apps_kashcake_detail">Nhắc nhở sinh nhật của người trong danh bạ</string>
+    <string name="hub_booking_waitlist">Danh sách chờ tính năng đặt lịch hẹn</string>
     <string name="hub_accounts_and_settings">Tài khoản và cài đặt</string>
 
     <!-- ==================== Share Availability ==================== -->

@@ -17,6 +17,13 @@ object RecurrenceRule : ParseRule {
 
     private val ORDINAL_SUFFIX = Regex("""\d(st|nd|rd|th)$""")
 
+    // A monthly rule with no day yet; group 1 is the interval, empty for every month.
+    private val PLAIN_MONTHLY = Regex("""FREQ=MONTHLY(?:;INTERVAL=(\d+))?""")
+
+    // Keywords that can follow "on the 1st" without changing which day it names.
+    private val AFTER_MONTH_DAY =
+        setOf("AT", "FOR", "FROM", "UNTIL", "IN", "QUARTER_PAST", "HALF_PAST", "QUARTER_TO")
+
     private val PLURAL_WEEKDAYS: Map<String, Set<DayOfWeek>> = mapOf(
         "mondays" to setOf(DayOfWeek.MONDAY),
         "tuesdays" to setOf(DayOfWeek.TUESDAY),
@@ -106,7 +113,60 @@ object RecurrenceRule : ParseRule {
         }
 
         if (found && context.rrule != null) {
+            parseDayAfterMonth(tokens, context)
             parseEndCondition(tokens, context)
+        }
+    }
+
+    /**
+     * Reads "on [the] <ordinal>" right after a plain monthly phrase ("every month on the 1st",
+     * "monthly on the 15th") as the rule's BYMONTHDAY, starting on the first month on or after
+     * the reference that has the day. The ordinal stays unclaimed when [endsMonthDay] says it
+     * may belong to a longer phrase ("on the 2nd floor", "1st and 15th", "1st monday").
+     */
+    private fun parseDayAfterMonth(tokens: List<Token>, context: ParseContext) {
+        val monthly = PLAIN_MONTHLY.matchEntire(context.rrule ?: return) ?: return
+        val interval = monthly.groupValues[1].toIntOrNull() ?: 1
+        val monthIndex = tokens.indices.lastOrNull {
+            context.isConsumed(it) && (tokens[it].value == ChronoUnit.MONTHS || tokens[it].value == "MONTHLY")
+        } ?: return
+
+        fun isKeyword(index: Int, value: String) =
+            tokens.getOrNull(index)?.let { it.type == TokenType.KEYWORD && it.value == value } == true
+        val onIndex = monthIndex + 1
+        if (!isKeyword(onIndex, "ON")) return
+        val dayIndex = if (isKeyword(onIndex + 1, "THE")) onIndex + 2 else onIndex + 1
+        val phrase = (onIndex..dayIndex).toList()
+        if (phrase.any(context::isConsumed)) return
+        val dayToken = tokens.getOrNull(dayIndex) ?: return
+        if (dayToken.type != TokenType.NUMBER || !ORDINAL_SUFFIX.containsMatchIn(dayToken.text)) return
+        val day = (dayToken.value as? Int)?.takeIf { it in 1..31 } ?: return
+
+        // A later ordinal can be a second day ("the 1st at 9am and the 15th").
+        val laterOrdinal = tokens.drop(dayIndex + 1)
+            .any { it.type == TokenType.NUMBER && ORDINAL_SUFFIX.containsMatchIn(it.text) }
+        if (laterOrdinal || !endsMonthDay(tokens, dayIndex + 1)) return
+
+        context.rrule = RruleBuilder.monthly(interval, day)
+        context.weekdayDate = firstDayOfMonthOnOrAfter(context.reference.toLocalDate(), day)
+        context.dateSet = true
+        context.consume(phrase)
+    }
+
+    /**
+     * Returns whether the token at [index], right after a day of the month, leaves that day
+     * complete: the end of the text, "all day", a word or number that starts a time, a length, a
+     * count, an end or a place. Any other word may belong to the ordinal ("2nd floor").
+     */
+    private fun endsMonthDay(tokens: List<Token>, index: Int): Boolean {
+        val token = tokens.getOrNull(index) ?: return true
+        return when (token.type) {
+            TokenType.TIME, TokenType.TIME_RANGE, TokenType.TIME_KEYWORD, TokenType.DURATION -> true
+            TokenType.DATE_KEYWORD -> token.value == "ALL_DAY"
+            TokenType.KEYWORD -> token.value in AFTER_MONTH_DAY
+            TokenType.NUMBER -> tokens.getOrNull(index + 1)
+                ?.let { it.type == TokenType.MERIDIEM || it.value == "TIMES" } == true
+            else -> false
         }
     }
 

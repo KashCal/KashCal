@@ -300,34 +300,11 @@
     <string name="whats_new_next">下一步</string>
     <string name="whats_new_page_of">第 %1$d 页，共 %2$d 页</string>
     <string name="whats_new_find_it_in">位置</string>
-    <string name="whats_new_v598_title">帮助保持 Android 开放</string>
-    <string name="whats_new_v598_body">Google 正在改变你在设备上安装应用的方式。我们需要你的帮助。</string>
-    <string name="whats_new_v598_action_label">访问 keepandroidopen.org</string>
-    <string name="whats_new_v732_title">长久的感谢</string>
-    <string name="whats_new_v732_body">本次更新献给开序历的支持者。小小的付出，却能带来长久的回报。</string>
-    <string name="whats_new_v732_caption">还不是支持者吗？</string>
-    <string name="whats_new_v732_action_label">加入你的计划</string>
-    <string name="whats_new_v772_icon_title">你的图标知道今天几号</string>
-    <string name="whats_new_v772_icon_body">选择“今天的日期”图标后，开序历会在主屏幕上显示今天是几号，每晚自动换成新的日期。</string>
-    <string name="whats_new_v772_changes_title">看看有哪些更改</string>
-    <string name="whats_new_v772_changes_body">你的 iCloud 和 CalDAV 日历中新建、编辑和删除的事件会在“最近更改”中保留 7 天。点按即可打开。</string>
-    <string name="whats_new_v772_notifications_body">后台同步发现你的 iCloud 或 CalDAV 事件有变更时，向你发送通知。此功能默认关闭，需手动开启。</string>
-    <string name="whats_new_v803_offline_title">只留在手机里的日历</string>
-    <string name="whats_new_v803_offline_body">有些安排不必放到服务器上。为它们建立专属的离线日历吧，想建几个都行。</string>
-    <string name="whats_new_v803_backup_title">设好就不用管的备份</string>
-    <string name="whats_new_v803_backup_body">只需选一次文件夹，开序历就会在那里保存离线日历的最新副本。</string>
-    <string name="whats_new_v803_print_title">纸上的一周</string>
-    <string name="whats_new_v803_print_body">打印你正在查看的这一周。至于贴在哪台冰箱上，你说了算。</string>
-    <string name="whats_new_hero_sample_lunch">团队午餐</string>
-    <string name="whats_new_hero_sample_review">设计评审</string>
-    <string name="whats_new_hero_sample_book_club">读书会</string>
-    <string name="whats_new_hero_sample_dentist">看牙医</string>
-    <string name="whats_new_hero_sample_yoga">瑜伽</string>
-    <string name="whats_new_hero_sample_calendar">工作</string>
-    <string name="whats_new_hero_sample_family">家庭</string>
-    <string name="whats_new_hero_sample_garden">花园</string>
-    <string name="whats_new_hero_sample_folder">日历备份</string>
-    <string name="whats_new_hero_now">现在</string>
+    <string name="whats_new_v860_body">分享一个链接，对方就能在你的空闲时间里申请预约。我们绝不会看到你的事件。2027 年推出。</string>
+    <string name="whats_new_v860_sample_heading">预约 Kai 的时间</string>
+    <string name="booking_title">让别人预约你的时间</string>
+    <string name="booking_join">加入等候名单</string>
+    <string name="booking_card_body">开序历预约功能将于 2027 年推出。</string>
 
     <!-- ==================== Sign-In Sheets ==================== -->
     <string name="signin_icloud_title">连接 iCloud</string>
@@ -1329,10 +1306,8 @@
     <string name="contact_birthday">%1$s的生日</string>
     <string name="contact_anniversary_with_age">%1$s的第%2$s周年纪念日</string>
     <string name="contact_anniversary">%1$s的纪念日</string>
-    <string name="ordinal_suffix_st">第%1$d</string>
-    <string name="ordinal_suffix_nd">第%1$d</string>
-    <string name="ordinal_suffix_rd">第%1$d</string>
-    <string name="ordinal_suffix_th">第%1$d</string>
+    <string name="contact_leap_day_note">日期是%1$s。%3$s年不是闰年，因此显示在%2$s。</string>
+    <string name="contact_ordinal">{0}</string>
 
     <!-- ==================== i18n: Sync Banner / Snackbar ==================== -->
     <string name="sync_banner_syncing">正在同步日历…</string>
@@ -1533,6 +1508,10 @@
     <string name="hub_section_make_it_yours">个性化设置</string>
     <string name="hub_section_own_your_calendar">掌控你的日历</string>
     <string name="hub_privacy_data_ownership">你的数据如何始终归你所有</string>
+    <string name="hub_more_from">%1$s 的更多应用</string>
+    <string name="more_apps_kashpass_detail">打开你的 KeePass 密码库，应用本身无联网权限</string>
+    <string name="more_apps_kashcake_detail">提醒你手机联系人的生日</string>
+    <string name="hub_booking_waitlist">预约功能等候名单</string>
     <string name="hub_accounts_and_settings">帐户与设置</string>
 
     <!-- ==================== Share Availability ==================== -->

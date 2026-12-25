@@ -133,7 +133,8 @@ abstract class BaseContactEventRepository(
 
     /**
      * Syncs the calendar's events from the phone's contacts: inserts new ones, updates changed
-     * ones and deletes events whose contact is gone or whose date changed or is gone.
+     * ones and deletes events whose contact is gone, whose date changed or is gone, or that
+     * repeat another event's contact and date.
      *
      * Returns [ContactEventSyncResult.Error] when the calendar isn't created, the contacts
      * permission is denied, or anything else throws; it doesn't throw.
@@ -154,8 +155,10 @@ abstract class BaseContactEventRepository(
             Log.d(tag, "Found ${contactEvents.size} contacts with ${eventType.name.lowercase()}s")
 
             val existingEvents = eventsDao.getAllMasterEventsForCalendar(calendarId)
+            // Two events with one key are one birthday: the oldest is kept.
             val existingByCaldavUrl = existingEvents
                 .filter { it.caldavUrl != null }
+                .sortedByDescending { it.id }
                 .associateBy { it.caldavUrl!! }
 
             var added = 0
@@ -171,13 +174,13 @@ abstract class BaseContactEventRepository(
             val oneYearAgo = now - (365L * 24 * 60 * 60 * 1000)
             val twoYearsAhead = now + (2L * 365 * 24 * 60 * 60 * 1000)
 
-            val processedCaldavUrls = mutableSetOf<String>()
+            val keptIds = mutableSetOf<Long>()
             for (contact in contactEvents) {
                 val caldavUrl = eventType.getCaldavUrl(contact.lookupKey, contact.date.month, contact.date.day)
-                processedCaldavUrls.add(caldavUrl)
 
                 val existingEvent = existingByCaldavUrl[caldavUrl]
                 if (existingEvent != null) {
+                    keptIds.add(existingEvent.id)
                     // A DTSTART that differs from [ContactEventUtils.getStartTimestamp] is
                     // rewritten, which repairs events stored with a later start year.
                     val expectedStartTs = ContactEventUtils.getStartTimestamp(contact.date.month, contact.date.day, contact.date.year)
@@ -186,10 +189,12 @@ abstract class BaseContactEventRepository(
                     val needsUpdate = existingEvent.title != contact.displayName ||
                             ContactEventUtils.decodeEventYear(existingEvent.description) != contact.date.year ||
                             existingEvent.reminders != expectedReminders ||
-                            startTsNeedsMigration
+                            existingEvent.rrule != ContactEventUtils.yearlyRuleFor(contact.date.month, contact.date.day) ||
+                            startTsNeedsMigration ||
+                            existingEvent.uid.isBlank()
 
                     if (needsUpdate) {
-                        val updatedEvent = createEvent(contact, calendarId, existingEvent.id, reminderMinutes)
+                        val updatedEvent = createEvent(contact, calendarId, existingEvent, reminderMinutes)
                         eventsDao.update(updatedEvent)
                         occurrenceGenerator.regenerateOccurrences(updatedEvent)
                         scheduleRemindersForEvent(updatedEvent, calendar.color, isModified = true)
@@ -208,13 +213,14 @@ abstract class BaseContactEventRepository(
                 }
             }
 
-            // An event whose contact is gone, or whose date on that contact changed or is gone.
-            for ((caldavUrl, event) in existingByCaldavUrl) {
-                if (caldavUrl !in processedCaldavUrls) {
+            // An event whose contact is gone, whose date on that contact changed or is gone, or
+            // that repeats another event's key.
+            for (event in existingEvents) {
+                if (event.caldavUrl != null && event.id !in keptIds) {
                     reminderScheduler.cancelRemindersForEvent(event.id)
                     eventsDao.deleteById(event.id)
                     deleted++
-                    Log.d(tag, "Deleted orphaned ${eventType.name.lowercase()}: ${event.title}")
+                    Log.d(tag, "Deleted ${eventType.name.lowercase()}: ${event.title}")
                 }
             }
 
@@ -236,6 +242,10 @@ abstract class BaseContactEventRepository(
      * Reads this type's Event rows from the Contacts Provider, sorted by display name. Rows
      * without a lookup key or name, or with a date [ContactEventUtils.parseContactDate] rejects,
      * are skipped.
+     *
+     * The parts of a linked contact share its lookup key and can each hold the date, one without
+     * its year. Rows of one key and day are one entry, with the earliest year any of them has:
+     * that choice doesn't depend on the order of the rows.
      */
     private fun readEventsFromContacts(): List<ContactEventEntry> {
         val entries = mutableListOf<ContactEventEntry>()
@@ -285,20 +295,25 @@ abstract class BaseContactEventRepository(
             cursor?.close()
         }
 
-        return entries
+        return entries.groupBy { Triple(it.lookupKey, it.date.month, it.date.day) }.values.map { rows ->
+            val first = rows.first()
+            first.copy(date = first.date.copy(year = rows.mapNotNull { it.date.year }.minOrNull()))
+        }
     }
 
     /**
      * Builds the yearly all-day event for [contact]; the year, if known, is encoded in the
      * description.
      *
-     * @param existingId the event to update, or 0 for a new event (only a new event gets a UID)
+     * @param existing the event to update, or null for a new one. The update writes the whole row,
+     *   so it keeps [existing]'s UID: the database refuses a second event with the same UID in one
+     *   calendar, blank ones included. A row stored without a UID gets one.
      * @param reminderMinutes the reminder setting; [KashCalDataStore.REMINDER_OFF] for none
      */
     private fun createEvent(
         contact: ContactEventEntry,
         calendarId: Long,
-        existingId: Long = 0,
+        existing: Event? = null,
         reminderMinutes: Int = KashCalDataStore.REMINDER_OFF
     ): Event {
         val date = contact.date
@@ -312,8 +327,8 @@ abstract class BaseContactEventRepository(
         }
 
         return Event(
-            id = existingId,
-            uid = if (existingId == 0L) "${UUID.randomUUID()}${eventType.uidSuffix}" else "",
+            id = existing?.id ?: 0,
+            uid = existing?.uid?.ifBlank { null } ?: "${UUID.randomUUID()}${eventType.uidSuffix}",
             calendarId = calendarId,
             title = contact.displayName,
             description = ContactEventUtils.encodeEventYear(date.year),
@@ -321,7 +336,7 @@ abstract class BaseContactEventRepository(
             endTs = endTs,
             timezone = "UTC",
             isAllDay = true,
-            rrule = ContactEventUtils.YEARLY_RRULE,
+            rrule = ContactEventUtils.yearlyRuleFor(date.month, date.day),
             caldavUrl = eventType.getCaldavUrl(contact.lookupKey, date.month, date.day),
             syncStatus = SyncStatus.SYNCED, // Read-only, no push needed
             dtstamp = System.currentTimeMillis(),

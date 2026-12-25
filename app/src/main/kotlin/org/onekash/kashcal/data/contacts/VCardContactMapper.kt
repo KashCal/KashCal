@@ -247,10 +247,11 @@ object VCardContactMapper {
      */
     private fun eventRow(date: ContactDate?, type: Int): ContentValues? {
         date ?: return null
-        // A full date serializes as ISO yyyy-MM-dd. Otherwise the kept text is either a
-        // reduced-accuracy --MM-DD date (RFC 6350 §4.3.1) or free text ("circa 1990"), which
-        // would give an Event row that silently never reaches the calendars. The check calls
-        // the reader's own parser so its formats aren't copied here.
+        // A full date serializes as ISO yyyy-MM-dd. Otherwise the text is written as served if
+        // the reader parses it: a date without a year (RFC 6350 §4.3.1), or a compact date or
+        // date-time sent as text. Rewriting it would read back as a user edit and be uploaded.
+        // Free text ("circa 1990") would give a row that silently never reaches the calendars.
+        // The check calls the reader's own parser so its formats aren't copied here.
         val startDate = date.date?.toString()
             ?: date.text?.takeIf { ContactEventUtils.parseContactDate(it) != null }
             ?: return null

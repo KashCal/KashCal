@@ -1016,6 +1016,14 @@ class KashCalDataStore(
         setPreference(PreferencesKeys.SHARE_AVAILABILITY_INCLUDE_ALL_DAY, include)
     }
 
+    /** Whether the booking card in the share-availability sheet is gone for good. */
+    val bookingCardDismissed: Flow<Boolean>
+        get() = getPreference(PreferencesKeys.BOOKING_CARD_DISMISSED, false)
+
+    suspend fun setBookingCardDismissed(dismissed: Boolean) {
+        setPreference(PreferencesKeys.BOOKING_CARD_DISMISSED, dismissed)
+    }
+
     companion object {
         /** How many picks [recentTimeZones] keeps. */
         const val MAX_RECENT_TIME_ZONES = 5

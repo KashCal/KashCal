@@ -301,34 +301,11 @@
     <string name="whats_new_next">తదుపరి</string>
     <string name="whats_new_page_of">%2$dలో పేజీ %1$d</string>
     <string name="whats_new_find_it_in">ఇక్కడ కనుగొనండి</string>
-    <string name="whats_new_v598_title">Android-ని తెరిచి ఉంచడంలో సహాయం చేయండి</string>
-    <string name="whats_new_v598_body">Google మీ పరికరంలో అనువర్తనాలను ఇన్‌స్టాల్ చేసే విధానాన్ని మారుస్తోంది. మాకు మీ సహాయం అవసరం.</string>
-    <string name="whats_new_v598_action_label">keepandroidopen.org-కి వెళ్లండి</string>
-    <string name="whats_new_v732_title">ఒక శాశ్వత ధన్యవాదం</string>
-    <string name="whats_new_v732_body">ఈ విడుదల KashCal మద్దతుదారులకు అంకితం. ఒక చిన్న సహకారం, పదే పదే అందే పెద్ద ప్రయోజనం.</string>
-    <string name="whats_new_v732_caption">ఇంకా మద్దతుదారు కాలేదా?</string>
-    <string name="whats_new_v732_action_label">మీ ప్రణాళికలలో మమ్మల్ని చేర్చండి</string>
-    <string name="whats_new_v772_icon_title">మీ ఐకాన్‌కు తేదీ తెలుసు</string>
-    <string name="whats_new_v772_icon_body">నేటి తేదీ ఐకాన్‌ను ఎంచుకోండి, KashCal మీ హోమ్ స్క్రీన్‌పై నెలలోని తేదీని చూపిస్తుంది. ప్రతి రాత్రి అది దానంతట అదే మారుతుంది.</string>
-    <string name="whats_new_v772_changes_title">ఏమి మారిందో చూడండి</string>
-    <string name="whats_new_v772_changes_body">మీ iCloud మరియు CalDAV క్యాలెండర్‌లలోని కొత్త, సవరించిన మరియు తీసివేసిన ఈవెంట్‌లు 7 రోజుల పాటు ఇటీవలి మార్పులు జాబితాలో సేకరించబడతాయి. ఒకదాన్ని తెరవడానికి దానిపై ట్యాప్ చేయండి.</string>
-    <string name="whats_new_v772_notifications_body">బ్యాక్‌గ్రౌండ్ సింక్ మీ iCloud లేదా CalDAV ఈవెంట్‌లలో మార్పులను కనుగొన్నప్పుడు నోటిఫికేషన్ పొందండి. మీరు ఆన్ చేసే వరకు ఇది ఆఫ్‌లోనే ఉంటుంది.</string>
-    <string name="whats_new_v803_offline_title">మీ ఫోన్‌లోనే ఉండే క్యాలెండర్‌లు</string>
-    <string name="whats_new_v803_offline_body">కొన్ని ప్లాన్‌లు సర్వర్‌లో ఉండాల్సినవి కావు. వాటికి సొంత ఆఫ్‌లైన్ క్యాలెండర్‌లు ఇవ్వండి, ఎన్ని కావాలంటే అన్ని.</string>
-    <string name="whats_new_v803_backup_title">బ్యాకప్ గురించి ఇక చింత లేదు</string>
-    <string name="whats_new_v803_backup_body">ఒక్కసారి ఫోల్డర్‌ను ఎంచుకోండి, KashCal అక్కడ మీ ఆఫ్‌లైన్ క్యాలెండర్‌ల తాజా కాపీని ఉంచుతుంది.</string>
-    <string name="whats_new_v803_print_title">మీ వారం, కాగితంపై</string>
-    <string name="whats_new_v803_print_body">మీరు చూస్తున్న వారాన్ని ప్రింట్ చేయండి. దాన్ని ఏ ఫ్రిజ్‌పై అతికించాలో మీ ఇష్టం.</string>
-    <string name="whats_new_hero_sample_lunch">టీమ్ లంచ్</string>
-    <string name="whats_new_hero_sample_review">డిజైన్ రివ్యూ</string>
-    <string name="whats_new_hero_sample_book_club">బుక్ క్లబ్</string>
-    <string name="whats_new_hero_sample_dentist">దంత వైద్యుడు</string>
-    <string name="whats_new_hero_sample_yoga">యోగా</string>
-    <string name="whats_new_hero_sample_calendar">పని</string>
-    <string name="whats_new_hero_sample_family">కుటుంబం</string>
-    <string name="whats_new_hero_sample_garden">తోట</string>
-    <string name="whats_new_hero_sample_folder">క్యాలెండర్ బ్యాకప్‌లు</string>
-    <string name="whats_new_hero_now">ఇప్పుడు</string>
+    <string name="whats_new_v860_body">లింక్ షేర్ చేయండి, మీరు ఖాళీగా ఉన్న సమయాన్ని ఇతరులు అభ్యర్థిస్తారు. మీ ఈవెంట్‌లను మేము ఎప్పుడూ చూడము. 2027లో వస్తోంది.</string>
+    <string name="whats_new_v860_sample_heading">Kai తో సమయం బుక్ చేయండి</string>
+    <string name="booking_title">ఇతరులను మీతో సమయం బుక్ చేసుకోనివ్వండి</string>
+    <string name="booking_join">వెయిట్‌లిస్ట్‌లో చేరండి</string>
+    <string name="booking_card_body">KashCal బుకింగ్ 2027లో వస్తోంది.</string>
 
     <!-- ==================== Sign-In Sheets ==================== -->
     <string name="signin_icloud_title">iCloud కనెక్ట్ చేయి</string>
@@ -1400,10 +1377,8 @@
     <string name="contact_birthday">%1$s పుట్టినరోజు</string>
     <string name="contact_anniversary_with_age">%1$s %2$s వార్షికోత్సవం</string>
     <string name="contact_anniversary">%1$s వార్షికోత్సవం</string>
-    <string name="ordinal_suffix_st">%1$dవ</string>
-    <string name="ordinal_suffix_nd">%1$dవ</string>
-    <string name="ordinal_suffix_rd">%1$dవ</string>
-    <string name="ordinal_suffix_th">%1$dవ</string>
+    <string name="contact_leap_day_note">తేదీ %1$s. %3$s లీపు సంవత్సరం కానందున ఇది %2$sన కనిపిస్తుంది.</string>
+    <string name="contact_ordinal">{0}వ</string>
 
     <!-- ==================== i18n: Sync Banner / Snackbar ==================== -->
     <string name="sync_banner_syncing">క్యాలెండర్‌లు సింక్ అవుతున్నాయి…</string>
@@ -1614,6 +1589,10 @@
     <string name="hub_section_make_it_yours">మీ సొంతం చేసుకోండి</string>
     <string name="hub_section_own_your_calendar">మీ క్యాలెండర్‌పై మీ నియంత్రణ</string>
     <string name="hub_privacy_data_ownership">మీ డేటా మీదిగానే ఉంటుంది</string>
+    <string name="hub_more_from">%1$s నుండి మరిన్ని యాప్‌లు</string>
+    <string name="more_apps_kashpass_detail">ఇంటర్నెట్ యాక్సెస్ లేని యాప్‌లో మీ KeePass వాల్ట్</string>
+    <string name="more_apps_kashcake_detail">మీ కాంటాక్ట్‌ల పుట్టినరోజు రిమైండర్‌లు</string>
+    <string name="hub_booking_waitlist">బుకింగ్ వెయిట్‌లిస్ట్</string>
     <string name="hub_accounts_and_settings">ఖాతాలు మరియు సెట్టింగ్‌లు</string>
 
     <!-- ==================== Share Availability ==================== -->

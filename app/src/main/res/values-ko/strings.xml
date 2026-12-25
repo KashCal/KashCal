@@ -300,34 +300,11 @@
     <string name="whats_new_next">다음</string>
     <string name="whats_new_page_of">%2$d페이지 중 %1$d페이지</string>
     <string name="whats_new_find_it_in">위치</string>
-    <string name="whats_new_v598_title">Android를 열린 상태로 유지하도록 도와주세요</string>
-    <string name="whats_new_v598_body">Google이 사용자가 기기에 앱을 설치하는 방식을 변경하고 있어요. 여러분의 도움이 필요해요.</string>
-    <string name="whats_new_v598_action_label">keepandroidopen.org 방문하기</string>
-    <string name="whats_new_v732_title">변함없는 감사의 마음</string>
-    <string name="whats_new_v732_body">이번 업데이트는 KashCal을 후원해 주시는 분들께 바칩니다. 작은 후원이 두고두고 큰 힘이 돼요.</string>
-    <string name="whats_new_v732_caption">아직 후원하지 않으셨나요?</string>
-    <string name="whats_new_v732_action_label">일정에 추가하기</string>
-    <string name="whats_new_v772_icon_title">아이콘이 날짜를 알아요</string>
-    <string name="whats_new_v772_icon_body">‘오늘 날짜’ 아이콘을 선택하면 KashCal이 홈 화면에 오늘이 며칠인지 보여줘요. 매일 밤 저절로 다음 날짜로 바뀌어요.</string>
-    <string name="whats_new_v772_changes_title">무엇이 바뀌었는지 확인하세요</string>
-    <string name="whats_new_v772_changes_body">iCloud 및 CalDAV 캘린더에서 새로 추가되거나 수정되거나 삭제된 일정은 7일 동안 ‘최근 변경 사항’에 모여요. 탭하면 열 수 있어요.</string>
-    <string name="whats_new_v772_notifications_body">백그라운드 동기화에서 iCloud 또는 CalDAV 일정의 변경 사항이 발견되면 알림을 받을 수 있어요. 직접 켜기 전까지는 꺼져 있어요.</string>
-    <string name="whats_new_v803_offline_title">휴대폰에만 머무는 캘린더</string>
-    <string name="whats_new_v803_offline_body">서버에 올릴 필요 없는 일정도 있죠. 그런 일정은 오프라인 캘린더를 원하는 만큼 만들어 따로 관리하세요.</string>
-    <string name="whats_new_v803_backup_title">잊고 지내도 되는 백업</string>
-    <string name="whats_new_v803_backup_body">폴더를 한 번만 고르면 KashCal이 오프라인 캘린더의 최신 사본을 그곳에 저장해 둬요.</string>
-    <string name="whats_new_v803_print_title">종이로 보는 한 주</string>
-    <string name="whats_new_v803_print_body">보고 있는 주를 그대로 인쇄할 수 있어요. 어느 냉장고에 붙일지는 마음대로 정하세요.</string>
-    <string name="whats_new_hero_sample_lunch">팀 점심</string>
-    <string name="whats_new_hero_sample_review">디자인 리뷰</string>
-    <string name="whats_new_hero_sample_book_club">독서 모임</string>
-    <string name="whats_new_hero_sample_dentist">치과</string>
-    <string name="whats_new_hero_sample_yoga">요가</string>
-    <string name="whats_new_hero_sample_calendar">업무</string>
-    <string name="whats_new_hero_sample_family">가족</string>
-    <string name="whats_new_hero_sample_garden">정원</string>
-    <string name="whats_new_hero_sample_folder">캘린더 백업</string>
-    <string name="whats_new_hero_now">지금</string>
+    <string name="whats_new_v860_body">링크를 공유하면 다른 사람이 내가 한가한 시간에 예약을 요청할 수 있어요. 저희는 일정을 절대 볼 수 없어요. 2027년에 출시돼요.</string>
+    <string name="whats_new_v860_sample_heading">Kai님과 시간 예약</string>
+    <string name="booking_title">다른 사람이 내 시간을 예약할 수 있어요</string>
+    <string name="booking_join">대기자 명단에 등록</string>
+    <string name="booking_card_body">KashCal 예약 기능이 2027년에 출시돼요.</string>
 
     <!-- ==================== Sign-In Sheets ==================== -->
     <string name="signin_icloud_title">iCloud 연결</string>
@@ -1329,10 +1306,8 @@
     <string name="contact_birthday">%1$s의 생일</string>
     <string name="contact_anniversary_with_age">%1$s의 %2$s번째 기념일</string>
     <string name="contact_anniversary">%1$s의 기념일</string>
-    <string name="ordinal_suffix_st">%1$d번째</string>
-    <string name="ordinal_suffix_nd">%1$d번째</string>
-    <string name="ordinal_suffix_rd">%1$d번째</string>
-    <string name="ordinal_suffix_th">%1$d번째</string>
+    <string name="contact_leap_day_note">날짜는 %1$s이에요. %3$s년은 윤년이 아니라서 %2$s에 표시돼요.</string>
+    <string name="contact_ordinal">{0}</string>
 
     <!-- ==================== i18n: Sync Banner / Snackbar ==================== -->
     <string name="sync_banner_syncing">캘린더 동기화 중…</string>
@@ -1533,6 +1508,10 @@
     <string name="hub_section_make_it_yours">나만의 스타일로</string>
     <string name="hub_section_own_your_calendar">내 캘린더</string>
     <string name="hub_privacy_data_ownership">데이터가 내 것으로 유지되는 방식</string>
+    <string name="hub_more_from">%1$s의 다른 앱</string>
+    <string name="more_apps_kashpass_detail">KeePass 보관함을 여는 앱, 인터넷 접근 권한 없음</string>
+    <string name="more_apps_kashcake_detail">연락처에 저장된 생일 알림</string>
+    <string name="hub_booking_waitlist">예약 기능 대기자 명단</string>
     <string name="hub_accounts_and_settings">계정 및 설정</string>
 
     <!-- ==================== Share Availability ==================== -->

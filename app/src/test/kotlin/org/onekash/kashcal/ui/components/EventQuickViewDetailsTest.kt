@@ -19,6 +19,8 @@ import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
+import org.onekash.kashcal.data.contacts.ContactEventType
+import org.onekash.kashcal.data.contacts.ContactEventUtils
 import org.onekash.kashcal.data.db.entity.Event
 import org.onekash.kashcal.ui.components.attendees.AttendeeStatus
 import org.onekash.kashcal.ui.components.attendees.AttendeeUiModel
@@ -55,6 +57,8 @@ class EventQuickViewDetailsTest {
         status: String = "CONFIRMED",
         clock: Clock = Clock.systemDefaultZone(),
         extraProperties: Map<String, String>? = null,
+        caldavUrl: String? = null,
+        occurrenceTs: Long? = null,
     ) {
         composeTestRule.setContent {
             MaterialTheme {
@@ -76,7 +80,9 @@ class EventQuickViewDetailsTest {
                         status = status,
                         extraProperties = extraProperties,
                         dtstamp = 1_000,
+                        caldavUrl = caldavUrl,
                     ),
+                    occurrenceTs = occurrenceTs,
                     calendarColor = 0xFF4CAF50.toInt(),
                     calendarName = "Local",
                     onDismiss = {},
@@ -121,6 +127,60 @@ class EventQuickViewDetailsTest {
 
     private fun count(text: String): Int =
         composeTestRule.onAllNodes(hasText(text, substring = true)).fetchSemanticsNodes().size
+
+    private fun utc(date: String) = Instant.parse("${date}T00:00:00Z").toEpochMilli()
+
+    private val leapDayNote = "The date is February 29. It shows on February 28 because 2027 isn't a leap year."
+
+    /** Renders Ann's event as the contact sync stores it, for a [date] given as yyyy-MM-dd. */
+    private fun renderContactEvent(
+        date: String,
+        shownOn: String?,
+        type: ContactEventType = ContactEventType.BIRTHDAY,
+    ) {
+        val (year, month, day) = date.split("-").map { it.toInt() }
+        render(
+            reminders = null,
+            description = ContactEventUtils.encodeEventYear(year),
+            isAllDay = true,
+            rrule = ContactEventUtils.yearlyRuleFor(month, day),
+            startTs = utc(date),
+            caldavUrl = type.getCaldavUrl("ann", month, day),
+            occurrenceTs = shownOn?.let(::utc),
+        )
+    }
+
+    @Test
+    fun `a February 29 birthday opened on February 28 says why`() {
+        renderContactEvent("1992-02-29", "2027-02-28")
+        assertEquals(1, count(leapDayNote))
+    }
+
+    @Test
+    fun `a February 29 anniversary opened on February 28 says why`() {
+        renderContactEvent("1992-02-29", "2027-02-28", ContactEventType.ANNIVERSARY)
+        assertEquals(1, count(leapDayNote))
+    }
+
+    @Test
+    fun `a February 29 birthday opened in a leap year has no note`() {
+        renderContactEvent("1992-02-29", "2028-02-29")
+        assertEquals(0, count("leap year"))
+    }
+
+    @Test
+    fun `a February 29 birthday opened without an occurrence has no note`() {
+        renderContactEvent("1992-02-29", shownOn = null)
+        assertEquals(0, count("leap year"))
+    }
+
+    @Test
+    fun `a birthday's stored year is not shown as notes`() {
+        renderContactEvent("1990-04-12", "2027-04-12")
+        assertEquals(0, count("birthYear"))
+        assertEquals(0, detailsSections())
+        assertEquals(0, count("leap year"))
+    }
 
     @Test
     fun `an event with only an alert shows no alert line`() {

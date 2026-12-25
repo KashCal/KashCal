@@ -303,34 +303,11 @@
     <string name="whats_new_next">Ďalej</string>
     <string name="whats_new_page_of">Strana %1$d z %2$d</string>
     <string name="whats_new_find_it_in">Nájdete to v</string>
-    <string name="whats_new_v598_title">Pomôžte zachovať otvorenosť Androidu</string>
-    <string name="whats_new_v598_body">Google mení spôsob, akým inštalujete aplikácie na svoje zariadenie. Potrebujeme vašu pomoc.</string>
-    <string name="whats_new_v598_action_label">Navštíviť keepandroidopen.org</string>
-    <string name="whats_new_v732_title">Trvalé poďakovanie</string>
-    <string name="whats_new_v732_body">Túto verziu venujeme tým, ktorí podporujú KashCal. Malý príspevok, ktorý sa stále vypláca.</string>
-    <string name="whats_new_v732_caption">Ešte nepodporujete?</string>
-    <string name="whats_new_v732_action_label">Pridajte nás do svojich plánov</string>
-    <string name="whats_new_v772_icon_title">Vaša ikona pozná dátum</string>
-    <string name="whats_new_v772_icon_body">Vyberte ikonu \"Dnešný dátum\" a KashCal bude na domovskej obrazovke zobrazovať deň v mesiaci. Každú noc sa sama zmení.</string>
-    <string name="whats_new_v772_changes_title">Pozrite sa, čo sa zmenilo</string>
-    <string name="whats_new_v772_changes_body">Nové, upravené a odstránené udalosti z vašich kalendárov iCloud a CalDAV sa počas 7 dní zhromažďujú v zozname \"Nedávne zmeny\". Ťuknutím na udalosť ju otvoríte.</string>
-    <string name="whats_new_v772_notifications_body">Dostávajte oznámenie, keď synchronizácia na pozadí nájde zmeny vo vašich udalostiach iCloud alebo CalDAV. Funkcia zostane vypnutá, kým ju nezapnete.</string>
-    <string name="whats_new_v803_offline_title">Kalendáre, ktoré zostanú v telefóne</string>
-    <string name="whats_new_v803_offline_body">Niektoré plány na server nepatria. Dajte im vlastné offline kalendáre, koľko len chcete.</string>
-    <string name="whats_new_v803_backup_title">Zálohy, na ktoré môžete zabudnúť</string>
-    <string name="whats_new_v803_backup_body">Raz vyberte priečinok a KashCal v ňom bude udržiavať aktuálnu kópiu vašich offline kalendárov.</string>
-    <string name="whats_new_v803_print_title">Váš týždeň na papieri</string>
-    <string name="whats_new_v803_print_body">Vytlačte si týždeň, ktorý máte pred sebou. Na ktorú chladničku ho zavesíte, je na vás.</string>
-    <string name="whats_new_hero_sample_lunch">Tímový obed</string>
-    <string name="whats_new_hero_sample_review">Kontrola návrhu</string>
-    <string name="whats_new_hero_sample_book_club">Čitateľský klub</string>
-    <string name="whats_new_hero_sample_dentist">Zubár</string>
-    <string name="whats_new_hero_sample_yoga">Joga</string>
-    <string name="whats_new_hero_sample_calendar">Práca</string>
-    <string name="whats_new_hero_sample_family">Rodina</string>
-    <string name="whats_new_hero_sample_garden">Záhrada</string>
-    <string name="whats_new_hero_sample_folder">Zálohy kalendárov</string>
-    <string name="whats_new_hero_now">teraz</string>
+    <string name="whats_new_v860_body">Zdieľajte odkaz a ľudia si vyžiadajú termín, keď máte voľno. Vaše udalosti nikdy nevidíme. K dispozícii v roku 2027.</string>
+    <string name="whats_new_v860_sample_heading">Rezervujte si termín: Kai</string>
+    <string name="booking_title">Umožnite ľuďom rezervovať si u vás termín</string>
+    <string name="booking_join">Zapísať sa do zoznamu záujemcov</string>
+    <string name="booking_card_body">Rezervácie KashCal prídu v roku 2027.</string>
 
     <!-- ==================== Sign-In Sheets ==================== -->
     <string name="signin_icloud_title">Pripojiť iCloud</string>
@@ -1542,10 +1519,8 @@
     <string name="contact_birthday">Narodeniny: %1$s</string>
     <string name="contact_anniversary_with_age">%2$s výročie: %1$s</string>
     <string name="contact_anniversary">Výročie: %1$s</string>
-    <string name="ordinal_suffix_st">%1$d.</string>
-    <string name="ordinal_suffix_nd">%1$d.</string>
-    <string name="ordinal_suffix_rd">%1$d.</string>
-    <string name="ordinal_suffix_th">%1$d.</string>
+    <string name="contact_leap_day_note">Dátum je %1$s. Zobrazuje sa %2$s, pretože rok %3$s nie je priestupný.</string>
+    <string name="contact_ordinal">{0}.</string>
 
     <!-- ==================== i18n: Sync Banner / Snackbar ==================== -->
     <string name="sync_banner_syncing">Synchronizácia kalendárov…</string>
@@ -1774,6 +1749,10 @@
     <string name="hub_section_make_it_yours">Prispôsob si to</string>
     <string name="hub_section_own_your_calendar">Tvoj kalendár, tvoje pravidlá</string>
     <string name="hub_privacy_data_ownership">Ako tvoje údaje zostávajú tvoje</string>
+    <string name="hub_more_from">Ďalšie aplikácie od %1$s</string>
+    <string name="more_apps_kashpass_detail">Váš trezor KeePass v aplikácii bez prístupu na internet</string>
+    <string name="more_apps_kashcake_detail">Pripomienky narodenín ľudí z vašich kontaktov</string>
+    <string name="hub_booking_waitlist">Zoznam záujemcov o rezervácie</string>
     <string name="hub_accounts_and_settings">Účty a nastavenia</string>
 
     <!-- ==================== Share Availability ==================== -->

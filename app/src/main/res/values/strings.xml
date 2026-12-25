@@ -448,7 +448,7 @@
     <!-- Row that opens the donate page. The app can't tell who has donated, so the line thanks supporters and invites everyone else. -->
     <string name="about_support_title">Support KashCal</string>
     <string name="about_support_detail">Thank you to everyone who already does</string>
-    <!-- Shown under the rows when no app on the device can open a web link -->
+    <!-- Shown below a web link when no app on the device can open it -->
     <string name="about_link_failed">No app can open this link.</string>
     <!-- Footer. Keep the heart emoji and "Austin". -->
     <string name="about_built_in_austin">Built with ❤️ in Austin</string>
@@ -465,67 +465,19 @@
     <!-- Label above a menu path (for example "Make it yours > App Icon") telling the user where an option lives. -->
     <string name="whats_new_find_it_in">Find it in</string>
 
-    <!-- v23.7.80 release-note: signal-boost for the keep-Android-open campaign. -->
-    <!-- Section title. "Android" is a brand name; keep untranslated. -->
-    <string name="whats_new_v598_title">Help keep Android open</string>
-    <!-- Section body. "Google" and "Android" are brand names; keep untranslated. -->
-    <string name="whats_new_v598_body">Google is changing the way you install apps on your device. We need your help.</string>
-    <!-- CTA button label. Domain "keepandroidopen.org" must not be translated. -->
-    <string name="whats_new_v598_action_label">Visit keepandroidopen.org</string>
-    <!-- URL the CTA opens. Don\'t translate. -->
-    <string name="whats_new_v598_action_url" translatable="false">https://keepandroidopen.org/</string>
-
-    <!-- Release-note dedicating the release to the app\'s financial supporters. -->
-    <!-- Section heading (a warm, standing thank-you). -->
-    <string name="whats_new_v732_title">A standing thank-you</string>
-    <!-- Section body. "KashCal" is a brand name; keep untranslated. -->
-    <string name="whats_new_v732_body">This release is dedicated to KashCal\'s supporters. A small entry with a big recurring payoff.</string>
-    <!-- Small caption shown above the support button, inviting non-supporters. -->
-    <string name="whats_new_v732_caption">Not a supporter yet?</string>
-    <!-- Support call-to-action button label. -->
-    <string name="whats_new_v732_action_label">Add us to your plans</string>
-    <!-- URL the support button opens. Don\'t translate. -->
-    <string name="whats_new_v732_action_url" translatable="false">https://kashcal.onekash.org/donate/</string>
-
-    <!-- Release-note pages announcing three features; each page also shows the menu path to the option. -->
-    <!-- Page heading for the launcher icon that shows the day of the month. -->
-    <string name="whats_new_v772_icon_title">Your icon knows the date</string>
-    <!-- Page body. "Today's date" is the icon option's name: use the same words as app_icon_todays_date. "KashCal" is a brand name; keep untranslated. -->
-    <string name="whats_new_v772_icon_body">Pick the Today\'s date icon and KashCal shows the day of the month on your home screen. It turns over on its own each night.</string>
-    <!-- Page heading for the Recent changes list. -->
-    <string name="whats_new_v772_changes_title">See what changed</string>
-    <!-- Page body. "Recent changes" is the list's name: use the same words as recent_changes_title. Keep "iCloud" and "CalDAV" untranslated. -->
-    <string name="whats_new_v772_changes_body">New, edited and removed events from your iCloud and CalDAV calendars collect in Recent changes for 7 days. Tap one to open it.</string>
-    <!-- Page body for the Change notifications setting (the page heading is settings_change_notifications). Keep "iCloud" and "CalDAV" untranslated. -->
-    <string name="whats_new_v772_notifications_body">Get a notification when a background sync finds changes to your iCloud or CalDAV events. It stays off until you switch it on.</string>
-    <!-- Release-note pages announcing offline calendars, automatic calendar backup and printing a week; each page also shows the menu path to the option. -->
-    <!-- Page heading for offline calendars, which never leave the phone. A playful line; render the idea ("calendars that stay on your phone"), not the literal words. -->
-    <string name="whats_new_v803_offline_title">Calendars that stay home</string>
-    <!-- Page body. "offline calendars" is the feature's name: use the same words as offline_calendars_row_label. -->
-    <string name="whats_new_v803_offline_body">Some plans don\'t belong on a server. Give them their own offline calendars, as many as you like.</string>
-    <!-- Page heading for the automatic calendar backup: it runs by itself once set up. A playful line; keep the idea, not the literal words. -->
-    <string name="whats_new_v803_backup_title">Backups you can forget about</string>
-    <!-- Page body. "offline calendars" uses the same words as offline_calendars_row_label. "KashCal" is a brand name; keep untranslated. -->
-    <string name="whats_new_v803_backup_body">Pick a folder once, and KashCal keeps a fresh copy of your offline calendars there.</string>
-    <!-- Page heading for printing the week shown on screen. A playful line; keep the idea (your week, printed out), not the literal words. -->
-    <string name="whats_new_v803_print_title">Your week, on paper</string>
-    <!-- Page body. The second sentence is a joke about sticking the printout on a fridge door; keep it light and natural, adapt it rather than translate it word for word. -->
-    <string name="whats_new_v803_print_body">Print the week you\'re looking at. Which fridge it goes on is up to you.</string>
-    <!-- Sample event names shown in illustrations of the Recent changes list, a notification and a printed week; they are not the user's events. Translate as ordinary event titles. -->
-    <string name="whats_new_hero_sample_lunch">Team lunch</string>
-    <string name="whats_new_hero_sample_review">Design review</string>
-    <string name="whats_new_hero_sample_book_club">Book club</string>
-    <string name="whats_new_hero_sample_dentist">Dentist</string>
-    <string name="whats_new_hero_sample_yoga">Yoga</string>
-    <!-- Sample calendar name in the Recent changes and notification illustrations. -->
-    <string name="whats_new_hero_sample_calendar">Work</string>
-    <!-- Sample offline calendar names shown in illustrations of the offline calendars list and backup folder; they are not the user's calendars. Translate as ordinary calendar names. -->
-    <string name="whats_new_hero_sample_family">Family</string>
-    <string name="whats_new_hero_sample_garden">Garden</string>
-    <!-- Sample folder name in an illustration of the automatic calendar backup folder. Translate as an ordinary folder name. -->
-    <string name="whats_new_hero_sample_folder">Calendar backups</string>
-    <!-- Time label in an illustrated notification's header, as Android shows a notification that just arrived. -->
-    <string name="whats_new_hero_now">now</string>
+    <!-- The What's New page for KashCal Booking, a coming feature: you share a link, and people request a time in your calendar. -->
+    <!-- Page body, below the heading booking_title. "you" is the KashCal user; "We" is the team behind KashCal. -->
+    <string name="whats_new_v860_body">Share a link, and people request a time when you\'re free. We never see your events. Coming in 2027.</string>
+    <!-- Heading of a small sample booking page in the illustration, above a list of times. "Kai" is a sample person\'s name. Keep it short. -->
+    <string name="whats_new_v860_sample_heading">Book a time with Kai</string>
+    <!-- Heading that announces KashCal Booking, in What's New and on a card in the Share availability sheet. -->
+    <string name="booking_title">Let people book time with you</string>
+    <!-- Button and link that open the web page where people join the waitlist for KashCal Booking. -->
+    <string name="booking_join">Join the waitlist</string>
+    <!-- URL the What's New page's button opens. Don\'t translate. -->
+    <string name="booking_url" translatable="false">https://kashcal.onekash.org/booking/</string>
+    <!-- Line under booking_title on the card in the Share availability sheet. "KashCal Booking" is the coming feature\'s name; keep "KashCal" untranslated. -->
+    <string name="booking_card_body">KashCal Booking is coming in 2027.</string>
 
     <!-- ==================== Sign-In Sheets ==================== -->
     <!-- Keep "iCloud" and "CalDAV" untranslated -->
@@ -2032,19 +1984,20 @@
     </plurals>
 
     <!-- ==================== i18n: Contact Event Titles ==================== -->
-    <!-- Contact birthday title — %1$s = contact name, %2$s = ordinal age (e.g., "30th") -->
+    <!-- Contact birthday title — %1$s = contact name, %2$s = ordinal age (e.g., "30th"), from contact_ordinal -->
     <string name="contact_birthday_with_age">%1$s\'s %2$s Birthday</string>
     <!-- Contact birthday title (no age) — %1$s = contact name -->
     <string name="contact_birthday">%1$s\'s Birthday</string>
-    <!-- Contact anniversary title — %1$s = contact name, %2$s = ordinal years (e.g., "10th") -->
+    <!-- Contact anniversary title — %1$s = contact name, %2$s = ordinal years (e.g., "10th"), from contact_ordinal -->
     <string name="contact_anniversary_with_age">%1$s\'s %2$s Anniversary</string>
     <!-- Contact anniversary title (no age) — %1$s = contact name -->
     <string name="contact_anniversary">%1$s\'s Anniversary</string>
-    <!-- Ordinal suffixes for numbers (1st, 2nd, 3rd, 4th, etc.) — rephrase freely for your language -->
-    <string name="ordinal_suffix_st">%1$dst</string>
-    <string name="ordinal_suffix_nd">%1$dnd</string>
-    <string name="ordinal_suffix_rd">%1$drd</string>
-    <string name="ordinal_suffix_th">%1$dth</string>
+    <!-- Shown in a February 29 birthday's or anniversary's details when it is opened on February 28 — %1$s = February 29, %2$s = February 28 (dates in the user's language), %3$s = the year, e.g. "2027" -->
+    <string name="contact_leap_day_note">The date is %1$s. It shows on %2$s because %3$s isn\'t a leap year.</string>
+    <!-- English pattern of contact_ordinal. ContactEventUtils compares the two to tell when a phone shows the English text. -->
+    <string name="contact_ordinal_english" translatable="false">{0, selectordinal, one{#st} two{#nd} few{#rd} other{#th}}</string>
+    <!-- The count in the two "with_age" titles above, as an ICU MessageFormat pattern. Write the pattern for your language, don't copy the English one: French is {0, selectordinal, one{#er} other{#e}}, German is {0}. with the full stop. If the titles already hold the marker (Korean 번째), use {0} alone, so it isn't shown twice. -->
+    <string name="contact_ordinal">@string/contact_ordinal_english</string>
 
     <!-- ==================== i18n: Sync Banner / Snackbar ==================== -->
     <!-- Home screen sync banner messages -->
@@ -2350,6 +2303,18 @@
     <string name="hub_section_own_your_calendar">Own your calendar</string>
     <!-- Account hub Privacy &amp; security row: link to the data-ownership policy -->
     <string name="hub_privacy_data_ownership">How your data stays yours</string>
+    <!-- The maker of KashCal, KashPass and KashCake. Don\'t translate. -->
+    <string name="onekash_labs" translatable="false">OneKash Labs</string>
+    <!-- Account hub row and the heading of the sheet it opens, which lists the maker\'s other apps. %1$s = the maker\'s name, "OneKash Labs"; keep it whole, since the heading turns it into a link. -->
+    <string name="hub_more_from">More from %1$s</string>
+    <string name="more_apps_kashpass_title" translatable="false">KashPass</string>
+    <!-- One line under the app name KashPass, on what that app does. "KeePass" is a password file format: don\'t translate it. "vault" = the encrypted file that holds someone\'s passwords. -->
+    <string name="more_apps_kashpass_detail">Your KeePass vault, with no internet access</string>
+    <string name="more_apps_kashcake_title" translatable="false">KashCake</string>
+    <!-- One line under the app name KashCake, on what that app does. "contacts" = the phone\'s address book. -->
+    <string name="more_apps_kashcake_detail">Birthday reminders from your contacts</string>
+    <!-- Account hub row that opens the web page where people join the waitlist for KashCal Booking, a coming feature that lets others request a time with you. -->
+    <string name="hub_booking_waitlist">Booking waitlist</string>
     <!-- Account hub row opening the settings screen, whose top section holds accounts and calendars -->
     <string name="hub_accounts_and_settings">Accounts &amp; Settings</string>
 

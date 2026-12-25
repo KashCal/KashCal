@@ -301,34 +301,11 @@
     <string name="whats_new_next">Hurrengoa</string>
     <string name="whats_new_page_of">%1$d. orria, %2$d guztira</string>
     <string name="whats_new_find_it_in">Hemen aurkituko duzu</string>
-    <string name="whats_new_v598_title">Lagundu Android irekirik mantentzen</string>
-    <string name="whats_new_v598_body">Google zure gailuan aplikazioak instalatzeko modua aldatzen ari da. Zure laguntza behar dugu.</string>
-    <string name="whats_new_v598_action_label">Bisitatu keepandroidopen.org</string>
-    <string name="whats_new_v732_title">Esker on iraunkor bat</string>
-    <string name="whats_new_v732_body">Bertsio hau KashCal-en babesleei eskaintzen zaie. Ekarpen txiki bat, etekin handi eta errepikakorrarekin.</string>
-    <string name="whats_new_v732_caption">Oraindik ez gaituzu babesten?</string>
-    <string name="whats_new_v732_action_label">Gehitu gaitzazu zure planetara</string>
-    <string name="whats_new_v772_icon_title">Zure ikonoak badaki zer egun den</string>
-    <string name="whats_new_v772_icon_body">Aukeratu Gaurko data ikonoa, eta KashCal-ek hilabeteko eguna erakutsiko du hasierako pantailan. Gauero bere kabuz aldatzen da.</string>
-    <string name="whats_new_v772_changes_title">Ikusi zer aldatu den</string>
-    <string name="whats_new_v772_changes_body">Zure iCloud eta CalDAV egutegietako gertaera berriak, editatuak eta kenduak Azken aldaketak atalean biltzen dira 7 egunez. Sakatu bat irekitzeko.</string>
-    <string name="whats_new_v772_notifications_body">Jaso jakinarazpen bat atzeko planoko sinkronizazio batek zure iCloud edo CalDAV gertaeretan aldaketak aurkitzen dituenean. Desaktibatuta egongo da zuk aktibatu arte.</string>
-    <string name="whats_new_v803_offline_title">Telefonotik irteten ez diren egutegiak</string>
-    <string name="whats_new_v803_offline_body">Plan batzuk ez dira zerbitzari baterako. Eman haiei lineaz kanpoko egutegi propioak, nahi adina.</string>
-    <string name="whats_new_v803_backup_title">Babeskopiez ahaztu zaitezke</string>
-    <string name="whats_new_v803_backup_body">Aukeratu karpeta bat behin, eta KashCal-ek zure lineaz kanpoko egutegien kopia eguneratua gordeko du bertan.</string>
-    <string name="whats_new_v803_print_title">Zure astea, paperean</string>
-    <string name="whats_new_v803_print_body">Inprimatu ikusten ari zaren astea. Zein hozkailutan jarri, zuk erabaki.</string>
-    <string name="whats_new_hero_sample_lunch">Taldeko bazkaria</string>
-    <string name="whats_new_hero_sample_review">Diseinu-berrikuspena</string>
-    <string name="whats_new_hero_sample_book_club">Irakurketa-kluba</string>
-    <string name="whats_new_hero_sample_dentist">Dentista</string>
-    <string name="whats_new_hero_sample_yoga">Yoga</string>
-    <string name="whats_new_hero_sample_calendar">Lana</string>
-    <string name="whats_new_hero_sample_family">Familia</string>
-    <string name="whats_new_hero_sample_garden">Lorategia</string>
-    <string name="whats_new_hero_sample_folder">Egutegien babeskopiak</string>
-    <string name="whats_new_hero_now">orain</string>
+    <string name="whats_new_v860_body">Partekatu esteka bat, eta jendeak hitzordua eskatuko dizu libre zauden orduetarako. Guk ez ditugu inoiz zure gertaerak ikusten. 2027an iritsiko da.</string>
+    <string name="whats_new_v860_sample_heading">Hartu hitzordua Kairekin</string>
+    <string name="booking_title">Utzi jendeari zurekin hitzordua hartzen</string>
+    <string name="booking_join">Eman izena itxaron-zerrendan</string>
+    <string name="booking_card_body">KashCal Hitzorduak 2027an iritsiko da.</string>
 
     <!-- ==================== Sign-In Sheets ==================== -->
     <string name="signin_icloud_title">iCloud konektatu</string>
@@ -1400,10 +1377,8 @@
     <string name="contact_birthday">%1$s(r)en urtebetetzea</string>
     <string name="contact_anniversary_with_age">%1$s(r)en %2$s urteurrena</string>
     <string name="contact_anniversary">%1$s(r)en urteurrena</string>
-    <string name="ordinal_suffix_st">%1$d.</string>
-    <string name="ordinal_suffix_nd">%1$d.</string>
-    <string name="ordinal_suffix_rd">%1$d.</string>
-    <string name="ordinal_suffix_th">%1$d.</string>
+    <string name="contact_leap_day_note">Data hau da: %1$s. %3$s ez denez bisurtea, egun honetan agertzen da: %2$s.</string>
+    <string name="contact_ordinal">{0}.</string>
 
     <!-- ==================== i18n: Sync Banner / Snackbar ==================== -->
     <string name="sync_banner_syncing">Egutegiak sinkronizatzen…</string>
@@ -1614,6 +1589,10 @@
     <string name="hub_section_make_it_yours">Egin zeurea</string>
     <string name="hub_section_own_your_calendar">Egin zeure egutegia</string>
     <string name="hub_privacy_data_ownership">Nola jarraitzen duten zure datuak zureak izaten</string>
+    <string name="hub_more_from">%1$s taldearen aplikazio gehiago</string>
+    <string name="more_apps_kashpass_detail">Zure KeePass gordailua, Interneterako sarbiderik gabeko aplikazio batean</string>
+    <string name="more_apps_kashcake_detail">Zure kontaktuen urtebetetzeen gogorarazleak</string>
+    <string name="hub_booking_waitlist">Hitzorduen itxaron-zerrenda</string>
     <string name="hub_accounts_and_settings">Kontuak eta ezarpenak</string>
 
     <!-- ==================== Share Availability ==================== -->

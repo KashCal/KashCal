@@ -1,11 +1,13 @@
 package org.onekash.kashcal.ui.components
 
+import androidx.annotation.DrawableRes
 import androidx.annotation.StringRes
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.AnimationVector1D
 import androidx.compose.animation.core.CubicBezierEasing
 import androidx.compose.animation.core.Easing
 import androidx.compose.animation.core.tween
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -42,10 +44,14 @@ import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
@@ -95,7 +101,10 @@ internal fun rememberEntranceProgress(
     return progress
 }
 
-/** Returns whether entrances move, read once: false with "Remove animations" on. */
+/**
+ * Returns whether sheet entrances and illustrations move, read once: false with "Remove
+ * animations" on.
+ */
 @Composable
 internal fun rememberHeroMotionEnabled(): Boolean {
     val resolver = LocalContext.current.contentResolver
@@ -109,7 +118,7 @@ internal fun rememberHeroMotionEnabled(): Boolean {
  */
 @Composable
 internal fun CenteredSheetLayout(
-    footer: @Composable () -> Unit,
+    footer: @Composable () -> Unit = {},
     body: @Composable ColumnScope.() -> Unit,
 ) {
     Column(modifier = Modifier.fillMaxSize()) {
@@ -130,16 +139,41 @@ internal fun CenteredSheetLayout(
 }
 
 /**
- * Holds one row's icon, its two texts and what a tap does. [opensBrowser] swaps the chevron for
- * the open-in-new glyph and has TalkBack say the row opens the browser.
+ * Shows that no app opened a link while [failed], below the links it reports on. The text is
+ * always in the tree, empty until then: TalkBack announces a live region when its text changes,
+ * not when the node first appears.
+ */
+@Composable
+internal fun LinkFailedLine(failed: Boolean) {
+    Text(
+        text = if (failed) stringResource(R.string.about_link_failed) else "",
+        style = MaterialTheme.typography.bodyMedium,
+        color = MaterialTheme.colorScheme.error,
+        textAlign = TextAlign.Center,
+        modifier = Modifier
+            .padding(top = 12.dp)
+            .semantics { liveRegion = LiveRegionMode.Polite },
+    )
+}
+
+/**
+ * Holds one row's picture, its two texts and what a tap does. The picture is either [icon], tinted
+ * on the theme's tile, or [image], a drawable that fills the tile in its own colors.
+ * [opensBrowser] swaps the chevron for the open-in-new glyph and has TalkBack say the row opens
+ * the browser.
  */
 internal class SheetRowSpec(
-    val icon: ImageVector,
+    val icon: ImageVector?,
     @StringRes val title: Int,
     @StringRes val detail: Int,
     val onClick: () -> Unit,
     val opensBrowser: Boolean = false,
-)
+    @DrawableRes val image: Int? = null,
+) {
+    init {
+        require((icon == null) != (image == null)) { "A row takes an icon or an image" }
+    }
+}
 
 /** Shows [rows], rising in one after another once per sheet. */
 @Composable
@@ -153,11 +187,7 @@ internal fun RisingRows(rows: List<SheetRowSpec>, motionEnabled: Boolean) {
     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
         rows.forEachIndexed { index, row ->
             SheetRow(
-                icon = row.icon,
-                title = stringResource(row.title),
-                detail = stringResource(row.detail),
-                onClick = row.onClick,
-                opensBrowser = row.opensBrowser,
+                spec = row,
                 modifier = Modifier.graphicsLayer {
                     val t = progress[index].value
                     alpha = t
@@ -168,27 +198,25 @@ internal fun RisingRows(rows: List<SheetRowSpec>, motionEnabled: Boolean) {
     }
 }
 
-/** Shows one tappable row: an icon tile, a title and a detail line. */
+/** Shows one tappable row: a picture tile, a title and a detail line. */
 @Composable
 private fun SheetRow(
-    icon: ImageVector,
-    title: String,
-    detail: String,
-    onClick: () -> Unit,
-    opensBrowser: Boolean,
+    spec: SheetRowSpec,
     modifier: Modifier = Modifier,
 ) {
+    val title = stringResource(spec.title)
+    val detail = stringResource(spec.detail)
     val opensInBrowser = stringResource(R.string.cd_opens_in_browser)
     Row(
         modifier = modifier
             .fillMaxWidth()
             .clip(RoundedCornerShape(16.dp))
             .background(MaterialTheme.colorScheme.surfaceContainerHigh)
-            .clickable(role = Role.Button, onClick = onClick)
+            .clickable(role = Role.Button, onClick = spec.onClick)
             // The open-in-new glyph is the only "leaves the app" cue and TalkBack skips it, so
             // the row's label says it.
             .semantics(mergeDescendants = true) {
-                if (opensBrowser) contentDescription = "$title, $detail, $opensInBrowser"
+                if (spec.opensBrowser) contentDescription = "$title, $detail, $opensInBrowser"
             }
             .padding(horizontal = 14.dp, vertical = 12.dp),
         verticalAlignment = Alignment.CenterVertically,
@@ -201,11 +229,19 @@ private fun SheetRow(
                 .background(MaterialTheme.colorScheme.primaryContainer),
             contentAlignment = Alignment.Center,
         ) {
-            Icon(
-                imageVector = icon,
-                contentDescription = null,
-                tint = MaterialTheme.colorScheme.onPrimaryContainer,
-            )
+            if (spec.image != null) {
+                Image(
+                    painter = painterResource(spec.image),
+                    contentDescription = null,
+                    modifier = Modifier.fillMaxSize(),
+                )
+            } else if (spec.icon != null) {
+                Icon(
+                    imageVector = spec.icon,
+                    contentDescription = null,
+                    tint = MaterialTheme.colorScheme.onPrimaryContainer,
+                )
+            }
         }
         Column(modifier = Modifier.weight(1f)) {
             Text(text = title, style = MaterialTheme.typography.titleMedium)
@@ -216,7 +252,7 @@ private fun SheetRow(
             )
         }
         Icon(
-            imageVector = if (opensBrowser) Icons.AutoMirrored.Filled.OpenInNew
+            imageVector = if (spec.opensBrowser) Icons.AutoMirrored.Filled.OpenInNew
             else Icons.AutoMirrored.Filled.KeyboardArrowRight,
             contentDescription = null,
             tint = MaterialTheme.colorScheme.onSurfaceVariant,

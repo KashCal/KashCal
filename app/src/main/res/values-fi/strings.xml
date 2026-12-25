@@ -301,34 +301,11 @@
     <string name="whats_new_next">Seuraava</string>
     <string name="whats_new_page_of">Sivu %1$d/%2$d</string>
     <string name="whats_new_find_it_in">Löydät sen täältä</string>
-    <string name="whats_new_v598_title">Auta pitämään Android avoimena</string>
-    <string name="whats_new_v598_body">Google muuttaa tapaa, jolla asennat sovelluksia laitteellesi. Tarvitsemme apuasi.</string>
-    <string name="whats_new_v598_action_label">Vieraile keepandroidopen.org-sivustolla</string>
-    <string name="whats_new_v732_title">Pysyvä kiitos</string>
-    <string name="whats_new_v732_body">Tämä julkaisu on omistettu KashCalin tukijoille. Pieni panostus, suuri toistuva hyöty.</string>
-    <string name="whats_new_v732_caption">Etkö ole vielä tukija?</string>
-    <string name="whats_new_v732_action_label">Lisää meidät suunnitelmiisi</string>
-    <string name="whats_new_v772_icon_title">Kuvakkeesi tietää päivämäärän</string>
-    <string name="whats_new_v772_icon_body">Valitse Tämän päivän päivämäärä -kuvake, niin KashCal näyttää kuukauden päivän aloitusnäytölläsi. Se vaihtuu itsestään joka yö.</string>
-    <string name="whats_new_v772_changes_title">Katso, mikä muuttui</string>
-    <string name="whats_new_v772_changes_body">Uudet, muokatut ja poistetut tapahtumat iCloud- ja CalDAV-kalentereistasi kerääntyvät 7 päiväksi Viimeisimmät muutokset -listaan. Avaa tapahtuma napauttamalla sitä.</string>
-    <string name="whats_new_v772_notifications_body">Saat ilmoituksen, kun taustasynkronointi löytää muutoksia iCloud- tai CalDAV-tapahtumiisi. Asetus on pois päältä, kunnes otat sen käyttöön.</string>
-    <string name="whats_new_v803_offline_title">Kalenterit, jotka pysyvät puhelimessa</string>
-    <string name="whats_new_v803_offline_body">Kaikki suunnitelmat eivät kuulu palvelimelle. Tee niille omia offline-kalentereita niin monta kuin haluat.</string>
-    <string name="whats_new_v803_backup_title">Varmuuskopiot, jotka voit unohtaa</string>
-    <string name="whats_new_v803_backup_body">Valitse kansio kerran, niin KashCal pitää siellä tuoreen varmuuskopion offline-kalentereistasi.</string>
-    <string name="whats_new_v803_print_title">Viikkosi paperilla</string>
-    <string name="whats_new_v803_print_body">Tulosta viikko, jota katsot. Minkä jääkaapin oveen se päätyy, on sinun päätöksesi.</string>
-    <string name="whats_new_hero_sample_lunch">Tiimin lounas</string>
-    <string name="whats_new_hero_sample_review">Suunnittelukatselmointi</string>
-    <string name="whats_new_hero_sample_book_club">Lukupiiri</string>
-    <string name="whats_new_hero_sample_dentist">Hammaslääkäri</string>
-    <string name="whats_new_hero_sample_yoga">Jooga</string>
-    <string name="whats_new_hero_sample_calendar">Työ</string>
-    <string name="whats_new_hero_sample_family">Perhe</string>
-    <string name="whats_new_hero_sample_garden">Puutarha</string>
-    <string name="whats_new_hero_sample_folder">Kalenterien varmuuskopiot</string>
-    <string name="whats_new_hero_now">nyt</string>
+    <string name="whats_new_v860_body">Jaa linkki, ja ihmiset voivat pyytää aikaa silloin, kun olet vapaana. Emme koskaan näe tapahtumiasi. Tulossa vuonna 2027.</string>
+    <string name="whats_new_v860_sample_heading">Varaa aika Kailta</string>
+    <string name="booking_title">Anna ihmisten varata sinulta aika</string>
+    <string name="booking_join">Liity odotuslistalle</string>
+    <string name="booking_card_body">KashCal-ajanvaraus tulee vuonna 2027.</string>
 
     <!-- ==================== Sign-In Sheets ==================== -->
     <string name="signin_icloud_title">Yhdistä iCloud</string>
@@ -1400,10 +1377,8 @@
     <string name="contact_birthday">%1$s — syntymäpäivä</string>
     <string name="contact_anniversary_with_age">%1$s — %2$s vuosipäivä</string>
     <string name="contact_anniversary">%1$s — vuosipäivä</string>
-    <string name="ordinal_suffix_st">%1$d.</string>
-    <string name="ordinal_suffix_nd">%1$d.</string>
-    <string name="ordinal_suffix_rd">%1$d.</string>
-    <string name="ordinal_suffix_th">%1$d.</string>
+    <string name="contact_leap_day_note">Päivämäärä on %1$s. Se näkyy %2$s, koska %3$s ei ole karkausvuosi.</string>
+    <string name="contact_ordinal">{0}.</string>
 
     <!-- ==================== i18n: Sync Banner / Snackbar ==================== -->
     <string name="sync_banner_syncing">Synkronoidaan kalentereita…</string>
@@ -1614,6 +1589,10 @@
     <string name="hub_section_make_it_yours">Tee siitä omasi</string>
     <string name="hub_section_own_your_calendar">Sinun kalenterisi</string>
     <string name="hub_privacy_data_ownership">Miten tietosi pysyvät sinun</string>
+    <string name="hub_more_from">Lisää sovelluksia kehittäjältä %1$s</string>
+    <string name="more_apps_kashpass_detail">KeePass-holvisi sovelluksessa, jolla ei ole pääsyä internetiin</string>
+    <string name="more_apps_kashcake_detail">Muistutukset yhteystietojesi syntymäpäivistä</string>
+    <string name="hub_booking_waitlist">Ajanvarauksen odotuslista</string>
     <string name="hub_accounts_and_settings">Tilit ja asetukset</string>
 
     <!-- ==================== Share Availability ==================== -->

@@ -1,8 +1,14 @@
 package org.onekash.kashcal.data.contacts
 
 import android.content.res.Resources
+import android.icu.text.MessageFormat
 import org.onekash.kashcal.R
+import org.onekash.kashcal.data.db.entity.Event
+import org.onekash.kashcal.util.DateTimeUtils
+import java.time.LocalDate
+import java.time.MonthDay
 import java.util.Calendar
+import java.util.Locale
 import java.util.TimeZone
 
 /**
@@ -35,65 +41,90 @@ object ContactEventUtils {
     // birthday events carry it; anniversaries share it.
     private const val EVENT_YEAR_PREFIX = "birthYear:"
 
+    private val EVENT_YEAR_RANGE = 1900..2100
+
+    /** A leap year, to move a date without a year from Feb 28 to Feb 29. */
+    private const val LEAP_REFERENCE_YEAR = 2000
+
+    private val ISO = Regex("""(\d{4})[-/](\d{1,2})[-/](\d{1,2})""")
+    private val US = Regex("""(\d{1,2})[-/](\d{1,2})[-/](\d{4})""")
+    private val COMPACT = Regex("""(\d{4})(\d{2})(\d{2})""")
+    private val YEARLESS_COMPACT = Regex("""--(\d{2})(\d{2})""")
+
+    // hh[:]mm[[:]ss[.fff]] then Z, an offset (+hh[:mm], -hh[:mm]) or nothing.
+    private val TIME = Regex("""(\d{2}):?(\d{2})(?::?(\d{2})(?:[.,]\d{1,9})?)?(Z|[+-]\d{2}(?::?\d{2})?)?""")
+
     /**
-     * Parses a Contacts Provider date string, or returns null if it's unparseable or invalid.
+     * Parses a Contacts Provider date string, or returns null if it's unparseable or invalid. It
+     * never throws, so one contact's value can't stop a sync.
      *
      * Accepts:
-     * - `--MM-DD` (no year, RFC 6350)
-     * - `YYYY-MM-DD` or `YYYY/MM/DD`
+     * - `--MM-DD` and `--MMDD` (no year, RFC 6350 section 4.3.1)
+     * - `YYYY-MM-DD`, `YYYY/MM/DD` and `YYYYMMDD`
      * - `MM/DD/YYYY` or `MM-DD-YYYY`; a day-first date is read as month-first, and rejected
      *   when its day is over 12
+     * - any of those followed by `T` and a time, with `Z`, an offset or no zone. With `Z`, a UTC
+     *   hour of 12 or later means the next day: some sync sources store a birthday as UTC
+     *   midnight of a zone east of UTC. An offset or no zone keeps the date as written.
      *
-     * A date with a year must be a calendar date in that year. A year outside [EVENT_YEAR_RANGE]
-     * is dropped and the month and day kept, since some sources store a date without a year
-     * under a placeholder year such as 1604 (#395).
+     * A date with a year must be a calendar date in that year; one without a year only needs a
+     * day in 1-31. A year outside [EVENT_YEAR_RANGE] is dropped and the month and day kept, since
+     * some sources store a date without a year under a placeholder year such as 1604 (#395).
      */
     fun parseContactDate(dateString: String?): ContactEventDate? {
         if (dateString.isNullOrBlank()) return null
-
-        val trimmed = dateString.trim()
-
-        // Format: --MM-DD (no year, RFC 6350)
-        if (trimmed.startsWith("--")) {
-            val parts = trimmed.substring(2).split("-")
-            if (parts.size == 2) {
-                val month = parts[0].toIntOrNull()
-                val day = parts[1].toIntOrNull()
-                if (month != null && day != null && isValidMonthDay(month, day)) {
-                    return ContactEventDate(month, day, null)
-                }
-            }
-            return null
-        }
-
-        // Format: YYYY-MM-DD or YYYY/MM/DD
-        val isoPattern = Regex("""(\d{4})[-/](\d{1,2})[-/](\d{1,2})""")
-        isoPattern.matchEntire(trimmed)?.let { match ->
-            val year = match.groupValues[1].toIntOrNull()
-            val month = match.groupValues[2].toIntOrNull()
-            val day = match.groupValues[3].toIntOrNull()
-            if (year != null && month != null && day != null && isCalendarDate(year, month, day)) {
-                return datedOrYearless(month, day, year)
-            }
-        }
-
-        // Format: MM/DD/YYYY or MM-DD-YYYY (US format)
-        val usPattern = Regex("""(\d{1,2})[-/](\d{1,2})[-/](\d{4})""")
-        usPattern.matchEntire(trimmed)?.let { match ->
-            val month = match.groupValues[1].toIntOrNull()
-            val day = match.groupValues[2].toIntOrNull()
-            val year = match.groupValues[3].toIntOrNull()
-            if (year != null && month != null && day != null && isCalendarDate(year, month, day)) {
-                return datedOrYearless(month, day, year)
-            }
-        }
-
-        return null
+        val value = dateString.trim().uppercase(Locale.ROOT)
+        val t = value.indexOf('T')
+        val date = parseDate(if (t >= 0) value.substring(0, t) else value) ?: return null
+        if (t < 0) return date.toEventDate()
+        val time = TIME.matchEntire(value.substring(t + 1)) ?: return null
+        val hour = time.groupValues[1].toInt()
+        val minute = time.groupValues[2].toInt()
+        val second = time.groupValues[3].ifEmpty { "0" }.toInt()
+        if (hour > 23 || minute > 59 || second > 60) return null
+        val isNextDay = time.groupValues[4] == "Z" && hour >= 12
+        return (if (isNextDay) date.plusOneDay() else date).toEventDate()
     }
 
-    /** Returns the occurrence's year, in the device zone, minus [eventYear]. */
+    /** A date before the placeholder-year rule, with [year] as written. */
+    private data class RawDate(val month: Int, val day: Int, val year: Int?) {
+        fun toEventDate() = ContactEventDate(month, day, year?.takeIf { it in EVENT_YEAR_RANGE })
+
+        /**
+         * Returns the next day. A date without a year moves within a leap year; one that isn't a
+         * date even there (`--02-30`) stays as written.
+         */
+        fun plusOneDay(): RawDate {
+            val y = year ?: LEAP_REFERENCE_YEAR
+            if (!isCalendarDate(y, month, day)) return this
+            val next = LocalDate.of(y, month, day).plusDays(1)
+            return RawDate(next.monthValue, next.dayOfMonth, if (year != null) next.year else null)
+        }
+    }
+
+    private fun parseDate(s: String): RawDate? {
+        if (s.startsWith("--")) {
+            val (month, day) = YEARLESS_COMPACT.matchEntire(s)?.destructured?.toList()
+                ?: s.substring(2).split("-").takeIf { it.size == 2 }
+                ?: return null
+            val m = month.toIntOrNull() ?: return null
+            val d = day.toIntOrNull() ?: return null
+            return if (isValidMonthDay(m, d)) RawDate(m, d, null) else null
+        }
+        val (year, month, day) = (ISO.matchEntire(s) ?: COMPACT.matchEntire(s))?.destructured?.toList()
+            ?: US.matchEntire(s)?.destructured?.let { (month, day, year) -> listOf(year, month, day) }
+            ?: return null
+        val date = RawDate(month.toInt(), day.toInt(), year.toInt())
+        return if (isCalendarDate(year.toInt(), date.month, date.day)) date else null
+    }
+
+    /**
+     * Returns the occurrence's year minus [eventYear]. The year is read in UTC because contact
+     * events are all-day, stored at UTC midnight: west of UTC, January 1 is still the old year in
+     * the device zone.
+     */
     fun calculateYearsSince(eventYear: Int, occurrenceTs: Long): Int {
-        val calendar = Calendar.getInstance(TimeZone.getDefault())
+        val calendar = Calendar.getInstance(TimeZone.getTimeZone("UTC"))
         calendar.timeInMillis = occurrenceTs
         val occurrenceYear = calendar.get(Calendar.YEAR)
         return occurrenceYear - eventYear
@@ -110,16 +141,18 @@ object ContactEventUtils {
         }
     }
 
-    /** Returns [n] with the localized ordinal suffix chosen by the English rule. */
+    /**
+     * Returns [n] as an ordinal in the language of [resources], from the ICU pattern
+     * `contact_ordinal`; a plain number where the titles hold the ordinal marker themselves.
+     *
+     * The plural rules must be those of the text's language. On a phone set to a language the app
+     * lacks the text is English, so the rules are too; otherwise 21 could read "21th".
+     */
     fun formatOrdinal(n: Int, resources: Resources): String {
-        val suffixRes = when {
-            n % 100 in 11..13 -> R.string.ordinal_suffix_th
-            n % 10 == 1 -> R.string.ordinal_suffix_st
-            n % 10 == 2 -> R.string.ordinal_suffix_nd
-            n % 10 == 3 -> R.string.ordinal_suffix_rd
-            else -> R.string.ordinal_suffix_th
-        }
-        return resources.getString(suffixRes, n)
+        val pattern = resources.getString(R.string.contact_ordinal)
+        val isEnglishText = pattern == resources.getString(R.string.contact_ordinal_english)
+        val locale = if (isEnglishText) Locale.ENGLISH else resources.configuration.locales[0]
+        return MessageFormat(pattern, locale).format(arrayOf<Any>(n))
     }
 
     /**
@@ -201,8 +234,36 @@ object ContactEventUtils {
         return description.substring(start, end).toIntOrNull()
     }
 
-    /** RRULE of every birthday and anniversary event. */
+    /** RRULE of a birthday or anniversary on any date but February 29 ([yearlyRuleFor]). */
     const val YEARLY_RRULE = "FREQ=YEARLY;INTERVAL=1"
+
+    /**
+     * The last day of February, every year. A plain yearly rule skips the years without a
+     * February 29, since a date that doesn't exist is ignored (RFC 5545 section 3.3.10).
+     */
+    private const val LEAP_DAY_RRULE = "FREQ=YEARLY;INTERVAL=1;BYMONTH=2;BYMONTHDAY=-1"
+
+    /** Returns the RRULE of a contact event on [month] (1-12) and [day]. */
+    fun yearlyRuleFor(month: Int, day: Int): String =
+        if (month == 2 && day == 29) LEAP_DAY_RRULE else YEARLY_RRULE
+
+    /**
+     * Returns whether [event] is a contact event of February 29 whose occurrence at [occurrenceTs]
+     * is on February 28, as in every year that isn't a leap year.
+     */
+    fun isLeapDayShownEarly(event: Event, occurrenceTs: Long): Boolean {
+        if (!event.isContactEvent) return false
+        val date = MonthDay.from(DateTimeUtils.eventTsToLocalDate(event.startTs, isAllDay = true))
+        val shown = MonthDay.from(DateTimeUtils.eventTsToLocalDate(occurrenceTs, isAllDay = true))
+        return date == MonthDay.of(2, 29) && shown == MonthDay.of(2, 28)
+    }
+
+    /**
+     * Returns the notes to show for [event], or null for none: a contact event's description only
+     * stores its year ([encodeEventYear]).
+     */
+    fun visibleNotes(event: Event): String? =
+        event.description.takeUnless { event.isContactEvent }
 
     /** Returns UTC midnight of the date, the start of an all-day event. [month] is 1-12. */
     fun getEventTimestamp(month: Int, day: Int, year: Int): Long {
@@ -293,11 +354,6 @@ object ContactEventUtils {
     private fun isValidMonthDay(month: Int, day: Int): Boolean {
         return month in 1..12 && day in 1..31
     }
-
-    private val EVENT_YEAR_RANGE = 1900..2100
-
-    private fun datedOrYearless(month: Int, day: Int, year: Int): ContactEventDate =
-        ContactEventDate(month, day, year.takeIf { it in EVENT_YEAR_RANGE })
 
     private fun isCalendarDate(year: Int, month: Int, day: Int): Boolean {
         if (month < 1 || month > 12) return false

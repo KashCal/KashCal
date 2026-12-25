@@ -304,34 +304,11 @@
     <string name="whats_new_next">Ar aghaidh</string>
     <string name="whats_new_page_of">Leathanach %1$d de %2$d</string>
     <string name="whats_new_find_it_in">Tá sé le fáil anseo</string>
-    <string name="whats_new_v598_title">Cabhraigh le Android a choinneáil oscailte</string>
-    <string name="whats_new_v598_body">Tá Google ag athrú an tslí a ndéanann tú feidhmchláir a shuiteáil ar do ghléas. Tá do chabhair de dhíth orainn.</string>
-    <string name="whats_new_v598_action_label">Tabhair cuairt ar keepandroidopen.org</string>
-    <string name="whats_new_v732_title">Buíochas buan</string>
-    <string name="whats_new_v732_body">Tá an eisiúint seo tiomnaithe do lucht tacaíochta KashCal. Ranníocaíocht bheag le sochar mór leanúnach.</string>
-    <string name="whats_new_v732_caption">Nach tacaí thú fós?</string>
-    <string name="whats_new_v732_action_label">Cuir sinn le do phleananna</string>
-    <string name="whats_new_v772_icon_title">Tá an dáta ar eolas ag do dheilbhín</string>
-    <string name="whats_new_v772_icon_body">Roghnaigh an deilbhín Dáta an lae inniu agus taispeánfaidh KashCal lá na míosa ar do scáileán baile. Athraíonn sé leis féin gach oíche.</string>
-    <string name="whats_new_v772_changes_title">Féach cad a d\'athraigh</string>
-    <string name="whats_new_v772_changes_body">Bailítear imeachtaí nua, imeachtaí curtha in eagar agus imeachtaí bainte ó d\'fhéilirí iCloud agus CalDAV in Athruithe le déanaí ar feadh 7 lá. Tapáil ceann acu chun é a oscailt.</string>
-    <string name="whats_new_v772_notifications_body">Faigh fógra nuair a aimsíonn sioncronú cúlra athruithe ar d\'imeachtaí iCloud nó CalDAV. Fanann sé múchta go dtí go gcasann tú air é.</string>
-    <string name="whats_new_v803_offline_title">Féilirí a fhanann ar d\'fhón</string>
-    <string name="whats_new_v803_offline_body">Níl áit ag roinnt pleananna ar fhreastalaí. Tabhair a bhféilirí as líne féin dóibh, an oiread agus is mian leat.</string>
-    <string name="whats_new_v803_backup_title">Cúltacaí nach gá duit smaoineamh orthu</string>
-    <string name="whats_new_v803_backup_body">Roghnaigh fillteán uair amháin, agus coinneoidh KashCal cóip úr de d\'fhéilirí as líne ann.</string>
-    <string name="whats_new_v803_print_title">Do sheachtain, ar pháipéar</string>
-    <string name="whats_new_v803_print_body">Priontáil an tseachtain atá os do chomhair. Fútsa atá sé cén cuisneoir a mbeidh sí air.</string>
-    <string name="whats_new_hero_sample_lunch">Lón foirne</string>
-    <string name="whats_new_hero_sample_review">Athbhreithniú dearaidh</string>
-    <string name="whats_new_hero_sample_book_club">Club leabhar</string>
-    <string name="whats_new_hero_sample_dentist">Fiaclóir</string>
-    <string name="whats_new_hero_sample_yoga">Ióga</string>
-    <string name="whats_new_hero_sample_calendar">Obair</string>
-    <string name="whats_new_hero_sample_family">Teaghlach</string>
-    <string name="whats_new_hero_sample_garden">Gairdín</string>
-    <string name="whats_new_hero_sample_folder">Cúltacaí féilire</string>
-    <string name="whats_new_hero_now">anois</string>
+    <string name="whats_new_v860_body">Comhroinn nasc, agus iarrfaidh daoine am nuair atá tú saor. Ní fheicimid d\'imeachtaí riamh. Ag teacht in 2027.</string>
+    <string name="whats_new_v860_sample_heading">Cuir am in áirithe le Kai</string>
+    <string name="booking_title">Lig do dhaoine am a chur in áirithe leat</string>
+    <string name="booking_join">Cláraigh ar an liosta feithimh</string>
+    <string name="booking_card_body">Tá KashCal Áirithintí ag teacht in 2027.</string>
 
     <!-- ==================== Sign-In Sheets ==================== -->
     <string name="signin_icloud_title">Ceangail iCloud</string>
@@ -1613,10 +1590,8 @@
     <string name="contact_birthday">Breithlá %1$s</string>
     <string name="contact_anniversary_with_age">%2$s Cothrom Bliainúl %1$s</string>
     <string name="contact_anniversary">Cothrom Bliainúl %1$s</string>
-    <string name="ordinal_suffix_st">%1$dú</string>
-    <string name="ordinal_suffix_nd">%1$dú</string>
-    <string name="ordinal_suffix_rd">%1$dú</string>
-    <string name="ordinal_suffix_th">%1$dú</string>
+    <string name="contact_leap_day_note">Is é %1$s an dáta. Taispeántar ar %2$s é toisc nach bliain bhisigh í %3$s.</string>
+    <string name="contact_ordinal">{0}ú</string>
 
     <!-- ==================== i18n: Sync Banner / Snackbar ==================== -->
     <string name="sync_banner_syncing">Ag sioncrónú féilirí…</string>
@@ -1854,6 +1829,10 @@
     <string name="hub_section_make_it_yours">Déan do chuid féin de</string>
     <string name="hub_section_own_your_calendar">Is leatsa d\'fhéilire</string>
     <string name="hub_privacy_data_ownership">Conas a fhanann do shonraí agatsa</string>
+    <string name="hub_more_from">Tuilleadh ó %1$s</string>
+    <string name="more_apps_kashpass_detail">Do phasfhocail KeePass, in aip gan rochtain ar an idirlíon</string>
+    <string name="more_apps_kashcake_detail">Meabhrúcháin faoi laethanta breithe do theagmhálacha</string>
+    <string name="hub_booking_waitlist">Liosta feithimh áirithintí</string>
     <string name="hub_accounts_and_settings">Cuntais agus socruithe</string>
 
     <!-- ==================== Share Availability ==================== -->

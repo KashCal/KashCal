@@ -301,34 +301,11 @@
     <string name="whats_new_next">Okulandelayo</string>
     <string name="whats_new_page_of">Ikhasi %1$d kwangu-%2$d</string>
     <string name="whats_new_find_it_in">Kuthole lapha</string>
-    <string name="whats_new_v598_title">Siza ukugcina i-Android ivuliwe</string>
-    <string name="whats_new_v598_body">I-Google iyashintsha indlela ofaka ngayo izinhlelo zokusebenza ku-divayisi yakho. Sidinga usizo lwakho.</string>
-    <string name="whats_new_v598_action_label">Vakashela i-keepandroidopen.org</string>
-    <string name="whats_new_v732_title">Ukubonga okungapheli</string>
-    <string name="whats_new_v732_body">Le nguqulo inikezelwe kubasekeli be-KashCal. Umnikelo omncane onenzuzo enkulu ephindaphindayo.</string>
-    <string name="whats_new_v732_caption">Awukabi ngumsekeli?</string>
-    <string name="whats_new_v732_action_label">Sifake ezinhlelweni zakho</string>
-    <string name="whats_new_v772_icon_title">Isithonjana sakho siyalazi usuku</string>
-    <string name="whats_new_v772_icon_body">Khetha isithonjana esithi Usuku lwanamuhla futhi i-KashCal izobonisa usuku lwenyanga esikrinini sakho sasekhaya. Sishintsha ngokwaso njalo ebusuku.</string>
-    <string name="whats_new_v772_changes_title">Bona okushintshile</string>
-    <string name="whats_new_v772_changes_body">Imicimbi emisha, ehleliwe nesusiwe evela kumakhalenda akho e-iCloud ne-CalDAV iqoqwa kokuthi Izinguquko zakamuva izinsuku ezi-7. Thepha owodwa ukuze uwuvule.</string>
-    <string name="whats_new_v772_notifications_body">Thola isaziso uma ukuvumelanisa kwangasemuva kuthola izinguquko emicimbini yakho ye-iCloud noma ye-CalDAV. Kuhlala kuvaliwe uze ukuvule.</string>
-    <string name="whats_new_v803_offline_title">Amakhalenda ahlala efonini yakho</string>
-    <string name="whats_new_v803_offline_body">Ezinye izinhlelo azifanele ukuba kuseva. Zinike amakhalenda azo angaphandle kwe-inthanethi, amaningi ngendlela othanda ngayo.</string>
-    <string name="whats_new_v803_backup_title">Izipele ongadingi ukuzikhumbula</string>
-    <string name="whats_new_v803_backup_body">Khetha ifolda kanye nje, futhi i-KashCal igcina lapho ikhophi entsha yamakhalenda akho angaphandle kwe-inthanethi.</string>
-    <string name="whats_new_v803_print_title">Isonto lakho, ephepheni</string>
-    <string name="whats_new_v803_print_body">Phrinta isonto olibukayo. Ukuthi lizonamathiselwa kuyiphi ifriji, kukuwe.</string>
-    <string name="whats_new_hero_sample_lunch">Isidlo sasemini seqembu</string>
-    <string name="whats_new_hero_sample_review">Ukubuyekezwa kwedizayini</string>
-    <string name="whats_new_hero_sample_book_club">Iqembu lezincwadi</string>
-    <string name="whats_new_hero_sample_dentist">Udokotela wamazinyo</string>
-    <string name="whats_new_hero_sample_yoga">I-yoga</string>
-    <string name="whats_new_hero_sample_calendar">Umsebenzi</string>
-    <string name="whats_new_hero_sample_family">Umndeni</string>
-    <string name="whats_new_hero_sample_garden">Ingadi</string>
-    <string name="whats_new_hero_sample_folder">Izipele zekhalenda</string>
-    <string name="whats_new_hero_now">manje</string>
+    <string name="whats_new_v860_body">Yabelana ngesixhumanisi, abantu bacele isikhathi lapho ukhululekile. Asisoze sayibona imicimbi yakho. Kuza ngo-2027.</string>
+    <string name="whats_new_v860_sample_heading">Bhukha isikhathi noKai</string>
+    <string name="booking_title">Vumela abantu babhukhe isikhathi nawe</string>
+    <string name="booking_join">Joyina uhlu lokulinda</string>
+    <string name="booking_card_body">Ukubhukha kwe-KashCal kuza ngo-2027.</string>
 
     <!-- ==================== Sign-In Sheets ==================== -->
     <string name="signin_icloud_title">Xhuma iCloud</string>
@@ -1400,10 +1377,8 @@
     <string name="contact_birthday">Usuku lokuzalwa luka-%1$s</string>
     <string name="contact_anniversary_with_age">Usuku olumqoka luka-%1$s lwe-%2$s</string>
     <string name="contact_anniversary">Usuku olumqoka luka-%1$s</string>
-    <string name="ordinal_suffix_st">ka-%1$d</string>
-    <string name="ordinal_suffix_nd">ka-%1$d</string>
-    <string name="ordinal_suffix_rd">ka-%1$d</string>
-    <string name="ordinal_suffix_th">ka-%1$d</string>
+    <string name="contact_leap_day_note">Usuku: %1$s. Luboniswa ngo-%2$s ngoba u-%3$s awunazo izinsuku ezingu-366.</string>
+    <string name="contact_ordinal">{0}</string>
 
     <!-- ==================== i18n: Sync Banner / Snackbar ==================== -->
     <string name="sync_banner_syncing">Amakhalenda ayavumelaniselwa…</string>
@@ -1614,6 +1589,10 @@
     <string name="hub_section_make_it_yours">Yenza ibe ngeyakho</string>
     <string name="hub_section_own_your_calendar">Lawula ikhalenda lakho</string>
     <string name="hub_privacy_data_ownership">Indlela idatha yakho ehlala iyeyakho ngayo</string>
+    <string name="hub_more_from">Okunye okuvela kwa-%1$s</string>
+    <string name="more_apps_kashpass_detail">I-vault yakho ye-KeePass, ku-app engenakho ukufinyelela kwe-inthanethi</string>
+    <string name="more_apps_kashcake_detail">Izikhumbuzi zezinsuku zokuzalwa zabantu oxhumana nabo</string>
+    <string name="hub_booking_waitlist">Uhlu lokulinda lokubhukha</string>
     <string name="hub_accounts_and_settings">Ama-akhawunti nezilungiselelo</string>
 
     <!-- ==================== Share Availability ==================== -->

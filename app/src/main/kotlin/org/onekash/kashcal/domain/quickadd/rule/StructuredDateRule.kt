@@ -3,6 +3,7 @@ package org.onekash.kashcal.domain.quickadd.rule
 import org.onekash.kashcal.domain.quickadd.tokenizer.Token
 import org.onekash.kashcal.domain.quickadd.tokenizer.TokenType
 import org.onekash.kashcal.domain.quickadd.tokenizer.WordTokenizer
+import java.time.LocalDate
 
 object StructuredDateRule : ParseRule {
 
@@ -32,6 +33,8 @@ object StructuredDateRule : ParseRule {
             val parts = token.value as? WordTokenizer.DateParts ?: continue
 
             val date = context.resolveFutureDate(parts.day, parts.month, parts.year)
+            val isDecimal = parts.year == null && isDotOnly(token.text)
+            if (date != null && isDecimal && isTitleText(tokens, date, context)) continue
             if (date != null) {
                 context.absoluteDate = date
                 context.dateSet = true
@@ -41,4 +44,19 @@ object StructuredDateRule : ParseRule {
         }
     }
 
+    /**
+     * Returns whether a dotted pair read as [date] is title text ("Run 5.5 km tomorrow")
+     * because "today", "tonight", "tomorrow", "yesterday", "day after tomorrow" or "day before
+     * yesterday" names another day.
+     *
+     * Text that mentions a weekend never counts, and a weekday or a month date names no other
+     * day here: each can be typed next to a real number date ("Weekend trip 14.1").
+     */
+    private fun isTitleText(tokens: List<Token>, date: LocalDate, context: ParseContext): Boolean {
+        if (tokens.any { it.type == TokenType.DATE_KEYWORD && it.value == "weekend" }) return false
+        // TimeRule reads "tonight" after this rule, so its date isn't in the context yet.
+        val named = context.dateKeywordDate
+            ?: context.reference.toLocalDate().takeIf { tokens.any { it.text == "tonight" } }
+        return named != null && date != named
+    }
 }

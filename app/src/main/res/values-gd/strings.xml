@@ -303,34 +303,11 @@
     <string name="whats_new_next">Air adhart</string>
     <string name="whats_new_page_of">Duilleag %1$d à %2$d</string>
     <string name="whats_new_find_it_in">Gheibh thu an-seo e</string>
-    <string name="whats_new_v598_title">Cuidich gus Android a chumail fosgailte</string>
-    <string name="whats_new_v598_body">Tha Google ag atharrachadh mar a chuireas tu a-steach aplacaidean air an inneal agad. Tha feum againn air do chuideachadh.</string>
-    <string name="whats_new_v598_action_label">Tadhail air keepandroidopen.org</string>
-    <string name="whats_new_v732_title">Taing bhuan</string>
-    <string name="whats_new_v732_body">Tha an sgaoileadh seo coisrigte do luchd-taic KashCal. Tabhartas beag le buannachd mhòr leantainneach.</string>
-    <string name="whats_new_v732_caption">Nach eil thu nad neach-taic fhathast?</string>
-    <string name="whats_new_v732_action_label">Cuir sinn ris na planaichean agad</string>
-    <string name="whats_new_v772_icon_title">Tha fios aig an ìomhaigheag agad air a\' cheann-latha</string>
-    <string name="whats_new_v772_icon_body">Tagh an ìomhaigheag Ceann-latha an-diugh agus seallaidh KashCal latha a\' mhìosa air an sgrìn-dachaigh agad. Atharraichidh i leatha fhèin gach oidhche.</string>
-    <string name="whats_new_v772_changes_title">Faic dè dh\'atharraich</string>
-    <string name="whats_new_v772_changes_body">Thèid tachartasan ùra, deasaichte is air an toirt air falbh o na mìosachain iCloud is CalDAV agad a chruinneachadh ann an Atharraichean o chionn ghoirid fad 7 latha. Thoir gnogag air fear dhiubh gus fhosgladh.</string>
-    <string name="whats_new_v772_notifications_body">Faigh brath nuair a lorgas sioncronachadh sa chùlaibh atharraichean air na tachartasan iCloud no CalDAV agad. Bidh e dheth gus an cuir thu air e.</string>
-    <string name="whats_new_v803_offline_title">Mìosachain a dh\'fhanas air an fhòn agad</string>
-    <string name="whats_new_v803_offline_body">Chan eil àite aig cuid de phlanaichean air frithealaiche. Thoir dhaibh am mìosachain far loidhne fhèin, uiread \'s a thogras tu.</string>
-    <string name="whats_new_v803_backup_title">Lethbhreacan-glèidhidh nach fheum thu smaoineachadh orra</string>
-    <string name="whats_new_v803_backup_body">Tagh pasgan aon turas, agus cumaidh KashCal lethbhreac ùr de na mìosachain far loidhne agad ann.</string>
-    <string name="whats_new_v803_print_title">An t-seachdain agad, air pàipear</string>
-    <string name="whats_new_v803_print_body">Clò-bhuail an t-seachdain air a bheil thu a\' coimhead. Tha e an urra riut fhèin dè am frids air an tèid i.</string>
-    <string name="whats_new_hero_sample_lunch">Lòn na sgioba</string>
-    <string name="whats_new_hero_sample_review">Lèirmheas dealbhaidh</string>
-    <string name="whats_new_hero_sample_book_club">Club leabhraichean</string>
-    <string name="whats_new_hero_sample_dentist">Fiaclair</string>
-    <string name="whats_new_hero_sample_yoga">Ioga</string>
-    <string name="whats_new_hero_sample_calendar">Obair</string>
-    <string name="whats_new_hero_sample_family">Teaghlach</string>
-    <string name="whats_new_hero_sample_garden">Gàrradh</string>
-    <string name="whats_new_hero_sample_folder">Lethbhreacan-glèidhidh nam mìosachan</string>
-    <string name="whats_new_hero_now">an-dràsta</string>
+    <string name="whats_new_v860_body">Co-roinn ceangal, agus iarraidh daoine àm nuair a bhios tu saor. Chan fhaic sinn na tachartasan agad uair sam bith. A\' tighinn ann an 2027.</string>
+    <string name="whats_new_v860_sample_heading">Glèidh àm le Kai</string>
+    <string name="booking_title">Leig le daoine àm a ghlèidheadh leat</string>
+    <string name="booking_join">Clàraich air an liosta-feitheimh</string>
+    <string name="booking_card_body">Tha KashCal Glèidheadh a\' tighinn ann an 2027.</string>
 
     <!-- ==================== Sign-In Sheets ==================== -->
     <string name="signin_icloud_title">Ceangail iCloud</string>
@@ -1542,10 +1519,8 @@
     <string name="contact_birthday">Co-là-breith %1$s</string>
     <string name="contact_anniversary_with_age">%2$s Cuimhneachan-bliadhnail %1$s</string>
     <string name="contact_anniversary">Cuimhneachan-bliadhnail %1$s</string>
-    <string name="ordinal_suffix_st">%1$dd</string>
-    <string name="ordinal_suffix_nd">%1$dna</string>
-    <string name="ordinal_suffix_rd">%1$ds</string>
-    <string name="ordinal_suffix_th">%1$dmh</string>
+    <string name="contact_leap_day_note">\'S e %1$s an ceann-là. Nochdaidh e air %2$s on nach eil %3$s \'na bliadhna-leum.</string>
+    <string name="contact_ordinal">{0, selectordinal, one{#d} two{#na} few{#s} other{#mh}}</string>
 
     <!-- ==================== i18n: Sync Banner / Snackbar ==================== -->
     <string name="sync_banner_syncing">A\' sioncronachadh mhìosachain…</string>
@@ -1774,6 +1749,10 @@
     <string name="hub_section_make_it_yours">Dèan do chuid fhèin dheth</string>
     <string name="hub_section_own_your_calendar">Is leatsa am mìosachan agad</string>
     <string name="hub_privacy_data_ownership">Mar a dh\'fhanas an dàta agad agadsa</string>
+    <string name="hub_more_from">Barrachd bho %1$s</string>
+    <string name="more_apps_kashpass_detail">Na faclan-faire KeePass agad, ann an aplacaid gun inntrigeadh dhan eadar-lìon</string>
+    <string name="more_apps_kashcake_detail">Cuimhneachain air co-làithean breith an luchd-aithne agad</string>
+    <string name="hub_booking_waitlist">Liosta-feitheimh glèidhidh</string>
     <string name="hub_accounts_and_settings">Cunntasan is roghainnean</string>
 
     <!-- ==================== Share Availability ==================== -->

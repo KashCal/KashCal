@@ -10,6 +10,8 @@ import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
+import org.onekash.kashcal.data.contacts.ContactEventTitleFormatter
+import org.onekash.kashcal.data.contacts.isContactEvent
 import org.onekash.kashcal.data.db.dao.AccountsDao
 import org.onekash.kashcal.data.db.dao.AttendeesDao
 import org.onekash.kashcal.data.db.dao.CalendarsDao
@@ -19,8 +21,6 @@ import org.onekash.kashcal.data.db.entity.Event
 import org.onekash.kashcal.data.db.entity.Occurrence
 import org.onekash.kashcal.data.db.entity.ReminderStatus
 import org.onekash.kashcal.data.db.entity.ScheduledReminder
-import org.onekash.kashcal.domain.meeting.MeetingDisplay
-import org.onekash.kashcal.domain.meeting.meetingDisplay
 import org.onekash.kashcal.domain.reader.EventReader
 import org.onekash.kashcal.domain.reader.selfDeclinedEventIds
 import org.onekash.kashcal.reminder.notification.ReminderNotificationChannels
@@ -976,11 +976,19 @@ class ReminderScheduler @Inject constructor(
     }
 
     /**
-     * Returns the meeting of [reminder]'s event row (for an exception occurrence, the exception's
-     * own row), or null when the row is gone.
+     * Returns [reminder]'s event row (for an exception occurrence, the exception's own row), or
+     * null when the row is gone.
      */
-    suspend fun meetingDisplayFor(reminder: ScheduledReminder): MeetingDisplay? =
-        eventReader.getEventById(reminder.eventId)?.meetingDisplay()
+    suspend fun eventFor(reminder: ScheduledReminder): Event? = eventReader.getEventById(reminder.eventId)
+
+    /**
+     * Returns the title of [event] with its count at [occurrenceTs], as the calendar shows it, if
+     * it is a contact birthday or anniversary; null for any other event. A reminder row stores
+     * only the contact's name; formatting when the alarm fires gives the current language and the
+     * occurrence's own count.
+     */
+    fun contactEventTitle(event: Event, occurrenceTs: Long): String? =
+        if (event.isContactEvent) ContactEventTitleFormatter.format(event, occurrenceTs, context.resources) else null
 
     /**
      * Returns whether a reminder for [eventId] should still fire: false if the event no longer
@@ -990,7 +998,8 @@ class ReminderScheduler @Inject constructor(
      * Reminder rows carry their own copy of the event's display data, so an armed alarm fires
      * even after its whole event is deleted (row gone) or soft-deleted (awaiting server
      * deletion); this re-checks the event at fire time so a stale alarm is suppressed. The
-     * notification reads the event row only for its meeting link ([meetingDisplayFor]).
+     * notification reads the event row only for its meeting link and a contact event's title
+     * ([eventFor], [contactEventTitle]).
      *
      * Covers every Room-backed event (local, iCloud, CalDAV, ICS, contact birthdays,
      * anniversaries), since they all live in the events table.

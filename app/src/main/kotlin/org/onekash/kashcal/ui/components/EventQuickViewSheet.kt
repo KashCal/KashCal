@@ -69,8 +69,8 @@ import org.onekash.kashcal.domain.meeting.meetingDisplay
 import org.onekash.kashcal.domain.meeting.meetingLinkFor
 import org.onekash.kashcal.domain.scheduling.classifyReplyReceipt
 import org.onekash.kashcal.R
-import org.onekash.kashcal.data.contacts.ContactEventType
 import org.onekash.kashcal.data.contacts.ContactEventUtils
+import org.onekash.kashcal.data.contacts.isContactEvent
 import org.onekash.kashcal.data.db.entity.Event
 import org.onekash.kashcal.domain.rrule.RruleBuilder
 import org.onekash.kashcal.domain.rrule.RruleDisplayStrings
@@ -156,7 +156,8 @@ fun EventQuickViewSheet(
         event.url?.takeIf { isValidUrl(it) }
             ?.takeUnless { meeting.link != null && meetingLinkFor(it)?.url == meeting.link.url }
     }
-    val hasExpandableContent = !event.description.isNullOrBlank() || validEventUrl != null
+    val notes = remember(event) { ContactEventUtils.visibleNotes(event) }
+    val hasExpandableContent = !notes.isNullOrBlank() || validEventUrl != null
 
     // A master (RRULE) and an exception (originalEventId) both get the repeat line.
     val isRecurring = event.isRecurring || event.isException
@@ -298,6 +299,20 @@ fun EventQuickViewSheet(
                                     color = MaterialTheme.colorScheme.onSurfaceVariant
                                 )
                             }
+
+                            if (occurrenceTs != null && ContactEventUtils.isLeapDayShownEarly(event, occurrenceTs)) {
+                                val dayPattern = DateTimeUtils.localizedPattern("MMMMd")
+                                Text(
+                                    text = stringResource(
+                                        R.string.contact_leap_day_note,
+                                        DateTimeUtils.formatEventDate(event.startTs, isAllDay = true, pattern = dayPattern),
+                                        DateTimeUtils.formatEventDate(occurrenceTs, isAllDay = true, pattern = dayPattern),
+                                        DateTimeUtils.formatEventDate(occurrenceTs, isAllDay = true, pattern = "y"),
+                                    ),
+                                    style = MaterialTheme.typography.bodyMedium,
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                                )
+                            }
                         }
                     }
                 }
@@ -354,7 +369,7 @@ fun EventQuickViewSheet(
 
                 if (hasExpandableContent) {
                     ExpandedContentSection(
-                        description = event.description,
+                        description = notes,
                         validEventUrl = validEventUrl,
                         modifier = Modifier.padding(horizontal = 16.dp)
                     )
@@ -593,8 +608,7 @@ internal fun recurrenceDisplayText(
  * year is unknown, whose stored start is a placeholder.
  */
 internal fun seriesStartDateFor(event: Event): String? {
-    val isContactEvent = ContactEventType.fromCaldavUrl(event.caldavUrl) != null
-    val hasSyntheticStart = isContactEvent && ContactEventUtils.decodeEventYear(event.description) == null
+    val hasSyntheticStart = event.isContactEvent && ContactEventUtils.decodeEventYear(event.description) == null
     return if (hasSyntheticStart) null else formatSeriesStartDateStr(event.startTs, event.isAllDay)
 }
 

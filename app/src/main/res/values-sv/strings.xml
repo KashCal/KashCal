@@ -301,34 +301,11 @@
     <string name="whats_new_next">Nästa</string>
     <string name="whats_new_page_of">Sida %1$d av %2$d</string>
     <string name="whats_new_find_it_in">Hitta det under</string>
-    <string name="whats_new_v598_title">Hjälp till att hålla Android öppet</string>
-    <string name="whats_new_v598_body">Google ändrar hur du installerar appar på din enhet. Vi behöver din hjälp.</string>
-    <string name="whats_new_v598_action_label">Besök keepandroidopen.org</string>
-    <string name="whats_new_v732_title">Ett bestående tack</string>
-    <string name="whats_new_v732_body">Den här versionen är tillägnad dem som stöder KashCal. Ett litet bidrag med stor, återkommande utdelning.</string>
-    <string name="whats_new_v732_caption">Inte supporter än?</string>
-    <string name="whats_new_v732_action_label">Lägg till oss i dina planer</string>
-    <string name="whats_new_v772_icon_title">Din ikon har koll på datumet</string>
-    <string name="whats_new_v772_icon_body">Välj ikonen Dagens datum så visar KashCal dagen i månaden på din startskärm. Den byts av sig själv varje natt.</string>
-    <string name="whats_new_v772_changes_title">Se vad som har ändrats</string>
-    <string name="whats_new_v772_changes_body">Nya, redigerade och borttagna händelser från dina iCloud- och CalDAV-kalendrar samlas i Senaste ändringar i 7 dagar. Tryck på en för att öppna den.</string>
-    <string name="whats_new_v772_notifications_body">Få en avisering när en synkronisering i bakgrunden hittar ändringar i dina iCloud- eller CalDAV-händelser. Funktionen är avstängd tills du slår på den.</string>
-    <string name="whats_new_v803_offline_title">Kalendrar som stannar i telefonen</string>
-    <string name="whats_new_v803_offline_body">Vissa planer hör inte hemma på en server. Ge dem egna offlinekalendrar, så många du vill.</string>
-    <string name="whats_new_v803_backup_title">Säkerhetskopior du kan glömma bort</string>
-    <string name="whats_new_v803_backup_body">Välj en mapp en gång, så sparar KashCal en färsk kopia av dina offlinekalendrar där.</string>
-    <string name="whats_new_v803_print_title">Din vecka på papper</string>
-    <string name="whats_new_v803_print_body">Skriv ut veckan du tittar på. Vilket kylskåp den hamnar på bestämmer du.</string>
-    <string name="whats_new_hero_sample_lunch">Teamlunch</string>
-    <string name="whats_new_hero_sample_review">Designgenomgång</string>
-    <string name="whats_new_hero_sample_book_club">Bokklubb</string>
-    <string name="whats_new_hero_sample_dentist">Tandläkare</string>
-    <string name="whats_new_hero_sample_yoga">Yoga</string>
-    <string name="whats_new_hero_sample_calendar">Jobb</string>
-    <string name="whats_new_hero_sample_family">Familj</string>
-    <string name="whats_new_hero_sample_garden">Trädgård</string>
-    <string name="whats_new_hero_sample_folder">Kalendersäkerhetskopior</string>
-    <string name="whats_new_hero_now">nu</string>
+    <string name="whats_new_v860_body">Dela en länk så kan andra be om en tid när du är ledig. Vi ser aldrig dina händelser. Kommer 2027.</string>
+    <string name="whats_new_v860_sample_heading">Boka en tid med Kai</string>
+    <string name="booking_title">Låt andra boka en tid med dig</string>
+    <string name="booking_join">Ställ dig på väntelistan</string>
+    <string name="booking_card_body">KashCal Bokning kommer 2027.</string>
 
     <!-- ==================== Sign-In Sheets ==================== -->
     <string name="signin_icloud_title">Anslut iCloud</string>
@@ -1399,10 +1376,8 @@
     <string name="contact_birthday">%1$s födelsedag</string>
     <string name="contact_anniversary_with_age">%1$s %2$s jubileum</string>
     <string name="contact_anniversary">%1$s jubileum</string>
-    <string name="ordinal_suffix_st">%1$d:a</string>
-    <string name="ordinal_suffix_nd">%1$d:a</string>
-    <string name="ordinal_suffix_rd">%1$d:e</string>
-    <string name="ordinal_suffix_th">%1$d:e</string>
+    <string name="contact_leap_day_note">Datumet är den %1$s. Det visas den %2$s eftersom %3$s inte är ett skottår.</string>
+    <string name="contact_ordinal">{0, selectordinal, one{#:a} other{#:e}}</string>
 
     <!-- ==================== i18n: Sync Banner / Snackbar ==================== -->
     <string name="sync_banner_syncing">Synkroniserar kalendrar…</string>
@@ -1613,6 +1588,10 @@
     <string name="hub_section_make_it_yours">Gör den till din</string>
     <string name="hub_section_own_your_calendar">Din kalender är din</string>
     <string name="hub_privacy_data_ownership">Så förblir dina data dina</string>
+    <string name="hub_more_from">Mer från %1$s</string>
+    <string name="more_apps_kashpass_detail">Ditt KeePass-valv i en app utan internetåtkomst</string>
+    <string name="more_apps_kashcake_detail">Påminnelser om dina kontakters födelsedagar</string>
+    <string name="hub_booking_waitlist">Väntelista för bokning</string>
     <string name="hub_accounts_and_settings">Konton och inställningar</string>
 
     <!-- ==================== Share Availability ==================== -->

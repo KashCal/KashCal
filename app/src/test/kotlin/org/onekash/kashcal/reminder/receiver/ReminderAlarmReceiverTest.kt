@@ -20,6 +20,7 @@ import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
+import org.onekash.kashcal.data.db.entity.Event
 import org.onekash.kashcal.data.db.entity.ReminderStatus
 import org.onekash.kashcal.data.db.entity.ScheduledReminder
 import org.onekash.kashcal.domain.meeting.resolveMeetingDisplay
@@ -584,6 +585,7 @@ class ReminderAlarmReceiverTest {
         val scheduler = mockk<ReminderScheduler>()
         val notificationManager = mockk<ReminderNotificationManager>()
         val reminder = reminder(status = ReminderStatus.PENDING)
+        val event = contactEvent.copy(caldavUrl = null, location = "Room 4B", url = "https://meet.google.com/abc-defg-hij")
         val meeting = resolveMeetingDisplay("Room 4B", "https://meet.google.com/abc-defg-hij", null)
         coEvery { scheduler.getReminder(REMINDER_ID) } returns reminder
         coEvery { scheduler.shouldFireReminder(EVENT_ID) } returns true
@@ -592,7 +594,8 @@ class ReminderAlarmReceiverTest {
         coEvery { scheduler.getSiblingReminderIds(reminder) } returns emptyList()
         coJustRun { scheduler.markAsFired(REMINDER_ID) }
         coEvery { scheduler.scheduleUpcomingReminders() } returns 0
-        coEvery { scheduler.meetingDisplayFor(reminder) } returns meeting
+        coEvery { scheduler.eventFor(reminder) } returns event
+        every { scheduler.contactEventTitle(event, reminder.occurrenceTime) } returns null
         coEvery { notificationManager.buildNotification(reminder, meeting) } returns mockk()
         every { notificationManager.postNotification(reminder, any()) } returns 1
 
@@ -616,12 +619,56 @@ class ReminderAlarmReceiverTest {
         coEvery { scheduler.scheduleUpcomingReminders() } returns 0
         coEvery { notificationManager.buildNotification(reminder, null) } returns mockk()
         every { notificationManager.postNotification(reminder, any()) } returns 1
-        coEvery { scheduler.meetingDisplayFor(reminder) } throws IllegalStateException("db closed")
+        coEvery { scheduler.eventFor(reminder) } throws IllegalStateException("db closed")
 
         receiver.handleAlarm(scheduler, notificationManager, REMINDER_ID)
 
         coVerify(exactly = 1) { notificationManager.buildNotification(reminder, null) }
         verify(exactly = 1) { notificationManager.postNotification(reminder, any()) }
+    }
+
+    private val contactEvent = Event(
+        id = EVENT_ID, uid = "e@test", calendarId = 1, title = "Ann", startTs = 0L, endTs = 0L, dtstamp = 0L,
+        caldavUrl = "contact_birthday:ann:1-1",
+    )
+
+    /** Returns the title shown when a due reminder's event is [read] and formats as [title]. */
+    private suspend fun titleShownWhen(title: String?, read: suspend () -> Event?): String {
+        val scheduler = mockk<ReminderScheduler>()
+        val notificationManager = mockk<ReminderNotificationManager>()
+        val reminder = reminder(status = ReminderStatus.PENDING)
+        coEvery { scheduler.getReminder(REMINDER_ID) } returns reminder
+        coEvery { scheduler.shouldFireReminder(EVENT_ID) } returns true
+        coEvery { scheduler.hasLiveOccurrenceForReminder(reminder) } returns true
+        coEvery { scheduler.isCalendarMutedForReminder(reminder) } returns false
+        coEvery { scheduler.getSiblingReminderIds(reminder) } returns emptyList()
+        coJustRun { scheduler.markAsFired(REMINDER_ID) }
+        coEvery { scheduler.scheduleUpcomingReminders() } returns 0
+        coEvery { scheduler.eventFor(reminder) } coAnswers { read() }
+        every { scheduler.contactEventTitle(contactEvent, reminder.occurrenceTime) } returns title
+        val built = mutableListOf<ScheduledReminder>()
+        coEvery { notificationManager.buildNotification(capture(built), any()) } returns mockk()
+        every { notificationManager.postNotification(reminder, any()) } returns 1
+
+        receiver.handleAlarm(scheduler, notificationManager, REMINDER_ID)
+
+        verify(exactly = 1) { notificationManager.postNotification(reminder, any()) }
+        return built.single().eventTitle
+    }
+
+    @Test
+    fun `a contact event's full title replaces the stored name`() = runTest {
+        assertEquals("Ann's 37th Birthday", titleShownWhen("Ann's 37th Birthday") { contactEvent })
+    }
+
+    @Test
+    fun `with no event, no or a blank full title, a failed or a slow read, the stored title is posted`() = runTest {
+        val stored = reminder(status = ReminderStatus.PENDING).eventTitle
+        assertEquals(stored, titleShownWhen("Unused") { null })
+        assertEquals(stored, titleShownWhen(null) { contactEvent })
+        assertEquals(stored, titleShownWhen(" ") { contactEvent })
+        assertEquals(stored, titleShownWhen("Unused") { throw IllegalStateException("db closed") })
+        assertEquals(stored, titleShownWhen("Too late") { kotlinx.coroutines.delay(5_000); contactEvent })
     }
 
     @Test
@@ -660,7 +707,7 @@ class ReminderAlarmReceiverTest {
         notificationManager: ReminderNotificationManager,
         reminder: ScheduledReminder,
     ) {
-        coEvery { scheduler.meetingDisplayFor(reminder) } returns null
+        coEvery { scheduler.eventFor(reminder) } returns null
         coEvery { notificationManager.buildNotification(reminder) } returns mockk()
         every { notificationManager.postNotification(reminder, any()) } returns 1
     }

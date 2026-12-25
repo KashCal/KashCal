@@ -53,8 +53,8 @@ class ExportablePreferencesTest {
     }
 
     @Test
-    fun `exclude list contains exactly 31 key names`() {
-        assertEquals(31, ExportablePreferences.EXCLUDED_KEY_NAMES.size)
+    fun `exclude list contains exactly 32 key names`() {
+        assertEquals(32, ExportablePreferences.EXCLUDED_KEY_NAMES.size)
     }
 
     @Test
@@ -90,6 +90,18 @@ class ExportablePreferencesTest {
         assertFalse(
             "WEEK_VIEW_HOUR_HEIGHT must not be in the allow-list",
             ExportablePreferences.KEYS.any { it.name == PreferencesKeys.WEEK_VIEW_HOUR_HEIGHT.name },
+        )
+    }
+
+    @Test
+    fun `BOOKING_CARD_DISMISSED is excluded like the other one-time notices`() {
+        assertTrue(
+            "BOOKING_CARD_DISMISSED must be in EXCLUDED_KEY_NAMES",
+            ExportablePreferences.EXCLUDED_KEY_NAMES.contains(PreferencesKeys.BOOKING_CARD_DISMISSED.name),
+        )
+        assertFalse(
+            "BOOKING_CARD_DISMISSED must not be in the allow-list",
+            ExportablePreferences.KEYS.any { it.name == PreferencesKeys.BOOKING_CARD_DISMISSED.name },
         )
     }
 

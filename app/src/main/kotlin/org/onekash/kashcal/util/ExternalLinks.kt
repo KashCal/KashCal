@@ -18,6 +18,10 @@ object ExternalLinks {
     const val DONATE = "https://kashcal.onekash.org/donate/"
     const val PRIVACY = "https://kashcal.onekash.org/docs/privacy/overview"
     const val HELP = "https://kashcal.onekash.org/docs/category/get-help"
+    const val BOOKING = "https://kashcal.onekash.org/booking/"
+    const val ONEKASH_LABS = "https://onekash.org/"
+    const val KASHPASS = "https://kashpass.onekash.org/"
+    const val KASHCAKE = "https://kashcake.onekash.org/"
     const val SOURCE = "https://github.com/KashCal/KashCal"
 
     /**

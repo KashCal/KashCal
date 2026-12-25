@@ -170,6 +170,8 @@ object ExportablePreferences {
         PreferencesKeys.LAST_WHATSNEW_VERSION_SHOWN.name,
         // A restore at worst shows the year recap once more
         PreferencesKeys.LAST_RECAP_YEAR_SHOWN.name,
+        // A restore at worst shows the booking card once more
+        PreferencesKeys.BOOKING_CARD_DISMISSED.name,
         // Permission-banner dismissal, tied to this device's contacts permission
         PreferencesKeys.CONTACT_SUGGESTIONS_DECLINED.name,
         // App lock: tied to this device's enrolled biometric or screen lock, so each device

@@ -52,7 +52,6 @@ import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.text.style.TextOverflow
-import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
@@ -295,29 +294,25 @@ private fun OfflineCalendarRow(
 
 /**
  * Draws one offline calendar row: [color] dot, [name] on one line and [eventCount]. The default
- * calendar's row is tinted as the Default calendar sheet marks its pick. The screen's row adds the
- * tap, the swipe action and the TalkBack state; the What's New illustration draws it bare with a
- * tighter [contentPadding] and [minHeight].
+ * calendar's row is tinted as the Default calendar sheet marks its pick. [OfflineCalendarRow]
+ * adds the tap, the swipe action and the TalkBack state.
  */
 @Composable
-internal fun OfflineCalendarRowContent(
+private fun OfflineCalendarRowContent(
     color: Int,
     name: String,
     eventCount: Int,
     isDefault: Boolean,
-    modifier: Modifier = Modifier,
-    contentPadding: PaddingValues = PaddingValues(horizontal = 24.dp, vertical = 12.dp),
-    minHeight: Dp = 56.dp,
 ) {
     Row(
-        modifier = modifier
+        modifier = Modifier
             .fillMaxWidth()
             .background(
                 if (isDefault) MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.3f)
                 else Color.Transparent
             )
-            .heightIn(min = minHeight)
-            .padding(contentPadding),
+            .heightIn(min = 56.dp)
+            .padding(horizontal = 24.dp, vertical = 12.dp),
         horizontalArrangement = Arrangement.spacedBy(14.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {

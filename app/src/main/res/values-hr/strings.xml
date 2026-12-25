@@ -302,34 +302,11 @@
     <string name="whats_new_next">Dalje</string>
     <string name="whats_new_page_of">Stranica %1$d od %2$d</string>
     <string name="whats_new_find_it_in">Nalazi se u</string>
-    <string name="whats_new_v598_title">Pomozite Androidu da ostane otvoren</string>
-    <string name="whats_new_v598_body">Google mijenja način na koji instalirate aplikacije na uređaj. Trebamo vašu pomoć.</string>
-    <string name="whats_new_v598_action_label">Posjeti keepandroidopen.org</string>
-    <string name="whats_new_v732_title">Trajna zahvala</string>
-    <string name="whats_new_v732_body">Ovo izdanje posvećeno je onima koji podržavaju KashCal. Mali doprinos koji se stalno isplaćuje.</string>
-    <string name="whats_new_v732_caption">Još niste podupiratelj?</string>
-    <string name="whats_new_v732_action_label">Dodajte nas u svoje planove</string>
-    <string name="whats_new_v772_icon_title">Vaša ikona zna datum</string>
-    <string name="whats_new_v772_icon_body">Odaberite ikonu \"Današnji datum\" i KashCal će na početnom zaslonu prikazivati dan u mjesecu. Svake noći sama se promijeni.</string>
-    <string name="whats_new_v772_changes_title">Pogledajte što se promijenilo</string>
-    <string name="whats_new_v772_changes_body">Novi, uređeni i uklonjeni događaji iz vaših iCloud i CalDAV kalendara skupljaju se 7 dana na popisu \"Nedavne promjene\". Dodirnite događaj da biste ga otvorili.</string>
-    <string name="whats_new_v772_notifications_body">Primajte obavijest kada sinkronizacija u pozadini pronađe promjene u vašim iCloud ili CalDAV događajima. Opcija ostaje isključena dok je ne uključite.</string>
-    <string name="whats_new_v803_offline_title">Kalendari koji ne napuštaju vaš telefon</string>
-    <string name="whats_new_v803_offline_body">Neki planovi nisu za server. Dajte im vlastite kalendare izvan mreže, koliko god želite.</string>
-    <string name="whats_new_v803_backup_title">Sigurnosne kopije na koje možete zaboraviti</string>
-    <string name="whats_new_v803_backup_body">Jednom odaberite mapu i KashCal će u njoj čuvati svježu kopiju vaših kalendara izvan mreže.</string>
-    <string name="whats_new_v803_print_title">Vaš tjedan na papiru</string>
-    <string name="whats_new_v803_print_body">Ispišite tjedan koji gledate. Na kojem će hladnjaku završiti, vaša je odluka.</string>
-    <string name="whats_new_hero_sample_lunch">Ručak s timom</string>
-    <string name="whats_new_hero_sample_review">Pregled dizajna</string>
-    <string name="whats_new_hero_sample_book_club">Klub čitatelja</string>
-    <string name="whats_new_hero_sample_dentist">Zubar</string>
-    <string name="whats_new_hero_sample_yoga">Joga</string>
-    <string name="whats_new_hero_sample_calendar">Posao</string>
-    <string name="whats_new_hero_sample_family">Obitelj</string>
-    <string name="whats_new_hero_sample_garden">Vrt</string>
-    <string name="whats_new_hero_sample_folder">Sigurnosne kopije kalendara</string>
-    <string name="whats_new_hero_now">sad</string>
+    <string name="whats_new_v860_body">Podijeli poveznicu i drugi će zatražiti termin kad imaš vremena. Nikad ne vidimo tvoje događaje. Stiže 2027. godine.</string>
+    <string name="whats_new_v860_sample_heading">Rezerviraj termin: Kai</string>
+    <string name="booking_title">Neka drugi rezerviraju termin s tobom</string>
+    <string name="booking_join">Prijavi se na listu čekanja</string>
+    <string name="booking_card_body">KashCal rezervacije stižu 2027. godine.</string>
 
     <!-- ==================== Sign-In Sheets ==================== -->
     <string name="signin_icloud_title">Poveži iCloud</string>
@@ -1471,10 +1448,8 @@
     <string name="contact_birthday">Rođendan: %1$s</string>
     <string name="contact_anniversary_with_age">%2$s godišnjica: %1$s</string>
     <string name="contact_anniversary">Godišnjica: %1$s</string>
-    <string name="ordinal_suffix_st">%1$d.</string>
-    <string name="ordinal_suffix_nd">%1$d.</string>
-    <string name="ordinal_suffix_rd">%1$d.</string>
-    <string name="ordinal_suffix_th">%1$d.</string>
+    <string name="contact_leap_day_note">Datum je %1$s. Prikazuje se %2$s jer %3$s. nije prijestupna godina.</string>
+    <string name="contact_ordinal">{0}.</string>
 
     <!-- ==================== i18n: Sync Banner / Snackbar ==================== -->
     <string name="sync_banner_syncing">Sinkronizacija kalendara…</string>
@@ -1694,6 +1669,10 @@
     <string name="hub_section_make_it_yours">Prilagodi sebi</string>
     <string name="hub_section_own_your_calendar">Tvoj kalendar, tvoja pravila</string>
     <string name="hub_privacy_data_ownership">Kako tvoji podaci ostaju tvoji</string>
+    <string name="hub_more_from">Još aplikacija tvrtke %1$s</string>
+    <string name="more_apps_kashpass_detail">Tvoj KeePass trezor u aplikaciji bez pristupa internetu</string>
+    <string name="more_apps_kashcake_detail">Podsjetnici za rođendane osoba iz kontakata</string>
+    <string name="hub_booking_waitlist">Lista čekanja za rezervacije</string>
     <string name="hub_accounts_and_settings">Računi i postavke</string>
 
     <!-- ==================== Share Availability ==================== -->

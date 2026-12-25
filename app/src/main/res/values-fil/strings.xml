@@ -301,34 +301,11 @@
     <string name="whats_new_next">Susunod</string>
     <string name="whats_new_page_of">Pahina %1$d ng %2$d</string>
     <string name="whats_new_find_it_in">Hanapin sa</string>
-    <string name="whats_new_v598_title">Tumulong na manatiling bukas ang Android</string>
-    <string name="whats_new_v598_body">Binabago ng Google ang paraan ng pag-install mo ng mga app sa iyong device. Kailangan namin ng tulong mo.</string>
-    <string name="whats_new_v598_action_label">Bisitahin ang keepandroidopen.org</string>
-    <string name="whats_new_v732_title">Isang habambuhay na pasasalamat</string>
-    <string name="whats_new_v732_body">Ang release na ito ay para sa mga tagasuporta ng KashCal. Isang maliit na ambag na may malaki at patuloy na pakinabang.</string>
-    <string name="whats_new_v732_caption">Hindi ka pa ba tagasuporta?</string>
-    <string name="whats_new_v732_action_label">Isama kami sa iyong mga plano</string>
-    <string name="whats_new_v772_icon_title">Alam ng icon mo ang petsa</string>
-    <string name="whats_new_v772_icon_body">Piliin ang icon na Petsa ngayong araw at ipapakita ng KashCal ang araw ng buwan sa iyong home screen. Kusa itong napapalitan tuwing gabi.</string>
-    <string name="whats_new_v772_changes_title">Tingnan kung ano ang nagbago</string>
-    <string name="whats_new_v772_changes_body">Naiipon sa Mga kamakailang pagbabago nang 7 araw ang mga bago, binago at inalis na event mula sa iyong mga kalendaryo ng iCloud at CalDAV. I-tap ang isa para buksan ito.</string>
-    <string name="whats_new_v772_notifications_body">Makatanggap ng notification kapag may nakitang pagbabago sa iyong mga event sa iCloud o CalDAV ang pag-sync sa background. Naka-off ito hangga\'t hindi mo ito ino-on.</string>
-    <string name="whats_new_v803_offline_title">Mga kalendaryong sa phone mo lang</string>
-    <string name="whats_new_v803_offline_body">May mga plano na hindi dapat nasa server. Bigyan sila ng sariling mga offline na kalendaryo, kahit ilan ang gusto mo.</string>
-    <string name="whats_new_v803_backup_title">Backup na puwede mo nang kalimutan</string>
-    <string name="whats_new_v803_backup_body">Pumili ng folder nang isang beses, at magtatabi roon ang KashCal ng bagong kopya ng iyong mga offline na kalendaryo.</string>
-    <string name="whats_new_v803_print_title">Ang linggo mo, nasa papel</string>
-    <string name="whats_new_v803_print_body">I-print ang linggong tinitingnan mo. Ikaw na ang bahala kung saang ref ito ididikit.</string>
-    <string name="whats_new_hero_sample_lunch">Tanghalian ng team</string>
-    <string name="whats_new_hero_sample_review">Pagsusuri ng disenyo</string>
-    <string name="whats_new_hero_sample_book_club">Book club</string>
-    <string name="whats_new_hero_sample_dentist">Dentista</string>
-    <string name="whats_new_hero_sample_yoga">Yoga</string>
-    <string name="whats_new_hero_sample_calendar">Trabaho</string>
-    <string name="whats_new_hero_sample_family">Pamilya</string>
-    <string name="whats_new_hero_sample_garden">Hardin</string>
-    <string name="whats_new_hero_sample_folder">Mga backup ng kalendaryo</string>
-    <string name="whats_new_hero_now">ngayon</string>
+    <string name="whats_new_v860_body">Magbahagi ng link, at hihiling ang mga tao ng oras kung kailan bakante ka. Hindi namin kailanman nakikita ang mga event mo. Darating sa 2027.</string>
+    <string name="whats_new_v860_sample_heading">Mag-book ng oras kay Kai</string>
+    <string name="booking_title">Hayaang mag-book ng oras sa iyo ang mga tao</string>
+    <string name="booking_join">Sumali sa waitlist</string>
+    <string name="booking_card_body">Darating ang KashCal Booking sa 2027.</string>
 
     <!-- ==================== Sign-In Sheets ==================== -->
     <string name="signin_icloud_title">Ikonekta ang iCloud</string>
@@ -1400,10 +1377,8 @@
     <string name="contact_birthday">Kaarawan ni %1$s</string>
     <string name="contact_anniversary_with_age">Ika-%2$s Anibersaryo ni %1$s</string>
     <string name="contact_anniversary">Anibersaryo ni %1$s</string>
-    <string name="ordinal_suffix_st">ika-%1$d</string>
-    <string name="ordinal_suffix_nd">ika-%1$d</string>
-    <string name="ordinal_suffix_rd">ika-%1$d</string>
-    <string name="ordinal_suffix_th">ika-%1$d</string>
+    <string name="contact_leap_day_note">Ang petsa ay %1$s. Lumalabas ito sa %2$s dahil hindi leap year ang %3$s.</string>
+    <string name="contact_ordinal">{0}</string>
 
     <!-- ==================== i18n: Sync Banner / Snackbar ==================== -->
     <string name="sync_banner_syncing">Sini-sync ang mga kalendaryo…</string>
@@ -1614,6 +1589,10 @@
     <string name="hub_section_make_it_yours">Gawing iyo</string>
     <string name="hub_section_own_your_calendar">Angkinin ang iyong kalendaryo</string>
     <string name="hub_privacy_data_ownership">Paano nananatiling sa iyo ang iyong data</string>
+    <string name="hub_more_from">Iba pang app mula sa %1$s</string>
+    <string name="more_apps_kashpass_detail">Ang KeePass vault mo, sa app na walang access sa internet</string>
+    <string name="more_apps_kashcake_detail">Mga paalala sa kaarawan ng mga contact mo</string>
+    <string name="hub_booking_waitlist">Waitlist ng Booking</string>
     <string name="hub_accounts_and_settings">Mga account at setting</string>
 
     <!-- ==================== Share Availability ==================== -->

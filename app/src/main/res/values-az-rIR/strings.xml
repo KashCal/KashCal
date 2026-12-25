@@ -301,34 +301,11 @@
     <string name="whats_new_next">سونراکی</string>
     <string name="whats_new_page_of">صفحه %1$d / %2$d</string>
     <string name="whats_new_find_it_in">بورادا تاپ</string>
-    <string name="whats_new_v598_title">Android-ی آچیق ساخلاماغا کؤمک ائدین</string>
-    <string name="whats_new_v598_body">Google جیهازینیزدا تطبیق‌لری قورما اوصولونو دَییشدیریر. سیزین کؤمگینیزه احتیاجیمیز وار.</string>
-    <string name="whats_new_v598_action_label">keepandroidopen.org-ا باش چکین</string>
-    <string name="whats_new_v732_title">بیر دایمی تشککور</string>
-    <string name="whats_new_v732_body">بو بوراخیلیش KashCal-ین دستکچیلرینه حصر اولونوب. کیچیک بیر گیریش، بؤیوک بیر تکرارلانان فایده.</string>
-    <string name="whats_new_v732_caption">هله دستکچی دئییلسینیز؟</string>
-    <string name="whats_new_v732_action_label">بیزی پلانلارینیزا آرتیرین</string>
-    <string name="whats_new_v772_icon_title">آیکونونوز تاریخی بیلیر</string>
-    <string name="whats_new_v772_icon_body">\"بو گونون تاریخی\" آیکونونو سئچین و KashCal صفحه‌اینده آیین گونونو گؤستریر. هر گئجه اؤز-اؤزونه دؤنور.</string>
-    <string name="whats_new_v772_changes_title">نه دَییشدیگینه باخین</string>
-    <string name="whats_new_v772_changes_body">iCloud و CalDAV تقویم‌لرینیزدن یئنی، دَییشدیریلمیش و سیلینمیش حادیثه‌لر ۷ گون عرضینده \"سون دَییشیکلیکلر\"ده توپلانیر. آچماق اوچون بیرینه وورون.</string>
-    <string name="whats_new_v772_notifications_body">آرخا پلان همزمانلاشدیرما iCloud یا CalDAV حادیثه‌لرینیزده دَییشیکلیک تاپدیغیندا بیلدیریش آلین. سیز یاندیرانا قدر سؤنولو قالیر.</string>
-    <string name="whats_new_v803_offline_title">ائوده قالان تقویم‌لر</string>
-    <string name="whats_new_v803_offline_body">بعضی پلان‌لارین یئری سرور دئییل. اونلارا اؤز آفلاین تقویم‌لرینی وئرین، ایسته‌دیگینیز قدر.</string>
-    <string name="whats_new_v803_backup_title">اونودا بیله‌جه‌ییز یِدکلر</string>
-    <string name="whats_new_v803_backup_body">بیر دفعه قوولوق سئچین، KashCal آفلاین تقویم‌لرینیزین تزه نوسخه‌سینی اوردا ساخلاییر.</string>
-    <string name="whats_new_v803_print_title">هفته‌نیز، کاغیذ اوستونده</string>
-    <string name="whats_new_v803_print_body">باخدیغینیز هفته‌نی چاپ ائدین. هانسی سویودوجویا یاپیشاجاغی سیزه قالیر.</string>
-    <string name="whats_new_hero_sample_lunch">تیم ناهاری</string>
-    <string name="whats_new_hero_sample_review">دیزاین یوخلاماسی</string>
-    <string name="whats_new_hero_sample_book_club">کیتاب کلوبو</string>
-    <string name="whats_new_hero_sample_dentist">دیش حکیمی</string>
-    <string name="whats_new_hero_sample_yoga">یوگا</string>
-    <string name="whats_new_hero_sample_calendar">ایش</string>
-    <string name="whats_new_hero_sample_family">عائله</string>
-    <string name="whats_new_hero_sample_garden">باغچا</string>
-    <string name="whats_new_hero_sample_folder">تقویم یِدکلری</string>
-    <string name="whats_new_hero_now">ایندی</string>
+    <string name="whats_new_v860_body">بیر لینک پایلاشین، آداملار بوش واختلارینیز اوچون گؤروش ایسته‌سینلر. حادیثه‌لرینیزی هئچ واخت گؤرموروک. ۲۰۲۷-جی ایلده گلیر.</string>
+    <string name="whats_new_v860_sample_heading">Kai ایله گؤروش تعیین ائدین</string>
+    <string name="booking_title">قویون آداملار سیزینله گؤروش تعیین ائتسینلر</string>
+    <string name="booking_join">گؤزله‌مه لیستینه قوشول</string>
+    <string name="booking_card_body">KashCal گؤروش تعیینی ۲۰۲۷-جی ایلده گلیر.</string>
 
     <!-- ==================== Sign-In Sheets ==================== -->
     <string name="signin_icloud_title">iCloud-ا باغلان</string>
@@ -1400,10 +1377,8 @@
     <string name="contact_birthday">%1$s-ین آد گونو</string>
     <string name="contact_anniversary_with_age">%1$s-ین %2$s ایل‌دؤنومو</string>
     <string name="contact_anniversary">%1$s-ین ایل‌دؤنومو</string>
-    <string name="ordinal_suffix_st">%1$d-جی</string>
-    <string name="ordinal_suffix_nd">%1$d-جی</string>
-    <string name="ordinal_suffix_rd">%1$d-جو</string>
-    <string name="ordinal_suffix_th">%1$d-جو</string>
+    <string name="contact_leap_day_note">تاریخ: %1$s. %3$s کبیسه ایلی اولمادیغی اوچون %2$s گونونده گؤستریلیر.</string>
+    <string name="contact_ordinal">{0, selectordinal, one{#-جی} few{#-جو} many{#-جی} other{#-جو}}</string>
 
     <!-- ==================== i18n: Sync Banner / Snackbar ==================== -->
     <string name="sync_banner_syncing">تقویم‌لر همزمانلاشدیریلیر…</string>
@@ -1617,6 +1592,10 @@
     <string name="hub_section_make_it_yours">اؤزونیزه ائت</string>
     <string name="hub_section_own_your_calendar">تقویمینیزه sahib olun</string>
     <string name="hub_privacy_data_ownership">وئری‌لرینیز نئجه سیزین قالیر</string>
+    <string name="hub_more_from">%1$s طرفیندن باشقا تطبیق‌لر</string>
+    <string name="more_apps_kashpass_detail">KeePass قاسانیز، اینترنت گیریشی اولمایان بیر تطبیقده</string>
+    <string name="more_apps_kashcake_detail">کونٹاکتلارینیزداکی آد گونلری اوچون خاطیرلاتمالار</string>
+    <string name="hub_booking_waitlist">گؤروش گؤزله‌مه لیستی</string>
     <string name="hub_accounts_and_settings">حساب‌لار و تنظیماتلار</string>
 
     <!-- ==================== Share Availability ==================== -->

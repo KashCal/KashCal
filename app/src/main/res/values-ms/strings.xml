@@ -300,34 +300,11 @@
     <string name="whats_new_next">Seterusnya</string>
     <string name="whats_new_page_of">Halaman %1$d daripada %2$d</string>
     <string name="whats_new_find_it_in">Cari di</string>
-    <string name="whats_new_v598_title">Bantu pastikan Android kekal terbuka</string>
-    <string name="whats_new_v598_body">Google sedang mengubah cara anda memasang aplikasi pada peranti anda. Kami memerlukan bantuan anda.</string>
-    <string name="whats_new_v598_action_label">Lawati keepandroidopen.org</string>
-    <string name="whats_new_v732_title">Terima kasih yang berpanjangan</string>
-    <string name="whats_new_v732_body">Keluaran ini didedikasikan untuk penyokong KashCal. Sumbangan kecil dengan pulangan besar yang berterusan.</string>
-    <string name="whats_new_v732_caption">Belum menjadi penyokong?</string>
-    <string name="whats_new_v732_action_label">Masukkan kami dalam rancangan anda</string>
-    <string name="whats_new_v772_icon_title">Ikon anda tahu tarikhnya</string>
-    <string name="whats_new_v772_icon_body">Pilih ikon Tarikh hari ini dan KashCal memaparkan hari bulan pada skrin utama anda. Ia bertukar sendiri setiap malam.</string>
-    <string name="whats_new_v772_changes_title">Lihat apa yang berubah</string>
-    <string name="whats_new_v772_changes_body">Acara baharu, disunting dan dialih keluar daripada kalendar iCloud dan CalDAV anda dikumpulkan dalam Perubahan terkini selama 7 hari. Ketik satu untuk membukanya.</string>
-    <string name="whats_new_v772_notifications_body">Dapatkan pemberitahuan apabila penyegerakan latar belakang menemui perubahan pada acara iCloud atau CalDAV anda. Ia kekal dimatikan sehingga anda menghidupkannya.</string>
-    <string name="whats_new_v803_offline_title">Kalendar yang kekal di telefon</string>
-    <string name="whats_new_v803_offline_body">Ada rancangan yang tidak perlu disimpan di pelayan. Berikan kalendar luar talian tersendiri untuknya, seberapa banyak yang anda mahu.</string>
-    <string name="whats_new_v803_backup_title">Sandaran tanpa perlu difikirkan</string>
-    <string name="whats_new_v803_backup_body">Pilih folder sekali sahaja, dan KashCal akan sentiasa menyimpan salinan terkini kalendar luar talian anda di situ.</string>
-    <string name="whats_new_v803_print_title">Minggu anda, di atas kertas</string>
-    <string name="whats_new_v803_print_body">Cetak minggu yang sedang anda lihat. Mahu ditampal pada peti sejuk yang mana, terpulang kepada anda.</string>
-    <string name="whats_new_hero_sample_lunch">Makan tengah hari pasukan</string>
-    <string name="whats_new_hero_sample_review">Semakan reka bentuk</string>
-    <string name="whats_new_hero_sample_book_club">Kelab buku</string>
-    <string name="whats_new_hero_sample_dentist">Doktor gigi</string>
-    <string name="whats_new_hero_sample_yoga">Yoga</string>
-    <string name="whats_new_hero_sample_calendar">Kerja</string>
-    <string name="whats_new_hero_sample_family">Keluarga</string>
-    <string name="whats_new_hero_sample_garden">Taman</string>
-    <string name="whats_new_hero_sample_folder">Sandaran kalendar</string>
-    <string name="whats_new_hero_now">sekarang</string>
+    <string name="whats_new_v860_body">Kongsi pautan, dan orang lain boleh memohon masa ketika anda lapang. Kami tidak sekali-kali melihat acara anda. Akan tiba pada 2027.</string>
+    <string name="whats_new_v860_sample_heading">Tempah masa dengan Kai</string>
+    <string name="booking_title">Biar orang lain menempah masa dengan anda</string>
+    <string name="booking_join">Sertai senarai menunggu</string>
+    <string name="booking_card_body">Ciri tempahan KashCal akan tiba pada 2027.</string>
 
     <!-- ==================== Sign-In Sheets ==================== -->
     <string name="signin_icloud_title">Sambung iCloud</string>
@@ -1329,10 +1306,8 @@
     <string name="contact_birthday">Hari Lahir %1$s</string>
     <string name="contact_anniversary_with_age">Ulang Tahun ke-%2$s %1$s</string>
     <string name="contact_anniversary">Ulang Tahun %1$s</string>
-    <string name="ordinal_suffix_st">ke-%1$d</string>
-    <string name="ordinal_suffix_nd">ke-%1$d</string>
-    <string name="ordinal_suffix_rd">ke-%1$d</string>
-    <string name="ordinal_suffix_th">ke-%1$d</string>
+    <string name="contact_leap_day_note">Tarikhnya %1$s. Dipaparkan pada %2$s kerana %3$s bukan tahun lompat.</string>
+    <string name="contact_ordinal">{0}</string>
 
     <!-- ==================== i18n: Sync Banner / Snackbar ==================== -->
     <string name="sync_banner_syncing">Menyegerakkan kalendar…</string>
@@ -1534,6 +1509,10 @@
     <string name="hub_section_make_it_yours">Jadikan milik anda</string>
     <string name="hub_section_own_your_calendar">Kalendar anda</string>
     <string name="hub_privacy_data_ownership">Cara data anda kekal milik anda</string>
+    <string name="hub_more_from">Lagi apl daripada %1$s</string>
+    <string name="more_apps_kashpass_detail">Buka peti besi KeePass anda dalam apl yang tiada akses internet</string>
+    <string name="more_apps_kashcake_detail">Peringatan hari lahir kenalan anda</string>
+    <string name="hub_booking_waitlist">Senarai menunggu ciri tempahan</string>
     <string name="hub_accounts_and_settings">Akaun &amp; Tetapan</string>
 
     <!-- ==================== Share Availability ==================== -->

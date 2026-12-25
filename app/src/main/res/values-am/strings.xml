@@ -301,34 +301,11 @@
     <string name="whats_new_next">ቀጣይ</string>
     <string name="whats_new_page_of">ገጽ %1$d ከ%2$d</string>
     <string name="whats_new_find_it_in">እዚህ ያገኙታል</string>
-    <string name="whats_new_v598_title">Android ክፍት ሆኖ እንዲቆይ ይርዱ</string>
-    <string name="whats_new_v598_body">Google መሣሪያዎ ላይ መተግበሪያዎችን የሚጭኑበትን መንገድ እየለወጠ ነው። እርዳታዎ ያስፈልገናል።</string>
-    <string name="whats_new_v598_action_label">keepandroidopen.org ን ይጎብኙ</string>
-    <string name="whats_new_v732_title">ዘላቂ ምስጋና</string>
-    <string name="whats_new_v732_body">ይህ እትም ለKashCal ደጋፊዎች የተሰጠ ነው። ትንሽ አስተዋፅኦ ግን ትልቅ ተደጋጋሚ ጥቅም አለው።</string>
-    <string name="whats_new_v732_caption">ገና ደጋፊ አልሆኑም?</string>
-    <string name="whats_new_v732_action_label">በእቅድዎ ውስጥ ያክሉን</string>
-    <string name="whats_new_v772_icon_title">አዶዎ ቀኑን ያውቃል</string>
-    <string name="whats_new_v772_icon_body">«የዛሬ ቀን» አዶን ይምረጡ፣ KashCal በመነሻ ማያ ገጽዎ ላይ የወሩን ቀን ያሳያል። በየምሽቱ በራሱ ይቀየራል።</string>
-    <string name="whats_new_v772_changes_title">ምን እንደተቀየረ ይመልከቱ</string>
-    <string name="whats_new_v772_changes_body">ከiCloud እና CalDAV ቀን መቁጠሪያዎችዎ የመጡ አዲስ፣ የተስተካከሉ እና የተወገዱ ክስተቶች ለ7 ቀናት በ«የቅርብ ጊዜ ለውጦች» ውስጥ ይሰበሰባሉ። ለመክፈት አንዱን ይንኩ።</string>
-    <string name="whats_new_v772_notifications_body">ከበስተጀርባ የሚደረግ ማመሳሰል በiCloud ወይም CalDAV ክስተቶችዎ ላይ ለውጦችን ሲያገኝ ማሳወቂያ ያግኙ። እስኪያበሩት ድረስ ጠፍቶ ይቆያል።</string>
-    <string name="whats_new_v803_offline_title">በስልክዎ ላይ የሚቆዩ የቀን መቁጠሪያዎች</string>
-    <string name="whats_new_v803_offline_body">አንዳንድ ዕቅዶች በአገልጋይ ላይ መሆን የለባቸውም። የፈለጉትን ያህል የራሳቸው ከመስመር ውጭ የቀን መቁጠሪያዎች ይስጧቸው።</string>
-    <string name="whats_new_v803_backup_title">ሊረሱት የሚችሉት ምትኬ</string>
-    <string name="whats_new_v803_backup_body">አቃፊ አንድ ጊዜ ይምረጡ፣ KashCal የከመስመር ውጭ የቀን መቁጠሪያዎችዎን አዲስ ቅጂ እዚያ ያስቀምጣል።</string>
-    <string name="whats_new_v803_print_title">ሳምንትዎ፣ በወረቀት ላይ</string>
-    <string name="whats_new_v803_print_body">የሚመለከቱትን ሳምንት ያትሙ። በየትኛው ፍሪጅ ላይ እንደሚለጠፍ የእርስዎ ምርጫ ነው።</string>
-    <string name="whats_new_hero_sample_lunch">የቡድን ምሳ</string>
-    <string name="whats_new_hero_sample_review">የንድፍ ግምገማ</string>
-    <string name="whats_new_hero_sample_book_club">የመጽሐፍ ክበብ</string>
-    <string name="whats_new_hero_sample_dentist">የጥርስ ሐኪም</string>
-    <string name="whats_new_hero_sample_yoga">ዮጋ</string>
-    <string name="whats_new_hero_sample_calendar">ሥራ</string>
-    <string name="whats_new_hero_sample_family">ቤተሰብ</string>
-    <string name="whats_new_hero_sample_garden">የአትክልት ቦታ</string>
-    <string name="whats_new_hero_sample_folder">የቀን መቁጠሪያ ምትኬዎች</string>
-    <string name="whats_new_hero_now">አሁን</string>
+    <string name="whats_new_v860_body">አገናኝ ያጋሩ፣ ሰዎችም እርስዎ ነፃ በሆኑበት ጊዜ ቀጠሮ ይጠይቃሉ። ክስተቶችዎን በፍጹም አናይም። እ.ኤ.አ. በ2027 ይመጣል።</string>
+    <string name="whats_new_v860_sample_heading">ከKai ጋር ቀጠሮ ይያዙ</string>
+    <string name="booking_title">ሰዎች ከእርስዎ ጋር ቀጠሮ እንዲይዙ ያድርጉ</string>
+    <string name="booking_join">ተጠባባቂ ዝርዝሩን ተቀላቀል</string>
+    <string name="booking_card_body">የKashCal ቀጠሮ እ.ኤ.አ. በ2027 ይመጣል።</string>
 
     <!-- ==================== Sign-In Sheets ==================== -->
     <string name="signin_icloud_title">iCloud አገናኝ</string>
@@ -1400,10 +1377,8 @@
     <string name="contact_birthday">የ%1$s ልደት</string>
     <string name="contact_anniversary_with_age">የ%1$s %2$s ዓመታዊ በዓል</string>
     <string name="contact_anniversary">የ%1$s ዓመታዊ በዓል</string>
-    <string name="ordinal_suffix_st">%1$dኛ</string>
-    <string name="ordinal_suffix_nd">%1$dኛ</string>
-    <string name="ordinal_suffix_rd">%1$dኛ</string>
-    <string name="ordinal_suffix_th">%1$dኛ</string>
+    <string name="contact_leap_day_note">ቀኑ %1$s ነው። %3$s የሊፕ ዓመት ስላልሆነ በ%2$s ይታያል።</string>
+    <string name="contact_ordinal">{0}ኛ</string>
 
     <!-- ==================== i18n: Sync Banner / Snackbar ==================== -->
     <string name="sync_banner_syncing">ቀን መቁጠሪያዎች በማመሳሰል ላይ…</string>
@@ -1614,6 +1589,10 @@
     <string name="hub_section_make_it_yours">የእርስዎ ያድርጉት</string>
     <string name="hub_section_own_your_calendar">የቀን መቁጠሪያዎን ይቆጣጠሩ</string>
     <string name="hub_privacy_data_ownership">ውሂብዎ እንዴት የእርስዎ ሆኖ እንደሚቆይ</string>
+    <string name="hub_more_from">ተጨማሪ መተግበሪያዎች ከ%1$s</string>
+    <string name="more_apps_kashpass_detail">የKeePass ካዝናዎ፣ የበይነመረብ መዳረሻ በሌለው መተግበሪያ ውስጥ</string>
+    <string name="more_apps_kashcake_detail">የእውቂያዎችዎ የልደት ቀን አስታዋሾች</string>
+    <string name="hub_booking_waitlist">የቀጠሮ ተጠባባቂ ዝርዝር</string>
     <string name="hub_accounts_and_settings">መለያዎች እና ቅንብሮች</string>
 
     <!-- ==================== Share Availability ==================== -->

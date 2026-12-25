@@ -2,6 +2,7 @@ package org.onekash.kashcal.ui.viewmodels
 
 import android.content.Context
 import android.text.format.DateFormat
+import android.util.Log
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import dagger.hilt.android.lifecycle.HiltViewModel
@@ -21,11 +22,13 @@ import org.onekash.kashcal.domain.availability.AvailabilityFormatter
 import org.onekash.kashcal.domain.availability.FreeBlockFinder
 import org.onekash.kashcal.domain.insights.InsightsRepository
 import org.onekash.kashcal.util.DateTimeUtils
+import java.io.IOException
 import java.time.Instant
 import java.time.ZoneId
 import java.util.Locale
 import javax.inject.Inject
 
+private const val TAG = "ShareAvailabilityVM"
 private const val MIN_BLOCK_MINUTES = 60L
 
 @HiltViewModel
@@ -82,19 +85,25 @@ class ShareAvailabilityViewModel(
         recomputeNow()
     }
 
+    // Set by a dismissal and never cleared, so a loadPersisted that read the older saved value
+    // can't bring the card back.
+    private var bookingCardDismissed = false
+
     private suspend fun loadPersisted() {
         val days = dataStore.shareAvailabilityDays.first()
         val startMin = dataStore.shareAvailabilityWorkStartMinutes.first()
         val endMin = dataStore.shareAvailabilityWorkEndMinutes.first()
         val includeAllDay = dataStore.shareAvailabilityIncludeAllDay.first()
         val timeFormat = dataStore.timeFormat.first()
+        val cardDismissed = dataStore.bookingCardDismissed.first()
         _uiState.update {
             it.copy(
                 days = days,
                 workStartMin = startMin,
                 workEndMin = endMin,
                 includeAllDay = includeAllDay,
-                timeFormatPref = timeFormat
+                timeFormatPref = timeFormat,
+                showBookingCard = !cardDismissed && !bookingCardDismissed
             )
         }
     }
@@ -183,6 +192,19 @@ class ShareAvailabilityViewModel(
             initJob.join()
             dataStore.setShareAvailabilityIncludeAllDay(value)
             recompute()
+        }
+    }
+
+    /** Hides the booking card at once and for good. */
+    fun dismissBookingCard() {
+        bookingCardDismissed = true
+        _uiState.update { it.copy(showBookingCard = false) }
+        viewModelScope.launch {
+            try {
+                dataStore.setBookingCardDismissed(true)
+            } catch (e: IOException) {
+                Log.w(TAG, "Failed to save the booking card's dismissal", e)
+            }
         }
     }
 

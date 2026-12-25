@@ -14,6 +14,7 @@ import kotlinx.coroutines.withTimeoutOrNull
 import org.onekash.kashcal.data.db.entity.ReminderStatus
 import org.onekash.kashcal.data.db.entity.ScheduledReminder
 import org.onekash.kashcal.domain.meeting.MeetingDisplay
+import org.onekash.kashcal.domain.meeting.meetingDisplay
 import org.onekash.kashcal.reminder.notification.ReminderNotificationManager
 import org.onekash.kashcal.reminder.scheduler.ReminderScheduler
 import org.onekash.kashcal.util.maskEventId
@@ -40,8 +41,9 @@ class ReminderAlarmReceiver : BroadcastReceiver() {
          * notification itself plenty of the enclosing timeout.
          */
         private const val SIBLING_LOOKUP_TIMEOUT_MS = 500L
-        // The meeting link is as optional as the sibling clear-up: same budget, same reasoning.
-        private const val MEETING_LOOKUP_TIMEOUT_MS = 500L
+        // The meeting link and a birthday's full title are as optional as the sibling clear-up:
+        // same budget, same reasoning.
+        private const val EVENT_LOOKUP_TIMEOUT_MS = 500L
 
         /**
          * Budget for refilling the window after the notification is posted. It
@@ -154,8 +156,9 @@ class ReminderAlarmReceiver : BroadcastReceiver() {
         // - Build before clearing. Building the notification reads preferences and can
         //   suspend, so a timeout there costs the new notification, not the one already on
         //   screen.
-        val meeting = findMeeting(reminderScheduler, reminder)
-        val notification = notificationManager.buildNotification(reminder, meeting)
+        val details = findEventDetails(reminderScheduler, reminder)
+        val shown = details?.title?.let { reminder.copy(eventTitle = it) } ?: reminder
+        val notification = notificationManager.buildNotification(shown, details?.meeting)
         val siblingIds = findSiblingIds(reminderScheduler, reminder)
 
         for (siblingId in siblingIds) {
@@ -226,26 +229,34 @@ class ReminderAlarmReceiver : BroadcastReceiver() {
         }
     }
 
+    /** What the notification takes from the event row; a null [title] keeps the reminder's own. */
+    private class EventDetails(val meeting: MeetingDisplay, val title: String?)
+
     /**
-     * Returns the meeting of [reminder]'s event, or null if it can't be read in time.
+     * Returns the meeting of [reminder]'s event and, for a contact birthday or anniversary, its
+     * full title; null if the event can't be read in time.
      *
-     * Join is optional like the sibling clear-up ([findSiblingIds]): after a failed or slow read
-     * the notification still posts, built from the row's own location
-     * ([ReminderNotificationManager.buildNotification]), so a link there still gets Join.
-     * Cancellation is rethrown. The meeting URL is never logged: it can carry the passcode.
+     * Both are optional like the sibling clear-up ([findSiblingIds]): after a failed or slow read
+     * the notification still posts with the row's own title and location
+     * ([ReminderNotificationManager.buildNotification]), so a link there still gets Join. Only
+     * the read has a time limit: the first title formatted in a process loads language data and
+     * can be slow, but never waits on the database. Cancellation is rethrown. The meeting URL is
+     * never logged: it can carry the passcode.
      */
-    private suspend fun findMeeting(
+    private suspend fun findEventDetails(
         reminderScheduler: ReminderScheduler,
         reminder: ScheduledReminder,
-    ): MeetingDisplay? {
+    ): EventDetails? {
         return try {
-            withTimeoutOrNull(MEETING_LOOKUP_TIMEOUT_MS) {
-                reminderScheduler.meetingDisplayFor(reminder)
-            }
+            val event = withTimeoutOrNull(EVENT_LOOKUP_TIMEOUT_MS) {
+                reminderScheduler.eventFor(reminder)
+            } ?: return null
+            val title = reminderScheduler.contactEventTitle(event, reminder.occurrenceTime)
+            EventDetails(event.meetingDisplay(), title?.takeIf { it.isNotBlank() })
         } catch (e: CancellationException) {
             throw e
         } catch (e: Exception) {
-            Log.w(TAG, "Could not read the meeting link for event ${reminder.eventId.maskEventId()}", e)
+            Log.w(TAG, "Could not read event ${reminder.eventId.maskEventId()} for its notification", e)
             null
         }
     }

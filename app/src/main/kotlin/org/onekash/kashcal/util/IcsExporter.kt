@@ -6,6 +6,7 @@ import android.util.Log
 import androidx.core.content.FileProvider
 import org.onekash.icaldav.model.ICalCalendar
 import org.onekash.icaldav.parser.ICalGenerator
+import org.onekash.kashcal.data.contacts.ContactEventUtils
 import org.onekash.kashcal.data.db.entity.Attendee
 import org.onekash.kashcal.data.db.entity.Event
 import org.onekash.kashcal.domain.model.EventExport
@@ -99,7 +100,7 @@ class IcsExporter @Inject constructor() {
      * 5545) and each VEVENT's guests from its attendee rows ([attendeesOf]).
      */
     fun exportEvent(context: Context, export: EventExport): Result<Uri> {
-        val event = export.event
+        val event = export.rowToWrite()
         return try {
             Log.d(TAG, "Exporting event: ${event.title} with ${export.exceptions.size} exceptions")
             val icsContent = IcsPatcher.serializeWithExceptions(
@@ -157,7 +158,7 @@ class IcsExporter @Inject constructor() {
         calendarName: String
     ): String {
         val icalEvents = events.flatMap { export ->
-            val master = export.event
+            val master = export.rowToWrite()
             try {
                 IcsPatcher.toICalEvents(
                     master, export.icsByEventId[master.id], export.attendeesOf(master),
@@ -180,6 +181,9 @@ class IcsExporter @Inject constructor() {
             includeVTimezone = true
         )
     }
+
+    /** Returns the event with the notes the app shows ([ContactEventUtils.visibleNotes]). */
+    private fun EventExport.rowToWrite(): Event = event.copy(description = ContactEventUtils.visibleNotes(event))
 
     /**
      * Returns [row]'s attendee rows to write, or null when it has none, as the push does: an

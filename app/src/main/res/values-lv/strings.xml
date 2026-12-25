@@ -302,34 +302,11 @@
     <string name="whats_new_next">Tālāk</string>
     <string name="whats_new_page_of">Lapa %1$d no %2$d</string>
     <string name="whats_new_find_it_in">Kur atrast</string>
-    <string name="whats_new_v598_title">Palīdzi saglabāt Android atvērtu</string>
-    <string name="whats_new_v598_body">Google maina veidu, kā tu instalē lietotnes savā ierīcē. Mums vajadzīga tava palīdzība.</string>
-    <string name="whats_new_v598_action_label">Apmeklēt keepandroidopen.org</string>
-    <string name="whats_new_v732_title">Pastāvīga pateicība</string>
-    <string name="whats_new_v732_body">Šis laidiens ir veltīts KashCal atbalstītājiem. Mazs ieguldījums ar lielu regulāru atdevi.</string>
-    <string name="whats_new_v732_caption">Vēl neesi atbalstītājs?</string>
-    <string name="whats_new_v732_action_label">Pievieno mūs saviem plāniem</string>
-    <string name="whats_new_v772_icon_title">Tava ikona zina datumu</string>
-    <string name="whats_new_v772_icon_body">Izvēlies ikonu “Šodienas datums”, un KashCal sākuma ekrānā rādīs mēneša dienu. Katru nakti tā nomainās pati.</string>
-    <string name="whats_new_v772_changes_title">Apskati, kas mainījies</string>
-    <string name="whats_new_v772_changes_body">Jauni, rediģēti un noņemti notikumi no taviem iCloud un CalDAV kalendāriem 7 dienas tiek apkopoti sadaļā “Nesenās izmaiņas”. Pieskaries notikumam, lai to atvērtu.</string>
-    <string name="whats_new_v772_notifications_body">Saņem paziņojumu, kad fona sinhronizācija atrod izmaiņas tavos iCloud vai CalDAV notikumos. Funkcija ir izslēgta, līdz tu to ieslēgsi.</string>
-    <string name="whats_new_v803_offline_title">Kalendāri, kas paliek tālrunī</string>
-    <string name="whats_new_v803_offline_body">Dažiem plāniem serverī nav vietas. Izveido tiem atsevišķus bezsaistes kalendārus, cik vien vēlies.</string>
-    <string name="whats_new_v803_backup_title">Dublējumi, par kuriem vari aizmirst</string>
-    <string name="whats_new_v803_backup_body">Vienreiz izvēlies mapi, un KashCal tur glabās svaigu tavu bezsaistes kalendāru dublējumu.</string>
-    <string name="whats_new_v803_print_title">Tava nedēļa uz papīra</string>
-    <string name="whats_new_v803_print_body">Izdrukā nedēļu, ko redzi ekrānā. Pie kura ledusskapja to piekārt, tā ir tava izvēle.</string>
-    <string name="whats_new_hero_sample_lunch">Komandas pusdienas</string>
-    <string name="whats_new_hero_sample_review">Dizaina apskate</string>
-    <string name="whats_new_hero_sample_book_club">Grāmatu klubs</string>
-    <string name="whats_new_hero_sample_dentist">Zobārsts</string>
-    <string name="whats_new_hero_sample_yoga">Joga</string>
-    <string name="whats_new_hero_sample_calendar">Darbs</string>
-    <string name="whats_new_hero_sample_family">Ģimene</string>
-    <string name="whats_new_hero_sample_garden">Dārzs</string>
-    <string name="whats_new_hero_sample_folder">Kalendāru dublējumi</string>
-    <string name="whats_new_hero_now">tagad</string>
+    <string name="whats_new_v860_body">Kopīgo saiti, un cilvēki lūgs tikšanos tavā brīvajā laikā. Mēs nekad neredzam tavus notikumus. Gaidāms 2027. gadā.</string>
+    <string name="whats_new_v860_sample_heading">Rezervē laiku ar Kai</string>
+    <string name="booking_title">Ļauj cilvēkiem rezervēt laiku ar tevi</string>
+    <string name="booking_join">Pieteikties gaidīšanas sarakstā</string>
+    <string name="booking_card_body">KashCal laika rezervēšana gaidāma 2027. gadā.</string>
 
     <!-- ==================== Sign-In Sheets ==================== -->
     <string name="signin_icloud_title">Savienot iCloud</string>
@@ -1471,10 +1448,8 @@
     <string name="contact_birthday">%1$s — dzimšanas diena</string>
     <string name="contact_anniversary_with_age">%1$s — %2$s gadadiena</string>
     <string name="contact_anniversary">%1$s — gadadiena</string>
-    <string name="ordinal_suffix_st">%1$d.</string>
-    <string name="ordinal_suffix_nd">%1$d.</string>
-    <string name="ordinal_suffix_rd">%1$d.</string>
-    <string name="ordinal_suffix_th">%1$d.</string>
+    <string name="contact_leap_day_note">Datums ir %1$s. %3$s. gads nav garais gads, tāpēc tas redzams šajā dienā: %2$s.</string>
+    <string name="contact_ordinal">{0}.</string>
 
     <!-- ==================== i18n: Sync Banner / Snackbar ==================== -->
     <string name="sync_banner_syncing">Sinhronizē kalendārus…</string>
@@ -1694,6 +1669,10 @@
     <string name="hub_section_make_it_yours">Pielāgo sev</string>
     <string name="hub_section_own_your_calendar">Tavs kalendārs</string>
     <string name="hub_privacy_data_ownership">Kā tavi dati paliek tavi</string>
+    <string name="hub_more_from">Citas %1$s lietotnes</string>
+    <string name="more_apps_kashpass_detail">Tava KeePass glabātava lietotnē bez piekļuves internetam</string>
+    <string name="more_apps_kashcake_detail">Atgādinājumi par tavu kontaktu dzimšanas dienām</string>
+    <string name="hub_booking_waitlist">Rezervēšana: gaidīšanas saraksts</string>
     <string name="hub_accounts_and_settings">Konti un iestatījumi</string>
 
     <!-- ==================== Share Availability ==================== -->

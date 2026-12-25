@@ -301,34 +301,11 @@
     <string name="whats_new_next">Següent</string>
     <string name="whats_new_page_of">Pàgina %1$d de %2$d</string>
     <string name="whats_new_find_it_in">Ho trobaràs a</string>
-    <string name="whats_new_v598_title">Ajuda a mantenir Android obert</string>
-    <string name="whats_new_v598_body">Google està canviant la manera com instal·les aplicacions al dispositiu. Necessitem la teva ajuda.</string>
-    <string name="whats_new_v598_action_label">Visita keepandroidopen.org</string>
-    <string name="whats_new_v732_title">Un agraïment permanent</string>
-    <string name="whats_new_v732_body">Aquesta versió està dedicada a qui dóna suport a KashCal. Una petita aportació amb un gran benefici recurrent.</string>
-    <string name="whats_new_v732_caption">Encara no ens dónes suport?</string>
-    <string name="whats_new_v732_action_label">Afegeix-nos als teus plans</string>
-    <string name="whats_new_v772_icon_title">La teva icona sap quin dia és</string>
-    <string name="whats_new_v772_icon_body">Tria la icona Data d\'avui i KashCal mostrarà el dia del mes a la pantalla d\'inici. Canvia tota sola cada nit.</string>
-    <string name="whats_new_v772_changes_title">Mira què ha canviat</string>
-    <string name="whats_new_v772_changes_body">Els esdeveniments nous, editats i eliminats dels teus calendaris iCloud i CalDAV es recullen a Canvis recents durant 7 dies. Toca\'n un per obrir-lo.</string>
-    <string name="whats_new_v772_notifications_body">Rep una notificació quan una sincronització en segon pla troba canvis als teus esdeveniments d\'iCloud o CalDAV. Està desactivada fins que l\'activis.</string>
-    <string name="whats_new_v803_offline_title">Calendaris que no surten del telèfon</string>
-    <string name="whats_new_v803_offline_body">Hi ha plans que no han de ser en cap servidor. Dona\'ls els seus propis calendaris fora de línia, tants com vulguis.</string>
-    <string name="whats_new_v803_backup_title">Còpies de seguretat sense pensar-hi</string>
-    <string name="whats_new_v803_backup_body">Tria una carpeta un cop i KashCal hi guardarà sempre una còpia recent dels teus calendaris fora de línia.</string>
-    <string name="whats_new_v803_print_title">La teva setmana, en paper</string>
-    <string name="whats_new_v803_print_body">Imprimeix la setmana que estàs veient. A quina nevera la penges ja és cosa teva.</string>
-    <string name="whats_new_hero_sample_lunch">Dinar d\'equip</string>
-    <string name="whats_new_hero_sample_review">Revisió de disseny</string>
-    <string name="whats_new_hero_sample_book_club">Club de lectura</string>
-    <string name="whats_new_hero_sample_dentist">Dentista</string>
-    <string name="whats_new_hero_sample_yoga">Ioga</string>
-    <string name="whats_new_hero_sample_calendar">Feina</string>
-    <string name="whats_new_hero_sample_family">Família</string>
-    <string name="whats_new_hero_sample_garden">Jardí</string>
-    <string name="whats_new_hero_sample_folder">Còpies de seguretat dels calendaris</string>
-    <string name="whats_new_hero_now">ara</string>
+    <string name="whats_new_v860_body">Comparteix un enllaç i la gent et demana hora quan estàs lliure. No veiem mai els teus esdeveniments. Arriba el 2027.</string>
+    <string name="whats_new_v860_sample_heading">Reserva hora amb Kai</string>
+    <string name="booking_title">Deixa que reservin hora amb tu</string>
+    <string name="booking_join">Apunta\'t a la llista d\'espera</string>
+    <string name="booking_card_body">KashCal Reserves arriba el 2027.</string>
 
     <!-- ==================== Sign-In Sheets ==================== -->
     <string name="signin_icloud_title">Connectar iCloud</string>
@@ -1400,10 +1377,8 @@
     <string name="contact_birthday">Aniversari de %1$s</string>
     <string name="contact_anniversary_with_age">%2$s aniversari de casament de %1$s</string>
     <string name="contact_anniversary">Aniversari de casament de %1$s</string>
-    <string name="ordinal_suffix_st">%1$dr</string>
-    <string name="ordinal_suffix_nd">%1$dn</string>
-    <string name="ordinal_suffix_rd">%1$dr</string>
-    <string name="ordinal_suffix_th">%1$dè</string>
+    <string name="contact_leap_day_note">La data és el %1$s. Es mostra el %2$s perquè el %3$s no és un any de traspàs.</string>
+    <string name="contact_ordinal">{0, selectordinal, one{#r} two{#n} few{#t} other{#è}}</string>
 
     <!-- ==================== i18n: Sync Banner / Snackbar ==================== -->
     <string name="sync_banner_syncing">Sincronitzant calendaris…</string>
@@ -1614,6 +1589,10 @@
     <string name="hub_section_make_it_yours">Fes-la teva</string>
     <string name="hub_section_own_your_calendar">Fes teu el calendari</string>
     <string name="hub_privacy_data_ownership">Com les teves dades continuen sent teves</string>
+    <string name="hub_more_from">Més aplicacions: %1$s</string>
+    <string name="more_apps_kashpass_detail">La teva caixa forta KeePass, en una aplicació sense accés a Internet</string>
+    <string name="more_apps_kashcake_detail">Recordatoris dels aniversaris dels teus contactes</string>
+    <string name="hub_booking_waitlist">Llista d\'espera de reserves</string>
     <string name="hub_accounts_and_settings">Comptes i configuració</string>
 
     <!-- ==================== Share Availability ==================== -->

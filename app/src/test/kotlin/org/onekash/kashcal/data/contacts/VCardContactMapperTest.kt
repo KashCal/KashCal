@@ -23,7 +23,9 @@ import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import org.junit.runner.RunWith
+import org.onekash.vcard.ContactField
 import org.onekash.vcard.VCardParser
+import org.onekash.vcard.changedFields
 import org.onekash.vcard.model.Contact
 import org.onekash.vcard.model.ContactDate
 import org.onekash.vcard.model.Email as VEmail
@@ -557,6 +559,24 @@ class VCardContactMapperTest {
         val bday = mapped.dataRows.ofType(Event.CONTENT_ITEM_TYPE).single()
         assertEquals("--03-21", bday.getAsString(Event.START_DATE))
         assertEquals(ContactEventDate(3, 21, null), ContactEventUtils.parseContactDate(bday.getAsString(Event.START_DATE)))
+    }
+
+    @Test
+    fun `a compact text date reaches the phone as served and reads back as no change`() {
+        // Rewriting the text as yyyy-MM-dd would read back as a user edit and be uploaded.
+        val server = parser.parse(
+            "BEGIN:VCARD\r\nVERSION:4.0\r\nUID:compact-text\r\nFN:Jane Doe\r\nN:Doe;Jane;;;\r\n" +
+                "BDAY;VALUE=text:19850412\r\nANNIVERSARY;VALUE=text:20100612\r\nEND:VCARD\r\n"
+        ).single()
+
+        val rows = VCardContactMapper.toEntity(server).dataRows
+        val dates = rows.ofType(Event.CONTENT_ITEM_TYPE)
+            .associate { it.getAsInteger(Event.TYPE) to it.getAsString(Event.START_DATE) }
+
+        assertEquals(mapOf(Event.TYPE_BIRTHDAY to "19850412", Event.TYPE_ANNIVERSARY to "20100612"), dates)
+        val device = DeviceContactRowMapper.toContact(rows, uid = server.uid)
+        val changed = changedFields(device, server)
+        assertFalse("$changed", ContactField.BIRTHDAY in changed || ContactField.ANNIVERSARY in changed)
     }
 
     // ========== Purity / completeness ==========

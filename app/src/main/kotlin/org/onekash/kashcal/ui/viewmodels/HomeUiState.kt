@@ -198,6 +198,8 @@ data class HomeUiState(
     val whatsNewReleases: ImmutableList<org.onekash.kashcal.domain.whatsnew.ReleaseNote> = persistentListOf(),
     /** Whether the About sheet shows (the account hub's About row). */
     val showAboutSheet: Boolean = false,
+    /** Whether the sheet with the other OneKash Labs apps shows (the account hub's row for it). */
+    val showMoreAppsSheet: Boolean = false,
     /** Whether the share-availability sheet shows. */
     val showShareAvailabilitySheet: Boolean = false,
     /** Whether the invitation inbox sheet shows. */

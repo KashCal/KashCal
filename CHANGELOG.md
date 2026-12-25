@@ -1,3 +1,31 @@
+## [2026.12.25]
+
+Does Tuesday work?
+
+No. Thursday? Also taken. After four? You answer the next morning, and by then after four is gone.
+
+That's six messages to arrange one hour, and next week you'll do it again with someone else.
+
+A booking link would end it. But booking services ask for access to your calendar first: the therapist, the job interview, the scan you haven't told anyone about. That's a lot to hand over to save six messages. So you type "how about Friday?"
+
+You shouldn't have to pick one or the other. KashCal Booking is coming in 2027. You share one link, people ask for a time you're free, and you say yes or no. Your phone works out the free times and sends only those, so we never see your events.
+
+[Join the waitlist](https://kashcal.onekash.org/booking/).
+
+It won't help with Tuesday. Sorry about Tuesday.
+
+### Everything in this release
+
+- Added `Booking waitlist` and `More from OneKash Labs` to your account page. Kash waves at you from the second one
+- Fixed birthdays and anniversaries from your contacts that were missing, listed twice, or the wrong age. Kash checked its own age and would rather not discuss it
+- Changed February 29 birthdays to show on February 28 in other years. Kash thinks one birthday every four years is no way to treat anyone
+- Fixed shared events going out with the wrong day or title
+- Fixed cancelled days still showing in calendar feeds. Kash had already turned up for one
+- Fixed Quick Add: "Rent every month on the 1st" repeats on the 1st, and "Run 5.5 km tomorrow" means tomorrow, not 5 May. Kash was happy to wait until May
+- Fixed the What's new button crashing the app on a phone with no browser
+
+Merry Christmas, Earthlings. Kash got you a booking link. It's still wrapping it, so expect it in 2027.
+
 ## [2026.12.19]
 
 - Added `Full month grid lines` in Settings > Appearance, for lines between days in the full-height Month view

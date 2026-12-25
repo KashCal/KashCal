@@ -300,34 +300,11 @@
     <string name="whats_new_next">ရှေ့သို့</string>
     <string name="whats_new_page_of">စာမျက်နှာ %2$d ခုအနက် %1$d</string>
     <string name="whats_new_find_it_in">ဤနေရာတွင် ရှာပါ</string>
-    <string name="whats_new_v598_title">Android ဖွင့်ထားရန် ကူညီပါ</string>
-    <string name="whats_new_v598_body">Google သည် သင့်စက်ပစ္စည်းတွင် အက်ပ်များ တပ်ဆင်ပုံကို ပြောင်းလဲနေသည်။ သင့်အကူအညီ လိုအပ်သည်။</string>
-    <string name="whats_new_v598_action_label">keepandroidopen.org သို့ သွားပါ</string>
-    <string name="whats_new_v732_title">ထာဝရ ကျေးဇူးတင်စကား</string>
-    <string name="whats_new_v732_body">ဤဗားရှင်းကို KashCal ကို ထောက်ပံ့သူများအတွက် ရည်စူးပါသည်။ သေးငယ်သော ပံ့ပိုးမှုတစ်ခုက ကြီးမားပြီး အဆက်မပြတ် အကျိုးပြုပါသည်။</string>
-    <string name="whats_new_v732_caption">ထောက်ပံ့သူ မဖြစ်သေးဘူးလား?</string>
-    <string name="whats_new_v732_action_label">သင့်အစီအစဉ်တွင် ကျွန်ုပ်တို့ကို ထည့်ပါ</string>
-    <string name="whats_new_v772_icon_title">သင့်အိုင်ကွန်က ရက်စွဲကို သိသည်</string>
-    <string name="whats_new_v772_icon_body">ယနေ့ ရက်စွဲ အိုင်ကွန်ကို ရွေးလိုက်ပါက KashCal သည် သင့်ပင်မစခရင်ပေါ်တွင် လ၏ ရက်ကို ပြသပေးသည်။ ညတိုင်း အလိုအလျောက် ပြောင်းသွားသည်။</string>
-    <string name="whats_new_v772_changes_title">ပြောင်းလဲသည်များကို ကြည့်ပါ</string>
-    <string name="whats_new_v772_changes_body">သင့် iCloud နှင့် CalDAV ပြက္ခဒိန်များမှ အသစ်၊ တည်းဖြတ်ထားသည့်နှင့် ဖယ်ရှားထားသည့် ပွဲများကို မကြာသေးမီ ပြောင်းလဲမှုများ တွင် ၇ ရက်ကြာ စုထားပေးသည်။ ဖွင့်ရန် တစ်ခုကို တို့ပါ။</string>
-    <string name="whats_new_v772_notifications_body">နောက်ခံ ချိန်ကိုက်မှုက သင့် iCloud သို့မဟုတ် CalDAV ပွဲများတွင် ပြောင်းလဲမှုများကို တွေ့ရှိသည့်အခါ အကြောင်းကြားချက် ရယူပါ။ သင် ဖွင့်သည်အထိ ပိတ်ထားပါမည်။</string>
-    <string name="whats_new_v803_offline_title">သင့်ဖုန်းကို မခွာသည့် ပြက္ခဒိန်များ</string>
-    <string name="whats_new_v803_offline_body">အချို့ အစီအစဉ်များသည် ဆာဗာပေါ်တွင် ရှိရန် မလိုပါ။ ၎င်းတို့အတွက် သီးသန့် အော့ဖ်လိုင်း ပြက္ခဒိန်များကို လိုသလောက် ဖန်တီးပါ။</string>
-    <string name="whats_new_v803_backup_title">စိတ်ပူစရာ မလိုသည့် အရန်ကူးခြင်း</string>
-    <string name="whats_new_v803_backup_body">ဖိုင်တွဲတစ်ခုကို တစ်ကြိမ်သာ ရွေးပါ၊ KashCal သည် သင့် အော့ဖ်လိုင်း ပြက္ခဒိန်များ၏ နောက်ဆုံး မိတ္တူကို ထိုနေရာတွင် သိမ်းထားပေးသည်။</string>
-    <string name="whats_new_v803_print_title">သင့်အပတ်၊ စာရွက်ပေါ်တွင်</string>
-    <string name="whats_new_v803_print_body">သင်ကြည့်နေသည့် အပတ်ကို ပုံနှိပ်ပါ။ မည်သည့် ရေခဲသေတ္တာပေါ်တွင် ကပ်မည်ဆိုတာ သင့်သဘောပါ။</string>
-    <string name="whats_new_hero_sample_lunch">အဖွဲ့ နေ့လယ်စာ</string>
-    <string name="whats_new_hero_sample_review">ဒီဇိုင်း သုံးသပ်ခြင်း</string>
-    <string name="whats_new_hero_sample_book_club">စာအုပ်ကလပ်</string>
-    <string name="whats_new_hero_sample_dentist">သွားဆရာဝန်</string>
-    <string name="whats_new_hero_sample_yoga">ယောဂ</string>
-    <string name="whats_new_hero_sample_calendar">အလုပ်</string>
-    <string name="whats_new_hero_sample_family">မိသားစု</string>
-    <string name="whats_new_hero_sample_garden">ဥယျာဉ်</string>
-    <string name="whats_new_hero_sample_folder">ပြက္ခဒိန် အရန်ကူးများ</string>
-    <string name="whats_new_hero_now">ယခု</string>
+    <string name="whats_new_v860_body">လင့်ခ်တစ်ခု မျှဝေပါ၊ သင်အားသည့်အချိန်တွင် လူများက ရက်ချိန်းတောင်းဆိုနိုင်သည်။ သင့်ပွဲများကို ကျွန်ုပ်တို့ ဘယ်တော့မှ မမြင်ရပါ။ 2027 တွင် လာမည်။</string>
+    <string name="whats_new_v860_sample_heading">Kai နှင့် ရက်ချိန်းယူပါ</string>
+    <string name="booking_title">လူများကို သင်နှင့် ရက်ချိန်းယူခွင့် ပေးပါ</string>
+    <string name="booking_join">စောင့်ဆိုင်းစာရင်း ဝင်ရန်</string>
+    <string name="booking_card_body">KashCal ရက်ချိန်း 2027 တွင် လာမည်။</string>
 
     <!-- ==================== Sign-In Sheets ==================== -->
     <string name="signin_icloud_title">iCloud ချိတ်ဆက်</string>
@@ -1330,10 +1307,8 @@
     <string name="contact_birthday">%1$s ၏ မွေးနေ့</string>
     <string name="contact_anniversary_with_age">%1$s ၏ %2$s နှစ်မြောက်နှစ်ပတ်လည်</string>
     <string name="contact_anniversary">%1$s ၏ နှစ်ပတ်လည်</string>
-    <string name="ordinal_suffix_st">%1$d ကြိမ်မြောက်</string>
-    <string name="ordinal_suffix_nd">%1$d ကြိမ်မြောက်</string>
-    <string name="ordinal_suffix_rd">%1$d ကြိမ်မြောက်</string>
-    <string name="ordinal_suffix_th">%1$d ကြိမ်မြောက်</string>
+    <string name="contact_leap_day_note">ရက်စွဲမှာ %1$s ဖြစ်သည်။ %3$s သည် ရက်ထပ်နှစ် မဟုတ်သဖြင့် %2$s တွင် ပြသသည်။</string>
+    <string name="contact_ordinal">{0}</string>
 
     <!-- ==================== i18n: Sync Banner / Snackbar ==================== -->
     <string name="sync_banner_syncing">ပြက္ခဒိန်များစင့်ခ်လုပ်နေသည်…</string>
@@ -1535,6 +1510,10 @@
     <string name="hub_section_make_it_yours">သင့်စိတ်ကြိုက်ပြင်ဆင်ပါ</string>
     <string name="hub_section_own_your_calendar">သင့်ပြက္ခဒိန်ကို ပိုင်ဆိုင်ပါ</string>
     <string name="hub_privacy_data_ownership">သင့်ဒေတာ သင့်လက်ထဲ ဆက်ရှိနေပုံ</string>
+    <string name="hub_more_from">%1$s ထံမှ အခြားအက်ပ်များ</string>
+    <string name="more_apps_kashpass_detail">အင်တာနက် အသုံးပြုခွင့်မရှိသော အက်ပ်ထဲရှိ သင့် KeePass စကားဝှက်တိုက်</string>
+    <string name="more_apps_kashcake_detail">သင့်အဆက်အသွယ်များ၏ မွေးနေ့ သတိပေးချက်များ</string>
+    <string name="hub_booking_waitlist">ရက်ချိန်း စောင့်ဆိုင်းစာရင်း</string>
     <string name="hub_accounts_and_settings">အကောင့်များ &amp; ဆက်တင်များ</string>
 
     <!-- ==================== Share Availability ==================== -->

@@ -2976,13 +2976,22 @@ class HomeViewModel(
 
     // ==================== UI Sheets/Dialogs ====================
 
-    // Open and close are separate so a quick double tap on About can't open and close it again.
+    // Open and close are separate so a quick double tap on a hub row can't open its sheet and
+    // close it again.
     fun openAboutSheet() {
         _uiState.update { it.copy(showAboutSheet = true) }
     }
 
     fun closeAboutSheet() {
         _uiState.update { it.copy(showAboutSheet = false) }
+    }
+
+    fun openMoreAppsSheet() {
+        _uiState.update { it.copy(showMoreAppsSheet = true) }
+    }
+
+    fun closeMoreAppsSheet() {
+        _uiState.update { it.copy(showMoreAppsSheet = false) }
     }
 
     fun openShareAvailabilitySheet() {

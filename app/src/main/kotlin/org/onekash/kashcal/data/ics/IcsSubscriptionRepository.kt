@@ -246,10 +246,10 @@ class IcsSubscriptionRepository @Inject constructor(
                     val events = feed.events
 
                     // No event left from a feed with VEVENT lines is a parse failure (#219) unless
-                    // the parser read every VEVENT and all were CANCELLED. Caching the ETag would
-                    // make every later refresh a 304 that never re-parses, so report an error
-                    // instead. An all-cancelled feed goes on with no events, and the write's
-                    // orphan sweep removes the stored ones.
+                    // the parser read every VEVENT and all were CANCELLED or superseded by a
+                    // CANCELLED copy. Caching the ETag would make every later refresh a 304 that
+                    // never re-parses, so report an error instead. An all-cancelled feed goes on
+                    // with no events, and the write's orphan sweep removes the stored ones.
                     val veventCount = Regex("""^BEGIN:VEVENT\s*$""", setOf(RegexOption.MULTILINE, RegexOption.IGNORE_CASE))
                         .findAll(fetchResult.content).count()
                     if (events.isEmpty() && veventCount > 0 && feed.parsedCount < veventCount) {

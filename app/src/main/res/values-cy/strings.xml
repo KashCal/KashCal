@@ -305,34 +305,11 @@
     <string name="whats_new_next">Nesaf</string>
     <string name="whats_new_page_of">Tudalen %1$d o %2$d</string>
     <string name="whats_new_find_it_in">Mae i\'w gael yn</string>
-    <string name="whats_new_v598_title">Helpwch i gadw Android yn agored</string>
-    <string name="whats_new_v598_body">Mae Google yn newid y ffordd rydych chi\'n gosod apiau ar eich dyfais. Mae arnom angen eich help.</string>
-    <string name="whats_new_v598_action_label">Ymwelwch â keepandroidopen.org</string>
-    <string name="whats_new_v732_title">Diolch parhaus</string>
-    <string name="whats_new_v732_body">Mae\'r rhyddhad hwn wedi\'i gyflwyno i gefnogwyr KashCal. Cyfraniad bach gyda budd mawr a pharhaus.</string>
-    <string name="whats_new_v732_caption">Ddim yn gefnogwr eto?</string>
-    <string name="whats_new_v732_action_label">Ychwanegwch ni at eich cynlluniau</string>
-    <string name="whats_new_v772_icon_title">Mae eich eicon yn gwybod y dyddiad</string>
-    <string name="whats_new_v772_icon_body">Dewiswch yr eicon Dyddiad heddiw a bydd KashCal yn dangos diwrnod y mis ar eich sgrin gartref. Mae\'n newid ohono\'i hun bob nos.</string>
-    <string name="whats_new_v772_changes_title">Gweld beth sydd wedi newid</string>
-    <string name="whats_new_v772_changes_body">Mae digwyddiadau newydd, wedi\'u golygu ac wedi\'u dileu o\'ch calendrau iCloud a CalDAV yn casglu yn Newidiadau diweddar am 7 diwrnod. Tapiwch un i\'w agor.</string>
-    <string name="whats_new_v772_notifications_body">Cewch hysbysiad pan fydd cysoni yn y cefndir yn dod o hyd i newidiadau i\'ch digwyddiadau iCloud neu CalDAV. Mae\'n aros i ffwrdd nes i chi ei droi ymlaen.</string>
-    <string name="whats_new_v803_offline_title">Calendrau sy\'n aros ar eich ffôn</string>
-    <string name="whats_new_v803_offline_body">Dydy rhai cynlluniau ddim yn perthyn ar weinydd. Rhowch eu calendrau all-lein eu hunain iddyn nhw, cymaint ag y mynnwch.</string>
-    <string name="whats_new_v803_backup_title">Copïau wrth gefn sy\'n gofalu amdanyn nhw eu hunain</string>
-    <string name="whats_new_v803_backup_body">Dewiswch ffolder unwaith, a bydd KashCal yn cadw copi ffres o\'ch calendrau all-lein yno.</string>
-    <string name="whats_new_v803_print_title">Eich wythnos, ar bapur</string>
-    <string name="whats_new_v803_print_body">Argraffwch yr wythnos rydych chi\'n edrych arni. Chi sy\'n dewis pa oergell y bydd hi arni.</string>
-    <string name="whats_new_hero_sample_lunch">Cinio tîm</string>
-    <string name="whats_new_hero_sample_review">Adolygiad dylunio</string>
-    <string name="whats_new_hero_sample_book_club">Clwb llyfrau</string>
-    <string name="whats_new_hero_sample_dentist">Deintydd</string>
-    <string name="whats_new_hero_sample_yoga">Ioga</string>
-    <string name="whats_new_hero_sample_calendar">Gwaith</string>
-    <string name="whats_new_hero_sample_family">Teulu</string>
-    <string name="whats_new_hero_sample_garden">Gardd</string>
-    <string name="whats_new_hero_sample_folder">Copïau wrth gefn calendrau</string>
-    <string name="whats_new_hero_now">nawr</string>
+    <string name="whats_new_v860_body">Rhannwch ddolen, a bydd pobl yn gofyn am amser pan fyddwch chi\'n rhydd. Dydyn ni byth yn gweld eich digwyddiadau. Yn dod yn 2027.</string>
+    <string name="whats_new_v860_sample_heading">Archebwch amser gyda Kai</string>
+    <string name="booking_title">Gadewch i bobl archebu amser gyda chi</string>
+    <string name="booking_join">Ymuno â\'r rhestr aros</string>
+    <string name="booking_card_body">Mae KashCal Archebu yn dod yn 2027.</string>
 
     <!-- ==================== Sign-In Sheets ==================== -->
     <string name="signin_icloud_title">Cysylltu iCloud</string>
@@ -1684,10 +1661,8 @@
     <string name="contact_birthday">Pen-blwydd %1$s</string>
     <string name="contact_anniversary_with_age">Pen-blwydd priodas %1$s yn %2$s</string>
     <string name="contact_anniversary">Pen-blwydd priodas %1$s</string>
-    <string name="ordinal_suffix_st">%1$daf</string>
-    <string name="ordinal_suffix_nd">%1$dil</string>
-    <string name="ordinal_suffix_rd">%1$dydd</string>
-    <string name="ordinal_suffix_th">%1$dain</string>
+    <string name="contact_leap_day_note">Y dyddiad yw %1$s. Mae\'n ymddangos ar %2$s gan nad yw %3$s yn flwyddyn naid.</string>
+    <string name="contact_ordinal">{0, selectordinal, =1{#af} =2{#il} =3{#ydd} =4{#ydd} =5{#ed} =6{#ed} =7{#fed} =8{#fed} =9{#fed} =10{#fed} =11{#eg} =12{#fed} =13{#eg} =14{#eg} =15{#fed} =16{#eg} =17{#eg} =18{#fed} =19{#eg} =20{#fed} other{#ain}}</string>
 
     <!-- ==================== i18n: Sync Banner / Snackbar ==================== -->
     <string name="sync_banner_syncing">Yn cysoni calendrau…</string>
@@ -1934,6 +1909,10 @@
     <string name="hub_section_make_it_yours">Gwna hi\'n un i ti</string>
     <string name="hub_section_own_your_calendar">Dy galendr di</string>
     <string name="hub_privacy_data_ownership">Sut mae dy ddata\'n aros yn eiddo i ti</string>
+    <string name="hub_more_from">Mwy gan %1$s</string>
+    <string name="more_apps_kashpass_detail">Eich cyfrineiriau KeePass, mewn ap heb fynediad i\'r rhyngrwyd</string>
+    <string name="more_apps_kashcake_detail">Eich atgoffa am ben-blwyddi eich cysylltiadau</string>
+    <string name="hub_booking_waitlist">Rhestr aros archebu</string>
     <string name="hub_accounts_and_settings">Cyfrifon a gosodiadau</string>
 
     <!-- ==================== Share Availability ==================== -->

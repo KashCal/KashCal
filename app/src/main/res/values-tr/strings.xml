@@ -301,34 +301,11 @@
     <string name="whats_new_next">İleri</string>
     <string name="whats_new_page_of">Sayfa %1$d / %2$d</string>
     <string name="whats_new_find_it_in">Şurada bulabilirsin</string>
-    <string name="whats_new_v598_title">Android\'ın açık kalmasına yardım et</string>
-    <string name="whats_new_v598_body">Google, cihazınıza uygulama yükleme şeklinizi değiştiriyor. Yardımınıza ihtiyacımız var.</string>
-    <string name="whats_new_v598_action_label">keepandroidopen.org adresini ziyaret et</string>
-    <string name="whats_new_v732_title">Kalıcı bir teşekkür</string>
-    <string name="whats_new_v732_body">Bu sürüm KashCal\'in destekçilerine adanmıştır. Küçük bir katkı, büyük ve sürekli bir getiri.</string>
-    <string name="whats_new_v732_caption">Henüz destekçi değil misin?</string>
-    <string name="whats_new_v732_action_label">Bizi planlarına ekle</string>
-    <string name="whats_new_v772_icon_title">Simgen tarihi biliyor</string>
-    <string name="whats_new_v772_icon_body">Bugünün tarihi simgesini seç, KashCal ana ekranında ayın gününü göstersin. Her gece kendiliğinden yeni güne geçer.</string>
-    <string name="whats_new_v772_changes_title">Neler değiştiğini gör</string>
-    <string name="whats_new_v772_changes_body">iCloud ve CalDAV takvimlerindeki yeni, düzenlenen ve silinen etkinlikler 7 gün boyunca Son değişiklikler listesinde toplanır. Açmak için birine dokun.</string>
-    <string name="whats_new_v772_notifications_body">Arka plan eşitlemesi iCloud veya CalDAV etkinliklerinde değişiklik bulduğunda bildirim al. Sen açana kadar kapalı kalır.</string>
-    <string name="whats_new_v803_offline_title">Telefonundan çıkmayan takvimler</string>
-    <string name="whats_new_v803_offline_body">Bazı planların sunucuda işi yok. Onlar için istediğin kadar çevrimdışı takvim oluştur.</string>
-    <string name="whats_new_v803_backup_title">Aklında tutman gerekmeyen yedekler</string>
-    <string name="whats_new_v803_backup_body">Bir kez klasör seç, KashCal çevrimdışı takvimlerinin güncel bir kopyasını orada tutsun.</string>
-    <string name="whats_new_v803_print_title">Haftan kâğıtta</string>
-    <string name="whats_new_v803_print_body">Baktığın haftayı yazdır. Hangi buzdolabına asacağın sana kalmış.</string>
-    <string name="whats_new_hero_sample_lunch">Ekip yemeği</string>
-    <string name="whats_new_hero_sample_review">Tasarım incelemesi</string>
-    <string name="whats_new_hero_sample_book_club">Kitap kulübü</string>
-    <string name="whats_new_hero_sample_dentist">Diş hekimi</string>
-    <string name="whats_new_hero_sample_yoga">Yoga</string>
-    <string name="whats_new_hero_sample_calendar">İş</string>
-    <string name="whats_new_hero_sample_family">Aile</string>
-    <string name="whats_new_hero_sample_garden">Bahçe</string>
-    <string name="whats_new_hero_sample_folder">Takvim yedekleri</string>
-    <string name="whats_new_hero_now">şimdi</string>
+    <string name="whats_new_v860_body">Bir bağlantı paylaş, insanlar boş olduğun saatler için randevu istesin. Etkinliklerini asla görmeyiz. 2027\'de geliyor.</string>
+    <string name="whats_new_v860_sample_heading">Kai ile randevu al</string>
+    <string name="booking_title">İnsanlar senden randevu alabilsin</string>
+    <string name="booking_join">Bekleme listesine katıl</string>
+    <string name="booking_card_body">KashCal Randevu 2027\'de geliyor.</string>
 
     <!-- ==================== Sign-In Sheets ==================== -->
     <string name="signin_icloud_title">iCloud\'a Bağlan</string>
@@ -1400,10 +1377,8 @@
     <string name="contact_birthday">%1$s - Doğum Günü</string>
     <string name="contact_anniversary_with_age">%1$s - %2$s. Yıl Dönümü</string>
     <string name="contact_anniversary">%1$s - Yıl Dönümü</string>
-    <string name="ordinal_suffix_st">%1$d.</string>
-    <string name="ordinal_suffix_nd">%1$d.</string>
-    <string name="ordinal_suffix_rd">%1$d.</string>
-    <string name="ordinal_suffix_th">%1$d.</string>
+    <string name="contact_leap_day_note">Tarih: %1$s. %3$s artık yıl olmadığı için %2$s günü gösteriliyor.</string>
+    <string name="contact_ordinal">{0}</string>
 
     <!-- ==================== i18n: Sync Banner / Snackbar ==================== -->
     <string name="sync_banner_syncing">Takvimler eşitleniyor…</string>
@@ -1613,6 +1588,10 @@
     <string name="hub_section_make_it_yours">Kendine göre ayarla</string>
     <string name="hub_section_own_your_calendar">Takvimin senin</string>
     <string name="hub_privacy_data_ownership">Verilerin nasıl sana ait kalıyor</string>
+    <string name="hub_more_from">Diğer %1$s uygulamaları</string>
+    <string name="more_apps_kashpass_detail">KeePass kasan, internet erişimi olmayan bir uygulamada</string>
+    <string name="more_apps_kashcake_detail">Kişilerindeki doğum günleri için hatırlatıcılar</string>
+    <string name="hub_booking_waitlist">Randevu bekleme listesi</string>
     <string name="hub_accounts_and_settings">Hesaplar ve ayarlar</string>
 
     <!-- ==================== Share Availability ==================== -->

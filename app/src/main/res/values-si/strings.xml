@@ -301,34 +301,11 @@
     <string name="whats_new_next">ඊළඟ</string>
     <string name="whats_new_page_of">%2$d න් %1$d වන පිටුව</string>
     <string name="whats_new_find_it_in">මෙහි සොයාගන්න</string>
-    <string name="whats_new_v598_title">Android විවෘතව තබා ගැනීමට උදව් වන්න</string>
-    <string name="whats_new_v598_body">Google ඔබේ උපාංගයේ යෙදුම් ස්ථාපනය කරන ආකාරය වෙනස් කරමින් සිටී. අපට ඔබේ උදව් අවශ්‍යයි.</string>
-    <string name="whats_new_v598_action_label">keepandroidopen.org වෙත යන්න</string>
-    <string name="whats_new_v732_title">සදා පවතින ස්තූතියක්</string>
-    <string name="whats_new_v732_body">මෙම නිකුතුව KashCal හි ආධාරකරුවන්ට කැප කෙරේ. කුඩා දායකත්වයක්, විශාල හා නිරන්තර ප්‍රතිලාභයක්.</string>
-    <string name="whats_new_v732_caption">තවම ආධාරකරුවෙක් නොවේද?</string>
-    <string name="whats_new_v732_action_label">ඔබේ සැලසුම්වලට අප එක් කරන්න</string>
-    <string name="whats_new_v772_icon_title">ඔබේ නිරූපකය දිනය දනී</string>
-    <string name="whats_new_v772_icon_body">අද දිනය නිරූපකය තෝරන්න, එවිට KashCal ඔබේ මුල් තිරයේ මාසයේ දිනය පෙන්වයි. එය සෑම රාත්‍රියකම ඉබේම මාරු වේ.</string>
-    <string name="whats_new_v772_changes_title">වෙනස් වූ දේ බලන්න</string>
-    <string name="whats_new_v772_changes_body">ඔබේ iCloud සහ CalDAV දින දර්ශනවල නව, සංස්කරණය කළ සහ ඉවත් කළ සිදුවීම් දින 7ක් මෑත වෙනස්කම් තුළ එකතු වේ. එකක් විවෘත කිරීමට තට්ටු කරන්න.</string>
-    <string name="whats_new_v772_notifications_body">පසුබිම් සමමුහුර්තයක් ඔබේ iCloud හෝ CalDAV සිදුවීම්වල වෙනස්කම් සොයාගත් විට දැනුම්දීමක් ලබා ගන්න. ඔබ එය සක්‍රිය කරන තුරු එය අක්‍රියව පවතී.</string>
-    <string name="whats_new_v803_offline_title">ඔබේ දුරකථනයේම රැඳෙන දින දර්ශන</string>
-    <string name="whats_new_v803_offline_body">සමහර සැලසුම් සේවාදායකයක තැබිය යුතු නැත. ඒවාට වෙනම මාර්ගගත නැති දින දර්ශන සාදන්න, ඔබට අවශ්‍ය තරම්.</string>
-    <string name="whats_new_v803_backup_title">අමතක කළත් කමක් නැති උපස්ථ</string>
-    <string name="whats_new_v803_backup_body">එක් වරක් ෆෝල්ඩරයක් තෝරන්න, එවිට KashCal ඔබේ මාර්ගගත නැති දින දර්ශනවල නවතම පිටපතක් එහි තබා ගනී.</string>
-    <string name="whats_new_v803_print_title">ඔබේ සතිය, කඩදාසියේ</string>
-    <string name="whats_new_v803_print_body">ඔබ බලන සතිය මුද්‍රණය කරන්න. එය අලවන්නේ කුමන ශීතකරණයේද යන්න ඔබේ කැමැත්ත.</string>
-    <string name="whats_new_hero_sample_lunch">කණ්ඩායම් දිවා ආහාරය</string>
-    <string name="whats_new_hero_sample_review">නිර්මාණ සමාලෝචනය</string>
-    <string name="whats_new_hero_sample_book_club">පොත් සමාජය</string>
-    <string name="whats_new_hero_sample_dentist">දන්ත වෛද්‍ය</string>
-    <string name="whats_new_hero_sample_yoga">යෝගා</string>
-    <string name="whats_new_hero_sample_calendar">වැඩ</string>
-    <string name="whats_new_hero_sample_family">පවුල</string>
-    <string name="whats_new_hero_sample_garden">වත්ත</string>
-    <string name="whats_new_hero_sample_folder">දින දර්ශන උපස්ථ</string>
-    <string name="whats_new_hero_now">දැන්</string>
+    <string name="whats_new_v860_body">සබැඳියක් බෙදා ගන්න, එවිට ඔබ නිදහස් වේලාවක් අන් අයට ඉල්ලිය හැක. අපි ඔබේ සිදුවීම් කිසිවිටෙක නොදකිමු. 2027 දී පැමිණේ.</string>
+    <string name="whats_new_v860_sample_heading">Kai සමඟ වේලාවක් වෙන් කරන්න</string>
+    <string name="booking_title">ඔබ සමඟ වේලාවක් වෙන් කර ගැනීමට අන් අයට ඉඩ දෙන්න</string>
+    <string name="booking_join">පොරොත්තු ලේඛනයට එක් වන්න</string>
+    <string name="booking_card_body">KashCal වෙන්කිරීම් 2027 දී පැමිණේ.</string>
 
     <!-- ==================== Sign-In Sheets ==================== -->
     <string name="signin_icloud_title">iCloud සම්බන්ධ කරන්න</string>
@@ -1400,10 +1377,8 @@
     <string name="contact_birthday">%1$s ගේ උපන්දිනය</string>
     <string name="contact_anniversary_with_age">%1$s ගේ %2$s වන සංවත්සරය</string>
     <string name="contact_anniversary">%1$s ගේ සංවත්සරය</string>
-    <string name="ordinal_suffix_st">%1$d වන</string>
-    <string name="ordinal_suffix_nd">%1$d වන</string>
-    <string name="ordinal_suffix_rd">%1$d වන</string>
-    <string name="ordinal_suffix_th">%1$d වන</string>
+    <string name="contact_leap_day_note">දිනය %1$s වේ. %3$s අධික අවුරුද්දක් නොවන නිසා එය %2$s දින පෙන්වයි.</string>
+    <string name="contact_ordinal">{0}</string>
 
     <!-- ==================== i18n: Sync Banner / Snackbar ==================== -->
     <string name="sync_banner_syncing">දින දර්ශන සමමුහුර්ත වෙමින්…</string>
@@ -1614,6 +1589,10 @@
     <string name="hub_section_make_it_yours">ඔබට ගැළපෙන ලෙස සකසන්න</string>
     <string name="hub_section_own_your_calendar">ඔබේ දින දර්ශනය ඔබ සතු කරගන්න</string>
     <string name="hub_privacy_data_ownership">ඔබේ දත්ත ඔබ සතුව පවතින ආකාරය</string>
+    <string name="hub_more_from">%1$s වෙතින් තවත් යෙදුම්</string>
+    <string name="more_apps_kashpass_detail">ඔබේ KeePass සුරක්ෂිතාගාරය, අන්තර්ජාල ප්‍රවේශය නැති යෙදුමක</string>
+    <string name="more_apps_kashcake_detail">ඔබේ සම්බන්ධතාවල උපන්දින මතක් කිරීම්</string>
+    <string name="hub_booking_waitlist">වෙන්කිරීම් පොරොත්තු ලේඛනය</string>
     <string name="hub_accounts_and_settings">ගිණුම් සහ සැකසීම්</string>
 
     <!-- ==================== Share Availability ==================== -->

@@ -50,7 +50,6 @@ import androidx.compose.ui.semantics.customActions
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextOverflow
-import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
@@ -243,16 +242,13 @@ private fun RecentChangeRow(
 
 /**
  * Draws one Recent changes row: change icon, calendar dot, title, [whenText] with a repeat icon
- * for a series, and [detail]. The sheet's row adds swipe-to-dismiss and the tap; the What's New
- * illustration draws it bare with a tighter [verticalPadding].
+ * for a series, and [detail]. The caller adds swipe-to-dismiss and the tap.
  */
 @Composable
-internal fun RecentChangeRowContent(
+private fun RecentChangeRowContent(
     item: RecentChangeItem,
     whenText: String,
     detail: String?,
-    modifier: Modifier = Modifier,
-    verticalPadding: Dp = 12.dp,
 ) {
     val (icon, iconColor, iconDescription) = when (item.changeType) {
         ChangeType.NEW -> Triple(Icons.Default.Add, Color(0xFF4CAF50), stringResource(R.string.cd_recent_change_new))
@@ -260,7 +256,7 @@ internal fun RecentChangeRowContent(
         ChangeType.DELETED -> Triple(Icons.Default.Delete, Color(0xFFF44336), stringResource(R.string.cd_recent_change_removed))
     }
     Row(
-        modifier = modifier.fillMaxWidth().padding(vertical = verticalPadding),
+        modifier = Modifier.fillMaxWidth().padding(vertical = 12.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
         Icon(

@@ -1,19 +1,21 @@
 package org.onekash.kashcal.data.contacts
 
 import org.junit.Assert.assertEquals
-import org.junit.Assert.assertNotNull
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
+import org.onekash.kashcal.data.db.entity.Event
 import java.util.Calendar
 import java.util.TimeZone
 
 /**
  * Tests [ContactEventUtils]:
  * - parseContactDate: RFC 6350 no-year, ISO, slash and US forms, invalid dates, leap years,
- *   and a year outside 1900-2100 kept as month and day without a year
+ *   and a year outside 1900-2100 kept as month and day without a year; [DATE_FORMS] lists
+ *   every form contact sources are known to write
  * - formatOrdinal: suffixes including teens, 21st-23rd and 111th-113th
- * - calculateYearsSince
+ * - calculateYearsSince, and the titles built on it, in time zones either side of UTC
  * - formatBirthdayTitle and formatAnniversaryTitle: with and without a year, and the plain
  *   title for a count of 0 or 150 and above
  * - encodeEventYear and decodeEventYear: round trip, null, a year inside other text
@@ -27,63 +29,27 @@ class ContactEventUtilsTest {
     // ---------------------------------------------------------------
 
     @Test
-    fun `parseContactDate - RFC 6350 no-year format`() {
-        val result = ContactEventUtils.parseContactDate("--03-15")
-        assertNotNull(result)
-        assertEquals(3, result!!.month)
-        assertEquals(15, result.day)
-        assertNull(result.year)
+    fun `parseContactDate reads every known date form`() {
+        val wrong = DATE_FORMS.mapNotNull { (input, expected) ->
+            val actual = ContactEventUtils.parseContactDate(input)
+            if (actual == expected) null else "'$input' -> $actual, expected $expected"
+        }
+        assertEquals("Forms that parse wrong:\n" + wrong.joinToString("\n"), emptyList<String>(), wrong)
     }
 
     @Test
-    fun `parseContactDate - ISO format YYYY-MM-DD`() {
-        val result = ContactEventUtils.parseContactDate("1990-07-04")
-        assertNotNull(result)
-        assertEquals(7, result!!.month)
-        assertEquals(4, result.day)
-        assertEquals(1990, result.year)
+    fun `parseContactDate returns null for malformed input`() {
+        listOf(
+            "1985-13-01T00:00Z", "1985-04-12T25:00Z", "1985-04-12T12:60Z", "T", "Z", "1985-04-12T",
+            "1".repeat(40), "🎂🎂", "--", "--T12:00Z", "1985-04-12TZ", "1985-04-12T12:00+99:99x",
+            "-1985-04-12", "9999999999-01-01",
+        ).forEach { assertNull("'$it' should not parse", ContactEventUtils.parseContactDate(it)) }
     }
 
     @Test
-    fun `parseContactDate - slash format YYYY slash MM slash DD`() {
-        val result = ContactEventUtils.parseContactDate("1985/12/25")
-        assertNotNull(result)
-        assertEquals(12, result!!.month)
-        assertEquals(25, result.day)
-        assertEquals(1985, result.year)
-    }
-
-    @Test
-    fun `parseContactDate - US format MM slash DD slash YYYY`() {
-        val result = ContactEventUtils.parseContactDate("07/04/1990")
-        assertNotNull(result)
-        assertEquals(7, result!!.month)
-        assertEquals(4, result.day)
-        assertEquals(1990, result.year)
-    }
-
-    @Test
-    fun `parseContactDate - US format with dashes MM-DD-YYYY`() {
-        val result = ContactEventUtils.parseContactDate("12-25-2000")
-        assertNotNull(result)
-        assertEquals(12, result!!.month)
-        assertEquals(25, result.day)
-        assertEquals(2000, result.year)
-    }
-
-    @Test
-    fun `parseContactDate - leap year Feb 29 with valid year`() {
-        val result = ContactEventUtils.parseContactDate("2000-02-29")
-        assertNotNull(result)
-        assertEquals(2, result!!.month)
-        assertEquals(29, result.day)
-        assertEquals(2000, result.year)
-    }
-
-    @Test
-    fun `parseContactDate - Feb 29 on non-leap year returns null`() {
-        val result = ContactEventUtils.parseContactDate("2001-02-29")
-        assertNull(result)
+    fun `parseContactDate keeps an impossible yearless date with an afternoon UTC time as written`() {
+        // A yearless day is only checked against 1-31, so there is no real date to move forward.
+        assertEquals(ContactEventDate(2, 30, null), ContactEventUtils.parseContactDate("--02-30T13:00Z"))
     }
 
     @Test
@@ -94,67 +60,6 @@ class ContactEventUtilsTest {
     @Test
     fun `parseContactDate - blank input returns null`() {
         assertNull(ContactEventUtils.parseContactDate("   "))
-    }
-
-    @Test
-    fun `parseContactDate - invalid month returns null`() {
-        assertNull(ContactEventUtils.parseContactDate("2000-13-01"))
-    }
-
-    @Test
-    fun `parseContactDate - invalid day returns null`() {
-        assertNull(ContactEventUtils.parseContactDate("2000-04-31"))
-    }
-
-    @Test
-    fun `parseContactDate - RFC 6350 invalid month-day returns null`() {
-        assertNull(ContactEventUtils.parseContactDate("--13-05"))
-    }
-
-    @Test
-    fun `parseContactDate - year out of range keeps month and day without a year`() {
-        assertEquals(ContactEventDate(6, 15, null), ContactEventUtils.parseContactDate("1899-06-15"))
-        assertEquals(ContactEventDate(6, 15, null), ContactEventUtils.parseContactDate("2101-06-15"))
-    }
-
-    // Some sources store a birthday without a year under a placeholder year such as 1604 (#395).
-    @Test
-    fun `parseContactDate - placeholder year 1604 keeps month and day without a year`() {
-        assertEquals(ContactEventDate(12, 27, null), ContactEventUtils.parseContactDate("1604-12-27"))
-    }
-
-    @Test
-    fun `parseContactDate - placeholder year 0000 keeps month and day without a year`() {
-        assertEquals(ContactEventDate(6, 15, null), ContactEventUtils.parseContactDate("0000-06-15"))
-    }
-
-    @Test
-    fun `parseContactDate - Feb 29 in a leap placeholder year is kept without a year`() {
-        assertEquals(ContactEventDate(2, 29, null), ContactEventUtils.parseContactDate("1604-02-29"))
-    }
-
-    @Test
-    fun `parseContactDate - US format with out-of-range year keeps month and day without a year`() {
-        assertEquals(ContactEventDate(12, 27, null), ContactEventUtils.parseContactDate("12/27/1604"))
-    }
-
-    @Test
-    fun `parseContactDate - years at the range boundaries are kept`() {
-        assertEquals(ContactEventDate(1, 1, 1900), ContactEventUtils.parseContactDate("1900-01-01"))
-        assertEquals(ContactEventDate(12, 31, 2100), ContactEventUtils.parseContactDate("2100-12-31"))
-    }
-
-    @Test
-    fun `parseContactDate - out-of-range year with an impossible date returns null`() {
-        // 1899 is not a leap year, so Feb 29 is no date at all, placeholder or not.
-        assertNull(ContactEventUtils.parseContactDate("1899-02-29"))
-        assertNull(ContactEventUtils.parseContactDate("1604-13-01"))
-        assertNull(ContactEventUtils.parseContactDate("1604-04-31"))
-    }
-
-    @Test
-    fun `parseContactDate - Feb 29 in a non-leap in-range year returns null`() {
-        assertNull(ContactEventUtils.parseContactDate("2023-02-29"))
     }
 
     // ---------------------------------------------------------------
@@ -194,6 +99,33 @@ class ContactEventUtilsTest {
     // ---------------------------------------------------------------
     // calculateYearsSince
     // ---------------------------------------------------------------
+
+    /** Runs [check] with each of these as the phone's time zone. */
+    private fun inEachZone(check: (String) -> Unit) {
+        val saved = TimeZone.getDefault()
+        try {
+            listOf("America/New_York", "America/Los_Angeles", "UTC", "Asia/Tokyo").forEach {
+                TimeZone.setDefault(TimeZone.getTimeZone(it))
+                check(it)
+            }
+        } finally {
+            TimeZone.setDefault(saved)
+        }
+    }
+
+    @Test
+    fun `a January 1 date counts the year it falls in, in every time zone`() = inEachZone { zone ->
+        val newYear = ContactEventUtils.getEventTimestamp(1, 1, 2027)
+        assertEquals(zone, 37, ContactEventUtils.calculateYearsSince(1990, newYear))
+        assertEquals(zone, "Ann's 37th Birthday", ContactEventUtils.formatBirthdayTitle("Ann", 1990, newYear))
+        assertEquals(zone, "Ann's 37th Anniversary", ContactEventUtils.formatAnniversaryTitle("Ann", 1990, newYear))
+    }
+
+    @Test
+    fun `a December 31 date counts the year it falls in, in every time zone`() = inEachZone { zone ->
+        val yearEnd = ContactEventUtils.getEventTimestamp(12, 31, 2027)
+        assertEquals(zone, 37, ContactEventUtils.calculateYearsSince(1990, yearEnd))
+    }
 
     @Test
     fun `calculateYearsSince - simple subtraction`() {
@@ -532,5 +464,118 @@ class ContactEventUtilsTest {
     fun `ContactEventSyncResult Error holds message`() {
         val result = ContactEventSyncResult.Error("test error")
         assertEquals("test error", result.message)
+    }
+
+    // ---------------------------------------------------------------
+    // February 29 and the stored year
+    // ---------------------------------------------------------------
+
+    private fun event(startTs: Long, caldavUrl: String?) = Event(
+        uid = "e@test", calendarId = 1, title = "Ann", description = "birthYear:1992",
+        startTs = startTs, endTs = startTs, isAllDay = true, dtstamp = 0L, caldavUrl = caldavUrl,
+    )
+
+    @Test
+    fun `only a February 29 contact event on February 28 is shown early, in every time zone`() = inEachZone { zone ->
+        val leapDay = ContactEventUtils.getEventTimestamp(2, 29, 1992)
+        val birthday = event(leapDay, "contact_birthday:ann:2-29")
+        val feb28 = ContactEventUtils.getEventTimestamp(2, 28, 2027)
+
+        assertTrue(zone, ContactEventUtils.isLeapDayShownEarly(birthday, feb28))
+        assertFalse(zone, ContactEventUtils.isLeapDayShownEarly(birthday, ContactEventUtils.getEventTimestamp(2, 29, 2028)))
+        assertFalse(zone, ContactEventUtils.isLeapDayShownEarly(event(leapDay, null), feb28))
+        val bornFeb28 = event(ContactEventUtils.getEventTimestamp(2, 28, 1992), "contact_birthday:ann:2-28")
+        assertFalse(zone, ContactEventUtils.isLeapDayShownEarly(bornFeb28, feb28))
+    }
+
+    @Test
+    fun `visibleNotes hides a contact event's description and keeps any other`() {
+        assertNull(ContactEventUtils.visibleNotes(event(0L, "contact_anniversary:ann:2-29")))
+        assertEquals("birthYear:1992", ContactEventUtils.visibleNotes(event(0L, null)))
+    }
+
+    companion object {
+        private fun d(month: Int, day: Int, year: Int? = null) = ContactEventDate(month, day, year)
+
+        /** Input -> expected result; null means the row is skipped as unreadable. */
+        val DATE_FORMS: List<Pair<String, ContactEventDate?>> = listOf(
+            // ISO dates and yearless dates.
+            "--03-15" to d(3, 15),
+            "1990-07-04" to d(7, 4, 1990),
+            "1985/12/25" to d(12, 25, 1985),
+            "07/04/1990" to d(7, 4, 1990),
+            "12-25-2000" to d(12, 25, 2000),
+            "2000-02-29" to d(2, 29, 2000),
+            "--02-29" to d(2, 29),
+            "1985-04-12" to d(4, 12, 1985),
+            " 1985-04-12" to d(4, 12, 1985),
+            "--04-12" to d(4, 12),
+            "2010-06-12" to d(6, 12, 2010),
+            "--06-12" to d(6, 12),
+            "1997-10-02" to d(10, 2, 1997),
+            "1985-4-2" to d(4, 2, 1985),
+            "11/25/1960" to d(11, 25, 1960),
+            "12/04/1985" to d(12, 4, 1985),
+            "04-12-1985" to d(4, 12, 1985),
+            "1970-01-01" to d(1, 1, 1970),
+            // Dated values must be calendar dates.
+            "2001-02-29" to null,
+            "2023-02-29" to null,
+            "1985-02-29" to null,
+            "1985-04-31" to null,
+            "2000-04-31" to null,
+            "2000-13-01" to null,
+            "--13-05" to null,
+            // Yearless values check only 1-31.
+            "--02-30" to d(2, 30),
+            // Years outside 1900..2100 are placeholders such as 1604 (#395): month and day kept.
+            "1604-12-27" to d(12, 27),
+            "1604-03-14" to d(3, 14),
+            "1604-02-29" to d(2, 29),
+            "0000-06-15" to d(6, 15),
+            "1899-06-15" to d(6, 15),
+            "2101-06-15" to d(6, 15),
+            "4501-04-12" to d(4, 12),
+            "12/27/1604" to d(12, 27),
+            "1900-01-01" to d(1, 1, 1900),
+            "1900-04-12" to d(4, 12, 1900),
+            "2100-12-31" to d(12, 31, 2100),
+            // A placeholder year still needs a real date: 1899 is not a leap year.
+            "1899-02-29" to null,
+            "1604-13-01" to null,
+            "1604-04-31" to null,
+            // Compact basic forms (RFC 6350 section 4.3.1), as some phones and vCard imports write.
+            "19780310" to d(3, 10, 1978),
+            "19850412" to d(4, 12, 1985),
+            "19960415" to d(4, 15, 1996),
+            "--0412" to d(4, 12),
+            "--0229" to d(2, 29),
+            "19900229" to null,
+            "--1301" to null,
+            // Date-times: with Z, a UTC hour of 12 or later is the next day; an explicit offset
+            // or no zone keeps the date as written.
+            "1985-04-12T08:00:00.000Z" to d(4, 12, 1985),
+            "2013-11-06T00:00:00.000Z" to d(11, 6, 2013),
+            "1964-05-07T00:00:00Z" to d(5, 7, 1964),
+            "2001-04-14T22:00:00.000Z" to d(4, 15, 2001),
+            "2010-06-12T11:59:00.000Z" to d(6, 12, 2010),
+            "1990-12-31T23:00:00Z" to d(1, 1, 1991),
+            "1987-09-27T08:30:00-06:00" to d(9, 27, 1987),
+            "20010415T000000+0200" to d(4, 15, 2001),
+            "19531015T231000Z" to d(10, 16, 1953),
+            "1985-04-12T14:30" to d(4, 12, 1985),
+            "--08-20T14:00:00.000Z" to d(8, 21),
+            "--02-28T13:00:00Z" to d(2, 29),
+            "1604-12-31T23:00:00Z" to d(1, 1),
+            // Not dates.
+            "circa 1800" to null,
+            "627943569622" to null,
+            "13/04/1985" to null,
+            "12.04.1985" to null,
+            "1985.04.12" to null,
+            "85-04-12" to null,
+            "04-12" to null,
+            "0412" to null,
+        )
     }
 }

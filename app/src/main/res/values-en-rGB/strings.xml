@@ -301,34 +301,11 @@
     <string name="whats_new_next">Next</string>
     <string name="whats_new_page_of">Page %1$d of %2$d</string>
     <string name="whats_new_find_it_in">Find it in</string>
-    <string name="whats_new_v598_title">Help keep Android open</string>
-    <string name="whats_new_v598_body">Google is changing the way you install apps on your device. We need your help.</string>
-    <string name="whats_new_v598_action_label">Visit keepandroidopen.org</string>
-    <string name="whats_new_v732_title">A standing thank-you</string>
-    <string name="whats_new_v732_body">This release is dedicated to KashCal\'s supporters. A small entry with a big recurring payoff.</string>
-    <string name="whats_new_v732_caption">Not a supporter yet?</string>
-    <string name="whats_new_v732_action_label">Add us to your plans</string>
-    <string name="whats_new_v772_icon_title">Your icon knows the date</string>
-    <string name="whats_new_v772_icon_body">Pick the Today\'s date icon and KashCal shows the day of the month on your home screen. It turns over on its own each night.</string>
-    <string name="whats_new_v772_changes_title">See what changed</string>
-    <string name="whats_new_v772_changes_body">New, edited and removed events from your iCloud and CalDAV calendars collect in Recent changes for 7 days. Tap one to open it.</string>
-    <string name="whats_new_v772_notifications_body">Get a notification when a background sync finds changes to your iCloud or CalDAV events. It stays off until you switch it on.</string>
-    <string name="whats_new_v803_offline_title">Calendars that stay home</string>
-    <string name="whats_new_v803_offline_body">Some plans don\'t belong on a server. Give them their own offline calendars, as many as you like.</string>
-    <string name="whats_new_v803_backup_title">Backups you can forget about</string>
-    <string name="whats_new_v803_backup_body">Pick a folder once, and KashCal keeps a fresh copy of your offline calendars there.</string>
-    <string name="whats_new_v803_print_title">Your week, on paper</string>
-    <string name="whats_new_v803_print_body">Print the week you\'re looking at. Which fridge it goes on is up to you.</string>
-    <string name="whats_new_hero_sample_lunch">Team lunch</string>
-    <string name="whats_new_hero_sample_review">Design review</string>
-    <string name="whats_new_hero_sample_book_club">Book club</string>
-    <string name="whats_new_hero_sample_dentist">Dentist</string>
-    <string name="whats_new_hero_sample_yoga">Yoga</string>
-    <string name="whats_new_hero_sample_calendar">Work</string>
-    <string name="whats_new_hero_sample_family">Family</string>
-    <string name="whats_new_hero_sample_garden">Garden</string>
-    <string name="whats_new_hero_sample_folder">Calendar backups</string>
-    <string name="whats_new_hero_now">now</string>
+    <string name="whats_new_v860_body">Share a link, and people request a time when you\'re free. We never see your events. Coming in 2027.</string>
+    <string name="whats_new_v860_sample_heading">Book a time with Kai</string>
+    <string name="booking_title">Let people book time with you</string>
+    <string name="booking_join">Join the waiting list</string>
+    <string name="booking_card_body">KashCal Booking is coming in 2027.</string>
 
     <!-- ==================== Sign-In Sheets ==================== -->
     <string name="signin_icloud_title">Connect iCloud</string>
@@ -1400,10 +1377,8 @@
     <string name="contact_birthday">%1$s\'s Birthday</string>
     <string name="contact_anniversary_with_age">%1$s\'s %2$s Anniversary</string>
     <string name="contact_anniversary">%1$s\'s Anniversary</string>
-    <string name="ordinal_suffix_st">%1$dst</string>
-    <string name="ordinal_suffix_nd">%1$dnd</string>
-    <string name="ordinal_suffix_rd">%1$drd</string>
-    <string name="ordinal_suffix_th">%1$dth</string>
+    <string name="contact_leap_day_note">The date is %1$s. It shows on %2$s because %3$s isn\'t a leap year.</string>
+    <string name="contact_ordinal">{0, selectordinal, one{#st} two{#nd} few{#rd} other{#th}}</string>
 
     <!-- ==================== i18n: Sync Banner / Snackbar ==================== -->
     <string name="sync_banner_syncing">Synchronising calendars…</string>
@@ -1614,6 +1589,10 @@
     <string name="hub_section_make_it_yours">Make it yours</string>
     <string name="hub_section_own_your_calendar">Own your calendar</string>
     <string name="hub_privacy_data_ownership">How your data stays yours</string>
+    <string name="hub_more_from">More from %1$s</string>
+    <string name="more_apps_kashpass_detail">Your KeePass vault, with no internet access</string>
+    <string name="more_apps_kashcake_detail">Birthday reminders from your contacts</string>
+    <string name="hub_booking_waitlist">Booking waiting list</string>
     <string name="hub_accounts_and_settings">Accounts &amp; Settings</string>
 
     <!-- ==================== Share Availability ==================== -->

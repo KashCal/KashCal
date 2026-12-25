@@ -4,6 +4,7 @@ import android.content.res.Resources
 import android.provider.ContactsContract
 import androidx.annotation.StringRes
 import org.onekash.kashcal.R
+import org.onekash.kashcal.data.db.entity.Event
 import org.onekash.kashcal.ui.screens.settings.SubscriptionColors
 
 /**
@@ -68,3 +69,7 @@ enum class ContactEventType(
             entries.find { caldavUrl?.startsWith("${it.sourcePrefix}:") == true }
     }
 }
+
+/** Whether this is a birthday or anniversary event of a contact calendar. */
+val Event.isContactEvent: Boolean
+    get() = ContactEventType.fromCaldavUrl(caldavUrl) != null

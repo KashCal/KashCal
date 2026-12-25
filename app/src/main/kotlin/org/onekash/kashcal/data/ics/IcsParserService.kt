@@ -1,6 +1,8 @@
 package org.onekash.kashcal.data.ics
 
 import android.util.Log
+import org.onekash.icaldav.model.EventStatus
+import org.onekash.icaldav.model.ICalEvent
 import org.onekash.icaldav.model.ParseResult
 import org.onekash.icaldav.parser.ICalParser
 import org.onekash.kashcal.data.db.entity.Event
@@ -13,8 +15,9 @@ private const val TAG = "IcsParserService"
  * Parses ICS subscription feeds and imported ICS files with the icaldav [ICalParser], which
  * includes exception events (RECURRENCE-ID).
  *
- * [parseIcsContent] drops CANCELLED events and attendees: ICS subscriptions are read-only, so
- * cancelled events should not appear. [parseForImport] keeps both for a file import.
+ * [parseFeed] drops attendees and applies cancellations ([applyCancellations]): ICS subscriptions
+ * are read-only, so cancelled events should not appear. [parseForImport] keeps both for a file
+ * import.
  */
 object IcsParserService {
 
@@ -44,9 +47,9 @@ object IcsParserService {
     ): List<Event> = parseFeed(content, calendarId, subscriptionId).events
 
     /**
-     * Parses [content] into events without the CANCELLED ones, and counts every event read
-     * before they were dropped (0 when parsing fails), so a feed of only cancelled events isn't
-     * taken for one that failed to parse.
+     * Parses [content] into events, applies its cancellations ([applyCancellations]), and
+     * counts every event read before they were dropped (0 when parsing fails), so a feed of only
+     * cancelled events isn't taken for one that failed to parse.
      *
      * @param calendarId assigned to every parsed event.
      * @param subscriptionId builds each event's `caldavUrl` source key
@@ -60,8 +63,7 @@ object IcsParserService {
         val result = parser.parseAllEvents(content)
         return when (result) {
             is ParseResult.Success -> {
-                val events = result.value
-                    .filter { it.status.toICalString() != "CANCELLED" }
+                val events = applyCancellations(result.value)
                     .map { icalEvent ->
                         // Attendees are dropped: subscriptions are read-only copies; a file
                         // import reads them through [parseForImport].
@@ -73,7 +75,8 @@ object IcsParserService {
                             etag = null
                         ).event
                     }
-                Log.d(TAG, "Parsed ${events.size} events from ICS (filtered ${result.value.size - events.size} cancelled)")
+                val dropped = result.value.size - events.size
+                Log.d(TAG, "Parsed ${events.size} events from ICS (dropped $dropped cancelled or superseded)")
                 ParsedFeed(events, result.value.size)
             }
             is ParseResult.Error -> {
@@ -81,6 +84,43 @@ object IcsParserService {
                 ParsedFeed(emptyList(), 0)
             }
         }
+    }
+
+    /**
+     * Returns [events] without the CANCELLED ones, each cancelled occurrence made an excluded date
+     * of its series.
+     *
+     * A CANCELLED component with a RECURRENCE-ID cancels that instance (RFC 5545 §3.8.4.4).
+     * Feeds publish it without an EXDATE on the master, so if it were only dropped, the rule would
+     * show the day as a normal occurrence. [ICalEventMapper.toEntity] converts an excluded date to
+     * the master's value type, so a RECURRENCE-ID that is a date works on a timed series.
+     * RANGE=THISANDFUTURE isn't read: the instances after the cancelled one stay.
+     *
+     * When a feed has several copies of one instance, the one with the highest SEQUENCE counts,
+     * then the latest DTSTAMP, then the first in the feed (RFC 5546 §5.3). If that one is
+     * CANCELLED, the live copies are dropped too.
+     */
+    private fun applyCancellations(events: List<ICalEvent>): List<ICalEvent> {
+        val masterStarts = events.filter { it.recurrenceId == null }.associate { it.uid to it.dtStart }
+        fun instanceOf(event: ICalEvent): Pair<String, Long>? =
+            ICalEventMapper.normalizeRecurrenceId(event.recurrenceId, masterStarts[event.uid])
+                ?.let { event.uid to it.timestamp }
+
+        val cancelled = events.filter { it.recurrenceId != null }
+            .groupBy(::instanceOf)
+            .mapValues { (_, copies) ->
+                copies.maxWith(compareBy({ it.sequence }, { it.dtstamp?.timestamp ?: Long.MIN_VALUE }))
+            }
+            .filterValues { it.status == EventStatus.CANCELLED }
+        val excludedDates = cancelled.values.groupBy({ it.uid }, { it.recurrenceId })
+
+        return events
+            .filter { it.status != EventStatus.CANCELLED && instanceOf(it) !in cancelled }
+            .map { event ->
+                val excluded = excludedDates[event.uid].orEmpty().filterNotNull()
+                if (event.recurrenceId != null || excluded.isEmpty()) event
+                else event.copy(exdates = event.exdates + excluded)
+            }
     }
 
     /**

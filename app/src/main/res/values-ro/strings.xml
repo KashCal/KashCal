@@ -302,34 +302,11 @@
     <string name="whats_new_next">Înainte</string>
     <string name="whats_new_page_of">Pagina %1$d din %2$d</string>
     <string name="whats_new_find_it_in">Se află în</string>
-    <string name="whats_new_v598_title">Ajută să păstrăm Android deschis</string>
-    <string name="whats_new_v598_body">Google schimbă modul în care instalezi aplicații pe dispozitivul tău. Avem nevoie de ajutorul tău.</string>
-    <string name="whats_new_v598_action_label">Vizitează keepandroidopen.org</string>
-    <string name="whats_new_v732_title">O mulțumire de durată</string>
-    <string name="whats_new_v732_body">Această versiune este dedicată susținătorilor KashCal. O contribuție mică, cu un beneficiu mare care revine mereu.</string>
-    <string name="whats_new_v732_caption">Încă nu ești susținător?</string>
-    <string name="whats_new_v732_action_label">Adaugă-ne în planurile tale</string>
-    <string name="whats_new_v772_icon_title">Pictograma ta știe data</string>
-    <string name="whats_new_v772_icon_body">Alege pictograma Data de azi și KashCal îți arată ziua lunii pe ecranul de pornire. Se schimbă singură în fiecare noapte.</string>
-    <string name="whats_new_v772_changes_title">Vezi ce s-a schimbat</string>
-    <string name="whats_new_v772_changes_body">Evenimentele noi, editate și șterse din calendarele tale iCloud și CalDAV se adună în Modificări recente timp de 7 zile. Atinge unul ca să-l deschizi.</string>
-    <string name="whats_new_v772_notifications_body">Primește o notificare când sincronizarea din fundal găsește modificări la evenimentele tale iCloud sau CalDAV. Rămâne dezactivată până când o activezi.</string>
-    <string name="whats_new_v803_offline_title">Calendare care nu pleacă de pe telefon</string>
-    <string name="whats_new_v803_offline_body">Unele planuri nu au ce căuta pe un server. Creează-le calendare offline proprii, câte vrei.</string>
-    <string name="whats_new_v803_backup_title">Copii de rezervă fără bătăi de cap</string>
-    <string name="whats_new_v803_backup_body">Alegi o dată un dosar, iar KashCal păstrează acolo o copie proaspătă a calendarelor tale offline.</string>
-    <string name="whats_new_v803_print_title">Săptămâna ta, pe hârtie</string>
-    <string name="whats_new_v803_print_body">Tipărește săptămâna pe care o vezi. Pe ce frigider ajunge, alegi tu.</string>
-    <string name="whats_new_hero_sample_lunch">Prânz cu echipa</string>
-    <string name="whats_new_hero_sample_review">Revizuire design</string>
-    <string name="whats_new_hero_sample_book_club">Club de carte</string>
-    <string name="whats_new_hero_sample_dentist">Dentist</string>
-    <string name="whats_new_hero_sample_yoga">Yoga</string>
-    <string name="whats_new_hero_sample_calendar">Serviciu</string>
-    <string name="whats_new_hero_sample_family">Familie</string>
-    <string name="whats_new_hero_sample_garden">Grădină</string>
-    <string name="whats_new_hero_sample_folder">Copii de rezervă calendare</string>
-    <string name="whats_new_hero_now">acum</string>
+    <string name="whats_new_v860_body">Partajează un link, iar ceilalți cer o programare în intervalele tale libere. Nu îți vedem niciodată evenimentele. Vine în 2027.</string>
+    <string name="whats_new_v860_sample_heading">Programează-te la Kai</string>
+    <string name="booking_title">Lasă-i pe alții să se programeze la tine</string>
+    <string name="booking_join">Înscrie-te pe lista de așteptare</string>
+    <string name="booking_card_body">KashCal Programări vine în 2027.</string>
 
     <!-- ==================== Sign-In Sheets ==================== -->
     <string name="signin_icloud_title">Conectare iCloud</string>
@@ -1471,10 +1448,8 @@
     <string name="contact_birthday">Ziua de naștere a lui %1$s</string>
     <string name="contact_anniversary_with_age">Aniversarea lui %1$s (%2$s)</string>
     <string name="contact_anniversary">Aniversarea lui %1$s</string>
-    <string name="ordinal_suffix_st">a %1$d-a</string>
-    <string name="ordinal_suffix_nd">a %1$d-a</string>
-    <string name="ordinal_suffix_rd">a %1$d-a</string>
-    <string name="ordinal_suffix_th">a %1$d-a</string>
+    <string name="contact_leap_day_note">Data este %1$s. Apare pe %2$s, deoarece %3$s nu este an bisect.</string>
+    <string name="contact_ordinal">a {0}-a</string>
 
     <!-- ==================== i18n: Sync Banner / Snackbar ==================== -->
     <string name="sync_banner_syncing">Se sincronizează calendarele…</string>
@@ -1693,6 +1668,10 @@
     <string name="hub_section_make_it_yours">Personalizează</string>
     <string name="hub_section_own_your_calendar">Calendarul tău îți aparține</string>
     <string name="hub_privacy_data_ownership">Cum rămân datele tale ale tale</string>
+    <string name="hub_more_from">Mai multe de la %1$s</string>
+    <string name="more_apps_kashpass_detail">Seiful tău KeePass, într-o aplicație fără acces la internet</string>
+    <string name="more_apps_kashcake_detail">Mementouri pentru zilele de naștere din contactele tale</string>
+    <string name="hub_booking_waitlist">Programări: listă de așteptare</string>
     <string name="hub_accounts_and_settings">Conturi și setări</string>
 
     <!-- ==================== Share Availability ==================== -->

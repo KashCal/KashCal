@@ -145,6 +145,20 @@ class DisplayEventRepositorySearchTest {
     }
 
     @Test
+    fun `a birthday's stored year is never the reason it matched`(): Unit = runBlocking {
+        writer.createEvent(
+            Event(
+                uid = "", calendarId = calendarId, title = "Ann", description = "birthYear:1990", dtstamp = 0L,
+                startTs = now + day, endTs = now + day + hour, timezone = "UTC", syncStatus = SyncStatus.SYNCED,
+                caldavUrl = "contact_birthday:ann:4-12",
+            ),
+            isLocal = true,
+        )
+
+        assertEquals(listOf(null), search("birth").upcoming.map { it.reason })
+    }
+
+    @Test
     fun `a weekly series is listed once under each side`(): Unit = runBlocking {
         create("Standup", now - 21 * day + hour, rrule = "FREQ=WEEKLY")
 

@@ -1,7 +1,5 @@
 package org.onekash.kashcal.ui.components
 
-import android.content.Intent
-import android.net.Uri
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -11,6 +9,7 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -19,12 +18,12 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
 import androidx.compose.material.icons.filled.Favorite
 import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -35,12 +34,14 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.LineBreak
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import org.onekash.kashcal.R
 import org.onekash.kashcal.domain.whatsnew.ReleaseNote
 import org.onekash.kashcal.ui.components.hub.AccountAvatar
+import org.onekash.kashcal.util.ExternalLinks
 
 /** Test tag on the box that holds the pager; its height is the tallest page's. */
 internal const val WHATS_NEW_PAGER_TAG = "whats_new_pager"
@@ -65,9 +66,7 @@ fun WhatsNewBanner(
     timePattern: String,
     onDismiss: () -> Unit,
 ) {
-    val context = LocalContext.current
-    val motionEnabled = remember { heroMotionEnabled(context.contentResolver) }
-    val now = remember { System.currentTimeMillis() }
+    val motionEnabled = rememberHeroMotionEnabled()
 
     PagerSheet(
         pageCount = releases.size,
@@ -86,7 +85,6 @@ fun WhatsNewBanner(
             release = releases[index],
             userInitials = userInitials,
             timePattern = timePattern,
-            now = now,
             motionEnabled = motionEnabled,
             playing = settled,
             measureOnly = measureOnly,
@@ -104,7 +102,6 @@ private fun WhatsNewPage(
     release: ReleaseNote,
     userInitials: String,
     timePattern: String,
-    now: Long,
     motionEnabled: Boolean,
     playing: Boolean,
     measureOnly: Boolean,
@@ -131,7 +128,6 @@ private fun WhatsNewPage(
                 WhatsNewHeroArt(
                     hero = hero,
                     timePattern = timePattern,
-                    now = now,
                     playing = playing,
                     motionEnabled = motionEnabled,
                 )
@@ -145,16 +141,19 @@ private fun WhatsNewPage(
     }
 }
 
-/** The fixed-height tinted frame every page's illustration sits in, so titles line up. */
+/**
+ * The fixed-height frame every page's illustration sits in, so titles line up. Its tint is light:
+ * with the default teal accent, Kash would blend into primaryContainer.
+ */
 @Composable
 private fun HeroFrame(content: @Composable () -> Unit) {
-    val container = MaterialTheme.colorScheme.primaryContainer
+    val tint = MaterialTheme.colorScheme.primary
     Box(
         modifier = Modifier
             .fillMaxWidth()
             .height(188.dp)
             .clip(RoundedCornerShape(28.dp))
-            .background(Brush.verticalGradient(listOf(container, container.copy(alpha = 0.45f)))),
+            .background(Brush.verticalGradient(listOf(tint.copy(alpha = 0.22f), tint.copy(alpha = 0.08f)))),
         contentAlignment = Alignment.Center,
     ) {
         content()
@@ -239,7 +238,7 @@ private fun ReleaseSection(release: ReleaseNote, measureOnly: Boolean) {
     ) {
         Text(
             text = stringResource(release.titleRes),
-            style = MaterialTheme.typography.headlineSmall,
+            style = MaterialTheme.typography.headlineSmall.copy(lineBreak = LineBreak.Heading),
             fontWeight = FontWeight.Bold,
             color = MaterialTheme.colorScheme.onSurface,
             textAlign = TextAlign.Center,
@@ -293,20 +292,26 @@ private fun ReleaseSection(release: ReleaseNote, measureOnly: Boolean) {
         if (release.actionLabelRes != 0 && release.actionUrlRes != 0) {
             Spacer(modifier = Modifier.height(12.dp))
             val url = stringResource(release.actionUrlRes)
+            val label = stringResource(release.actionLabelRes)
             if (measureOnly) {
                 // A disabled Button still reports a click action, so a sizing copy only holds
-                // the button's space.
-                Spacer(modifier = Modifier.fillMaxWidth().height(50.dp))
-            } else {
-                Button(
-                    onClick = {
-                        context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url)))
-                    },
+                // the button's space, with the label for the lines it wraps to.
+                Box(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .height(50.dp),
+                        .heightIn(min = 50.dp)
+                        .padding(ButtonDefaults.ContentPadding),
                 ) {
-                    Text(text = stringResource(release.actionLabelRes))
+                    Text(text = label, style = MaterialTheme.typography.labelLarge)
+                }
+            } else {
+                Button(
+                    onClick = { ExternalLinks.openUrl(context, url) },
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .heightIn(min = 50.dp),
+                ) {
+                    Text(text = label, textAlign = TextAlign.Center)
                 }
             }
         }

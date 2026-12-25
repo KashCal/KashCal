@@ -659,9 +659,7 @@ class DisplayEventTest {
     // Android's CalendarProvider stores all-day BEGIN as UTC midnight
     // whatever the row's EVENT_TIMEZONE. KashCal-written rows use
     // EVENT_TIMEZONE='UTC', matching BEGIN, but some sync adapters write
-    // a non-UTC EVENT_TIMEZONE. If toEventForShareCard passed that string
-    // on, normalizeAllDay would read the UTC ms in the wrong zone and the
-    // emitted DTSTART/DTEND would shift one day.
+    // a non-UTC EVENT_TIMEZONE, which toEventForShareCard doesn't pass on.
 
     @Test
     fun `toEventForShareCard forces timezone UTC for all-day events`() {

@@ -136,4 +136,15 @@ class RoomDuplicateSourceTest {
         assertEquals(tapped + 24 * hour - 1, copy.endTs)
         assertEquals("FREQ=WEEKLY;BYDAY=MO", copy.rrule)
     }
+
+    @Test
+    fun `a contact birthday copy is a plain yearly event without the stored birth year`() {
+        val birthday = master(rrule = "FREQ=YEARLY;INTERVAL=1;BYMONTH=2;BYMONTHDAY=-1", rdate = null, exdate = null)
+            .copy(caldavUrl = "contact_birthday:ann:2-29", description = "birthYear:1992")
+
+        val copy = birthday.toEventForDuplicate(utcMidnight(2027, 2, 28))
+
+        assertEquals("FREQ=YEARLY;INTERVAL=1", copy.rrule)
+        assertNull(copy.description)
+    }
 }

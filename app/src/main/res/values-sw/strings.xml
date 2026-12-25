@@ -301,34 +301,11 @@
     <string name="whats_new_next">Endelea</string>
     <string name="whats_new_page_of">Ukurasa %1$d kati ya %2$d</string>
     <string name="whats_new_find_it_in">Ipate katika</string>
-    <string name="whats_new_v598_title">Saidia kuhakikisha Android inabaki wazi</string>
-    <string name="whats_new_v598_body">Google inabadilisha jinsi unavyoweka programu kwenye kifaa chako. Tunahitaji msaada wako.</string>
-    <string name="whats_new_v598_action_label">Tembelea keepandroidopen.org</string>
-    <string name="whats_new_v732_title">Shukrani ya kudumu</string>
-    <string name="whats_new_v732_body">Toleo hili limetolewa kwa wafadhili wa KashCal. Mchango mdogo wenye manufaa makubwa yanayoendelea.</string>
-    <string name="whats_new_v732_caption">Bado hujawa mfadhili?</string>
-    <string name="whats_new_v732_action_label">Tuongeze kwenye mipango yako</string>
-    <string name="whats_new_v772_icon_title">Aikoni yako inajua tarehe</string>
-    <string name="whats_new_v772_icon_body">Chagua aikoni ya Tarehe ya leo na KashCal itaonyesha tarehe ya mwezi kwenye skrini yako ya kwanza. Hujibadilisha yenyewe kila usiku.</string>
-    <string name="whats_new_v772_changes_title">Ona kilichobadilika</string>
-    <string name="whats_new_v772_changes_body">Matukio mapya, yaliyohaririwa na yaliyoondolewa kutoka kalenda zako za iCloud na CalDAV hukusanywa katika Mabadiliko ya hivi karibuni kwa siku 7. Gusa moja ili kulifungua.</string>
-    <string name="whats_new_v772_notifications_body">Pata arifa usawazishaji wa chinichini unapopata mabadiliko kwenye matukio yako ya iCloud au CalDAV. Hubaki imezimwa hadi utakapoiwasha.</string>
-    <string name="whats_new_v803_offline_title">Kalenda zinazobaki kwenye simu yako</string>
-    <string name="whats_new_v803_offline_body">Mipango mingine haifai kuwa kwenye seva. Ipe kalenda zake za nje ya mtandao, nyingi kadiri unavyotaka.</string>
-    <string name="whats_new_v803_backup_title">Nakala rudufu usizohitaji kukumbuka</string>
-    <string name="whats_new_v803_backup_body">Chagua folda mara moja, na KashCal itaweka humo nakala mpya ya kalenda zako za nje ya mtandao.</string>
-    <string name="whats_new_v803_print_title">Wiki yako, kwenye karatasi</string>
-    <string name="whats_new_v803_print_body">Chapisha wiki unayoitazama. Ibandike kwenye friji ipi, uamuzi ni wako.</string>
-    <string name="whats_new_hero_sample_lunch">Chakula cha mchana cha timu</string>
-    <string name="whats_new_hero_sample_review">Tathmini ya muundo</string>
-    <string name="whats_new_hero_sample_book_club">Klabu ya vitabu</string>
-    <string name="whats_new_hero_sample_dentist">Daktari wa meno</string>
-    <string name="whats_new_hero_sample_yoga">Yoga</string>
-    <string name="whats_new_hero_sample_calendar">Kazi</string>
-    <string name="whats_new_hero_sample_family">Familia</string>
-    <string name="whats_new_hero_sample_garden">Bustani</string>
-    <string name="whats_new_hero_sample_folder">Nakala rudufu za kalenda</string>
-    <string name="whats_new_hero_now">sasa</string>
+    <string name="whats_new_v860_body">Shiriki kiungo, na watu wataomba miadi katika muda ulio huru. Hatuoni matukio yako kamwe. Inakuja 2027.</string>
+    <string name="whats_new_v860_sample_heading">Weka miadi na Kai</string>
+    <string name="booking_title">Waruhusu watu waweke miadi nawe</string>
+    <string name="booking_join">Jiunge na orodha ya kusubiri</string>
+    <string name="booking_card_body">KashCal Miadi inakuja 2027.</string>
 
     <!-- ==================== Sign-In Sheets ==================== -->
     <string name="signin_icloud_title">Unganisha iCloud</string>
@@ -1400,10 +1377,8 @@
     <string name="contact_birthday">Siku ya kuzaliwa ya %1$s</string>
     <string name="contact_anniversary_with_age">Kumbukumbu wa %2$s ya %1$s</string>
     <string name="contact_anniversary">Kumbukumbu ya %1$s</string>
-    <string name="ordinal_suffix_st">wa %1$d</string>
-    <string name="ordinal_suffix_nd">wa %1$d</string>
-    <string name="ordinal_suffix_rd">wa %1$d</string>
-    <string name="ordinal_suffix_th">wa %1$d</string>
+    <string name="contact_leap_day_note">Tarehe ni %1$s. Inaonyeshwa %2$s kwa sababu %3$s si mwaka mrefu.</string>
+    <string name="contact_ordinal">{0}</string>
 
     <!-- ==================== i18n: Sync Banner / Snackbar ==================== -->
     <string name="sync_banner_syncing">Inasawazisha kalenda…</string>
@@ -1614,6 +1589,10 @@
     <string name="hub_section_make_it_yours">Ifanye yako</string>
     <string name="hub_section_own_your_calendar">Miliki kalenda yako</string>
     <string name="hub_privacy_data_ownership">Jinsi data yako inavyobaki yako</string>
+    <string name="hub_more_from">Programu zaidi kutoka %1$s</string>
+    <string name="more_apps_kashpass_detail">Hifadhi yako ya KeePass, katika programu isiyo na ufikiaji wa intaneti</string>
+    <string name="more_apps_kashcake_detail">Vikumbusho vya siku za kuzaliwa za anwani zako</string>
+    <string name="hub_booking_waitlist">Orodha ya kusubiri ya Miadi</string>
     <string name="hub_accounts_and_settings">Akaunti na mipangilio</string>
 
     <!-- ==================== Share Availability ==================== -->

@@ -291,6 +291,7 @@ fun HomeScreen(
     onDrawerToggleDeviceCalendarVisibility: (Long) -> Unit = {},
     // Info callbacks
     onInfoClick: () -> Unit = {},
+    onMoreAppsClick: () -> Unit = {},
     // Avatar hub: persist edited initials
     onInitialsChange: (String) -> Unit = {},
     // View picker callback
@@ -1266,6 +1267,7 @@ fun HomeScreen(
                 },
                 onTagsClick = onTagsClick,
                 onSettingsClick = onSettingsClick,
+                onMoreAppsClick = onMoreAppsClick,
                 onAboutClick = onInfoClick,
                 onBack = { showHub = false },
                 appLockEnabled = appLockEnabled,

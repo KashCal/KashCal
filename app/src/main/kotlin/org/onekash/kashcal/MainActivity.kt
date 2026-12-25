@@ -51,6 +51,7 @@ import org.onekash.kashcal.domain.meeting.meetingDisplay
 import org.onekash.kashcal.domain.reader.DeviceEventReader
 import org.onekash.kashcal.domain.recap.YearRecapGate
 import org.onekash.kashcal.domain.share.singleOccurrenceForShare
+import org.onekash.kashcal.data.contacts.ContactEventTitleFormatter
 import org.onekash.kashcal.data.db.entity.Event
 import org.onekash.kashcal.data.ics.IcsImportFile
 import org.onekash.kashcal.data.ics.IcsParserService
@@ -61,12 +62,14 @@ import org.onekash.kashcal.domain.model.EventExport
 import org.onekash.kashcal.domain.mapper.toExportEvent
 import org.onekash.kashcal.domain.model.DisplayEvent
 import org.onekash.kashcal.domain.model.buildShareText
+import org.onekash.kashcal.domain.model.startOfOccurrence
 import org.onekash.kashcal.domain.model.toEventForDuplicate
 import org.onekash.kashcal.domain.model.toEventForShareCard
 import org.onekash.kashcal.reminder.device.DeviceCalendarReminderNotificationManager
 import org.onekash.kashcal.reminder.notification.ReminderNotificationManager
 import org.onekash.kashcal.sync.notification.ChangeNotifier
 import org.onekash.kashcal.ui.components.AboutSheet
+import org.onekash.kashcal.ui.components.MoreAppsSheet
 import org.onekash.kashcal.ui.components.category.LocalTagColors
 import org.onekash.kashcal.ui.components.DeviceEventQuickViewSheet
 import org.onekash.kashcal.ui.components.EventFormSheet
@@ -316,6 +319,9 @@ class MainActivity : FragmentActivity() {
                 // Whether shareCardEvent was built from a device-calendar event, which has no
                 // stored copy to patch (IcsExporter.exportShareCopy).
                 var shareCardFromDevice by remember { mutableStateOf(false) }
+                // The card's own occurrence: quickViewOccurrenceTs changes when a reminder or
+                // widget opens another event while the card is open.
+                var shareCardOccurrenceTs by remember { mutableStateOf<Long?>(null) }
                 // One-shot share-as-card coach mark, shared by the Room and device-event quick
                 // views: whichever shows it first dismisses it, so it appears once per install.
                 val shownShareCardTooltip by homeViewModel.shownShareCardTooltip
@@ -428,9 +434,10 @@ class MainActivity : FragmentActivity() {
 
                 // Opens the share-as-card sheet for both the Room and device-event quick views,
                 // so the two entry points can't drift.
-                val openShareCard = { event: Event, fromDevice: Boolean ->
+                val openShareCard = { event: Event, fromDevice: Boolean, occurrenceTs: Long? ->
                     shareCardEvent = event
                     shareCardFromDevice = fromDevice
+                    shareCardOccurrenceTs = occurrenceTs
                     showShareCardSheet = true
                 }
 
@@ -755,6 +762,7 @@ class MainActivity : FragmentActivity() {
                     },
                     // Info callbacks
                     onInfoClick = { homeViewModel.openAboutSheet() },
+                    onMoreAppsClick = { homeViewModel.openMoreAppsSheet() },
                     // Avatar hub: persist edited initials
                     onInitialsChange = { homeViewModel.setUserInitials(it) },
                     // View picker callback
@@ -983,51 +991,12 @@ class MainActivity : FragmentActivity() {
                             }
                         },
                         onShare = {
-                            val shareText = buildString {
-                                appendLine(event.title)
-
-                                // The time follows the user's time format preference.
-                                val dateFormat = java.text.SimpleDateFormat(DateTimeUtils.localizedPattern("yEEEMMMd"), java.util.Locale.getDefault())
-                                val is24Hour = android.text.format.DateFormat.is24HourFormat(this@MainActivity)
-                                val timePattern = DateTimeUtils.getTimePattern(uiState.timeFormat, is24Hour)
-                                val timeFormat = java.text.SimpleDateFormat(timePattern, java.util.Locale.getDefault())
-
-                                if (event.isAllDay) {
-                                    // All-day starts are stored at UTC midnight, so format in UTC.
-                                    val utcDateFormat = java.text.SimpleDateFormat(DateTimeUtils.localizedPattern("yEEEMMMd"), java.util.Locale.getDefault()).apply {
-                                        timeZone = java.util.TimeZone.getTimeZone("UTC")
-                                    }
-                                    val startDate = java.util.Date(event.startTs)
-                                    val endDate = java.util.Date(event.endTs)
-                                    val allDay = getString(R.string.label_all_day)
-
-                                    val startStr = utcDateFormat.format(startDate)
-                                    val endStr = utcDateFormat.format(endDate)
-                                    if (startStr != endStr) {
-                                        appendLine("$startStr - $endStr ($allDay)")
-                                    } else {
-                                        appendLine("$startStr ($allDay)")
-                                    }
-                                } else {
-                                    // Timed events format in the device zone.
-                                    val startDate = java.util.Date(event.startTs)
-                                    val endDate = java.util.Date(event.endTs)
-                                    val startDateStr = dateFormat.format(startDate)
-                                    val endDateStr = dateFormat.format(endDate)
-                                    if (startDateStr != endDateStr) {
-                                        appendLine("$startDateStr ${timeFormat.format(startDate)} - $endDateStr ${timeFormat.format(endDate)}")
-                                    } else {
-                                        appendLine("$startDateStr ${timeFormat.format(startDate)} - ${timeFormat.format(endDate)}")
-                                    }
-                                }
-
-                                if (!event.location.isNullOrEmpty()) {
-                                    appendLine("${getString(R.string.label_location)}: ${event.location}")
-                                }
-
-                                appendLine()
-                                appendLine(getString(R.string.share_from_kashcal_footer))
-                            }
+                            val is24Hour = android.text.format.DateFormat.is24HourFormat(this@MainActivity)
+                            val shareText = event.buildShareText(
+                                occurrenceTs = quickViewOccurrenceTs,
+                                timePattern = DateTimeUtils.getTimePattern(uiState.timeFormat, is24Hour),
+                                resources = resources,
+                            )
 
                             val intent = Intent(Intent.ACTION_SEND).apply {
                                 type = "text/plain"
@@ -1064,7 +1033,7 @@ class MainActivity : FragmentActivity() {
                         onShareAsCard = {
                             // Keep the QuickViewSheet open; the user may back
                             // out of the share and return to it.
-                            openShareCard(event, false)
+                            openShareCard(event, false, quickViewOccurrenceTs)
                         },
                         showShareCardTooltip = !shownShareCardTooltip,
                         onShareCardTooltipDismissed = {
@@ -1089,11 +1058,10 @@ class MainActivity : FragmentActivity() {
                     val locale = if (locales.isEmpty) java.util.Locale.US else locales.get(0)!!
                     val is24Hour = android.text.format.DateFormat.is24HourFormat(this@MainActivity)
 
-                    val viewerStartTs = quickViewOccurrenceTs ?: event.startTs
-                    val viewerEndTs = if (quickViewOccurrenceTs != null) {
-                        quickViewOccurrenceTs!! + (event.endTs - event.startTs)
-                    } else {
-                        event.endTs
+                    val viewerStartTs = event.startOfOccurrence(shareCardOccurrenceTs)
+                    val viewerEndTs = viewerStartTs + (event.endTs - event.startTs)
+                    val shareTitle = remember(event, shareCardOccurrenceTs, configuration) {
+                        ContactEventTitleFormatter.format(event, shareCardOccurrenceTs, resources)
                     }
 
                     // Multi-day means the dates differ and it lasts at least 18 hours. The floor
@@ -1180,12 +1148,12 @@ class MainActivity : FragmentActivity() {
                     // and a fresh uid.
                     LaunchedEffect(showShareCardSheet, event.uid) {
                         if (showShareCardSheet) {
-                            shareCardViewModel.loadEventTitle(event.title)
+                            shareCardViewModel.loadEventTitle(shareTitle)
                         }
                     }
 
                     org.onekash.kashcal.ui.components.share.ShareCardSheet(
-                        title = event.title,
+                        title = shareTitle,
                         // The card is a picture, so it names the meeting instead of its URL.
                         location = remember(event) {
                             event.meetingDisplay().compactText()
@@ -1202,9 +1170,10 @@ class MainActivity : FragmentActivity() {
                         onDismiss = {
                             showShareCardSheet = false
                             shareCardEvent = null
+                            shareCardOccurrenceTs = null
                         },
                         renderer = shareCardRenderer,
-                        fileNameHint = (event.title.ifBlank { "event" }),
+                        fileNameHint = (shareTitle.ifBlank { "event" }),
                         icsUriProvider = {
                             // A single-occurrence copy, so the recipient
                             // gets one standalone entry instead of the series,
@@ -1218,6 +1187,7 @@ class MainActivity : FragmentActivity() {
                                     event = event,
                                     occurrenceStartTs = viewerStartTs,
                                     occurrenceEndTs = viewerEndTs,
+                                    title = shareTitle,
                                 )
                                 icsExporter.exportShareCopy(this@MainActivity, occurrenceEvent, shareCardFromDevice)
                                     .getOrNull()
@@ -1439,7 +1409,7 @@ class MainActivity : FragmentActivity() {
                             // An unsaved Room Event built from the device
                             // instance with no attendee or organizer data,
                             // per [toEventForShareCard].
-                            openShareCard(deviceDisplayEvent.toEventForShareCard(), true)
+                            openShareCard(deviceDisplayEvent.toEventForShareCard(), true, null)
                         },
                         showShareCardTooltip = !shownShareCardTooltip,
                         onShareCardTooltipDismissed = {
@@ -1686,6 +1656,10 @@ class MainActivity : FragmentActivity() {
                     )
                 }
 
+                if (uiState.showMoreAppsSheet) {
+                    MoreAppsSheet(onDismiss = { homeViewModel.closeMoreAppsSheet() })
+                }
+
                 // Share Availability Sheet
                 if (uiState.showShareAvailabilitySheet) {
                     val shareAvailabilityViewModel: ShareAvailabilityViewModel = hiltViewModel()
@@ -1711,6 +1685,8 @@ class MainActivity : FragmentActivity() {
                             }
                             homeViewModel.dismissShareAvailabilitySheet()
                         },
+                        onOpenBooking = { ExternalLinks.openUrl(this@MainActivity, ExternalLinks.BOOKING) },
+                        onDismissBookingCard = { shareAvailabilityViewModel.dismissBookingCard() },
                         onDismiss = { homeViewModel.dismissShareAvailabilitySheet() }
                     )
                 }

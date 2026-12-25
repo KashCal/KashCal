@@ -288,23 +288,21 @@ class SingleOccurrenceIcsContentTest {
      * share-card .ics. The user reported "just sends May 31, no matter which day I click" and
      * "date shows a day before".
      *
-     * The range is stored as local midnight in the event's zone, which [normalizeAllDay]
-     * re-anchors to UTC:
-     *   May 31 00:00:00 PDT = 1780210800000 ms epoch
-     *   Jun 03 23:59:59.999 PDT = 1780556399999 ms epoch (inclusive end)
+     * The range is stored in UTC, as every all-day event is, on a row that holds a zone, as one
+     * occurrence of a timed series edited to all-day does:
+     *   May 31 00:00:00 UTC = 1780185600000 ms epoch
+     *   Jun 03 23:59:59.999 UTC = 1780531199999 ms epoch (inclusive end)
      */
     private fun multiDayAllDayEvent(): Event = Event(
         id = 50L,
         uid = "multi-day-allday-uid",
         calendarId = 1L,
         title = "Vacation",
-        // 2026-05-31T00:00:00 America/Los_Angeles (UTC-7 PDT)
-        startTs = 1780210800000L,
-        // 2026-06-03T23:59:59.999 America/Los_Angeles (last day of 4-day inclusive span)
-        endTs = 1780556399999L,
+        startTs = 1780185600000L,
+        endTs = 1780531199999L,
         timezone = "America/Los_Angeles",
         isAllDay = true,
-        dtstamp = 1780210800000L,
+        dtstamp = 1780185600000L,
     )
 
     @Test
@@ -319,7 +317,7 @@ class SingleOccurrenceIcsContentTest {
         val ics = IcsExporter().shareCopyText(occurrence, fromDevice = false)
         val veventBody = extractVeventBody(ics)
 
-        // DTSTART must be 20260531 (May 31 in the event's zone), not 20260530. The regex takes
+        // DTSTART must be 20260531, not 20260530. The regex takes
         // the 8 digits after DTSTART and any parameters.
         val dtstartMatch = Regex("""DTSTART(?:;[^:]*)?:(\d{8})""")
             .find(veventBody)
@@ -328,7 +326,7 @@ class SingleOccurrenceIcsContentTest {
             dtstartMatch != null
         )
         assertEquals(
-            "DTSTART date should be May 31, 2026 (event start in event TZ)",
+            "DTSTART date should be May 31, 2026 (event start)",
             "20260531",
             dtstartMatch!!.groupValues[1]
         )
@@ -373,9 +371,8 @@ class SingleOccurrenceIcsContentTest {
         val ics = IcsExporter().shareCopyText(occurrence, fromDevice = false)
         val veventBody = extractVeventBody(ics)
 
-        // Reading an all-day timestamp stored as local midnight in the event's zone as UTC can
-        // shift DTSTART and DTEND by up to a day and collapse the span to one day. Checks that
-        // DTEND is after DTSTART and 4 days on.
+        // Reading an all-day time, stored in UTC, in the row's own zone shifts DTSTART or DTEND
+        // by a day. Checks that DTEND is after DTSTART and 4 days on.
         val dtstart = Regex("""DTSTART(?:;[^:]*)?:(\d{8})""").find(veventBody)?.groupValues?.get(1)
         val dtend = Regex("""DTEND(?:;[^:]*)?:(\d{8})""").find(veventBody)?.groupValues?.get(1)
         assertTrue("Both DTSTART and DTEND must be present: $veventBody", dtstart != null && dtend != null)
@@ -396,22 +393,19 @@ class SingleOccurrenceIcsContentTest {
     }
 
     @Test
-    fun `multi-day all-day in east-of-UTC TZ does not drift the start date`() {
-        // The "day before" bug: a Sydney user (UTC+10) creates an all-day event May 31; the
-        // timestamp is May 31 00:00 AEST = May 30 14:00 UTC. The CalDAV mapper's UTC-based DATE
-        // serializer would show May 30 unless the helper re-anchors it to UTC.
+    fun `multi-day all-day event keeps its last day on a row with a zone east of UTC`() {
+        // The same days on a row that holds a zone east of UTC, where the inclusive end reads as
+        // Jun 4.
         val sydney = Event(
             id = 51L,
             uid = "sydney-allday",
             calendarId = 1L,
             title = "Vacation Sydney",
-            // 2026-05-31T00:00:00 Australia/Sydney (UTC+10 AEST)
-            startTs = 1780149600000L,
-            // 2026-06-03T23:59:59.999 Australia/Sydney (4-day inclusive)
-            endTs = 1780495199999L,
+            startTs = 1780185600000L,
+            endTs = 1780531199999L,
             timezone = "Australia/Sydney",
             isAllDay = true,
-            dtstamp = 1780149600000L,
+            dtstamp = 1780185600000L,
         )
         val occurrence = singleOccurrenceForShare(
             sydney,
@@ -423,8 +417,25 @@ class SingleOccurrenceIcsContentTest {
         val veventBody = extractVeventBody(ics)
         val dtstart = Regex("""DTSTART(?:;[^:]*)?:(\d{8})""").find(veventBody)?.groupValues?.get(1)
         val dtend = Regex("""DTEND(?:;[^:]*)?:(\d{8})""").find(veventBody)?.groupValues?.get(1)
-        assertEquals("Sydney all-day DTSTART must show May 31, not May 30", "20260531", dtstart)
+        assertEquals("Sydney all-day DTSTART must show May 31", "20260531", dtstart)
         assertEquals("Sydney all-day DTEND must show Jun 4 (exclusive of 4-day span)", "20260604", dtend)
+    }
+
+    @Test
+    fun `one day of a series is shared without the series' added and removed dates`() {
+        val day = 86_400_000L
+        val start = 1780185600000L
+        val series = Event(
+            id = 52L, uid = "series", calendarId = 1L, title = "Standup", timezone = "UTC", dtstamp = start,
+            startTs = start, endTs = start + 1_800_000L, rrule = "FREQ=DAILY",
+            rdate = "${start + 40 * day}", exdate = "${start + 2 * day}",
+        )
+        val copy = singleOccurrenceForShare(series, start + day, start + day + 1_800_000L)
+
+        val body = extractVeventBody(IcsExporter().shareCopyText(copy, fromDevice = false))
+
+        val dateLines = body.lines().filter { it.startsWith("RDATE") || it.startsWith("EXDATE") }
+        assertEquals(emptyList<String>(), dateLines)
     }
 
     @Test
@@ -617,9 +628,8 @@ class SingleOccurrenceIcsContentTest {
     @Test
     fun `all-day device event with non-UTC EVENT_TIMEZONE does not day-shift`() {
         // Some sync adapters write a non-UTC EVENT_TIMEZONE on all-day events even though
-        // Android's BEGIN is always UTC-anchored midnight. Read in America/New_York,
-        // normalizeAllDay would emit DTSTART=20260530 instead of 20260531, so the mapper sets
-        // timezone='UTC' for all-day events.
+        // Android's BEGIN is always UTC-anchored midnight. Read in America/New_York it would be
+        // May 30.
         val instance = deviceInstance(
             title = "Holiday",
             description = "",

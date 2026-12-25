@@ -1,11 +1,12 @@
 package org.onekash.kashcal.ui.components
 
-import android.content.Context
+import android.app.Application
+import android.content.Intent
 import androidx.activity.ComponentDialog
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.CompositionLocalProvider
-import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalLayoutDirection
+import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.getBoundsInRoot
 import androidx.compose.ui.test.hasAnyAncestor
@@ -20,11 +21,13 @@ import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performTouchInput
 import androidx.compose.ui.test.swipeLeft
-import androidx.compose.ui.unit.Density
+import androidx.compose.ui.text.TextLayoutResult
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.test.core.app.ApplicationProvider
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
@@ -32,16 +35,21 @@ import org.junit.runner.RunWith
 import org.onekash.kashcal.R
 import org.onekash.kashcal.domain.whatsnew.ALL_RELEASE_NOTES
 import org.onekash.kashcal.domain.whatsnew.ReleaseNote
+import org.onekash.kashcal.util.ExternalLinks
 import org.robolectric.RobolectricTestRunner
+import org.robolectric.RuntimeEnvironment
+import org.robolectric.Shadows.shadowOf
 import org.robolectric.annotation.Config
+import org.robolectric.annotation.GraphicsMode
 import org.robolectric.shadows.ShadowDialog
 
 /**
  * Tests [WhatsNewBanner] through the sheet a user sees: paging with Next, Back, swipe and system
  * back, which control each page shows ([PagerControls]), that every exit calls onDismiss,
- * the page dots' spoken position, and the "Find it in" path.
+ * the page dots' spoken position, the "Find it in" path, and the link button.
  *
- * System back is sent to the sheet's own window, a ComponentDialog, the way the platform delivers
+ * Large text is set on the device, since the sheet's own window ignores a LocalDensity provided
+ * around it. System back is sent to that window, a ComponentDialog, the way the platform delivers
  * it. Runs under Robolectric; run the class alone given the repo's multi-class native-crash flake.
  */
 @RunWith(RobolectricTestRunner::class)
@@ -51,20 +59,46 @@ class WhatsNewBannerTest {
     @get:Rule
     val composeTestRule = createComposeRule()
 
-    private val featureNotes = ALL_RELEASE_NOTES.filter { it.versionCode == 772 }
-    private val supporterNote = ALL_RELEASE_NOTES.single { it.versionCode == 732 }
-    private val notes803 = ALL_RELEASE_NOTES.filter { it.versionCode == 803 }
+    /** Three pages worded with the menu's own strings, so they outlive any one release's notes. */
+    private val pathNotes = listOf(
+        ReleaseNote(
+            versionCode = 1,
+            titleRes = FIRST_TITLE,
+            findInRes = listOf(R.string.hub_section_make_it_yours, R.string.settings_app_icon),
+        ),
+        ReleaseNote(
+            versionCode = 1,
+            titleRes = SECOND_TITLE,
+            findInRes = listOf(R.string.hub_section_own_your_calendar, R.string.recent_changes_title),
+        ),
+        ReleaseNote(
+            versionCode = 1,
+            titleRes = R.string.settings_change_notifications,
+            findInRes = listOf(
+                R.string.hub_accounts_and_settings,
+                R.string.settings_section_sync,
+                R.string.settings_change_notifications,
+            ),
+        ),
+    )
+    private val linkNote = ReleaseNote(
+        versionCode = 1,
+        titleRes = R.string.booking_title,
+        bodyRes = R.string.about_tagline,
+        captionRes = R.string.hub_initials_hint,
+        actionLabelRes = R.string.booking_join,
+        actionUrlRes = R.string.booking_url,
+    )
+    private val application: Application = ApplicationProvider.getApplicationContext()
     private var dismissCount = 0
+    private var largeText = false
 
     private fun render(
-        releases: List<ReleaseNote> = featureNotes,
-        fontScale: Float = 1f,
+        releases: List<ReleaseNote> = pathNotes,
         layoutDirection: LayoutDirection = LayoutDirection.Ltr,
     ) {
         composeTestRule.setContent {
-            val density = LocalDensity.current
             CompositionLocalProvider(
-                LocalDensity provides Density(density.density, fontScale),
                 LocalLayoutDirection provides layoutDirection,
             ) {
                 MaterialTheme {
@@ -78,9 +112,19 @@ class WhatsNewBannerTest {
             }
         }
         composeTestRule.waitForIdle()
+        if (largeText) {
+            val sheet = ShadowDialog.getLatestDialog().context.resources.configuration
+            assertEquals(2f, sheet.fontScale)
+        }
     }
 
-    private fun text(id: Int): String = ApplicationProvider.getApplicationContext<Context>().getString(id)
+    /** Doubles the text size. Fails if the sheet's window doesn't pick it up. */
+    private fun useLargeText() {
+        RuntimeEnvironment.setFontScale(2f)
+        largeText = true
+    }
+
+    private fun text(id: Int): String = application.getString(id)
 
     /** Matches [label] on the shown page, not on the invisible copies that size the pager. */
     private fun shown(label: String) = hasText(label) and !hasAnyAncestor(hasTestTag(WHATS_NEW_SIZER_TAG))
@@ -97,7 +141,7 @@ class WhatsNewBannerTest {
     @Test
     fun `first page shows Skip and Next but no Back`() {
         render()
-        composeTestRule.onNodeWithText(text(R.string.whats_new_v772_icon_title)).assertIsDisplayed()
+        composeTestRule.onNodeWithText(text(FIRST_TITLE)).assertIsDisplayed()
         composeTestRule.onNodeWithText("Skip").assertIsDisplayed()
         composeTestRule.onNodeWithText("Next").assertIsDisplayed()
         composeTestRule.onNodeWithText("Back").assertDoesNotExist()
@@ -107,7 +151,7 @@ class WhatsNewBannerTest {
     fun `Next moves to the second page, which shows Back`() {
         render()
         next()
-        composeTestRule.onNodeWithText(text(R.string.whats_new_v772_changes_title)).assertIsDisplayed()
+        composeTestRule.onNodeWithText(text(SECOND_TITLE)).assertIsDisplayed()
         composeTestRule.onNodeWithText("Back").assertIsDisplayed()
         composeTestRule.onNodeWithText("Skip").assertIsDisplayed()
     }
@@ -118,7 +162,7 @@ class WhatsNewBannerTest {
         next()
         composeTestRule.onNodeWithText("Back").performClick()
         composeTestRule.waitForIdle()
-        composeTestRule.onNodeWithText(text(R.string.whats_new_v772_icon_title)).assertIsDisplayed()
+        composeTestRule.onNodeWithText(text(FIRST_TITLE)).assertIsDisplayed()
         composeTestRule.onNodeWithText("Back").assertDoesNotExist()
     }
 
@@ -145,7 +189,7 @@ class WhatsNewBannerTest {
 
     @Test
     fun `a single note shows only Done`() {
-        render(releases = listOf(supporterNote))
+        render(releases = listOf(linkNote))
         composeTestRule.onNodeWithText("Done").assertIsDisplayed()
         composeTestRule.onNodeWithText("Skip").assertDoesNotExist()
         composeTestRule.onNodeWithText("Back").assertDoesNotExist()
@@ -201,7 +245,8 @@ class WhatsNewBannerTest {
 
     @Test
     fun `the longest path wraps instead of clipping at large text`() {
-        render(fontScale = 2f)
+        useLargeText()
+        render()
         next()
         next()
         // The title and the last chip share the setting's name, so a label can match twice.
@@ -211,10 +256,10 @@ class WhatsNewBannerTest {
     }
 
     @Test
-    fun `the 803 paths stay inside the sheet at large text`() {
-        assertEquals(3, notes803.size)
-        render(releases = notes803, fontScale = 2f)
-        notes803.forEachIndexed { page, note ->
+    fun `every shipped path stays inside the sheet at large text`() {
+        useLargeText()
+        render(releases = ALL_RELEASE_NOTES)
+        ALL_RELEASE_NOTES.forEachIndexed { page, note ->
             if (page > 0) next()
             assertLabelsInsideSheet(note.findInRes)
         }
@@ -237,22 +282,58 @@ class WhatsNewBannerTest {
     @Test
     @Config(qualifiers = "en-rUS-w360dp-h400dp-mdpi")
     fun `Done stays reachable on a short screen at large text`() {
-        render(releases = listOf(supporterNote), fontScale = 2f)
+        useLargeText()
+        render(releases = listOf(linkNote))
         composeTestRule.onNodeWithText("Done").performScrollTo().performClick()
         composeTestRule.waitForIdle()
         assertEquals(1, dismissCount)
     }
 
     @Test
-    fun `older note keeps its link button and has no path`() {
-        render(releases = listOf(supporterNote))
-        composeTestRule.onNodeWithText(text(R.string.whats_new_v732_action_label)).assertIsDisplayed()
+    fun `a note without a path shows its link button and no path`() {
+        render(releases = listOf(linkNote))
+        composeTestRule.onNodeWithText(text(R.string.booking_join)).assertIsDisplayed()
         composeTestRule.onNode(shown("Find it in"), useUnmergedTree = true).assertDoesNotExist()
     }
 
     @Test
+    fun `the link button opens the note's page in the browser`() {
+        render(releases = listOf(linkNote))
+        composeTestRule.onNodeWithText(text(R.string.booking_join)).performClick()
+
+        val opened = shadowOf(application).nextStartedActivity
+        assertEquals(Intent.ACTION_VIEW, opened.action)
+        assertEquals(ExternalLinks.BOOKING, opened.dataString)
+        assertEquals(0, dismissCount)
+    }
+
+    @Test
+    fun `the link button does nothing when no app opens links`() {
+        // Makes startActivity throw when nothing handles the intent, as on a phone with no browser.
+        shadowOf(application).checkActivities(true)
+        render(releases = listOf(linkNote))
+        composeTestRule.onNodeWithText(text(R.string.booking_join)).performClick()
+        composeTestRule.waitForIdle()
+
+        assertNull(shadowOf(application).nextStartedActivity)
+        composeTestRule.onNodeWithText("Done").assertIsDisplayed()
+    }
+
+    @Test
+    @GraphicsMode(GraphicsMode.Mode.NATIVE)
+    fun `a long button label is not cut off at large text`() {
+        useLargeText()
+        render(releases = listOf(linkNote.copy(actionLabelRes = R.string.about_help_detail)))
+        val label = text(R.string.about_help_detail)
+        val layouts = mutableListOf<TextLayoutResult>()
+        composeTestRule.onNode(shown(label), useUnmergedTree = true).fetchSemanticsNode()
+            .config[SemanticsActions.GetTextLayoutResult].action!!.invoke(layouts)
+        assertFalse("$label is cut off", layouts.single().didOverflowHeight)
+    }
+
+    @Test
     fun `pages share one height while paging`() {
-        render(releases = listOf(supporterNote) + featureNotes)
+        render(releases = listOf(linkNote) + pathNotes)
         val first = composeTestRule.onNodeWithTag(WHATS_NEW_PAGER_TAG).getBoundsInRoot()
         next()
         val second = composeTestRule.onNodeWithTag(WHATS_NEW_PAGER_TAG).getBoundsInRoot()
@@ -271,7 +352,7 @@ class WhatsNewBannerTest {
 
     @Test
     fun `sizing copies hold nothing a user can tap`() {
-        render(releases = listOf(supporterNote) + featureNotes)
+        render(releases = listOf(linkNote) + pathNotes)
         val tappable = composeTestRule.onAllNodes(
             hasAnyAncestor(hasTestTag(WHATS_NEW_SIZER_TAG)) and hasClickAction(),
             useUnmergedTree = true,
@@ -301,5 +382,10 @@ class WhatsNewBannerTest {
         val nextLeft = composeTestRule.onNodeWithText("Next").getBoundsInRoot().left
         val backLeft = composeTestRule.onNodeWithText("Back").getBoundsInRoot().left
         assertTrue(nextLeft < backLeft)
+    }
+
+    private companion object {
+        val FIRST_TITLE = R.string.hub_widget_theme
+        val SECOND_TITLE = R.string.share_availability_rail_label
     }
 }

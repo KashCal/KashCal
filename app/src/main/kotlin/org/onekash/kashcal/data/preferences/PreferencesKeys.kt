@@ -374,6 +374,9 @@ object PreferencesKeys {
     /** Treat all-day events as busy when computing free blocks (default false). */
     val SHARE_AVAILABILITY_INCLUDE_ALL_DAY = booleanPreferencesKey("share_availability_include_all_day")
 
+    /** The user closed the booking card in the share-availability sheet, or opened its waitlist. */
+    val BOOKING_CARD_DISMISSED = booleanPreferencesKey("booking_card_dismissed")
+
     // ========== Profile ==========
 
     /**

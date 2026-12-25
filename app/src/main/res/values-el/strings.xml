@@ -301,34 +301,11 @@
     <string name="whats_new_next">Επόμενο</string>
     <string name="whats_new_page_of">Σελίδα %1$d από %2$d</string>
     <string name="whats_new_find_it_in">Πού θα το βρείτε</string>
-    <string name="whats_new_v598_title">Βοηθήστε να παραμείνει το Android ανοιχτό</string>
-    <string name="whats_new_v598_body">Η Google αλλάζει τον τρόπο με τον οποίο εγκαθιστάτε εφαρμογές στη συσκευή σας. Χρειαζόμαστε τη βοήθειά σας.</string>
-    <string name="whats_new_v598_action_label">Επίσκεψη στο keepandroidopen.org</string>
-    <string name="whats_new_v732_title">Ένα διαρκές ευχαριστώ</string>
-    <string name="whats_new_v732_body">Αυτή η έκδοση είναι αφιερωμένη στους υποστηρικτές του KashCal. Μια μικρή συνεισφορά με μεγάλο και διαρκές αντίκρισμα.</string>
-    <string name="whats_new_v732_caption">Δεν είστε ακόμη υποστηρικτής;</string>
-    <string name="whats_new_v732_action_label">Προσθέστε μας στα σχέδιά σας</string>
-    <string name="whats_new_v772_icon_title">Το εικονίδιό σας ξέρει την ημερομηνία</string>
-    <string name="whats_new_v772_icon_body">Επιλέξτε το εικονίδιο Σημερινή ημερομηνία και το KashCal θα δείχνει την ημέρα του μήνα στην αρχική σας οθόνη. Αλλάζει μόνο του κάθε βράδυ.</string>
-    <string name="whats_new_v772_changes_title">Δείτε τι άλλαξε</string>
-    <string name="whats_new_v772_changes_body">Τα νέα, επεξεργασμένα και διαγραμμένα συμβάντα από τα ημερολόγιά σας iCloud και CalDAV συγκεντρώνονται στις Πρόσφατες αλλαγές για 7 ημέρες. Πατήστε ένα για να το ανοίξετε.</string>
-    <string name="whats_new_v772_notifications_body">Λάβετε ειδοποίηση όταν ο συγχρονισμός στο παρασκήνιο εντοπίσει αλλαγές στα συμβάντα σας iCloud ή CalDAV. Η λειτουργία παραμένει απενεργοποιημένη μέχρι να την ενεργοποιήσετε.</string>
-    <string name="whats_new_v803_offline_title">Ημερολόγια που δεν φεύγουν από το τηλέφωνο</string>
-    <string name="whats_new_v803_offline_body">Κάποια σχέδια δεν έχουν θέση σε έναν διακομιστή. Δώστε τους δικά τους ημερολόγια εκτός σύνδεσης, όσα θέλετε.</string>
-    <string name="whats_new_v803_backup_title">Αντίγραφα ασφαλείας χωρίς έγνοιες</string>
-    <string name="whats_new_v803_backup_body">Επιλέξτε μία φορά έναν φάκελο και το KashCal κρατά εκεί ένα ενημερωμένο αντίγραφο των ημερολογίων σας εκτός σύνδεσης.</string>
-    <string name="whats_new_v803_print_title">Η εβδομάδα σας, στο χαρτί</string>
-    <string name="whats_new_v803_print_body">Εκτυπώστε την εβδομάδα που βλέπετε. Σε ποιο ψυγείο θα κολλήσει, το αποφασίζετε εσείς.</string>
-    <string name="whats_new_hero_sample_lunch">Γεύμα ομάδας</string>
-    <string name="whats_new_hero_sample_review">Ανασκόπηση σχεδίασης</string>
-    <string name="whats_new_hero_sample_book_club">Λέσχη ανάγνωσης</string>
-    <string name="whats_new_hero_sample_dentist">Οδοντίατρος</string>
-    <string name="whats_new_hero_sample_yoga">Γιόγκα</string>
-    <string name="whats_new_hero_sample_calendar">Εργασία</string>
-    <string name="whats_new_hero_sample_family">Οικογένεια</string>
-    <string name="whats_new_hero_sample_garden">Κήπος</string>
-    <string name="whats_new_hero_sample_folder">Αντίγραφα ασφαλείας ημερολογίων</string>
-    <string name="whats_new_hero_now">τώρα</string>
+    <string name="whats_new_v860_body">Μοιραστείτε έναν σύνδεσμο και οι άλλοι ζητούν ραντεβού για ώρες που είστε διαθέσιμοι. Δεν βλέπουμε ποτέ τα συμβάντα σας. Έρχεται το 2027.</string>
+    <string name="whats_new_v860_sample_heading">Κλείστε ραντεβού με Kai</string>
+    <string name="booking_title">Αφήστε τους άλλους να κλείνουν ραντεβού μαζί σας</string>
+    <string name="booking_join">Εγγραφή στη λίστα αναμονής</string>
+    <string name="booking_card_body">Το KashCal Ραντεβού έρχεται το 2027.</string>
 
     <!-- ==================== Sign-In Sheets ==================== -->
     <string name="signin_icloud_title">Σύνδεση iCloud</string>
@@ -1400,10 +1377,8 @@
     <string name="contact_birthday">Γενέθλια του/της %1$s</string>
     <string name="contact_anniversary_with_age">%2$sη επέτειος του/της %1$s</string>
     <string name="contact_anniversary">Επέτειος του/της %1$s</string>
-    <string name="ordinal_suffix_st">%1$dη</string>
-    <string name="ordinal_suffix_nd">%1$dη</string>
-    <string name="ordinal_suffix_rd">%1$dη</string>
-    <string name="ordinal_suffix_th">%1$dη</string>
+    <string name="contact_leap_day_note">Η ημερομηνία είναι %1$s. Εμφανίζεται στις %2$s, επειδή το %3$s δεν είναι δίσεκτο έτος.</string>
+    <string name="contact_ordinal">{0}</string>
 
     <!-- ==================== i18n: Sync Banner / Snackbar ==================== -->
     <string name="sync_banner_syncing">Συγχρονισμός ημερολογίων…</string>
@@ -1613,6 +1588,10 @@
     <string name="hub_section_make_it_yours">Κάντε το δικό σας</string>
     <string name="hub_section_own_your_calendar">Το ημερολόγιό σας είναι δικό σας</string>
     <string name="hub_privacy_data_ownership">Πώς τα δεδομένα σας παραμένουν δικά σας</string>
+    <string name="hub_more_from">Άλλες εφαρμογές της ομάδας %1$s</string>
+    <string name="more_apps_kashpass_detail">Το θησαυροφυλάκιό σας KeePass, σε εφαρμογή χωρίς πρόσβαση στο διαδίκτυο</string>
+    <string name="more_apps_kashcake_detail">Υπενθυμίσεις για τα γενέθλια των επαφών σας</string>
+    <string name="hub_booking_waitlist">Ραντεβού: λίστα αναμονής</string>
     <string name="hub_accounts_and_settings">Λογαριασμοί και ρυθμίσεις</string>
 
     <!-- ==================== Share Availability ==================== -->

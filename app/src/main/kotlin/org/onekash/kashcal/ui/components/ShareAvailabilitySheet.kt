@@ -11,6 +11,7 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.layout.wrapContentWidth
@@ -18,6 +19,8 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.OpenInNew
+import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.Share
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
@@ -25,8 +28,10 @@ import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
+import androidx.compose.material3.OutlinedCard
 import androidx.compose.material3.RangeSlider
 import androidx.compose.material3.RangeSliderState
 import androidx.compose.material3.Slider
@@ -36,7 +41,11 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -62,7 +71,10 @@ import org.onekash.kashcal.util.DateTimeUtils
 
 /**
  * Shows the share-availability sheet: the user sets the window (days, working hours, all-day
- * events) and shares the plain-text summary through [onShare].
+ * events) and shares the plain-text summary through [onShare]. While
+ * [ShareAvailabilityUiState.showBookingCard] is set, a card under the Share button leads to the
+ * booking waitlist: [onOpenBooking] opens it and returns false when no app can, and
+ * [onDismissBookingCard] is called once it opened or the user closed the card.
  *
  * The stateless body is [ShareAvailabilitySheetContent], so compose tests drive it without a
  * Hilt ViewModel or sheet host.
@@ -78,6 +90,8 @@ fun ShareAvailabilitySheet(
     onHoursCommit: () -> Unit,
     onAllDayToggle: (Boolean) -> Unit,
     onShare: (String) -> Unit,
+    onOpenBooking: () -> Boolean,
+    onDismissBookingCard: () -> Unit,
     onDismiss: () -> Unit
 ) {
     val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
@@ -96,6 +110,8 @@ fun ShareAvailabilitySheet(
             onHoursCommit = onHoursCommit,
             onAllDayToggle = onAllDayToggle,
             onShare = onShare,
+            onOpenBooking = onOpenBooking,
+            onDismissBookingCard = onDismissBookingCard,
             onDismiss = onDismiss
         )
     }
@@ -112,6 +128,8 @@ fun ShareAvailabilitySheetContent(
     onHoursCommit: () -> Unit,
     onAllDayToggle: (Boolean) -> Unit,
     onShare: (String) -> Unit,
+    onOpenBooking: () -> Boolean,
+    onDismissBookingCard: () -> Unit,
     onDismiss: () -> Unit
 ) {
     Column(
@@ -201,8 +219,62 @@ fun ShareAvailabilitySheetContent(
                 )
                 Text(text = stringResource(R.string.share_availability_share_button))
             }
+
+            if (uiState.showBookingCard) {
+                Spacer(Modifier.height(16.dp))
+                BookingCard(onOpen = onOpenBooking, onDismiss = onDismissBookingCard)
+            }
         }
     }
+}
+
+/**
+ * Announces KashCal Booking, with a link to its waitlist and a close button. [onDismiss] is called
+ * when [onOpen] opened the waitlist; when no app could, the card stays and says so.
+ */
+@Composable
+private fun BookingCard(onOpen: () -> Boolean, onDismiss: () -> Unit) {
+    var linkFailed by rememberSaveable { mutableStateOf(false) }
+    OutlinedCard(modifier = Modifier.fillMaxWidth()) {
+        Row(verticalAlignment = Alignment.Top) {
+            Column(
+                modifier = Modifier
+                    .weight(1f)
+                    .padding(start = 16.dp, top = 14.dp)
+            ) {
+                Text(
+                    text = stringResource(R.string.booking_title),
+                    style = MaterialTheme.typography.titleMedium
+                )
+                Text(
+                    text = stringResource(R.string.booking_card_body),
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                )
+            }
+            IconButton(onClick = onDismiss) {
+                Icon(
+                    imageVector = Icons.Default.Close,
+                    contentDescription = stringResource(R.string.action_close)
+                )
+            }
+        }
+        // The button's own 12dp inset lines its label up with the text above.
+        TextButton(
+            onClick = { if (onOpen()) onDismiss() else linkFailed = true },
+            modifier = Modifier.padding(start = 4.dp, bottom = 4.dp)
+        ) {
+            Text(text = stringResource(R.string.booking_join))
+            Icon(
+                imageVector = Icons.AutoMirrored.Filled.OpenInNew,
+                contentDescription = stringResource(R.string.cd_opens_in_browser),
+                modifier = Modifier
+                    .padding(start = 6.dp)
+                    .size(18.dp)
+            )
+        }
+    }
+    LinkFailedLine(linkFailed)
 }
 
 @Composable

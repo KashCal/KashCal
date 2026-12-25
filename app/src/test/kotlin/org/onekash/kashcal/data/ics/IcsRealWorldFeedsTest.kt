@@ -221,7 +221,7 @@ class IcsRealWorldFeedsTest {
 
     /**
      * Reproduces #36: a master with RRULE and two exceptions sharing its UID, RECURRENCE-ID with a
-     * Windows zone name (`TZID=India Standard Time`). The CANCELLED exception is dropped; the
+     * Windows zone name (`TZID=India Standard Time`). The CANCELLED exception gets no row; the
      * other is linked to the master and gets its own caldavUrl.
      */
     @Test

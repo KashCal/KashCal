@@ -133,4 +133,10 @@ class SingleOccurrenceForShareTest {
         assertEquals(nowMs, out.createdAt)
         assertEquals(nowMs, out.updatedAt)
     }
+
+    @Test
+    fun `the copy has the event's title unless given another`() {
+        assertEquals("Brunch at Sam's", singleOccurrenceForShare(masterEvent, 0L, 1L).title)
+        assertEquals("Brunch", singleOccurrenceForShare(masterEvent, 0L, 1L, title = "Brunch").title)
+    }
 }
