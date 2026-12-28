@@ -62,9 +62,10 @@ object WeekViewUtils {
     /** Share of the column each cascade level is indented by. */
     const val CASCADE_INDENT = 0.25f
 
-    // All-day strip rows shown per day, collapsed (the default) and expanded.
+    // All-day strip rows shown per day, collapsed (the default). Expanded, the strip takes as
+    // many rows as its busiest day needs, one per event touching it, so every event shows
+    // (AllDayEventsPagerRow computes that count from the per-day event counts).
     const val MAX_ALLDAY_ROWS_COLLAPSED = 1
-    const val MAX_ALLDAY_ROWS_EXPANDED = 3
 
     // Day pager (DAY and THREE_DAYS). HorizontalPager is lazy, so an Int.MAX_VALUE page count
     // costs nothing and scrolls pseudo-infinitely.
