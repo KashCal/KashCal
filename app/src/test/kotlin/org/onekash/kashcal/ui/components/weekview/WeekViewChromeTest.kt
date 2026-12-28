@@ -224,6 +224,20 @@ class WeekViewChromeTest {
     fun `the chevron is centred in an expanded strip`() = assertChevronCentred(expanded = true)
 
     @Test
+    fun `the expanded strip shows every event, not just three`() {
+        // Expanded takes as many rows as the busiest day needs: five all-day events on one day
+        // all get a chip and no "+N" badge appears. The collapsed strip would hide two behind
+        // one, and the old fixed three-row expansion hid them too.
+        val events = (1..5).map { allDayDisplayEvent(id = it.toLong(), title = "AllDay $it", date = today) }
+        show(allDay = events, expanded = true)
+        val titles = texts().map { textOf(it) }
+        for (i in 1..5) {
+            assertTrue("AllDay $i must show, got: $titles", titles.any { it.contains("AllDay $i") })
+        }
+        assertTrue("no overflow badge when expanded, got: $titles", titles.none { it.matches(Regex("""\+\d+""")) })
+    }
+
+    @Test
     fun `the strip has no caption but still says All day to screen readers`() {
         show(allDay = twoToday())
         assertTrue(texts().none { textOf(it) == "All day" })

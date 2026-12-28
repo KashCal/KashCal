@@ -1,7 +1,6 @@
 package org.onekash.kashcal.ui.components.weekview
 
 import android.util.Log
-import androidx.compose.animation.animateContentSize
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.animate
 import androidx.compose.runtime.rememberCoroutineScope
@@ -414,7 +413,6 @@ private fun UnifiedTimeGrid(
     } else {
         rememberTimeColumnWidth(is24Hour = is24Hour, weekLabelPrefix = null)
     }
-
     var dragState by remember { mutableStateOf(WeekViewUtils.DragState.Idle) }
     val isDragging by remember { derivedStateOf { dragState.isDragging } }
 
@@ -1114,8 +1112,9 @@ private fun DayHeaderCell(
  * Shows the all-day strip for [visibleDates], or nothing when no visible day has an event.
  *
  * Collapsed (the default) shows [WeekViewUtils.MAX_ALLDAY_ROWS_COLLAPSED] row; expanded shows
- * up to [WeekViewUtils.MAX_ALLDAY_ROWS_EXPANDED]. Events that don't fit a day's rows go behind
- * a "+N" badge overlaid on that column ([computeAllDayStripRender]). Tapping the gutter (its
+ * every event, taking as many rows as the busiest day needs. Collapsed, events that don't fit
+ * the row go behind a "+N" badge overlaid on that column ([computeAllDayStripRender]); expanded,
+ * every event has a row, so no badge appears. Tapping the gutter (its
  * chevron and the space around it) or any blank space in the strip toggles the two states; the
  * chevron and the toggle show only when some visible day has more events than the collapsed row
  * holds.
@@ -1143,8 +1142,10 @@ private fun AllDayEventsPagerRow(
         visibleDates.map { DayPagerUtils.localDateToDayCode(it) }
     }
 
-    // Per-day event counts, a multi-day event once per day it touches. They decide only whether
-    // the strip renders and whether it can toggle, not how spans are laid out.
+    // Per-day event counts, a multi-day event once per day it touches. They decide whether the
+    // strip renders, whether it can toggle, and how many rows it takes when expanded: every
+    // event touching a day gets its own row in that column, so the busiest day's count is the
+    // row count that shows them all.
     val perDayCounts = remember(visibleDayCodes, allDayEvents) {
         visibleDayCodes.map { dayCode ->
             allDayEvents.count { it.startDay <= dayCode && it.endDay >= dayCode }
@@ -1160,7 +1161,12 @@ private fun AllDayEventsPagerRow(
     }
 
     val maxRows = if (allDayRowsExpanded) {
-        WeekViewUtils.MAX_ALLDAY_ROWS_EXPANDED
+        // Show every event, not a fixed few: each event touching a day takes one row in that
+        // column (a spanning bar's lane or a cell), so the busiest day's count is enough.
+        // Lane packing needs at most the max simultaneous overlap, which never exceeds it,
+        // so the expanded strip never overflows into a "+N" badge. The count also stays tight
+        // per week, so a swipe composes only the rows the week's events need.
+        (perDayCounts.maxOrNull() ?: 0).coerceAtLeast(1)
     } else {
         WeekViewUtils.MAX_ALLDAY_ROWS_COLLAPSED
     }
@@ -1190,8 +1196,10 @@ private fun AllDayEventsPagerRow(
             .testTag(TEST_TAG_ALL_DAY_STRIP)
             .fillMaxWidth()
             .background(MaterialTheme.colorScheme.surfaceContainerLow)
-            // Same 300ms tween as the chevron, so the resize and the rotation end together.
-            .animateContentSize(animationSpec = tween(300))
+            // No animateContentSize: expanded, the strip's row count follows the week's
+            // events, so its height changes on every page swipe. Tweening a resize above
+            // the pager re-lays out the time grid mid-swipe and makes paging feel laggy;
+            // snap to the new size instead. The chevron still tweens.
             .then(if (canToggle) Modifier else Modifier.semantics { contentDescription = allDayLabel })
             .padding(vertical = 4.dp),
         // The gutter centres on the strip's rows, so the chevron sits mid-strip collapsed or
