@@ -44,6 +44,13 @@ object WeekViewUtils {
     val HOUR_HEIGHT = 60.dp
     val MIN_EVENT_HEIGHT = 20.dp
 
+    /**
+     * Vertical slack shaved off the bottom of an event whose layout window ends at the exact
+     * minute another event in the same column starts. Without it two back-to-back appointments
+     * draw edge to edge and read as one block; the gap makes them two.
+     */
+    val BACK_TO_BACK_GAP = 2.dp
+
     const val MIN_HOUR_HEIGHT_DP = 30f
     const val MAX_HOUR_HEIGHT_DP = 150f
     const val MAX_VISIBLE_OVERLAP = 2  // Slots shown; the rest go in the "+N more" badge
@@ -762,7 +769,22 @@ object WeekViewUtils {
                 groupLeftFraction = placement?.groupLeftFraction ?: 0f,
             )
         }
-        return if (cascade != null) withCoveredTextHeights(positioned, maxVisibleOverlap) else positioned
+        // Step 6: separate exactly consecutive events. One whose window ends at the minute
+        // another in the column starts would draw edge to edge with it and the two read as a
+        // single block; shave [BACK_TO_BACK_GAP] off the earlier event's height (and its text
+        // share, so no line is allocated into the gap) to open a visible gap. Overlapping
+        // events already draw apart and an event with nothing starting at its end keeps its
+        // full height.
+        val startMoments = positioned.mapTo(mutableSetOf()) { it.startMinutes }
+        val separated = positioned.map { event ->
+            if (event.endMinutes !in startMoments) {
+                event
+            } else {
+                val shortened = event.height - BACK_TO_BACK_GAP
+                event.copy(height = shortened, textHeight = minOf(event.textHeight, shortened))
+            }
+        }
+        return if (cascade != null) withCoveredTextHeights(separated, maxVisibleOverlap) else separated
     }
 
     /**
