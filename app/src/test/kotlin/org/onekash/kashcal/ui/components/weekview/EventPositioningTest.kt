@@ -303,6 +303,39 @@ class EventPositioningTest {
     }
 
     @Test
+    fun `exactly consecutive events get a gap so they read as two blocks`() {
+        // 9-10 and 10-11 touch exactly, so the earlier event's drawn height loses
+        // BACK_TO_BACK_GAP and the pair doesn't read as one block. The later event keeps its
+        // full height (the gap opens above it, not below), and an event with nothing starting
+        // at its end is untouched.
+        val date = LocalDate.now()
+        val first = toDisplayEvent(
+            createTestEvent(id = 1, title = "First"),
+            createTestOccurrence(eventId = 1, startHour = 9, endHour = 10, date = date)
+        )
+        val second = toDisplayEvent(
+            createTestEvent(id = 2, title = "Second"),
+            createTestOccurrence(eventId = 2, startHour = 10, endHour = 11, date = date)
+        )
+        val lonely = toDisplayEvent(
+            createTestEvent(id = 3, title = "Lonely"),
+            createTestOccurrence(eventId = 3, startHour = 13, endHour = 14, date = date)
+        )
+
+        val positioned = WeekViewUtils.positionEventsForDay(
+            listOf(first, second, lonely), date = date, dayIndex = 0
+        )
+
+        val byTitle = positioned.associateBy { it.displayEvent.title }
+        val gap = WeekViewUtils.BACK_TO_BACK_GAP.value
+        assertEquals(60f - gap, byTitle.getValue("First").height.value, 0.01f)
+        // The text share shrinks with the block, so no line is allocated into the gap.
+        assertEquals(60f - gap, byTitle.getValue("First").textHeight.value, 0.01f)
+        assertEquals(60f, byTitle.getValue("Second").height.value, 0.01f)
+        assertEquals(60f, byTitle.getValue("Lonely").height.value, 0.01f)
+    }
+
+    @Test
     fun `zero-duration event outside the visible grid is dropped`() {
         // A point event at 3am with a grid starting at 6am is off-screen and must not be pinned
         // to the grid edge.
